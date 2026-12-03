@@ -4880,6 +4880,76 @@
       "approved_blob": "b513bb1e883c578ff3e7f486e3322292a20c229b",
       "reason": "國小圓周長與圓面積新增連續出題（不分單元、連續編號的混合卷）；分單元出題維持原樣",
       "pull_request": null
+    },
+    {
+      "path": "tools/math/g2-drills.html",
+      "baseline_blob": "5693862ed10bd9759409276d264bbc620b67af72",
+      "approved_blob": "74f7d7d47407627c8d001b0a64b6154d197e7c5d",
+      "reason": "所有主題新增連續出題（不分單元、連續編號的混合卷）；分單元出題維持原樣: g2-drills.html",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g3-drills.html",
+      "baseline_blob": "6ac957251482f4aeac4d25fee4680664e25eb98a",
+      "approved_blob": "d51f8180c12f5969c875d2eecef2d61637daed64",
+      "reason": "所有主題新增連續出題（不分單元、連續編號的混合卷）；分單元出題維持原樣: g3-drills.html",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g4-drills.html",
+      "baseline_blob": "344ed51e93ceaf9c583576f28b79302abf56a968",
+      "approved_blob": "3e5bf3c44267b018366592d6d68f0f9cc5152528",
+      "reason": "所有主題新增連續出題（不分單元、連續編號的混合卷）；分單元出題維持原樣: g4-drills.html",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g6-drills.html",
+      "baseline_blob": "b513bb1e883c578ff3e7f486e3322292a20c229b",
+      "approved_blob": "47db7d3d9966ec58670bb5c57ef6ffe18496f904",
+      "reason": "所有主題新增連續出題（不分單元、連續編號的混合卷）；分單元出題維持原樣: g6-drills.html",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g6x-drills.html",
+      "baseline_blob": "149ca18c55762a4c74685bece074d0e470104347",
+      "approved_blob": "96402c5b2aaa1a5ed9cb9e7db98376323e456b59",
+      "reason": "所有主題新增連續出題（不分單元、連續編號的混合卷）；分單元出題維持原樣: g6x-drills.html",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g7-drills.html",
+      "baseline_blob": "e86e8f2294f174086241ff57b1498627405a5944",
+      "approved_blob": "d9eb9abf93c580d3748b187fb40ab8ef7ce68fa5",
+      "reason": "所有主題新增連續出題（不分單元、連續編號的混合卷）；分單元出題維持原樣: g7-drills.html",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g8-drills.html",
+      "baseline_blob": "11448f1322a93db1d2d128476630ae44ae119642",
+      "approved_blob": "c278c2fa415399c64d1d294c92c537f2d8d4c0c0",
+      "reason": "所有主題新增連續出題（不分單元、連續編號的混合卷）；分單元出題維持原樣: g8-drills.html",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-drills.html",
+      "baseline_blob": "6aed4d5c4a1e7e9cd3461053dc31a6004eb92b02",
+      "approved_blob": "d64706816014b7b763f43271a855b6efa6d6b58d",
+      "reason": "所有主題新增連續出題（不分單元、連續編號的混合卷）；分單元出題維持原樣: g9-drills.html",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g10-drills.html",
+      "baseline_blob": "51bac879fb917618600cd9af78ae4e0e8c2fa5e7",
+      "approved_blob": "fd40110ab47abfb005a6526706021386dd691548",
+      "reason": "所有主題新增連續出題（不分單元、連續編號的混合卷）；分單元出題維持原樣: g10-drills.html",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g11-drills.html",
+      "baseline_blob": "3b3bbb64f98e18f90836e0ba1960798227fe2442",
+      "approved_blob": "3dcc121899b7d813c33c35fb18839fc7e3158797",
+      "reason": "所有主題新增連續出題（不分單元、連續編號的混合卷）；分單元出題維持原樣: g11-drills.html",
+      "pull_request": null
     }
   ]
 }
