@@ -4873,6 +4873,13 @@
       "approved_blob": "6aed4d5c4a1e7e9cd3461053dc31a6004eb92b02",
       "reason": "國三平行線截比例線段併入舊單頁的尺規作圖分割線段題型",
       "pull_request": null
+    },
+    {
+      "path": "tools/math/g6-drills.html",
+      "baseline_blob": "d019dd54bffe46cabdcaf24f856d63532b33abb1",
+      "approved_blob": "b513bb1e883c578ff3e7f486e3322292a20c229b",
+      "reason": "國小圓周長與圓面積新增連續出題（不分單元、連續編號的混合卷）；分單元出題維持原樣",
+      "pull_request": null
     }
   ]
 }
