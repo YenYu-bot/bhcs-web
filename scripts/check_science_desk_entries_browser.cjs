@@ -74,8 +74,12 @@ const server=http.createServer((req,res)=>{
      await follow(page,card.locator(`a.open[href="../lab/${lab}/"]`),`/tools/lab/${lab}/`);
      await page.locator('h1').waitFor({state:'visible'});
      await page.screenshot({path:path.join(out,`${id}-${width}.png`),fullPage:true});
-     stage='removed legacy page';
-     assert.equal((await context.request.get(origin+`/tools/science/${id}.html`)).status(),404,id+' removed 新探究 page is gone');
+     stage='legacy page redirect';
+     const legacy=await context.request.get(origin+`/tools/science/${id}.html`);
+     assert.equal(legacy.status(),200,id+' removed 新探究 URL serves a redirect page');
+     const legacyHtml=await legacy.text();
+     assert(legacyHtml.includes(`<link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/${lab}/">`),id+' redirect page canonical points to the lab desk');
+     assert(legacyHtml.includes(`<meta http-equiv="refresh" content="0; url=../lab/${lab}/">`),id+' redirect page forwards to the lab desk');
      stage='back and forward';
      await page.goBack();await page.goForward();
      assert.equal(page.url(),origin+`/tools/lab/${lab}/`);
