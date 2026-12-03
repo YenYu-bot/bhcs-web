@@ -16,7 +16,10 @@ const later=['anglesum','bayes','combinations','commonlog','conditionalprob','co
 const laterTargets=['permutations','probability','radians','sector','trigtransform'];
 assert.deepEqual([...changedTopicSources(baseline,html)].sort(),[...Object.keys(targets),...later].sort());
 // Everything outside the five approved config function bodies must be byte-identical.
-let restBefore=baseline,restAfter=html;for(const topic of [...Object.keys(targets),...later]){restBefore=restBefore.replace(before.get(topic),'[TARGET]');restAfter=restAfter.replace(after.get(topic),'[TARGET]');}assert.equal(restAfter,restBefore,'shared helpers / UI / CSS / SVG changed');
+let restBefore=baseline,restAfter=html;for(const topic of [...Object.keys(targets),...later]){restBefore=restBefore.replace(before.get(topic),'[TARGET]');restAfter=restAfter.replace(after.get(topic),'[TARGET]');}
+// Approved shared-UI change (2026-12-03 連續出題): replay exactly these fragments onto the baseline; anything else still fails.
+for(const c of JSON.parse(fs.readFileSync(new URL('./g11-shared-ui-changes.json',import.meta.url),'utf8')).changes){assert.equal(restBefore.split(c.before).length,2,'approved shared-UI fragment must match the baseline exactly once');restBefore=restBefore.replace(c.before,()=>c.after);}
+assert.equal(restAfter,restBefore,'shared helpers / UI / CSS / SVG changed');
 // Parse each original unit(...) call through its matching closing parenthesis.
 for(const [topic,ids]of Object.entries(targets))for(const id of ids){
  const src=before.get(topic),m=[...src.matchAll(/\bunit\("([a-z]+)"/g)].find(m=>m[1]===id);assert.ok(m);
