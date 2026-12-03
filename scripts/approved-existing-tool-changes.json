@@ -5256,6 +5256,114 @@
       "baseline_blob": "0000000000000000000000000000000000000000",
       "approved_blob": "56486f130158a6a2ce977b4688d6197487c33601",
       "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/english-cap-grammar.html",
+      "baseline_blob": "bb93010073117091069f3d21914d9e97ed368d51",
+      "approved_blob": "e93d210907cd2c1e3d62336ed64e9c02fa2ca49c",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/english-cap-reading.html",
+      "baseline_blob": "39412667372dfa066970bf109966b4193d5f60ee",
+      "approved_blob": "085fe37ace9e6c54d2c076bedda0cfc72b6cba0a",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/english-grammar-mix.html",
+      "baseline_blob": "a28c34886bdea71ad4d9ab6f4d9eaa51a0c83955",
+      "approved_blob": "799ba6dc6202a063feb9a774bb681d469ff74e4e",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/english-grammar.html",
+      "baseline_blob": "9a074061523a7f3443a7e7c07a82f269b5b59680",
+      "approved_blob": "f0d2c91af83a00f24a07394c0084a6e5c1751024",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/english-tracing.html",
+      "baseline_blob": "0efe506d8b5aa33924786ea9f90ab9df9ca2b809",
+      "approved_blob": "aa9aae13ca6eaf9663442a2910666aaad2e40f5e",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/english-vocab.html",
+      "baseline_blob": "3808ccbd289a09010f1a945dc78ec60acf00f8ad",
+      "approved_blob": "e2db22b76eb789a9cf872b48fe5aaa3d86927ef5",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/fraction.html",
+      "baseline_blob": "bf1ac915dc0207da483dd99dcf5a58b845d10379",
+      "approved_blob": "336e97450cafd5780dd02aa81d4f8c2cbb0fc55c",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/math/g10-drills.html",
+      "baseline_blob": "fd40110ab47abfb005a6526706021386dd691548",
+      "approved_blob": "f618cae31cd3f2d2c042f9ef9014b6501cdf1fc8",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/math/g11-drills.html",
+      "baseline_blob": "3dcc121899b7d813c33c35fb18839fc7e3158797",
+      "approved_blob": "bb2acb2bbc3a49068aa758d1025bbfdcb1a14257",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/math/g2-drills.html",
+      "baseline_blob": "74f7d7d47407627c8d001b0a64b6154d197e7c5d",
+      "approved_blob": "b51639680bdd651eec4653aefbccf3307f44e2fc",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/math/g3-drills.html",
+      "baseline_blob": "d51f8180c12f5969c875d2eecef2d61637daed64",
+      "approved_blob": "156c785d829c5cd241d44690e63ca99f638f453f",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/math/g4-drills.html",
+      "baseline_blob": "3e5bf3c44267b018366592d6d68f0f9cc5152528",
+      "approved_blob": "74ad1fd44099ce105f72a80b8d681c5f278dda6d",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/math/g6-drills.html",
+      "baseline_blob": "47db7d3d9966ec58670bb5c57ef6ffe18496f904",
+      "approved_blob": "93d2781ba5c7bfa25f3de7312871d349f598f50a",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/math/g6x-drills.html",
+      "baseline_blob": "96402c5b2aaa1a5ed9cb9e7db98376323e456b59",
+      "approved_blob": "9920d2a0e04a79886dc50b17e35b1834783de826",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/math/g7-drills.html",
+      "baseline_blob": "d9eb9abf93c580d3748b187fb40ab8ef7ce68fa5",
+      "approved_blob": "36e344e7889e2ffc6ed3a514783c4ce33906121d",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/math/g8-drills.html",
+      "baseline_blob": "c278c2fa415399c64d1d294c92c537f2d8d4c0c0",
+      "approved_blob": "8990c26d75954e2b516b8060f2d3f6feef4d8fa3",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/math/g9-drills.html",
+      "baseline_blob": "d64706816014b7b763f43271a855b6efa6d6b58d",
+      "approved_blob": "9171b7cffb77fd69f71ca927fc00f05c23abcf5d",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）。"
+    },
+    {
+      "path": "tools/vertical.html",
+      "baseline_blob": "e79868c0facf41c71455e079feced3edd925a839",
+      "approved_blob": "50fcb9dbe7a59e1dbc88ff6143cabb94b18fd214",
+      "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）；並把標題補上「直式乘法・除法練習卷產生器｜百宏文教機構」。"
     }
   ]
 }
