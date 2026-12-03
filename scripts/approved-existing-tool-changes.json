@@ -4950,6 +4950,312 @@
       "approved_blob": "3dcc121899b7d813c33c35fb18839fc7e3158797",
       "reason": "所有主題新增連續出題（不分單元、連續編號的混合卷）；分單元出題維持原樣: g11-drills.html",
       "pull_request": null
+    },
+    {
+      "path": "tools/acid-base-indicator-lab.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "2ad0fae9cc243f6a47b499ac03fc31c1fba90281",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/buoyancy-density-lab.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "c5b65cc910fc085cfdc2799ffe499a3c457e396f",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/circuit-lab.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "cdab4be3305be6e5023320fe7e331f43ab5b1111",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/color-primaries.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "3e26954951e620b05a137314c723afa1d36d270e",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/convex-lens-imaging.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "96ea4fb6d511660d884681cc5dcb6dceedc0d63f",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/dc-motor.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "bc057f4e6973a4fe00f94bf58e613902a1e086ad",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/eye-lesson.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "9884361df2845428160e876fe367a8b32083dc94",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/force-motion-lab.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "f7801d34b37f9cf1709031f632c46e649453e755",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/genetics-simulation-lab.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "1b6b9d0549d3f0e131415745f5966d90d57ee379",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/heat-phase-lab.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "7c9d2bd609baa12d0158db752a4b943f6d04ce54",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/lens-25d/index.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "d4c6f34a4c08d84341ca765dfad60d6f57eaee4a",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/lenses.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "96ea4fb6d511660d884681cc5dcb6dceedc0d63f",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/microscope-3d/index.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "1259837537416252757fb7fa37e2fc9d39eb041d",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/microscope-lab.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "f0d5682a0d444b0599648ae1b717501e2ed2754f",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/moon-phases/index.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "737e6802a0454d10b0d7234f8fda5fce6981215d",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/particle-reaction-lab.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "330d912dd9a64b2ac64b0d35b0db7e9f855668b6",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/photosynthesis-factor-lab.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "2845f9bb83ea05e88bfbf66918de814945fdeb39",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/plate-earthquake-lab.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "ba8b8108c76156d240ad4741a9af8525cf77c92e",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/atom-builder.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "5218e934746cfe1ecc4779cb7f83d04aad32382d",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/cell-division.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "37f5a734baa3a67dd6280ac7e9cee19f879ef436",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/cell-electrolysis.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "e703aa62f0c050ce85508dde628516ffbb514d0e",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/circulation.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "097050f5e6836e8b810f9e9b9cc2ae469b5cf6d3",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/ecosystem.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "d8ffcb7068ae676fa63acd9c486fb691558a061d",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/electric-power.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "0710677a76fdfc39b0d9176da5cf4b414d6cb58c",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/electromagnetism.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "64790a7ac5a6b0026faf53d80a520e8f8112d252",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/electrostatics.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "80088f97eea91f53c87bd3509ea77f53ad28220a",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/energy.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "db68a529251aeaeb4cab2e9c7a2d87cc521e1ddd",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/enzyme.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "a95c1502394dadd3c1c0f2a7b79849de67e3c0d0",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/equilibrium.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "5825e5d7e7048b8ec8edbcf472ebc9c5ee8075f2",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/homeostasis.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "6ab5aae76ee5ccaf7f85fed61093a954821198fa",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/lever-torque.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "2aa98ee7db9b72ae392090437219ecb2ee1de73f",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/metal-activity.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "2ab53d7d96e502bb4a7b897e583c94bd0bd53977",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/moon-eclipse.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "737e6802a0454d10b0d7234f8fda5fce6981215d",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/motion-graphs.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "f32fe5d32b03ab4041169ebfeb182996f9cf2bb2",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/nerve-reflex.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "434023eb03278e64cd06f88b10042acf5c295b28",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/neutralization.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "b3ef1f0cf743614b7c3a42f8a3a17b249d9e1217",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/optics.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "d4c6f34a4c08d84341ca765dfad60d6f57eaee4a",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/plant-exchange.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "725c36f0880dd84ac7df058ac2b23d3ad9c2ae94",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/pressure-fluid.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "955bf8b9e7f775e41a86bbbfd4e193ee02428145",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/pulley-incline.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "8ef5de05463103c36b2cb914874abafe53b14092",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/reaction-rate.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "6146ef466464727462ef4a4144fd5f637a7110d5",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/reflection-refraction.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "366ceacc9fd247421d0ea9f3b4be81911283c853",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/seasons.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "124216d4e2c8cab8d1920dbf58ebeb9fd2294304",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/solubility.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "2b1ae93df9ac287c2e12c7e2ed328616ef7ad9cb",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/specific-heat.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "464f7290cd51012f4e79eb9cd078a48d8d695443",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/spring-friction.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "ba59eb7be2f78a00059d2b0f2be00c399edd5367",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/stoichiometry.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "b5c0ae521c2e302eaf7220e2607791b951096a3c",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/tides.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "1a950a2d61a96b7e2f6d7d6fe91a2e9f59bc0440",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/wave-sound.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "ff709067ef29ca091a64583c86247e6910688c52",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/science/weather-systems.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "72effe8098fc1fbc0734677dc110c80a75fcf75d",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
+    },
+    {
+      "path": "tools/waves.html",
+      "baseline_blob": "0000000000000000000000000000000000000000",
+      "approved_blob": "56486f130158a6a2ce977b4688d6197487c33601",
+      "reason": "2026-12-03 SEO：這個舊網址在 11 月刪除後直接回 404，Google 已收錄的舊頁排名無法轉給取代它的 tools/lab 實驗桌。改放回一個只含 canonical 與 0 秒 meta refresh 的轉址頁，不恢復舊教材內容。"
     }
   ]
 }
