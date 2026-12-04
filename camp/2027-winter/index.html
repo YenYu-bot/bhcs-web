@@ -22,6 +22,36 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 </head>
 <body>
 
+<!-- ===== 密碼入口 ===== -->
+<style>
+#gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--bg);overflow:hidden;padding:16px}
+#gate form{position:relative;width:min(420px,100%);background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:28px 26px;display:grid;gap:14px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#gate small{color:var(--yellow);font-weight:800;letter-spacing:.12em}
+#gate h1{margin:0;font-size:30px;line-height:1.2;font-weight:900}
+#gate p{margin:0;color:var(--mute);font-size:15px}
+#gate input[type=password]{font:inherit;font-size:22px;text-align:center;letter-spacing:.2em;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+#gate button{padding:13px;border-radius:14px;background:var(--yellow);color:#1d1a36;font-weight:900;font-size:18px}
+#gate label{font-size:14px;color:var(--mute)}
+#gateMsg{min-height:1.5em;color:var(--red);font-weight:700;font-size:15px}
+#gate form.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.floaty{position:absolute;font-size:44px;opacity:.16;animation:floaty 9s ease-in-out infinite;pointer-events:none}
+@keyframes floaty{50%{transform:translateY(-34px) rotate(14deg)}}
+</style>
+<div id="gate">
+  <span class="floaty" style="left:8%;top:14%">⭐</span><span class="floaty" style="right:10%;top:20%;animation-delay:-3s">🎈</span>
+  <span class="floaty" style="left:16%;bottom:14%;animation-delay:-5s">🏆</span><span class="floaty" style="right:16%;bottom:18%;animation-delay:-7s">🎉</span>
+  <form id="gateForm" autocomplete="off">
+    <small>百宏文教 ‧ 2027 冬令營</small>
+    <h1>全能氣質特攻隊<br>互動教室</h1>
+    <p>這是老師上課用的教材，請輸入密碼。</p>
+    <input type="password" id="gatePw" inputmode="numeric" aria-label="密碼" placeholder="密碼" autofocus>
+    <label><input type="checkbox" id="gateKeep"> 這台電腦下次不用再輸入</label>
+    <button type="submit" id="gateGo">進入教室</button>
+    <div id="gateMsg" role="alert"></div>
+  </form>
+</div>
+
 <!-- ===== 首頁：課程地圖 ===== -->
 <style>
 #home{height:100%;overflow-y:auto;padding:28px clamp(16px,4vw,56px) 48px}
@@ -43,10 +73,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .lesson .next{position:absolute;top:-10px;right:12px;background:var(--yellow);color:#1d1a36;font-size:12px;font-weight:900;padding:2px 10px;border-radius:99px}
 .lesson .bar{grid-column:1/-1;height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}
 .lesson .bar i{display:block;height:100%;background:var(--c)}
+.lesson{animation:cardin .5s backwards cubic-bezier(.2,.9,.3,1.2)}
+@keyframes cardin{from{opacity:0;transform:translateY(24px) scale(.92)}}
+.lesson .no{transition:transform .25s}.lesson:hover .no{transform:rotate(-14deg) scale(1.15)}
+.lesson .vid{color:var(--yellow)}
+.hero h1{animation:wob 5s ease-in-out infinite;transform-origin:left bottom}
+@keyframes wob{50%{transform:rotate(-1.2deg)}}
 .keys{margin-top:26px;color:var(--mute);font-size:14px}
 .keys kbd{display:inline-block;min-width:26px;text-align:center;padding:1px 7px;border-radius:6px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:13px}
 </style>
-<main id="home">
+<main id="home" hidden>
   <header class="hero">
     <div>
       <small>百宏文教 ‧ 2027 冬令營</small>
@@ -89,6 +125,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 @keyframes in{from{opacity:0;transform:translateY(1.4cqw) scale(.98)}}
 @keyframes pop{0%{opacity:0;transform:scale(.8)}60%{transform:scale(1.04)}100%{opacity:1;transform:none}}
 .stage.anim>.e{animation:in .45s backwards cubic-bezier(.2,.8,.3,1)}
+@keyframes inL{from{opacity:0;transform:translateX(-3cqw)}}
+@keyframes inZ{from{opacity:0;transform:scale(.86)}}
+.stage.anim.t1>.e{animation-name:inL}.stage.anim.t2>.e{animation-name:inZ}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.e.kb{overflow:hidden}.e.kb img{animation:kb 14s ease-out forwards}
 .sp{opacity:0}
 .stage.rv .sp{opacity:1}
 .stage.rv.justrv .sp{animation:pop .55s backwards}
@@ -129,7 +170,9 @@ body.teacher .tn{display:block}
     <button class="tool" id="tTimer">⏱ <span id="tTimerLbl">計時</span></button>
     <button class="tool" id="tPick">🎲 抽籤</button>
     <button class="tool" id="tScore">🏆 小隊計分</button>
+    <button class="tool" id="tVideo">🎬 影片<span id="tVideoN"></span></button>
     <button class="tool" id="tClap">👏 鼓掌</button>
+    <button class="tool" id="tStar">🌟 貼紙</button>
     <button class="tool" id="tTeacher" aria-pressed="false">👩‍🏫 教師提示</button>
     <button class="tool" id="tSound" aria-pressed="false">🔊 音效開</button>
     <button class="tool" id="tFull">⛶ 全螢幕</button>
@@ -221,10 +264,54 @@ body.teacher .tn{display:block}
     <div class="row"><button class="go" id="endNext">下一堂 →</button><button class="chip" id="endHome">回課程地圖</button><button class="chip" id="endStay">留在這頁</button></div>
   </div>
 </div>
+
+<style>
+.vlist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.vitem{display:grid;grid-template-columns:112px 1fr auto;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:6px;text-align:left;width:100%}
+.vitem img{width:112px;height:63px;object-fit:cover;border-radius:8px;display:block;background:#000}
+.vitem b{display:block;font-size:14px;line-height:1.3}
+.vitem small{color:var(--mute);font-size:12px}
+.vplay{display:contents;cursor:pointer}
+.vplay span{text-align:left}
+.vdel{width:30px;height:30px;border-radius:50%;background:var(--panel);font-weight:900}
+.player{position:fixed;inset:0;z-index:45;background:rgba(10,8,24,.92);display:grid;grid-template-rows:auto 1fr;padding:12px;gap:10px}
+.player .bar3{display:flex;gap:10px;align-items:center}
+.player .bar3 b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:18px}
+.player .bar3 a{color:var(--yellow);font-weight:800;white-space:nowrap}
+.player .frame{min-height:0;display:grid;place-items:center;container-type:size}
+.player iframe{width:min(100cqw,calc(100cqh*16/9));aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+.splash{position:fixed;inset:0;z-index:42;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle,rgba(29,26,54,.2),rgba(29,26,54,.92));animation:splashbg 1.5s forwards}
+.splash div{text-align:center;animation:splash 1.5s cubic-bezier(.2,.9,.3,1.3) forwards}
+.splash em{display:block;font-style:normal;font-weight:900;font-size:clamp(28px,5vw,60px);color:var(--c,var(--yellow))}
+.splash b{display:block;font-weight:900;font-size:clamp(44px,9vw,120px);line-height:1.1;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+@keyframes splash{0%{opacity:0;transform:scale(.3) rotate(-8deg)}35%{opacity:1;transform:scale(1.08)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes splashbg{0%,75%{opacity:1}100%{opacity:0}}
+.count3{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5}
+.count3 b{font-size:28cqh;font-weight:900;color:var(--yellow);text-shadow:0 .8cqh 0 #b97a00,0 2cqh 5cqh rgba(0,0,0,.5);animation:c3 .42s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes c3{from{opacity:0;transform:scale(2.4) rotate(12deg)}}
+.sticker{position:fixed;left:50%;top:42%;z-index:48;pointer-events:none;text-align:center;animation:stick 1.6s cubic-bezier(.2,.9,.3,1.3) forwards}
+.sticker span{display:block;font-size:clamp(90px,18vw,220px);line-height:1}
+.sticker b{display:inline-block;margin-top:8px;padding:8px 26px;border-radius:99px;background:var(--yellow);color:#1d1a36;font-weight:900;font-size:clamp(24px,4.5vw,56px);box-shadow:0 8px 0 #b97a00}
+@keyframes stick{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-25deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(6deg)}40%,75%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}100%{opacity:0;transform:translate(-50%,-90%) scale(.9)}}
+</style>
+<div class="panel" id="pVideo" hidden>
+  <div class="phead"><h2>🎬 這堂課的參考影片</h2><button class="x" data-close aria-label="關閉">✕</button></div>
+  <div class="pbody">
+    <ul class="vlist" id="vlist"></ul>
+    <div class="hist" id="vEmpty" hidden>這堂課還沒有影片，可以在下面貼上 YouTube 網址加入。</div>
+    <div><label for="vUrl">加入自己的影片：貼上 YouTube 網址</label>
+      <div class="row"><input type="text" id="vUrl" placeholder="https://www.youtube.com/watch?v=…" style="flex:1;min-width:0"><button class="chip" id="vAdd">加入</button></div></div>
+    <div class="hist" id="vMsg">自己加入的影片只存在這台電腦。播放前請老師先看過內容。</div>
+  </div>
+</div>
+<div class="player" id="player" hidden>
+  <div class="bar3"><b id="plTitle"></b><a id="plLink" href="#" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a><button class="x" id="plClose" aria-label="關閉影片">✕</button></div>
+  <div class="frame" id="plFrame"></div>
+</div>
 <canvas id="fx"></canvas>
 
 <script>
-const LESSONS=[{"no":1,"title":"破冰好人緣","when":"0121（四） 13:30–15:00","cat":"主題","sub":"展現活力的打招呼 👋","n":20,"q":2},{"no":2,"title":"如果我是你","when":"0122（五） 09:00–10:30","cat":"情緒表達","sub":"換位思考的超能力 🔄","n":15,"q":0},{"no":3,"title":"自信好儀態","when":"0122（五） 10:30–12:00","cat":"主題","sub":"儀容整潔好精神 ✨","n":20,"q":2},{"no":4,"title":"時光穿越機","when":"0122（五） 15:00–16:30","cat":"臺灣史","sub":"開天闢地！臺灣島是怎麼蹦出來的？","n":25,"q":1},{"no":5,"title":"孝順神隊友","when":"0125（一） 10:30–12:00","cat":"主題","sub":"居家禮儀與孝順","n":20,"q":3},{"no":6,"title":"完美小客人","when":"0126（二） 13:30–15:00","cat":"主題","sub":"拜訪親友與作客禮儀","n":20,"q":3},{"no":7,"title":"綠色小尖兵","when":"0126（二） 15:00–16:30","cat":"環境","sub":"地球發燒了！","n":20,"q":0},{"no":8,"title":"圓桌小達人","when":"0128（四） 13:30–15:00","cat":"主題","sub":"中餐與圓桌禮儀","n":20,"q":2},{"no":9,"title":"幽默養成班","when":"0129（五） 09:00–10:30","cat":"情緒表達","sub":"幽默感養成班 🤡","n":15,"q":1},{"no":10,"title":"西餐小貴族","when":"0129（五） 13:30–15:00","cat":"主題","sub":"西餐與餐巾禮儀","n":20,"q":2},{"no":11,"title":"寶島小導遊","when":"0129（五） 15:00–16:30","cat":"臺灣史","sub":"海上黑幫來了！ 大航海時代的臺灣","n":25,"q":0},{"no":12,"title":"發現你的好","when":"0201（一） 13:30–15:00","cat":"主題","sub":"交朋友與看見你的好","n":20,"q":3},{"no":13,"title":"團隊神助攻","when":"0202（二） 13:30–15:00","cat":"主題","sub":"截長補短，1+1大於2的超級魔法！","n":20,"q":0},{"no":14,"title":"地球保衛戰","when":"0202（二） 15:00–16:30","cat":"環境","sub":"地球保護 小尖兵!","n":20,"q":0},{"no":15,"title":"領袖加冕禮","when":"0203（三） 13:30–15:00","cat":"主題","sub":"禮儀大使總結與發表","n":20,"q":0}];
+let LESSONS=[];const ENC={"salt": "P1ndZmBROpfxAhhwCDuC0g==", "iter": 250000, "index": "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"};
 const CAT={'主題':'var(--red)','情緒表達':'var(--yellow)','臺灣史':'var(--blue)','環境':'var(--green)'};
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('qz_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('qz_'+k,JSON.stringify(v))}catch(e){}}};
@@ -235,6 +322,7 @@ let L=null,slides=[],idx=0,revealed=new Set(),teacher=false,muted=store.get('mut
 function lessonEnd(l){const m=l.when.match(/(\d\d)(\d\d).*?(\d\d):(\d\d)[–-](\d\d):(\d\d)/);return m?new Date(2027,+m[1]-1,+m[2],+m[5],+m[6]):null}
 function drawHome(){
   const map=$('map');map.textContent='';
+  if(!LESSONS.length)return;
   const now=new Date();const nextNo=(LESSONS.find(l=>{const e=lessonEnd(l);return e&&e>now})||{}).no;
   const pos=store.get('pos',{});
   for(const l of LESSONS){
@@ -242,7 +330,7 @@ function drawHome(){
     const seen=Math.min(l.n,(pos[l.no]||0)+1),pct=pos[l.no]!=null?Math.round(seen/l.n*100):0;
     b.innerHTML='<span class="no"></span><b></b><span class="sub"></span><span class="meta"><span></span><span></span><span></span></span><span class="bar"><i></i></span>';
     b.querySelector('.no').textContent=l.no;b.querySelector('b').textContent=l.title;b.querySelector('.sub').textContent=l.sub;
-    const m=b.querySelectorAll('.meta span');m[0].textContent=l.when.replace(/^(\d\d)(\d\d)/,'$1/$2');m[1].textContent=l.n+' 頁';m[2].textContent=l.q?'測驗 '+l.q+' 題':l.cat;
+    const m=b.querySelectorAll('.meta span');m[0].textContent=l.when.replace(/^(\d\d)(\d\d)/,'$1/$2');m[1].textContent=l.n+' 頁';m[2].textContent=l.q?'測驗 '+l.q+' 題':l.cat;if(l.v&&l.v.length){const v=document.createElement('span');v.className='vid';v.textContent='🎬 影片 '+l.v.length;b.querySelector('.meta').appendChild(v)}b.style.animationDelay=(l.no*45)+'ms';
     b.querySelector('.bar i').style.width=pct+'%';
     if(l.no===nextNo){const t=document.createElement('span');t.className='next';t.textContent='下一堂';b.appendChild(t)}
     b.onclick=()=>{location.hash='L'+pad(l.no)};
@@ -258,19 +346,19 @@ async function openLesson(no){
   document.body.style.setProperty('--c',CAT[l.cat]||'var(--yellow)');
   $('lsName').innerHTML='<em></em> ';$('lsName').firstChild.textContent='第 '+l.no+' 堂';$('lsName').append(l.title);
   $('stage').textContent='';$('loading').hidden=false;$('loading').textContent='投影片載入中…';
-  try{const r=await fetch('d/'+pad(no)+'.json');if(!r.ok)throw 0;slides=await r.json()}
+  try{const r=await fetch('d/'+l.f+'.bin');if(!r.ok)throw 0;slides=JSON.parse(await dec(await r.arrayBuffer()))}
   catch(e){$('loading').textContent='這堂課的資料沒有載入成功，請重新整理頁面再試一次。';return}
   if(L!==l)return;
   $('loading').hidden=true;
   idx=Math.min(slides.length-1,(store.get('pos',{})[no])||0);
-  drawToc();render(true);
+  drawToc();render(true);splash();drawVideos();
 }
-function goHome(){L=null;closeAll();$('lesson').hidden=true;$('home').hidden=false;$('endcard').hidden=true;drawHome();if(location.hash)location.hash='home-map'}
+function goHome(){L=null;closeAll();closePlayer();$('lesson').hidden=true;$('home').hidden=false;$('endcard').hidden=true;drawHome();if(location.hash)location.hash='home-map'}
 function render(anim){
   const s=slides[idx],st=$('stage');
   st.className='stage'+(revealed.has(idx)?' rv':'');
   st.innerHTML=s.h;
-  if(anim){let i=0;for(const el of st.children){el.style.animationDelay=Math.min(i++*22,520)+'ms'}void st.offsetWidth;st.classList.add('anim')}
+  if(anim){st.classList.add('t'+(idx%3));for(const el of st.children){if(el.classList.contains('im')&&parseFloat(el.style.width)*parseFloat(el.style.height)>1200)el.classList.add('kb')}let i=0;for(const el of st.children){el.style.animationDelay=Math.min(i++*22,520)+'ms'}void st.offsetWidth;st.classList.add('anim')}
   $('lsCur').textContent=s.t;$('lsCount').textContent=(idx+1)+' / '+slides.length;
   $('lsProg').style.width=((idx+1)/slides.length*100)+'%';
   $('btnReveal').hidden=!(s.q&&!revealed.has(idx));
@@ -283,17 +371,24 @@ function drawNotes(){
   const s=slides[idx],n=$('notes');
   if(teacher&&s&&s.n){n.hidden=false;n.innerHTML='<b>教師備註　</b>';n.append(s.n)}else n.hidden=true;
 }
+let counting=false;
 function reveal(){
   if(!slides[idx].q||revealed.has(idx))return false;
+  if(counting)return true;
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){counting=true;$('btnReveal').hidden=true;const at=idx,box=document.createElement('div');box.className='count3';$('stage').appendChild(box);let n=3;const tick=()=>{if(idx!==at||!L){counting=false;return}if(n===0){box.remove();counting=false;doReveal();return}box.innerHTML='<b>'+n+'</b>';sfx('tick');n--;setTimeout(tick,430)};tick();return true}
+  doReveal();return true;
+}
+function doReveal(){
   revealed.add(idx);const st=$('stage');st.classList.remove('anim');st.classList.add('rv','justrv');
-  $('btnReveal').hidden=true;confetti(90);sfx('ding');return true;
+  $('btnReveal').hidden=true;confetti(90);sfx('ding');
 }
 function next(){
   if(!L||!slides.length)return;
+  if(counting)return;
   if(reveal())return;
   if(idx<slides.length-1){idx++;render(true)}else showEnd();
 }
-function prev(){if(L&&idx>0){idx--;render(true)}}
+function prev(){if(L&&idx>0&&!counting){idx--;render(true)}}
 function go(i){idx=Math.max(0,Math.min(slides.length-1,i));render(true)}
 function showEnd(){
   const nx=LESSONS.find(l=>l.no===L.no+1);
@@ -309,7 +404,7 @@ function drawToc(){
 }
 
 /* ---------- 面板 ---------- */
-const PANELS=['drawer','pTimer','pPick','pScore'];
+const PANELS=['drawer','pTimer','pPick','pScore','pVideo'];
 function closeAll(){PANELS.forEach(p=>$(p).hidden=true)}
 function toggle(id){const was=!$(id).hidden;closeAll();$(id).hidden=was}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
@@ -369,6 +464,7 @@ addEventListener('keydown',e=>{
   if(e.target.matches('input,textarea'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;
   if($('lesson').hidden)return;
   const k=e.key;
+  if(!$('player').hidden){if(k==='Escape')closePlayer();return}
   if(k==='Escape'){if(!$('endcard').hidden)$('endcard').hidden=true;else closeAll();return}
   if(!$('endcard').hidden)return;
   if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'||k==='ArrowDown'){e.preventDefault();next()}
@@ -380,7 +476,53 @@ let sx=null;const stg=$('stage');
 stg.addEventListener('pointerdown',e=>{sx=e.clientX});
 stg.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(dx<-60)next();else if(dx>60)prev()});
 function route(){const m=location.hash.match(/^#L(\d\d)$/);if(m){if(!L||L.no!==+m[1])openLesson(+m[1])}else if(L||$('home').hidden)goHome();else drawHome()}
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',()=>{if(key)route()});
+
+
+/* ---------- 密碼與解密 ---------- */
+let key=null;
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function derive(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(ENC.salt),iterations:ENC.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function dec(buf,k){const u=new Uint8Array(buf);const out=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k||key,u.slice(12));return new TextDecoder().decode(out)}
+async function unlock(pw,quiet){
+  const msg=$('gateMsg');
+  if(!window.crypto||!crypto.subtle){msg.textContent='這個瀏覽器無法解鎖，請改用新版 Chrome 或 Edge，並確認網址是 https 開頭。';return false}
+  try{const k=await derive(pw);LESSONS=JSON.parse(await dec(b64(ENC.index).buffer,k));key=k}
+  catch(e){if(!quiet){msg.textContent='密碼不對，再試一次。';$('gateForm').classList.remove('shake');void $('gateForm').offsetWidth;$('gateForm').classList.add('shake');$('gatePw').select()}return false}
+  try{sessionStorage.setItem('qz_pw',pw);if($('gateKeep').checked)localStorage.setItem('qz_pw',pw)}catch(e){}
+  $('gate').hidden=true;$('home').hidden=false;route();return true;
+}
+$('gateForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('gateGo');b.disabled=true;b.textContent='開門中…';$('gateMsg').textContent='';await unlock($('gatePw').value.trim());b.disabled=false;b.textContent='進入教室'});
+(async()=>{let saved=null;try{saved=sessionStorage.getItem('qz_pw')||localStorage.getItem('qz_pw')}catch(e){}if(saved)await unlock(saved,true)})();
+
+/* ---------- 參考影片 ---------- */
+function ytId(u){const m=String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u.trim())?u.trim():null)}
+function myVideos(){return (store.get('videos',{})[L.no])||[]}
+function drawVideos(){
+  if(!L)return;const list=$('vlist');list.textContent='';
+  const all=(L.v||[]).map(v=>({...v})).concat(myVideos().map(v=>({...v,mine:1})));
+  $('tVideoN').textContent=all.length?' '+all.length:'';$('vEmpty').hidden=!!all.length;
+  for(const v of all){const li=document.createElement('li');li.className='vitem';
+    const play=document.createElement('button');play.className='vplay';play.innerHTML='<img alt="" loading="lazy"><span><b></b><small></small></span>';
+    play.querySelector('img').src='https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg';play.querySelector('b').textContent=v.t||'自己加入的影片';play.querySelector('small').textContent=v.mine?'老師加入':(v.c||'');
+    play.onclick=()=>openPlayer(v);li.appendChild(play);
+    if(v.mine){const d=document.createElement('button');d.className='vdel';d.textContent='✕';d.setAttribute('aria-label','移除這支影片');d.onclick=()=>{const all=store.get('videos',{});all[L.no]=(all[L.no]||[]).filter(x=>x.id!==v.id);store.set('videos',all);drawVideos()};li.appendChild(d)}else li.appendChild(document.createElement('span'));
+    list.appendChild(li)}
+}
+function openPlayer(v){closeAll();$('plTitle').textContent=v.t||'參考影片';$('plLink').href='https://www.youtube.com/watch?v='+v.id;
+  $('plFrame').innerHTML='<iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+v.id+'?rel=0&autoplay=1"></iframe>';$('player').hidden=false}
+function closePlayer(){$('plFrame').textContent='';$('player').hidden=true}
+$('plClose').onclick=closePlayer;
+$('tVideo').onclick=()=>{toggle('pVideo');drawVideos()};
+$('vAdd').onclick=()=>{const id=ytId($('vUrl').value);if(!id){$('vMsg').textContent='看不懂這個網址，請貼上 YouTube 影片的網址。';return}
+  const all=store.get('videos',{});all[L.no]=(all[L.no]||[]).filter(x=>x.id!==id).concat([{id,t:'自己加入的影片'}]);store.set('videos',all);$('vUrl').value='';$('vMsg').textContent='已加入。自己加入的影片只存在這台電腦。';drawVideos()};
+
+/* ---------- 開場與貼紙 ---------- */
+function splash(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!L)return;const d=document.createElement('div');d.className='splash';d.innerHTML='<div><em></em><b></b></div>';
+  d.querySelector('em').textContent='第 '+L.no+' 堂';d.querySelector('b').textContent=L.title;document.body.appendChild(d);sfx('ding');setTimeout(()=>d.remove(),1550)}
+const STICK=[['🌟','太棒了！'],['👍','好厲害！'],['🎯','答對了！'],['🏅','超有禮貌！'],['💪','勇氣滿分！'],['🦸','氣質特攻隊！'],['👏','給你掌聲！'],['🚀','進步神速！']];
+$('tStar').onclick=()=>{const [e,t]=STICK[Math.floor(Math.random()*STICK.length)];const d=document.createElement('div');d.className='sticker';d.innerHTML='<span></span><b></b>';d.firstChild.textContent=e;d.lastChild.textContent=t;document.body.appendChild(d);confetti(70);sfx('ding');setTimeout(()=>d.remove(),1650)};
 
 /* ---------- 彩帶與音效 ---------- */
 const fx=$('fx'),cx=fx.getContext('2d');let parts=[],raf=0;
