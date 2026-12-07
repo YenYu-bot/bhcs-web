@@ -1,6 +1,5 @@
-# 全站 CI（第一階段：平行化，不略過任何測試）
-# 取代 researcher-lab-check.yml；內容與原本逐步相同，只是拆成可同時執行的工作。
-# 每個 PR、每次 main 更新都跑全部工作。合併門檻只看最後的「CI Gate」。
+# 只對明確的官網文案變更略過兩個重型自然瀏覽器工作；其餘檢查照常。
+# 保留固定的 CI Gate，手動執行永遠跑完整檢查。
 name: CI
 
 on:
@@ -12,7 +11,7 @@ on:
 permissions:
   contents: read
 
-# PR 重推時取消同一 PR 的舊執行；main 每個 commit 各自一組，每次都完整跑完、留下紀錄。
+# PR 重推時取消同一 PR 的舊執行；main 每個 commit 各自一組，留下獨立紀錄。
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -22,6 +21,24 @@ env:
   PLAYWRIGHT_VERSION: 1.58.2
 
 jobs:
+  changes:
+    name: Science browser scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      scope: ${{ steps.scope.outputs.scope }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Classify the entire change set
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_PAYLOAD: ${{ github.event_path }}
+        run: python3 scripts/ci_science_scope.py --event "$EVENT_NAME" --payload "$EVENT_PAYLOAD"
+
   # 同一輪 CI 只下載一次相同版本的中文字型，避免五台 runner 重複連外。
   browser-fonts:
     name: browser-fonts
@@ -60,6 +77,7 @@ jobs:
       - run: python3 scripts/build_sitemap.py
       - run: git diff --exit-code
       - run: python3 scripts/check_resources.py
+      - run: python3 scripts/test_ci_science_scope.py
       - run: npm test --prefix scripts
       - name: Reproduce P2 classification even when math tests fail
         if: always()
@@ -181,7 +199,8 @@ jobs:
   # 研究站：顯微鏡指標操作、各站操作紀錄與挑戰
   science-stations:
     name: science-stations
-    needs: [browser-fonts]
+    needs: [browser-fonts, changes]
+    if: ${{ !cancelled() && needs.browser-fonts.result == 'success' && (needs.changes.result != 'success' || needs.changes.outputs.scope != 'content-only') }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -409,7 +428,8 @@ jobs:
   # 與其餘實驗桌檢查平行執行，縮短整輪 CI 的等待時間。測試內容不變、不略過。
   science-motion:
     name: science-motion
-    needs: [browser-fonts]
+    needs: [browser-fonts, changes]
+    if: ${{ !cancelled() && needs.browser-fonts.result == 'success' && (needs.changes.result != 'success' || needs.changes.outputs.scope != 'content-only') }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -446,17 +466,26 @@ jobs:
           path: motion-graphs-desk-artifacts/
           retention-days: 14
 
-  # 唯一的合併門檻：上面每一項都必須是 success（略過、取消、失敗都算不通過）
+  # 只有分類成功且結果為 content-only 時，兩個指定工作可略過。
   gate:
     name: CI Gate
     if: always()
-    needs: [browser-fonts, core, site, science-layout, science-stations, science-motion, science-guided, math-browser, math-regression, math-diversity]
+    needs: [changes, browser-fonts, core, site, science-layout, science-stations, science-motion, science-guided, math-browser, math-regression, math-diversity]
     runs-on: ubuntu-latest
     steps:
-      - name: All required jobs succeeded
+      - name: Verify all required jobs and the allowed skips
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |
           echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"' | tee -a "$GITHUB_STEP_SUMMARY"
-          echo "$RESULTS" | jq -e 'length == 10 and all(.[]; .result == "success")' > /dev/null
+          echo "$RESULTS" | jq -e '
+            . as $jobs
+            | ($jobs.changes.outputs.scope // "") as $scope
+            | (keys == (["changes","browser-fonts","core","site","science-layout","science-stations","science-motion","science-guided","math-browser","math-regression","math-diversity"] | sort))
+              and ($scope == "full" or $scope == "content-only")
+              and all(to_entries[];
+                .value.result == "success" or
+                ($scope == "content-only" and .value.result == "skipped" and
+                  (.key == "science-stations" or .key == "science-motion")))
+          ' > /dev/null
 
