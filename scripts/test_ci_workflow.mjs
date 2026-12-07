@@ -13,7 +13,8 @@ const test = (name, fn) => { fn(); tests++; console.log('PASS', name); };
 
 const wf = ciWorkflow();
 const jobs = ciJobs(wf);
-const REQUIRED = ['browser-fonts', 'core', 'site', 'science-layout', 'science-stations', 'science-motion', 'science-guided', 'math-browser', 'math-regression', 'math-diversity'];
+const OPTIONAL = ['science-stations', 'science-motion'];
+const REQUIRED = ['changes', 'browser-fonts', 'core', 'site', 'science-layout', 'science-stations', 'science-motion', 'science-guided', 'math-browser', 'math-regression', 'math-diversity'];
 
 /** Top-level block of the workflow (e.g. "on", "concurrency") as raw text. */
 function block(key) {
@@ -53,12 +54,19 @@ test('the required jobs exist and CI Gate needs exactly them', () => {
   assert.deepEqual(Object.keys(jobs).filter((id) => id !== 'gate').sort(), [...REQUIRED].sort(), 'no job runs outside the gate');
 });
 
-test('CI Gate always runs and fails unless every required job succeeded', () => {
+test('CI Gate always runs, with narrowly authorized science skips', () => {
   const g = jobs.gate.text;
   assert.match(g, /(^|\n) {4}name: CI Gate\n/, 'fixed check name "CI Gate"');
   assert.match(g, /(^|\n) {4}if: always\(\)\n/, 'runs even when a job failed or was skipped');
   assert.ok(g.includes('RESULTS: ${{ toJSON(needs) }}'), 'reads every needed job result');
-  assert.ok(g.includes(`jq -e 'length == ${REQUIRED.length} and all(.[]; .result == "success")'`), 'skipped, cancelled and failed all count as not passed');
+  assert.ok(g.includes('$jobs.changes.outputs.scope'));
+  for (const id of OPTIONAL) {
+    assert.deepEqual(jobs[id].needs, ['browser-fonts', 'changes']);
+    assert.ok(jobs[id].text.includes("needs.changes.result != 'success' || needs.changes.outputs.scope != 'content-only'"));
+  }
+  for (const id of REQUIRED.filter(x => !OPTIONAL.includes(x))) {
+    assert.ok(!jobs[id].text.includes("outputs.scope != 'content-only'"));
+  }
 });
 
 test('every script the old serial workflows ran still runs exactly once', () => {
@@ -133,7 +141,7 @@ test('browser jobs share a verified Noble font without allowing failed setup thr
   assert.equal(count(wf, 'scripts/install_ci_browser_fonts.sh install'), expected.length);
   for (const id of expected) {
     const { text: t, needs } = jobs[id];
-    assert.deepEqual(needs, ['browser-fonts'], id + ' waits for the artifact');
+    assert.deepEqual(needs, OPTIONAL.includes(id) ? ['browser-fonts', 'changes'] : ['browser-fonts'], id + ' waits for the artifact');
     assert.match(t, /uses: actions\/download-artifact@v4\n        timeout-minutes: 5\n        with:\n          name: bhcs-browser-fonts/);
     const install = t.indexOf('scripts/install_ci_browser_fonts.sh install');
     assert.ok(t.indexOf('actions/download-artifact@v4') < install);
@@ -203,6 +211,7 @@ test('three desk entry navigation browser check is additive to the site gate',()
 test('actual CI Gate jq rejects every unsuccessful or missing required job',()=>{
  const expression=jobs.gate.text.match(/jq -e '([^']+)'/)[1];
  const baseline=Object.fromEntries(REQUIRED.map(id=>[id,{result:'success'}]));
+ baseline.changes.outputs={scope:'full'};
  const run=payload=>spawnSync('jq',['-e',expression],{input:JSON.stringify(payload),encoding:'utf8'});
  assert.equal(run(baseline).status,0);
  for(const id of REQUIRED){
@@ -212,6 +221,19 @@ test('actual CI Gate jq rejects every unsuccessful or missing required job',()=>
   const missing={...baseline};delete missing[id];assert.equal(run(missing).status,1,`${id}: missing`);
  }
  assert.equal(run({...baseline,unexpected:{result:'success'}}).status,1);
+ const content={...baseline,changes:{result:'success',outputs:{scope:'content-only'}},
+   ...Object.fromEntries(OPTIONAL.map(id=>[id,{result:'skipped'}]))};
+ assert.equal(run(content).status,0);
+ for(const scope of ['', 'unknown', 'full']) {
+   assert.equal(run({...content,changes:{result:'success',outputs:{scope}}}).status,1);
+ }
+ for(const id of REQUIRED) {
+   for(const result of ['failure','cancelled']) {
+     assert.equal(run({...content,[id]:{...content[id],result}}).status,1);
+   }
+   if(!OPTIONAL.includes(id))assert.equal(run({...content,[id]:{...content[id],result:'skipped'}}).status,1);
+   const missing={...content};delete missing[id];assert.equal(run(missing).status,1);
+ }
 });
 
 console.log(`ci workflow: ${tests} tests passed`);
