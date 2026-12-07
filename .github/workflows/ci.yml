@@ -224,19 +224,6 @@ jobs:
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules
         run: node scripts/check_lab_desks_browser.cjs
-      - name: Install virtual display for native motion background lifecycle
-        timeout-minutes: 10
-        run: sudo apt-get install -y xvfb xauth
-      - name: Check accepted motion graphs native input, course evidence and storage boundaries
-        env:
-          NODE_PATH: /tmp/bhcs-composition/node_modules
-        run: xvfb-run -a node scripts/check_motion_graphs_desk_browser.cjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: motion-graphs-desk-review
-          path: motion-graphs-desk-artifacts/
-          retention-days: 14
 
 
   # 引導式教材：電路接線（真實 Chromium）
@@ -418,11 +405,52 @@ jobs:
             math-validation-artifacts/results.json
           if-no-files-found: warn
 
+  # 從 science-stations 拆出：運動圖實驗桌的原生輸入檢查單獨約 6 分鐘，
+  # 與其餘實驗桌檢查平行執行，縮短整輪 CI 的等待時間。測試內容不變、不略過。
+  science-motion:
+    name: science-motion
+    needs: [browser-fonts]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: npm install --prefix scripts
+      - name: Install Chromium
+        timeout-minutes: 10
+        run: |
+          npm install --prefix /tmp/bhcs-composition playwright@${{ env.PLAYWRIGHT_VERSION }}
+          /tmp/bhcs-composition/node_modules/.bin/playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        timeout-minutes: 5
+        with:
+          name: bhcs-browser-fonts
+          path: ${{ runner.temp }}/bhcs-browser-fonts
+      - name: Install verified browser fonts and tools
+        timeout-minutes: 10
+        run: bash scripts/install_ci_browser_fonts.sh install "${{ runner.temp }}/bhcs-browser-fonts"
+      - name: Install virtual display for native motion background lifecycle
+        timeout-minutes: 10
+        run: sudo apt-get install -y xvfb xauth
+      - name: Check accepted motion graphs native input, course evidence and storage boundaries
+        env:
+          NODE_PATH: /tmp/bhcs-composition/node_modules
+        run: xvfb-run -a node scripts/check_motion_graphs_desk_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: motion-graphs-desk-review
+          path: motion-graphs-desk-artifacts/
+          retention-days: 14
+
   # 唯一的合併門檻：上面每一項都必須是 success（略過、取消、失敗都算不通過）
   gate:
     name: CI Gate
     if: always()
-    needs: [browser-fonts, core, site, science-layout, science-stations, science-guided, math-browser, math-regression, math-diversity]
+    needs: [browser-fonts, core, site, science-layout, science-stations, science-motion, science-guided, math-browser, math-regression, math-diversity]
     runs-on: ubuntu-latest
     steps:
       - name: All required jobs succeeded
@@ -430,5 +458,5 @@ jobs:
           RESULTS: ${{ toJSON(needs) }}
         run: |
           echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"' | tee -a "$GITHUB_STEP_SUMMARY"
-          echo "$RESULTS" | jq -e 'length == 9 and all(.[]; .result == "success")' > /dev/null
+          echo "$RESULTS" | jq -e 'length == 10 and all(.[]; .result == "success")' > /dev/null
 
