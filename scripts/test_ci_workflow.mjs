@@ -13,7 +13,7 @@ const test = (name, fn) => { fn(); tests++; console.log('PASS', name); };
 
 const wf = ciWorkflow();
 const jobs = ciJobs(wf);
-const REQUIRED = ['browser-fonts', 'core', 'site', 'science-layout', 'science-stations', 'science-guided', 'math-browser', 'math-regression', 'math-diversity'];
+const REQUIRED = ['browser-fonts', 'core', 'site', 'science-layout', 'science-stations', 'science-motion', 'science-guided', 'math-browser', 'math-regression', 'math-diversity'];
 
 /** Top-level block of the workflow (e.g. "on", "concurrency") as raw text. */
 function block(key) {
@@ -94,7 +94,7 @@ test('every artifact the old workflows uploaded is still uploaded once, kept 14 
 });
 
 test('browser jobs install Chromium before their checks; every browser check gets the Playwright NODE_PATH', () => {
-  for (const id of ['site', 'science-layout', 'science-stations', 'science-guided', 'math-browser']) {
+  for (const id of ['site', 'science-layout', 'science-stations', 'science-motion', 'science-guided', 'math-browser']) {
     const t = jobs[id].text;
     const install = t.indexOf('playwright install --with-deps chromium');
     assert.ok(install >= 0 && count(t, 'playwright install --with-deps chromium') === 1, `${id} installs Chromium once`);
@@ -106,7 +106,7 @@ test('browser jobs install Chromium before their checks; every browser check get
 });
 
 test('all browser install steps have bounded fail-closed timeouts', () => {
-  const expected = {'site': 1, 'science-layout': 1, 'science-stations': 2, 'science-guided': 1, 'math-browser': 1};
+  const expected = {'site': 1, 'science-layout': 1, 'science-stations': 1, 'science-motion': 2, 'science-guided': 1, 'math-browser': 1};
   let total = 0;
   for (const [id, expectedCount] of Object.entries(expected)) {
     const t = jobs[id].text;
@@ -120,7 +120,7 @@ test('all browser install steps have bounded fail-closed timeouts', () => {
     assert.ok(jobs.gate.needs.includes(id), id + ' remains a required gate dependency');
     total += installs.length;
   }
-  assert.equal(total, 6, 'five Chromium installs and one additional virtual display install');
+  assert.equal(total, 7, 'six Chromium installs and one additional virtual display install');
 });
 
 test('browser jobs share a verified Noble font without allowing failed setup through', () => {
@@ -129,7 +129,7 @@ test('browser jobs share a verified Noble font without allowing failed setup thr
   assert.match(p, /timeout-minutes: 51\n        run: bash scripts\/install_ci_browser_fonts\.sh fetch /);
   assert.match(p, /uses: actions\/upload-artifact@v4[\s\S]*?name: bhcs-browser-fonts[\s\S]*?if-no-files-found: error/);
   assert.ok(!p.includes('continue-on-error:'));
-  const expected = ['site', 'science-layout', 'science-stations', 'science-guided', 'math-browser'];
+  const expected = ['site', 'science-layout', 'science-stations', 'science-motion', 'science-guided', 'math-browser'];
   assert.equal(count(wf, 'scripts/install_ci_browser_fonts.sh install'), expected.length);
   for (const id of expected) {
     const { text: t, needs } = jobs[id];
@@ -177,14 +177,15 @@ test('friction efficiency lab desk browser gate is required and fail closed', ()
 });
 
 test('motion graphs native gate retains all station checks and mandatory artifacts', () => {
- const station=jobs['science-stations'].text;
+ const station=jobs['science-motion'].text;
  assert.equal(count(station,'run: sudo apt-get install -y xvfb xauth'),1);
  assert.ok(station.indexOf('run: sudo apt-get install -y xvfb xauth')<station.indexOf('run: xvfb-run -a node scripts/check_motion_graphs_desk_browser.cjs'));
  assert.equal(count(station,'run: xvfb-run -a node scripts/check_motion_graphs_desk_browser.cjs'),1);
  assert.ok(station.indexOf('playwright install --with-deps chromium')<station.indexOf('run: xvfb-run -a node scripts/check_motion_graphs_desk_browser.cjs'));
  assert.ok(station.includes('name: motion-graphs-desk-review\n          path: motion-graphs-desk-artifacts/\n          retention-days: 14'));
  assert.ok(!station.includes('continue-on-error: true'));
- for(const old of ['friction_efficiency_lab'])assert.equal(count(station,`run: node scripts/check_${old}_browser.cjs`),1);
+ for(const old of ['friction_efficiency_lab'])assert.equal(count(jobs['science-stations'].text,`run: node scripts/check_${old}_browser.cjs`),1);
+ assert.equal(count(jobs['science-stations'].text,'xvfb'),0,'motion graphs check lives only in science-motion');
  assert.ok(JSON.parse(fs.readFileSync(path.join(root,'scripts/package.json'),'utf8')).scripts.test.includes('npm run test:motion-graphs-desk'));
 });
 
