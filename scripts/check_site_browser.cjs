@@ -91,22 +91,29 @@ async function overflowingElements(p){
       await p.locator('.res-stages [data-val="全部"]').click();await p.locator('#resource-search').fill('透鏡');assert.ok(await p.locator('#res-science').isVisible());
       await p.locator('#resource-search').fill('不存在的教材測試');assert.match(await p.locator('#resource-filter-status').textContent(),/找不到/);
       await p.locator('#resource-search').fill('');
-      const grade=p.getByRole('combobox',{name:'年級'}),subject=p.getByRole('combobox',{name:'科目'}),edition=p.getByRole('combobox',{name:'版本'});
+      const grade=p.getByRole('combobox',{name:'年級'}),subject=p.getByRole('combobox',{name:'科目'});
       const shortcuts=p.locator('#resource-science-shortcuts');
       assert.ok(await shortcuts.isVisible(),'default directory keeps science shortcuts');
-      await grade.selectOption('g7');await subject.selectOption('數學');await edition.selectOption('南一');
-      assert.ok(await p.locator('#res-jh-math a[href*="/g7-drills"]:visible').count(),'shared curriculum is still available with a publisher selected');
+      assert.equal(await p.getByRole('combobox',{name:'版本',exact:true}).count(),0,'no misleading publisher filter');
+      await grade.selectOption('g7');await subject.selectOption('數學');
+      assert.ok(await p.locator('#res-jh-math a[href*="/g7-drills"]:visible').count(),'math resources for the chosen grade remain available');
       assert.equal(await p.locator('#res-jh-math a[href*="/g8-drills"]:visible').count(),0,'grade excludes grade 8');
       assert.equal(await shortcuts.isVisible(),false,'unfiltered shortcuts are outside the filtered results');
       await subject.selectOption('自然');
       assert.match(await p.locator('#resource-filter-status').textContent(),/找不到/);
       assert.equal(await shortcuts.isVisible(),false,'empty results do not show unrelated shortcuts');
       await grade.selectOption('all');await subject.selectOption('英文');
-      for(const publisher of ['翰林','康軒','南一']){
-        await edition.selectOption(publisher);
-        assert.ok(await p.locator('#res-english a[href*="english-vocab.html"]:visible').count(),'publisher filter keeps the vocabulary generator');
-      }
-      await subject.selectOption('all');await edition.selectOption('all');
+      const vocab=p.locator('#res-english a[href="tools/english-vocab.html"]');
+      assert.ok(await vocab.isVisible(),'vocabulary workbook remains visible when filtering English');
+      assert.match(await vocab.textContent(),/在「範圍」選課本版本/);
+      const workbook=await ctx.newPage();
+      try{
+       await workbook.goto(await vocab.evaluate(a=>a.href),{waitUntil:'load'});
+       const books=workbook.getByRole('combobox',{name:'範圍'});
+       for(const publisher of ['翰林','康軒','南一'])
+        assert.ok(await books.locator('option').filter({hasText:publisher}).count(),publisher+' appears in the workbook scope');
+      }finally{await workbook.close()}
+      await subject.selectOption('all');
       assert.ok(await shortcuts.isVisible(),'reset restores the directory shortcut');
       await p.locator('#resource-search').blur();await p.evaluate(()=>scrollTo(0,0));
      }
