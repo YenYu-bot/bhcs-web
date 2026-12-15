@@ -23,7 +23,7 @@ assert.equal(inlineSources.reduce((n,s)=>n+s.split(vocabularyMeta).length-1,0),1
 const picksNow="'tools/lab/microscope/','tools/lab/circuit/'",picksBefore="'tools/microscope-lab.html','tools/circuit-lab.html'";
 assert.equal(inlineSources.reduce((n,s)=>n+s.split(picksNow).length-1,0),1,'exactly one approved featured-pick change');
 const inline=inlineSources.map(s=>crypto.createHash('sha256').update(s.replace(vocabularyMeta,'').replace(picksNow,picksBefore)).digest('hex'));
-assert.deepEqual(inline,baseline.resource_inline_script_sha256,'resource search/runtime scripts remain byte-identical after reversing only vocabulary metadata');
+assert.deepEqual(inline,baseline.resource_inline_script_sha256,'resource finder must match the exact approved filter and shortcut behavior');
 
 // Execute the actual researcher shell: main children are redistributed into four screens.
 // A static link check alone cannot detect navigation hidden in the challenge screen.
