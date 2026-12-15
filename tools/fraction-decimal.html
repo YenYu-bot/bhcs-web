@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><meta name="robots" content="noindex,follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>分數小數互換練習卷產生器｜國小高年級數學｜百宏文教機構</title>
 <meta name="description" content="免費的分數與小數互換練習卷產生器，涵蓋分母 2/4/5/8/10/20 的基礎題型，以及 3/6/7/9 的循環小數進階題。可自訂題數與版面，直接列印 A4。台中北屯百宏文教機構製作。">
@@ -296,7 +296,7 @@ function buildBlocks(countOverride){
         const T=TYPES[it.type];
         keys.push({no,html:T.a(it)});
         row.appendChild(el(`<div class="q"><span class="qn">${no}.</span>${T.q(it)}
-          <span class="eq">=</span>${teacher?`<span class="ans">${T.a(it)}</span>`:blank()}</div>`));
+          <span class="eq">=</span>${teacher?`<span class="ans" data-nosnippet>${T.a(it)}</span>`:blank()}</div>`));
       }
       blocks.push({el:row});
     }
@@ -307,7 +307,7 @@ function buildBlocks(countOverride){
     for(let i=0;i<keys.length;i+=4){
       const row=el('<div class="krow"></div>');
       for(const k of keys.slice(i,i+4))
-        row.appendChild(el(`<div class="k"><span class="qn">${k.no}.</span><span class="ans">${k.html}</span></div>`));
+        row.appendChild(el(`<div class="k"><span class="qn">${k.no}.</span><span class="ans" data-nosnippet>${k.html}</span></div>`));
       blocks.push({el:row});
     }
   }

@@ -42,12 +42,22 @@ const server=http.createServer((req,res)=>{
 });
 const hash=s=>crypto.createHash('sha256').update(typeof s==='string'?s:JSON.stringify(s)).digest('hex');
 // Playwright temporarily hides carets for screenshots and leaves empty style attributes.
+// Compare rendered worksheet DOM, not the already source-checked scripts.
+function comparableDOM(element){
+ const clone=element.cloneNode(true);
+ for(const e of clone.querySelectorAll('script,meta[name="robots"][content="noindex,follow"]'))e.remove();
+ for(const e of clone.querySelectorAll('[data-nosnippet]')){
+  e.removeAttribute('data-nosnippet');
+  if(e.matches('span')&&e.attributes.length===0)e.replaceWith(...e.childNodes);
+ }
+ return clone.innerHTML;
+}
 const hashDOM=s=>hash(s.replace(/ style=""/g,'').replace(/\n  <!-- g8-r5-related-start -->[\s\S]*?\n  <!-- g8-r5-related-end -->\n/g,''));
 const settle=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
 function geometry(){
  const scope=window.__worksheetSelector?document.querySelector(window.__worksheetSelector):document.body;
  const origin=window.__worksheetSelector?scope.getBoundingClientRect():{left:0,top:0};
- return [...scope.querySelectorAll('*')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>{
+ return [...scope.querySelectorAll('*')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&!(e.matches('span[data-nosnippet]')&&e.attributes.length===1)).map(e=>{
   const r=e.getBoundingClientRect(),s=getComputedStyle(e);return[e.tagName,e.id,...[r.left-origin.left,r.top-origin.top,r.width,r.height].map(n=>Math.round(n*100)/100),s.fontFamily,s.fontSize,s.lineHeight,s.padding,s.margin,s.borderTopWidth,s.borderBottomWidth,s.breakAfter,s.breakInside];
  });
 }
@@ -79,16 +89,16 @@ function colors(){
      window.__worksheetSelector=selector;
      let seed=20260921;window.__seed=v=>seed=v;Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
      const D=Date;window.Date=class extends D{constructor(...a){super(...(a.length?a:[1789977600000]))}static now(){return 1789977600000}};
-     window.__prints=[];window.print=()=>{window.__prints.push({html:document.documentElement.outerHTML,body:document.body.innerHTML,worksheet:selector?document.querySelector(selector)?.innerHTML:null,geometry:window.__geometry()})};
+     window.__prints=[];window.print=()=>{window.__prints.push({html:document.documentElement.outerHTML,body:document.body.innerHTML,worksheet:selector?document.querySelector(selector)?.innerHTML:null,comparable:window.__comparableDOM(selector?document.querySelector(selector):document.body),geometry:window.__geometry()})};
     },worksheetSelector||null);
     const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(base+'/'+version+'/'+link+(link.includes('?')?'&':'?')+'noga=1',{waitUntil:'load'});
     // Freeze decorative transitions in both versions so print measurements are not taken mid-animation.
     await p.addStyleTag({content:'*,*::before,*::after{transition:none!important;animation:none!important}'});await settle(p);
-    await p.evaluate(source=>window.__geometry=eval('('+source+')'),geometry.toString());
+    await p.evaluate(({geo,dom})=>{window.__geometry=eval('('+geo+')');window.__comparableDOM=eval('('+dom+')')},{geo:geometry.toString(),dom:comparableDOM.toString()});
     const gen=p.locator('#generate,#gen,#btn-regenerate,button[onclick="generateExam()"]');assert.ok(await gen.count(),link+' generator button');
     await p.evaluate(()=>{window.__seed(772109);document.querySelector('#generate,#gen,#btn-regenerate,button[onclick="generateExam()"]')?.click()});await settle(p);
     if(worksheetSelector)assert.equal(await p.locator(worksheetSelector).count(),1,link+' worksheet scope missing/duplicated');
-    const data={dom:hashDOM(await p.locator(worksheetSelector||'body').innerHTML()),screen:await p.evaluate(geometry),errors};records[version]=data;
+    const data={dom:hashDOM(await p.locator(worksheetSelector||'body').evaluate(comparableDOM)),screen:await p.evaluate(geometry),errors};records[version]=data;
     if(version==='after'){
      assert.deepEqual(await p.evaluate(colors),[],'old screen colors remain');
      assert.equal(await gen.first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(232, 98, 12)','orange generate button');
@@ -106,7 +116,7 @@ function colors(){
        const buttons=[...document.querySelectorAll('button')];const b=buttons.find(b=>/列印/.test(b.textContent)&&b.textContent.includes(mode==='teacher'?'教用':'學用'))||buttons.find(b=>b.id==='print');if(!b)throw Error('No print control');b.click();
       },mode);
       await p.waitForFunction(n=>window.__prints.length>=n,mode==='student'?1:2);
-      const snap=await p.evaluate(()=>window.__prints.at(-1));if(worksheetSelector)assert.ok(snap.worksheet,link+' print worksheet scope missing');data.print[mode]={dom:hashDOM(worksheetSelector?snap.worksheet:snap.body),geometry:snap.geometry};
+      const snap=await p.evaluate(()=>window.__prints.at(-1));if(worksheetSelector)assert.ok(snap.worksheet,link+' print worksheet scope missing');data.print[mode]={dom:hashDOM(snap.comparable),geometry:snap.geometry};
       if(process.env.MATH_BRAND_DEBUG==='1')fs.writeFileSync(path.join(out,id+'-'+version+'-'+mode+'.html'),snap.body);
       if(process.env.MATH_BRAND_PDF==='1'&&['tools/math/g6-drills.html','tools/math/g7-factors-multiples.html','tools/math/g8-pythagorean.html','tools/math/g9-1-4-trig-ratio.html','tools/math/g9-1-2-parallel-proportional.html','tools/estimation.html'].includes(file)){
        const printPage=await ctx.newPage();await printPage.setJavaScriptEnabled?.(false);

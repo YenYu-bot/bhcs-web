@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex,follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>百宏文教｜比例 出題器</title>
 <meta name="description" content="國中數學國一「比例」計算力練習出題器：可設定難度（基礎／進階／挑戰）、數的類型與各單元題數，每按一次產生一份新練習卷，學用版／教用版可切換後直接列印或存成 PDF。百宏文教機構「徹底反覆計算」系列，免費、不需註冊。">
@@ -840,7 +840,7 @@ function build(counts,opt){
     const cols=opt.perRow==='auto'?u.cols:+opt.perRow;
     const qs=[];for(let i=0;i<n;i++){const q=u.gen();q.no=++no;qs.push(q);if(typeof globalThis!=='undefined'&&globalThis.__qs)globalThis.__qs.push(q)}
     parts.push(`<div class="sec">${zh[si++]}、${u.inst}</div><div class="grid" style="grid-template-columns:repeat(${cols},1fr)">`+
-      qs.map(q=>`<div class="q"><div class="qt"><span class="no">(${q.no})</span><span class="ex">${q.html}</span></div><div class="work" style="height:${opt.work}mm"></div><div class="ans">${q.ans}</div></div>`).join('')+'</div>');
+      qs.map(q=>`<div class="q"><div class="qt"><span class="no">(${q.no})</span><span class="ex">${q.html}</span></div><div class="work" style="height:${opt.work}mm"></div><div class="ans" data-nosnippet>${q.ans}</div></div>`).join('')+'</div>');
   }
   return parts;
 }

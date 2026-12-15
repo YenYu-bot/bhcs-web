@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex,follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>百宏文教｜一元一次式與方程式 出題器</title>
 <meta name="description" content="國中數學國一「一元一次式與方程式」計算力練習出題器：可設定難度（基礎／進階／挑戰）、數的類型與各單元題數，每按一次產生一份新練習卷，學用版／教用版可切換後直接列印或存成 PDF。百宏文教機構「徹底反覆計算」系列，免費、不需註冊。">
@@ -403,7 +403,7 @@ function generate(){
     const longest=Math.max(...items.map(x=>x.len)); const cols=per==='auto'?(longest<=10?3:longest<=22?2:1):+per;
     const verb=GEN[k].cat==='一元一次式'?'化簡下列各式：':'解下列各方程式：';
     let h=`<div class="sec">${GEN[k].name}</div><p class="tip">${GEN[k].tip}</p><p class="tip" style="color:#222">${verb}</p><div class="grid c${cols}">`;
-    items.forEach((it,i)=>{ h+=`<div class="prob">${it.given?`<div class="given">${it.given}</div>`:''}<div class="q"><span class="no">(${i+1})</span><span class="expr">${it.q}</span></div><div class="work">${GEN[k].cat==='一元一次式'?'原式＝':''}<span class="ans">${it.a}</span></div></div>`; });
+    items.forEach((it,i)=>{ h+=`<div class="prob">${it.given?`<div class="given">${it.given}</div>`:''}<div class="q"><span class="no">(${i+1})</span><span class="expr">${it.q}</span></div><div class="work">${GEN[k].cat==='一元一次式'?'原式＝':''}<span class="ans" data-nosnippet>${it.a}</span></div></div>`; });
     h+='</div>'; parts.push(h); });
   $('out').innerHTML=parts.length?`<div class="sheet"><div class="head"><div class="bhcs-brand"><b>百宏文教機構</b><span>數學計算力練習 · 徹底反覆計算系列</span><i>www.bhcs.com.tw</i></div><h2>一元一次式與方程式 練習（${['','基礎','進階','挑戰'][D]}）</h2><span>班級：______　姓名：__________　日期：____/____　作答時間：____分____秒</span></div>${parts.join('')}</div>`:'<div class="empty">請至少勾選一個單元。</div>';
 }

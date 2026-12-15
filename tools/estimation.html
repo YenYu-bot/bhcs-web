@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex,follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#16233A">
 <title>百宏文教｜概算與估算 出題器</title>
@@ -480,7 +480,7 @@ function itemHtml(it,no){
     const tb=it.table;
     body=`<div class="q"><span class="no">(${no})</span><span class="cond">${esc(it.cond)}</span></div>
       <table class="rt"><tr><th class="corner">原來的小數 ↘<br>指定位數 ↓</th>${tb.cols.map(c=>`<th>${c}</th>`).join('')}</tr>
-      ${tb.rows.map((r,i)=>`<tr><th>${r}</th>${tb.cells[i].map(v=>`<td class="ans">${v}</td>`).join('')}</tr>`).join('')}</table>`;
+      ${tb.rows.map((r,i)=>`<tr><th>${r}</th>${tb.cells[i].map(v=>`<td class="ans"><span data-nosnippet>${v}</span></td>`).join('')}</tr>`).join('')}</table>`;
     return `<div class="prob wide">${body}</div>`;
   }
   if(it.pick){
@@ -489,11 +489,11 @@ function itemHtml(it,no){
     return `<div class="prob wide">${body}</div>`;
   }
   if(it.fill){
-    body=`<div class="q"><span class="no">(${no})</span><span>${esc(it.cond).replace('□','<span class="box"></span>')}（<span class="blank"><span class="ans">${esc(it.ans)}</span></span>）</span></div>`;
+    body=`<div class="q"><span class="no">(${no})</span><span>${esc(it.cond).replace('□','<span class="box"></span>')}（<span class="blank"><span class="ans" data-nosnippet>${esc(it.ans)}</span></span>）</span></div>`;
     return `<div class="prob wide">${body}</div>`;
   }
   return `<div class="prob"><div class="q"><span class="no">(${no})</span><span class="expr">${it.q}</span><span class="cond">${esc(it.cond)}</span></div>
-    <div class="work">答：<span class="ans">${esc(it.ans)}</span>${it.steps?`<span class="steps">${esc(it.steps)}</span>`:''}</div></div>`;
+    <div class="work">答：<span class="ans" data-nosnippet>${esc(it.ans)}</span>${it.steps?`<span class="steps">${esc(it.steps)}</span>`:''}</div></div>`;
 }
 function render(){
   const teacher=$('version').value==='teacher';

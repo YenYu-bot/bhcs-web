@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><meta name="robots" content="noindex,follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>交換律分配律出題器｜好朋友湊整與乘法分配律練習｜百宏文教機構</title>
 <meta name="description" content="免費的交換律、結合律與分配律練習卷產生器，涵蓋加法與乘法好朋友湊整、乘法對加減法的分配律、除法後分配律與前分配律判斷。可自訂題數列印A4。台中北屯百宏文教機構製作。">
@@ -162,8 +162,8 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const coin=()=>Math.random()<0.5;
 
 /* ---------- 顯示元件 ---------- */
-const bx =v=>`<span class="box"><span class="ans">${v}</span></span>`;
-const bxs=v=>`<span class="box sm"><span class="ans">${v}</span></span>`;
+const bx =v=>`<span class="box"><span class="ans" data-nosnippet>${v}</span></span>`;
+const bxs=v=>`<span class="box sm"><span class="ans" data-nosnippet>${v}</span></span>`;
 const OP={add:'＋',sub:'－',mul:'×',div:'÷'};
 
 /* ================= 交換律 ================= */

@@ -5364,6 +5364,370 @@
       "baseline_blob": "e79868c0facf41c71455e079feced3edd925a839",
       "approved_blob": "50fcb9dbe7a59e1dbc88ff6143cabb94b18fd214",
       "reason": "2026-12-03 SEO：工具頁原本只連回學習資源頁，沒有任何連結通往課程頁。在既有返回連結旁加一個以註解標記的課程頁連結（只在螢幕顯示，列印版面、出題程式與其他標記不變）；並把標題補上「直式乘法・除法練習卷產生器｜百宏文教機構」。"
+    },
+    {
+      "path": "tools/estimation.html",
+      "baseline_blob": "d14ecb14f4ba3dc21a020367e8180a15433dbf66",
+      "approved_blob": "eea16b129c008c30351f1fcf384c229a019c4ea6",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/factors.html",
+      "baseline_blob": "f5772bbfc23255d26937b0958de8ac172bf1d838",
+      "approved_blob": "9181200a893f8fe2a95a9fff06c0dc764d1b3b5d",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/fraction-decimal.html",
+      "baseline_blob": "5591d25681510d0042c17665687969e71c7eabb1",
+      "approved_blob": "7109c86a8d9e950b9ae27b8680883105281fc27e",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/fraction.html",
+      "baseline_blob": "336e97450cafd5780dd02aa81d4f8c2cbb0fc55c",
+      "approved_blob": "b1c9279aad5350417ecc66b6a64acdca62b4104f",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/laws.html",
+      "baseline_blob": "a993e2b10bf63ac9d7dfc42ee878f7f69c2bdc73",
+      "approved_blob": "8dac793375469792eddac5321f6edeb4360198b6",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g10-drills.html",
+      "baseline_blob": "f618cae31cd3f2d2c042f9ef9014b6501cdf1fc8",
+      "approved_blob": "72f2fbdbfe19677d7b1a403ba5668b0a95b13043",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g11-drills.html",
+      "baseline_blob": "bb2acb2bbc3a49068aa758d1025bbfdcb1a14257",
+      "approved_blob": "e228018450efd6edb0018a606d65b23808444a8b",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g2-drills.html",
+      "baseline_blob": "b51639680bdd651eec4653aefbccf3307f44e2fc",
+      "approved_blob": "050ddba8615f70bc1244ef5556513a6c2837c64d",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g3-drills.html",
+      "baseline_blob": "156c785d829c5cd241d44690e63ca99f638f453f",
+      "approved_blob": "d14c765ec26454e620339c37317a410139279d22",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g4-drills.html",
+      "baseline_blob": "74ad1fd44099ce105f72a80b8d681c5f278dda6d",
+      "approved_blob": "d66a6ac68ee026fc05570783c03d0c44f628b75d",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g6-drills.html",
+      "baseline_blob": "93d2781ba5c7bfa25f3de7312871d349f598f50a",
+      "approved_blob": "5c01a60cdd6e8ac01985184e234419a29971f0dd",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g6x-drills.html",
+      "baseline_blob": "9920d2a0e04a79886dc50b17e35b1834783de826",
+      "approved_blob": "a2c115dda4ad55d55b867020d7eef8424da1fa16",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g7-drills.html",
+      "baseline_blob": "36e344e7889e2ffc6ed3a514783c4ce33906121d",
+      "approved_blob": "393b8f9974c3a6243358449a43d601b24825e418",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g7-exponent-laws.html",
+      "baseline_blob": "e558b04896ad9872d798fb77f27db38190b6b44d",
+      "approved_blob": "49c2a4e542000d391ebe042f77f278f21fc131e0",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g7-factors-multiples.html",
+      "baseline_blob": "266be7af85a6bd5fa2f27935dac139897484be5d",
+      "approved_blob": "c5d9e15716ea54b96d57abee611198c9c006a8a8",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g7-function.html",
+      "baseline_blob": "78d17b200f3b852d59ad4e6a657d9d6aa711cd71",
+      "approved_blob": "a84041771e8a274fefd52196e7c0f604c7330113",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g7-inequality.html",
+      "baseline_blob": "2d0ff66a629f05c07bbf7071f7bc25f39e351036",
+      "approved_blob": "6433c0abc2ad332d471983194c8357daeba5d539",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g7-linear-equation.html",
+      "baseline_blob": "59992dd516d4ba57c830be49c99b943e972e0b08",
+      "approved_blob": "743e41ff64b1807543675518abba20b039277538",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g7-ratio.html",
+      "baseline_blob": "91df64b5760a983f0706b617e468c5d9c2b37291",
+      "approved_blob": "8ccad8d0615d8cccdda5a05e21edf44b2ccf3e9e",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g7-scientific-notation.html",
+      "baseline_blob": "b780409196fe911296fd6408ec05d934a369d5c6",
+      "approved_blob": "2fd370c579c23538f4090c13f6d602d2a0e25015",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g7-signed-numbers.html",
+      "baseline_blob": "ca256061f620fefa5db2046f55ae1ac88a0c51fe",
+      "approved_blob": "a0fd1e77e0cf22015f689a07efbc13d5655e024e",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g7-simultaneous-equations.html",
+      "baseline_blob": "01f5900a4e1f8b18e2068f749a9142d1439f41c5",
+      "approved_blob": "ac9e67b998edcbb69913978f883c7eadce9a1895",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g8-drills.html",
+      "baseline_blob": "8990c26d75954e2b516b8060f2d3f6feef4d8fa3",
+      "approved_blob": "47f25caae34dc5f063afb4d4fa1d59ff3f9dbfcc",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g8-factorization.html",
+      "baseline_blob": "423c9a18c8f6635dcba7ae10e7c970c24956a1e2",
+      "approved_blob": "773de2a44cc469d83164555abb12417065dd7c56",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g8-multiplication-formulas.html",
+      "baseline_blob": "da352234c905ca5d3037f70f389fa996f3a848b2",
+      "approved_blob": "d3726551ab7a5ab82688edcae50a210c07c4fb35",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g8-polynomial-operations.html",
+      "baseline_blob": "ba03e86d0827865565cf092ee9a72c4e94722789",
+      "approved_blob": "ee17a4520582d9c79b8d17cc0c393d43f4792ad6",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g8-pythagorean.html",
+      "baseline_blob": "085949b0577bdb29390fb21d21e13da04339df1c",
+      "approved_blob": "a073fd23f8322a6a5a2919d787c806e9f3f85e8b",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g8-quadratic-arithmetic-sequence.html",
+      "baseline_blob": "f214817b9aaafcd3da98b1382dd0e3dbd0cfacc2",
+      "approved_blob": "092c3e1f6df142c582f495f2b2ba410cfcc54006",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g8-square-roots.html",
+      "baseline_blob": "9568c827e57e206671fcc69fc0a7d54669a7052f",
+      "approved_blob": "7182e510c94d565370689c8a91cf6d5512c68c8f",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-1-2-parallel-proportional-application.html",
+      "baseline_blob": "c12b6c4bac1919d10596ac3f3782eda0f33f2e37",
+      "approved_blob": "5e56ced83cdcf5c20a1f8007c820ab24b4ab7918",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-1-2-parallel-proportional.html",
+      "baseline_blob": "4fcc522a550a22928af3935c67ef7bc0be1bca7b",
+      "approved_blob": "3fb987adf64a158c0826217bea66fb1f25414ef9",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-1-3-similar-triangles.html",
+      "baseline_blob": "3f12101ab8ef024beb0dbdecbb392778ed39cba5",
+      "approved_blob": "31d3496bdadd07733a507e4e0104d5325a4a1c0a",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-1-4-measurement.html",
+      "baseline_blob": "2def3cc29a744f35099991eb533b716e5da62cb5",
+      "approved_blob": "b34a782b7ce6e0613151b1ff336cf39454643fd9",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-1-4-similar-area.html",
+      "baseline_blob": "97d604a2cda3f1f4a891b10c3531fca04a984507",
+      "approved_blob": "72d11e6eafda873d303f191bf885c133a47268d8",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-1-4-trig-ratio.html",
+      "baseline_blob": "3844fdc039daa49f7a0f5bddba6ed0dde60959b7",
+      "approved_blob": "b04e681d2a1c2225729d302521e16a515cc3b14f",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-2-1-chord.html",
+      "baseline_blob": "3f5cc2917f38d3884da25048459d02655d4636e5",
+      "approved_blob": "566f9f2ea5f2026089575e74ee2d81b0f4d6d36d",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-2-1-sector-segment.html",
+      "baseline_blob": "33489e5acd0445fc69a3e0c2c858e566e2fe00f9",
+      "approved_blob": "24c2378d7a6ed532591268a7d83fd379c26f7684",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-2-1-tangent.html",
+      "baseline_blob": "032f729f58495f74f4cc012101076b7d4a4b9354",
+      "approved_blob": "55591163d2f6fb00d371a0ee92851bfae40cc32a",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-2-2-central-angle-arc.html",
+      "baseline_blob": "1ab7b17960dd47c68aedc516dd76a9559867c195",
+      "approved_blob": "98725a2ecbb40075761af1db62e3943510d15320",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-2-2-inscribed-angle-arc.html",
+      "baseline_blob": "f7b29759362e8b74c0fa8d37676034fcdd63a4de",
+      "approved_blob": "d3b684e0eba1215f97c06b40d3c599e7cc1197aa",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-3-2-centroid.html",
+      "baseline_blob": "a2d1d3105d9c9614905ed25f7235e2804357106e",
+      "approved_blob": "3419954c3ea555cb192651146b530cbc0b99b9e1",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-3-2-circumcenter.html",
+      "baseline_blob": "7bba6788935fb378a349ee86b2ea4cb8fd47f7b0",
+      "approved_blob": "53480ddb6181d7c8ea27c6ce77cd9ab24e2f2a78",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-3-2-incenter.html",
+      "baseline_blob": "4f5d0ce6f699c11b0f45184ebaa722a9935d79be",
+      "approved_blob": "4481c136e20187d2a05ac37d9fda657e8f6f2e5e",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-drills.html",
+      "baseline_blob": "9171b7cffb77fd69f71ca927fc00f05c23abcf5d",
+      "approved_blob": "ed3edcd3c2e7946d94ffbc1c27a179ef76026ecd",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9b-1-1-quadratic-function.html",
+      "baseline_blob": "7807bc80b783c01529715313d713851dd60a843d",
+      "approved_blob": "44ed26a1e5df24a55946d283c3c4e06ba141729d",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9b-2-1-boxplot.html",
+      "baseline_blob": "b57ceb660361cd5f821bf6d39aa1b8c345793297",
+      "approved_blob": "867e588834248dbb2a26e2475925d8d3fdc9791a",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9b-2-1-quartiles.html",
+      "baseline_blob": "f730d421c845e098e31dbb161109f745baa4acd6",
+      "approved_blob": "069d4f47d855622b4e17ace4a63bba9c8f0aebfe",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9b-2-2-probability.html",
+      "baseline_blob": "4d0f8edc385d317b07cd46bc612b70ac11e7aa08",
+      "approved_blob": "49a77294b6712decfb3934236bebeac371f7889b",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9b-2-2-tree-diagram.html",
+      "baseline_blob": "29d58cc9cfe8228ee03e06adf9677e94b21eab6b",
+      "approved_blob": "e09ae0d29bb7efbf4dc06b01ca115a12e93b920a",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9b-3-1-solids.html",
+      "baseline_blob": "893a95f999791c0b2b921c625dd7b5444c0e15d5",
+      "approved_blob": "616fd566af58a0244791b55da43c36542a949f29",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/vertical.html",
+      "baseline_blob": "50fcb9dbe7a59e1dbc88ff6143cabb94b18fd214",
+      "approved_blob": "695845929a7da6739067750133db2211231d0224",
+      "reason": "Answer-exposure fix: math worksheet generator contains teacher answers in page DOM, so page is noindex,follow and excluded from sitemap; student print already hides answers and teacher print is unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "ddc76328f5c75a104b18583c0ef3f0dbb4854277",
+      "approved_blob": "8c69581e81c74f5121a82a201203b3a0d37890b2",
+      "reason": "Legacy motion-graphs desk links folded under a details element labelled only for checking old records, so students use the current desk by default.",
+      "pull_request": null
     }
   ]
 }

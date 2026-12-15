@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8"><meta name="robots" content="noindex,follow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>百宏文教｜空間中的立體圖形 出題器</title>
 <meta name="description" content="國中數學國三下「空間中的立體圖形」計算力練習出題器：可設定難度（基礎／進階／挑戰）、數的類型與各單元題數，每按一次產生一份新練習卷，學用版／教用版可切換後直接列印或存成 PDF。百宏文教機構「徹底反覆計算」系列，免費、不需註冊。">
@@ -2174,11 +2174,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#C83
             <div class="online-input-row hidden no-print flex items-center gap-2 mb-2 p-2 bg-indigo-50/70 border border-indigo-100 rounded-lg">
               <span class="text-xs font-bold text-indigo-900">你的答案：</span>
               <input type="text" id="user-ans-${idx}" class="flex-1 px-2.5 py-1 bg-white border border-indigo-200 rounded text-xs text-slate-800 font-bold focus:outline-none focus:ring-1 focus:ring-indigo-500" placeholder="例如：25 或 120, 180 或 90π">
-              <span id="feedback-${idx}" class="text-xs font-bold px-2 py-0.5 rounded hidden"></span>
+              <span data-nosnippet id="feedback-${idx}" class="text-xs font-bold px-2 py-0.5 rounded hidden"></span>
             </div>
 
             <!-- 詳解步驟抽屜 -->
-            <div id="solution-${idx}" class="${showAnswers ? '' : 'hidden'} mt-2 pt-2 border-t border-slate-100 text-xs text-slate-600 bg-slate-50/80 rounded p-2.5">
+            <div data-nosnippet id="solution-${idx}" class="${showAnswers ? '' : 'hidden'} mt-2 pt-2 border-t border-slate-100 text-xs text-slate-600 bg-slate-50/80 rounded p-2.5">
               ${q.steps}
             </div>
           </div>
