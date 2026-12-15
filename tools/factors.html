@@ -380,9 +380,9 @@ function renderSection(key, items, idx, showAns, showPts, hint, hSize, hCols){
   let body = '';
 
   const A = (v, w) => showAns
-    ? `<span class="ln ans" style="${w||''}">${v}</span>`
+    ? `<span data-nosnippet class="ln ans" style="${w||''}">${v}</span>`
     : `<span class="ln" style="${w||''}">&nbsp;</span>`;
-  const BX = v => `<span class="bx${showAns?' ans':''}">${showAns?v:'&nbsp;'}</span>`;
+  const BX = v => `<span data-nosnippet class="bx${showAns?' ans':''}">${showAns?v:'&nbsp;'}</span>`;
 
   if(key==='H'){
     const cells = items.map((q,i)=>{
@@ -391,11 +391,11 @@ function renderSection(key, items, idx, showAns, showPts, hint, hSize, hCols){
         const show = showAns || (k===0 && hint);
         const cls  = show ? (showAns && !(k===0&&hint) ? ' ans' : ' eg') : '';
         return `<div class="prow">${lead}<span class="peq">＝</span>` +
-               `<span class="pp">（<span class="pb${cls}">${show?pr[0]:'&nbsp;'}</span>）</span>` +
+               `<span class="pp">（<span data-nosnippet class="pb${cls}">${show?pr[0]:'&nbsp;'}</span>）</span>` +
                `<span class="px">×</span>` +
-               `<span class="pp">（<span class="pb${cls}">${show?pr[1]:'&nbsp;'}</span>）</span></div>`;
+               `<span class="pp">（<span data-nosnippet class="pb${cls}">${show?pr[1]:'&nbsp;'}</span>）</span></div>`;
       }).join('');
-      const cnt = `<div class="psum">所以 ${q.x} 共有<span class="bx${showAns?' ans':''}" style="width:2.9em">${showAns?q.count:'&nbsp;'}</span>個因數。</div>`;
+      const cnt = `<div class="psum">所以 ${q.x} 共有<span data-nosnippet class="bx${showAns?' ans':''}" style="width:2.9em">${showAns?q.count:'&nbsp;'}</span>個因數。</div>`;
       return `<div class="pair"><div class="pno">${i+1}.</div><div class="pbody">${rows}${cnt}</div></div>`;
     });
     return `<section class="sect">
@@ -413,7 +413,7 @@ function renderSection(key, items, idx, showAns, showPts, hint, hSize, hCols){
   }
   if(key==='C'){
     body = items.map((q,i)=>`<div class="it"><span class="no">${i+1}.</span>
-      <span class="jd${showAns?' ans':''}">${showAns?(q.ans?'○':'×'):'&nbsp;'}</span>
+      <span data-nosnippet class="jd${showAns?' ans':''}">${showAns?(q.ans?'○':'×'):'&nbsp;'}</span>
       <span>${q.a} 是 ${q.x} 的因數。</span></div>`).join('');
   }
   if(key==='D'){
@@ -432,7 +432,7 @@ function renderSection(key, items, idx, showAns, showPts, hint, hSize, hCols){
   }
   if(key==='G'){
     body = items.map((q,i)=>`<div class="wp"><span class="no" style="margin-right:4px">${i+1}.</span>${q.q}
-      <div class="work${showAns?' ans':''}">${showAns?('答：'+q.a):''}</div></div>`).join('');
+      <div data-nosnippet class="work${showAns?' ans':''}">${showAns?('答：'+q.a):''}</div></div>`).join('');
   }
 
   const gridStyle = key==='G' ? '' : `style="grid-template-columns:repeat(${meta.cols},1fr)${key==='H'?';gap:10px 22px':''}"`;

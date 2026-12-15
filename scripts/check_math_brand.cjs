@@ -58,7 +58,20 @@ const trigRatioFix=[
   '      const qText = `如下圖，在直角 △ABC 中，已知 ∠${vRight} ＝ 90°，<span class="overline">AB</span> ＝ ${isRightC ? hypSide : adjSide}，<span class="overline">BC</span> ＝ ${isRightC ? (targetAngle === "A" ? oppSide : adjSide) : hypSide}，<span class="overline">AC</span> ＝ ${isRightC ? (targetAngle === "A" ? adjSide : oppSide) : oppSide}。'],
  ['        isRightC ? sideAC : sideAB, \n        isRightC ? sideBC : sideAC, \n','        oppSide, \n        adjSide, \n']
 ];
-const comparable=(file,s)=>{if(file==='tools/math/g7-linear-equation.html')s=s.replace(g7ScreenStyle,'');if(file===trigRatioFile)for(const [fixed,original] of trigRatioFix)s=s.replace(fixed,original);s=strip(s);return p2EngineFiles.has(file)?s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,block=>block.includes('globalThis.__BHCS_TEST__')?'<script data-p2-engine></script>':block):s};
+// Compare worksheet source byte-for-byte after reversing only the reviewed SEO wrappers.
+function stripAnswerSnippetMarkup(file, s) {
+  if (file === 'tools/estimation.html') {
+    s = s.replaceAll('<td class="ans"><span data-nosnippet>${v}</span></td>', '<td class="ans">${v}</td>');
+  }
+  if (/^tools\/math\/g(?:2|3|4|6x?|7|8|9|10)-drills\.html$/.test(file)) {
+    s = s.replaceAll('<li value="${n++}"><span data-nosnippet>${q.answer}</span></li>', '<li value="${n++}">${q.answer}</li>');
+  }
+  if (file === 'tools/vertical.html') {
+    s = s.replaceAll('<div class="cell ${c.cls}"${/(^| )(ans|sm)( |$)/.test(c.cls)?\' data-nosnippet\':\'\'}>', '<div class="cell ${c.cls}">');
+  }
+  return s;
+}
+const comparable=(file,s)=>{if(file==='tools/math/g7-linear-equation.html')s=s.replace(g7ScreenStyle,'');if(file===trigRatioFile)for(const [fixed,original] of trigRatioFix)s=s.replace(fixed,original);s=strip(stripAnswerSnippetMarkup(file,s));return p2EngineFiles.has(file)?s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,block=>block.includes('globalThis.__BHCS_TEST__')?'<script data-p2-engine></script>':block):s};
 for(const [name,[topic,label,prefix='本頁內容已併入']] of Object.entries(g9bLegacyLinks)){
  const file='tools/math/'+name,s=fs.readFileSync(path.join(root,file),'utf8');
  assert.equal((s.match(/<!-- g9b-legacy-link-start -->/g)||[]).length,1,file+' link missing/duplicated');

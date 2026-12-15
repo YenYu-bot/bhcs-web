@@ -2387,7 +2387,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#C83
           </div>
 
           <!-- 詳細解析步驟折疊區 -->
-          <div id="solution-box-${q.index}" class="sol-container ${showSol ? 'block' : 'hidden'} mt-2.5 pt-2.5 border-t border-indigo-100 bg-indigo-50/70 -mx-4 -mb-4 p-3 rounded-b-xl text-xs text-slate-700 space-y-1">
+          <div data-nosnippet id="solution-box-${q.index}" class="sol-container ${showSol ? 'block' : 'hidden'} mt-2.5 pt-2.5 border-t border-indigo-100 bg-indigo-50/70 -mx-4 -mb-4 p-3 rounded-b-xl text-xs text-slate-700 space-y-1">
             <div class="flex items-center gap-1 text-indigo-900 font-bold">
               <span>💡 正確解答：</span>
               <span class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-indigo-200">${q.answerText}</span>

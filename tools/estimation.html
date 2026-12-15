@@ -480,7 +480,7 @@ function itemHtml(it,no){
     const tb=it.table;
     body=`<div class="q"><span class="no">(${no})</span><span class="cond">${esc(it.cond)}</span></div>
       <table class="rt"><tr><th class="corner">原來的小數 ↘<br>指定位數 ↓</th>${tb.cols.map(c=>`<th>${c}</th>`).join('')}</tr>
-      ${tb.rows.map((r,i)=>`<tr><th>${r}</th>${tb.cells[i].map(v=>`<td class="ans" data-nosnippet>${v}</td>`).join('')}</tr>`).join('')}</table>`;
+      ${tb.rows.map((r,i)=>`<tr><th>${r}</th>${tb.cells[i].map(v=>`<td class="ans"><span data-nosnippet>${v}</span></td>`).join('')}</tr>`).join('')}</table>`;
     return `<div class="prob wide">${body}</div>`;
   }
   if(it.pick){

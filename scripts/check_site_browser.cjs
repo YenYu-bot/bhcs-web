@@ -90,7 +90,25 @@ async function overflowingElements(p){
       await p.locator('.res-stages [data-val="升學"]').click();assert.ok(await p.locator('#res-exam').isVisible());assert.equal(await p.locator('#res-hs-math').isVisible(),false);
       await p.locator('.res-stages [data-val="全部"]').click();await p.locator('#resource-search').fill('透鏡');assert.ok(await p.locator('#res-science').isVisible());
       await p.locator('#resource-search').fill('不存在的教材測試');assert.match(await p.locator('#resource-filter-status').textContent(),/找不到/);
-      await p.locator('#resource-search').fill('');await p.locator('#resource-search').blur();await p.evaluate(()=>scrollTo(0,0));
+      await p.locator('#resource-search').fill('');
+      const grade=p.getByRole('combobox',{name:'年級'}),subject=p.getByRole('combobox',{name:'科目'}),edition=p.getByRole('combobox',{name:'版本'});
+      const shortcuts=p.locator('#resource-science-shortcuts');
+      assert.ok(await shortcuts.isVisible(),'default directory keeps science shortcuts');
+      await grade.selectOption('g7');await subject.selectOption('數學');await edition.selectOption('南一');
+      assert.ok(await p.locator('#res-jh-math a[href*="/g7-drills"]:visible').count(),'shared curriculum is still available with a publisher selected');
+      assert.equal(await p.locator('#res-jh-math a[href*="/g8-drills"]:visible').count(),0,'grade excludes grade 8');
+      assert.equal(await shortcuts.isVisible(),false,'unfiltered shortcuts are outside the filtered results');
+      await subject.selectOption('自然');
+      assert.match(await p.locator('#resource-filter-status').textContent(),/找不到/);
+      assert.equal(await shortcuts.isVisible(),false,'empty results do not show unrelated shortcuts');
+      await grade.selectOption('all');await subject.selectOption('英文');
+      for(const publisher of ['翰林','康軒','南一']){
+        await edition.selectOption(publisher);
+        assert.ok(await p.locator('#res-english a[href*="english-vocab.html"]:visible').count(),'publisher filter keeps the vocabulary generator');
+      }
+      await subject.selectOption('all');await edition.selectOption('all');
+      assert.ok(await shortcuts.isVisible(),'reset restores the directory shortcut');
+      await p.locator('#resource-search').blur();await p.evaluate(()=>scrollTo(0,0));
      }
      if(/^guozhong-(shuxue|lihua|yingwen)\.html$/.test(file)){assert.doesNotMatch(await p.locator('main').innerText(),/八成不是不會算|有一半是數學的問題|兩週後剩不到三成|真正的原因只有那一個單元/,'unsupported claims removed');assert.equal(await p.locator('.subject-jump a').count(),4,'subject jump nav');}
      if(file==='app.html'){const text=await p.locator('main').innerText();assert.match(await p.locator('#auto').textContent(),/選擇/,'desktop detect note');assert.equal(await p.locator('a[href^="https://apps.apple.com/"]').count(),1,'App Store link');assert.equal(await p.locator('a[href^="https://play.google.com/"]').count(),1,'Google Play link');assert.doesNotMatch(text,/QR code|認明開發者|開發者為百宏/,'no stale store claims');}
