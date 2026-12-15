@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex,follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>百宏文教｜正負數四則運算 出題器</title>
 
@@ -371,7 +371,7 @@ function generate(){
     const longest=Math.max(...items.map(x=>x.html.replace(/<span class="fr">.*?<\/span><\/span>/g,'##').replace(/<[^>]+>/g,'').length));
     const cols=per==='auto'?(longest<=12?3:longest<=22?2:1):+per;
     let h=`<div class="sec">${GEN[k].name}</div><p class="tip">${GEN[k].tip}</p><div class="grid c${cols}">`;
-    items.forEach((it,i)=>{ const v=ev(it.e); const fd=hasDecType(it.e); const ans=fmtNum(v,{mixed:true,forceDec:fd}); h+=`<div class="prob"><div class="q"><span class="no">(${i+1})</span><span class="expr">${it.html}<span class="op">＝</span>？</span></div><div class="work">原式＝<span class="ans">${ans}${!fd&&!v.isInt()&&Math.abs(v.n)>v.d?`　（即 ${fmtNum(v,{mixed:false,forceDec:fd})}）`:''}</span></div></div>`; });
+    items.forEach((it,i)=>{ const v=ev(it.e); const fd=hasDecType(it.e); const ans=fmtNum(v,{mixed:true,forceDec:fd}); h+=`<div class="prob"><div class="q"><span class="no">(${i+1})</span><span class="expr">${it.html}<span class="op">＝</span>？</span></div><div class="work">原式＝<span class="ans" data-nosnippet>${ans}${!fd&&!v.isInt()&&Math.abs(v.n)>v.d?`　（即 ${fmtNum(v,{mixed:false,forceDec:fd})}）`:''}</span></div></div>`; });
     h+='</div>'; parts.push(h); });
   $('out').innerHTML=parts.length?`<div class="sheet"><div class="head"><div class="bhcs-brand"><b>百宏文教機構</b><span>數學計算力練習 · 徹底反覆計算系列</span><i>www.bhcs.com.tw</i></div><h2>正負數計算練習（${['','基礎','進階','挑戰'][CTX.diff]}）</h2><span>班級：______　姓名：__________　日期：____/____　作答時間：____分____秒</span></div><p class="tip" style="margin:4px 0 0 2px">求下列各式的值，把過程寫在「原式＝」後面。</p>${parts.join('')}</div>`:'<div class="empty">請至少勾選一個單元。</div>';
 }
