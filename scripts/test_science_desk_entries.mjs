@@ -62,13 +62,13 @@ for(const id of newPaths){
  if(fallback){
   const note=resources.getElementById(row.querySelector('a').getAttribute('aria-describedby'));
   assert(note?.querySelector(`a[href="tools/${fallback}"]`)&&row.contains(note),id+' retained list version link is accessible');
-  assert(card.querySelector(`p.subtle a[href="../${fallback}"]`),id+' retained directory version link');
+  assert(card.querySelector(`.subtle a[href="../${fallback}"]`),id+' retained directory version link');
   assert(!directory.querySelector(`.resource > a.open[href="../${fallback}"]`),id+' no duplicate default in directory');
   assert(!resources.querySelector(`#res-science li > a[href="tools/${fallback}"]`),id+' no duplicate default in resources');
   assert(!manifest.some(item=>item.url===`https://www.bhcs.com.tw/tools/${fallback}`),id+' old link is not a second schema entry');
  }
 }
-for(const [dir,href] of [[directory,'../motion-graphs-desk/v2/'],[resources,'tools/motion-graphs-desk/v2/']])assert(dir.querySelector(`p.subtle a[href="${href}"]`));
+for(const [dir,href] of [[directory,'../motion-graphs-desk/v2/'],[resources,'tools/motion-graphs-desk/v2/']])assert(dir.querySelector(`.subtle a[href="${href}"]`));
 console.log('PASS eight accepted primary cutovers plus separate mirror; legacy alternatives, indexing, and untouched topics');
 
 // 2026-11-20: the 新探究 pages these desks replaced were removed; no old-version link or catalogue entry remains.
