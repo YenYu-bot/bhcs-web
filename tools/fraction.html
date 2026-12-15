@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><meta name="robots" content="noindex,follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>分數四大題型出題器｜擴分・約分・最簡分數・通分</title>
 <meta name="description" content="免費分數練習卷產生器，涵蓋擴分、約分、最簡分數與通分，可自訂題數、產生新題並列印 A4。百宏文教製作。">
@@ -157,7 +157,7 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function divisorsOver1(n){const r=[];for(let i=2;i<=n;i++)if(n%i===0)r.push(i);return r;}
 
 /* ---------- 顯示元件 ---------- */
-const ansSpan=v=>`<span class="ans">${v}</span>`;
+const ansSpan=v=>`<span class="ans" data-nosnippet>${v}</span>`;
 const box=v=>`<span class="box">${ansSpan(v)}</span>`;
 const frac=(n,d)=>`<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
 function term(t){

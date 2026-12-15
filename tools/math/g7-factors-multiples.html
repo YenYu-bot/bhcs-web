@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex,follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>百宏文教｜因數與倍數 出題器</title>
 <meta name="description" content="國中數學國一「因數與倍數」計算力練習出題器：可設定難度（基礎／進階／挑戰）、數的類型與各單元題數，每按一次產生一份新練習卷，學用版／教用版可切換後直接列印或存成 PDF。百宏文教機構「徹底反覆計算」系列，免費、不需註冊。">
@@ -293,7 +293,7 @@ function generate(){
     while(items.length<n&&guard++<n*20){ const it=GEN[k].make(); if(items.some(x=>x.q===it.q)) continue; items.push(it); }
     const longest=Math.max(...items.map(x=>x.len)); const cols=per==='auto'?(longest<=12?3:longest<=22?2:1):+per;
     let h=`<div class="sec">${GEN[k].name}</div><p class="tip">${GEN[k].tip}</p><div class="grid c${cols}">`;
-    items.forEach((it,i)=>{ h+=`<div class="prob"><div class="q"><span class="no">(${i+1})</span><span>${it.q}</span></div><div class="work"><div class="ans">${it.a}</div></div></div>`; });
+    items.forEach((it,i)=>{ h+=`<div class="prob"><div class="q"><span class="no">(${i+1})</span><span>${it.q}</span></div><div class="work"><div class="ans" data-nosnippet>${it.a}</div></div></div>`; });
     h+='</div>'; parts.push(h); });
   $('out').innerHTML=parts.length?`<div class="sheet"><div class="head"><div class="bhcs-brand"><b>百宏文教機構</b><span>數學計算力練習 · 徹底反覆計算系列</span><i>www.bhcs.com.tw</i></div><h2>因數與倍數 練習（${['','基礎','進階','挑戰'][D]}）</h2><span>班級：______　姓名：__________　日期：____/____　作答時間：____分____秒</span></div><p class="tip" style="margin:4px 0 0 2px">( ) 表示最大公因數，〔 〕表示最小公倍數。求下列各題：</p>${parts.join('')}</div>`:'<div class="empty">請至少勾選一個單元。</div>';
 }
