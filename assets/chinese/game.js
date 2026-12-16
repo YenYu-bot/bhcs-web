@@ -1,0 +1,259 @@
+// 國文闖關：關卡、回合與計分的規則。不碰 DOM，方便測試。
+// 題目都從 bank.js 的題庫抽，選擇題沿用 core.js 的出題方式（含解析）。
+import { ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE } from './bank.js';
+import { TOPICS, makeRng, DEVICE_NOTE, LIUSHU_NOTE, BASIC_DEVICES } from './core.js';
+
+export const UNITS = [
+  { id: 'zixing', name: '字形辨正', land: '錯字森林', icon: '✏️', hue: 145 },
+  { id: 'ziyin', name: '字音辨別', land: '注音山谷', icon: '🔔', hue: 205 },
+  { id: 'chengyu', name: '成語運用', land: '成語城堡', icon: '🏯', hue: 28 },
+  { id: 'wenyan', name: '文言常用字詞', land: '古文書院', icon: '📜', hue: 40 },
+  { id: 'xiuci', name: '修辭判斷', land: '修辭花園', icon: '🌸', hue: 330 },
+  { id: 'guoxue', name: '國學常識與應用文', land: '國學寶庫', icon: '🏮', hue: 0 },
+];
+export const STAGE_LEVELS = [
+  { level: 1, name: '基礎', seconds: 180 },
+  { level: 2, name: '進階', seconds: 150 },
+  { level: 3, name: '挑戰', seconds: 120 },
+];
+export const HEARTS = 3;
+export const BOSS_HP = 3;
+const topicOf = (id) => TOPICS.find((t) => t.id === id);
+const uniq = (a) => [...new Set(a)];
+const markIn = (s, c) => s.split(c).join(`【${c}】`);
+
+// ---------- 選擇題（氣球、寶箱） ----------
+/** One multiple-choice question from the worksheet engine (skips the write-in kind). */
+export function pickQuestion(rng, unitId, level, seen = new Set()) {
+  const topic = topicOf(unitId);
+  const types = topic.types(level).map(([t]) => t).filter((t) => t !== 'fix');
+  for (let tries = 0; tries < 60; tries++) {
+    const q = topic.make(rng, rng.pick(types), level);
+    if (!q || q.kind !== 'mc' || seen.has(q.key) || new Set(q.opts).size !== 4) continue;
+    seen.add(q.key);
+    return { kind: 'pick', key: q.key, stem: q.stem, opts: q.opts, ans: q.ans, ex: q.ex || q.note || '' };
+  }
+  return null;
+}
+
+// ---------- 操作式回合 ----------
+// sort：把卡片拖（或點）進正確的格子。每個格子可放一張或多張。
+// fix：點出詞語裡寫錯的那個字，字會翻成正確的寫法。
+// build：把打散的字排回正確的成語。
+
+const ZX_ONE = ZIXING.map(([lv, c, w]) => ({ lv, c, w })).filter((x) => {
+  if (x.c.length !== x.w.length) return false;
+  let n = 0; for (let i = 0; i < x.c.length; i++) if (x.c[i] !== x.w[i]) n++;
+  return n === 1;
+});
+function fixRound(rng, level, seen) {
+  const pool = ZX_ONE.filter((x) => x.lv <= level && !seen.has('fx' + x.c));
+  const prefer = pool.filter((x) => x.lv >= level - 1);
+  const it = rng.pick(prefer.length ? prefer : pool);
+  if (!it) return null;
+  // 同一關的選擇題不再考這個詞
+  for (const k of ['fx', 'r', 'w', 'f']) seen.add(k + it.c);
+  const at = [...it.w].findIndex((ch, i) => ch !== it.c[i]);
+  return {
+    kind: 'fix', key: 'fx' + it.c, title: '抓錯字', prompt: '這個詞語有一個錯字，點出寫錯的字。',
+    tiles: [...it.w], at, right: it.c[at], word: it.c,
+    ex: `正確寫法是「${it.c}」，「${it.w[at]}」要改成「${it.c[at]}」。`,
+  };
+}
+
+const MULTI = ZIYIN.multi.map((m) => ({ c: m.c, g: Object.entries(m.g) }));
+function ziyinSort(rng, level, seen) {
+  const nBins = level === 1 ? 2 : 3;
+  const cand = MULTI.filter((m) => m.g.length >= nBins && !seen.has('zs' + m.c));
+  const m = rng.pick(cand.length ? cand : MULTI.filter((x) => x.g.length >= 2));
+  seen.add('zs' + m.c);
+  const groups = rng.take(m.g, Math.min(nBins, m.g.length));
+  const per = groups.length === 2 ? 3 : 2;
+  const cards = [];
+  groups.forEach(([r, ws], b) => rng.take(ws, per).forEach((w) => cards.push({ text: markIn(w, m.c), bin: b, note: `「${w}」的「${m.c}」唸 ${r}。` })));
+  return finishSort(rng, {
+    key: 'zs' + m.c, title: '讀音分類', prompt: `把詞語放進「${m.c}」字正確的讀音格子。`,
+    bins: groups.map(([r]) => r), cards,
+    ex: `「${m.c}」的讀音：${groups.map(([r, ws]) => `${r}（${ws.slice(0, 2).join('、')}）`).join('；')}。`,
+  });
+}
+
+function chengyuBuild(rng, level, seen) {
+  const pool = CHENGYU.items.filter((x) => !seen.has('cb' + x.w));
+  const it = rng.pick(pool.length ? pool : CHENGYU.items);
+  seen.add('cb' + it.w);
+  const others = uniq(CHENGYU.items.flatMap((x) => [...x.w])).filter((ch) => !it.w.includes(ch));
+  const decoys = rng.take(others, level === 1 ? 1 : level === 2 ? 2 : 3);
+  return {
+    kind: 'build', key: 'cb' + it.w, title: '成語拼圖', prompt: '依照句子的意思，把字排成正確的成語。',
+    sentence: it.s, answer: [...it.w], pool: rng.shuffle([...it.w, ...decoys]),
+    ex: `答案是「${it.w}」：${it.s.replace('＿＿＿＿', `「${it.w}」`)}`,
+  };
+}
+function chengyuMatch(rng, level, seen) {
+  const ant = level === 3 && rng.next() < 0.5;
+  const list = ant ? CHENGYU.ant : CHENGYU.syn;
+  const chosen = [];
+  for (const p of rng.shuffle(list)) {
+    if (chosen.length === 3) break;
+    if (chosen.some((q) => q.some((w) => p.includes(w)))) continue;
+    chosen.push(p);
+  }
+  const kind = ant ? '相反' : '相近';
+  return finishSort(rng, {
+    key: 'cm' + chosen.map((p) => p[0]).join(''), title: ant ? '反義配對' : '近義配對',
+    prompt: `把每個成語放到意思${kind}的成語旁邊。`,
+    bins: chosen.map((p) => p[0]),
+    cards: chosen.map((p, b) => ({ text: p[1], bin: b, note: `「${p[1]}」和「${p[0]}」意思${kind}。` })),
+    ex: chosen.map((p) => `${p[0]}－${p[1]}`).join('；') + `，每組意思${kind}。`,
+  });
+}
+
+const XU = new Set(['之', '其', '而', '於', '為', '乃']);
+const wyLabel = (x) => (x.k === '代詞' ? '代詞' : x.a);
+function wenyanMatch(rng, level, seen) {
+  let items;
+  if (level >= 2 && rng.next() < 0.6) {
+    // 一字多義：同一個字、不同意思
+    const c = rng.pick(['之', '而', '其', '為']);
+    const byK = new Map();
+    for (const x of rng.shuffle(WENYAN.filter((y) => y.c === c && !seen.has('wy' + y.c + y.s)))) if (!byK.has(x.k)) byK.set(x.k, x);
+    items = [...byK.values()].slice(0, 3);
+  }
+  if (!items || items.length < 3) {
+    const pool = (level === 1 ? WENYAN.filter((x) => !XU.has(x.c)) : WENYAN).filter((x) => !seen.has('wy' + x.c + x.s));
+    items = [];
+    for (const x of rng.shuffle(pool)) {
+      if (items.length === (level === 1 ? 3 : 4)) break;
+      if (items.some((y) => y.c === x.c || wyLabel(y) === wyLabel(x))) continue;
+      items.push(x);
+    }
+  }
+  items.forEach((x) => seen.add('wy' + x.c + x.s));
+  return finishSort(rng, {
+    key: 'wy' + items.map((x) => x.c + x.s).join('|'), title: '字義連連看',
+    prompt: '把每個句子放到【】裡那個字正確的意思旁邊。',
+    bins: items.map(wyLabel),
+    cards: items.map((x, b) => ({ text: markIn(x.s, x.c), sub: x.src, bin: b, note: `「${x.s}」的「${x.c}」：${x.a}。` })),
+    ex: items.map((x) => `「${x.c}」（${x.s}）：${x.a}`).join('；') + '。',
+  });
+}
+
+function xiuciSort(rng, level, seen) {
+  const pool = level === 1 ? XIUCI.filter((x) => BASIC_DEVICES.has(x.d)) : XIUCI;
+  const want = level === 1 ? 2 : 3;
+  for (let tries = 0; tries < 30; tries++) {
+    const devs = rng.take(uniq(pool.map((x) => x.d)), want);
+    // 每個句子只能屬於一個格子：同時帶有另一格修辭的句子不用
+    const groups = devs.map((d) => rng.take(pool.filter((x) => x.d === d && !x.also.some((a) => devs.includes(a)) && !seen.has('xc' + x.s)), 2));
+    if (groups.some((g) => !g.length)) continue;
+    const cards = [];
+    groups.forEach((g, b) => g.forEach((x) => { seen.add('xc' + x.s); cards.push({ text: x.s, bin: b, note: `「${x.d}」：${DEVICE_NOTE[x.d]}` }); }));
+    return finishSort(rng, {
+      key: 'xc' + cards.map((c) => c.text).join('|'), title: '修辭分類', prompt: '把每個句子放進它主要使用的修辭格子。',
+      bins: devs, cards, ex: devs.map((d) => `${d}：${DEVICE_NOTE[d]}`).join(' '),
+    });
+  }
+  return null;
+}
+
+function liushuSort(rng, level, seen) {
+  const kinds = level === 1 ? rng.take(Object.keys(GUOXUE.liushu), 2) : Object.keys(GUOXUE.liushu);
+  const cards = [];
+  kinds.forEach((k, b) => rng.take(GUOXUE.liushu[k], level === 1 ? 3 : 2).forEach((ch) => cards.push({ text: ch, bin: b, note: `「${ch}」是${k}字。` })));
+  seen.add('ls' + cards.map((c) => c.text).join(''));
+  return finishSort(rng, {
+    key: 'ls' + cards.map((c) => c.text).join(''), title: '六書分類', prompt: '把每個字放進它的造字方法。',
+    bins: kinds, cards, ex: kinds.map((k) => `${k}：${LIUSHU_NOTE[k]}`).join(' '),
+  });
+}
+function chengMatch(rng, level, seen) {
+  const chosen = [];
+  for (const p of rng.shuffle(GUOXUE.cheng)) {
+    if (chosen.length === (level === 1 ? 3 : 4)) break;
+    if (chosen.some((q) => q[1] === p[1])) continue;
+    chosen.push(p);
+  }
+  seen.add('ch' + chosen.map((p) => p[1]).join(''));
+  return finishSort(rng, {
+    key: 'ch' + chosen.map((p) => p[1]).join(''), title: '稱謂配對', prompt: '把每個稱謂放到正確的意思旁邊。',
+    bins: chosen.map((p) => p[0]),
+    cards: chosen.map((p, b) => ({ text: p[1], bin: b, note: `「${p[1]}」：${p[0]}。` })),
+    ex: chosen.map((p) => `${p[1]}：${p[0]}`).join('；') + '。',
+  });
+}
+
+function finishSort(rng, r) {
+  const cards = rng.shuffle(r.cards).map((c, i) => ({ id: i, ...c }));
+  return { kind: 'sort', ...r, cards };
+}
+
+const HANDS = {
+  zixing: [fixRound],
+  ziyin: [ziyinSort],
+  chengyu: [chengyuBuild, chengyuBuild, chengyuMatch],
+  wenyan: [wenyanMatch],
+  xiuci: [xiuciSort],
+  guoxue: [liushuSort, chengMatch],
+};
+/** One hands-on round for the unit. */
+export function handsOnRound(rng, unitId, level, seen = new Set()) {
+  for (let tries = 0; tries < 20; tries++) {
+    const r = rng.pick(HANDS[unitId])(rng, level, seen);
+    if (r) return r;
+  }
+  return null;
+}
+
+// ---------- 關卡 ----------
+/** A stage: hands-on and quiz rounds take turns, then a boss with BOSS_HP questions. */
+export function buildStage(unitId, level, seed) {
+  const rng = makeRng(seed);
+  const seen = new Set();
+  // 先出操作題，再出選擇題，選擇題才會避開操作題用過的詞
+  const hands = [0, 1, 2].map(() => handsOnRound(rng, unitId, level, seen));
+  const picks = [0, 1, 2].map(() => pickQuestion(rng, unitId, level, seen));
+  const rounds = hands.flatMap((r, i) => [r, picks[i]]).filter(Boolean);
+  const boss = [];
+  for (let i = 0; i < BOSS_HP + 2; i++) {
+    const q = pickQuestion(rng, unitId, Math.min(3, level + 1), seen);
+    if (q) boss.push(q);
+  }
+  return { unitId, level, seed, rounds, boss, seconds: STAGE_LEVELS[level - 1].seconds };
+}
+
+/** Checks for one answer. */
+export function isPickRight(q, i) { return i === q.ans; }
+export function isSortRight(round, cardId, bin) { return round.cards.find((c) => c.id === cardId)?.bin === bin; }
+export function isFixRight(round, i) { return i === round.at; }
+/** Build: the next character expected after `placed` characters. */
+export function isBuildRight(round, placed, ch) { return round.answer[placed.length] === ch; }
+
+// ---------- 計分 ----------
+/** pick = 選擇題；card = 分類時放對一張卡；其他操作題一整題。 */
+export function pointsFor(kind, combo) {
+  const base = kind === 'pick' ? 100 : kind === 'card' ? 30 : 150;
+  return base + Math.min(combo, 5) * 20;
+}
+/** Stars for a cleared stage: 1 for clearing, +1 for at most one mistake, +1 for a third of the time left. */
+export function starsFor({ cleared, mistakes, secondsLeft, seconds }) {
+  if (!cleared) return 0;
+  return 1 + (mistakes <= 1 ? 1 : 0) + (secondsLeft * 3 >= seconds ? 1 : 0);
+}
+/** 分類題全部放完再加的分數。 */
+export const SORT_CLEAR_BONUS = 120;
+export const timeBonus = (secondsLeft) => Math.max(0, Math.round(secondsLeft)) * 10;
+
+// ---------- 進度（只存在這台裝置的瀏覽器） ----------
+export const SAVE_KEY = 'bhcs-chinese-game-v1';
+export function emptySave() { return { stars: {}, best: {} }; }
+export function stageId(unitId, level) { return `${unitId}-${level}`; }
+export function isUnlocked(save, unitId, level) { return level === 1 || (save.stars[stageId(unitId, level - 1)] || 0) >= 1; }
+export function recordResult(save, unitId, level, stars, score) {
+  const id = stageId(unitId, level);
+  const next = { stars: { ...save.stars }, best: { ...save.best } };
+  next.stars[id] = Math.max(next.stars[id] || 0, stars);
+  if (stars > 0) next.best[id] = Math.max(next.best[id] || 0, score);
+  return next;
+}
+export function totalStars(save) { return Object.values(save.stars).reduce((s, n) => s + n, 0); }
