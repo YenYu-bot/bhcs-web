@@ -53,151 +53,7 @@ function mc(rng, stem, right, wrongs, extra = {}) {
 }
 const uniq = (arr) => [...new Set(arr)];
 
-// ---------- 字形辨正 ----------
-const ZX = ZIXING.map(([lv, c, w]) => ({ lv, c, w }));
-function zxPool(level) { return ZX.filter((x) => x.lv <= level); }
-const zixing = {
-  id: 'zixing', code: 'ZX', title: '字形辨正',
-  desc: '常見錯別字：找出寫對的詞語、找出有錯字的詞語，或把錯字改正。',
-  levelHint: { 1: '常用詞語的錯別字。', 2: '加入較常考的成語與易混字。', 3: '加入較難的成語與詞語。' },
-  types(level) { return [['right', 3], ['wrong', 3], ['fix', 4]]; },
-  make(rng, type, level) {
-    const pool = zxPool(level);
-    const prefer = level === 1 ? pool : pool.filter((x) => x.lv >= level - 1);
-    const it = rng.fresh(prefer, (x) => x.c);
-    const others = rng.take(pool.filter((x) => x.c !== it.c), 3);
-    const ex = `正確寫法是「${it.c}」，常見錯寫成「${it.w}」。`;
-    if (type === 'right') return mc(rng, '下列哪一個詞語的用字完全正確？', it.c, others.map((x) => x.w), { key: 'r' + it.c, ex: ex + `其他三個的正確寫法：${others.map((x) => `${x.w}→${x.c}`).join('、')}。` });
-    if (type === 'wrong') return mc(rng, '下列哪一個詞語有錯別字？', it.w, others.map((x) => x.c), { key: 'w' + it.c, ex: `「${it.w}」應寫作「${it.c}」。` });
-    return { kind: 'fix', stem: `「${it.w}」有錯別字，請寫出正確的詞語。`, a: it.c, key: 'f' + it.c, ex };
-  },
-};
-
-// ---------- 字音辨別 ----------
-const TONES = ['', 'ˊ', 'ˇ', 'ˋ'];
-const toneVariants = (s) => { const b = s.replace(/[ˊˇˋ˙]/g, ''); return TONES.map((t) => b + t).filter((x) => x !== s); };
-const mark = (w, c) => w.replace(c, `【${c}】`);
-const MULTI = ZIYIN.multi.map((m) => ({ c: m.c, g: Object.entries(m.g) }));
-const ziyin = {
-  id: 'ziyin', code: 'ZY', title: '字音辨別',
-  desc: '多音字與易唸錯的字：選出正確讀音，或找出讀音不同的一個。',
-  levelHint: { 1: '多音字在詞語裡的讀音、常見易唸錯字。', 2: '加入「哪一個讀音不同」。', 3: '以「哪一個讀音不同」與易唸錯字為主。' },
-  types(level) {
-    return level === 1 ? [['read', 6], ['easy', 4]] : level === 2 ? [['odd', 4], ['read', 3], ['easy', 3]] : [['odd', 5], ['easy', 5]];
-  },
-  make(rng, type) {
-    if (type === 'easy') {
-      const it = rng.fresh(ZIYIN.yi, (x) => x.w);
-      return mc(rng, `「${mark(it.w, it.c)}」中【${it.c}】的正確讀音是？`, it.r, it.d, { key: 'e' + it.w, ex: `「${it.w}」的「${it.c}」唸 ${it.r}。` });
-    }
-    if (type === 'read') {
-      const m = rng.fresh(MULTI, (x) => 'r' + x.c);
-      const [r, words] = rng.pick(m.g);
-      const w = rng.pick(words);
-      const readings = m.g.map(([x]) => x).filter((x) => x !== r);
-      const fill = uniq([...readings, ...toneVariants(r)]).filter((x) => x !== r);
-      const other = m.g.filter(([x]) => x !== r).map(([x, ws]) => `${x}（如「${ws[0]}」）`).join('、');
-      return mc(rng, `「${mark(w, m.c)}」中【${m.c}】的讀音是？`, r, fill.slice(0, 3), { key: 'r' + w, ex: `「${w}」的「${m.c}」唸 ${r}。「${m.c}」另有讀音 ${other}。` });
-    }
-    // odd one out: three words share one reading, one word has another
-    const cand = MULTI.filter((m) => m.g.some(([, ws]) => ws.length >= 3));
-    const m = rng.fresh(cand, (x) => 'o' + x.c);
-    const [r, ws] = rng.pick(m.g.filter(([, x]) => x.length >= 3));
-    const [r2, ws2] = rng.pick(m.g.filter(([x]) => x !== r));
-    const odd = rng.pick(ws2);
-    const same = rng.take(ws, 3);
-    const q = mc(rng, `下列「${m.c}」字的讀音，哪一個和其他三個不同？`, mark(odd, m.c), same.map((w) => mark(w, m.c)), { key: 'o' + m.c });
-    q.note = `${odd}：${r2}；其餘：${r}`;
-    q.ex = `「${odd}」的「${m.c}」唸 ${r2}，其他三個都唸 ${r}。`;
-    return q;
-  },
-};
-
-// ---------- 成語運用 ----------
-const CY_ITEMS = CHENGYU.items;
-const groupOf = new Map(CY_ITEMS.map((x) => [x.w, x.g]));
-const relOf = (w) => new Set(CHENGYU.syn.concat(CHENGYU.ant).filter((p) => p.includes(w)).flat());
-/** Idioms whose meaning is far from both `a` and `b` (different theme, not listed as their synonym/antonym). */
-function farIdioms(rng, a, b, n) {
-  const ga = groupOf.get(a), gb = groupOf.get(b);
-  const near = new Set([...relOf(a), ...relOf(b)]);
-  const pool = CY_ITEMS.filter((x) => x.g !== 'H' && x.g !== ga && x.g !== gb && !near.has(x.w) && x.w !== a && x.w !== b);
-  return rng.take(pool, n).map((x) => x.w);
-}
-const chengyu = {
-  id: 'chengyu', code: 'CY', title: '成語運用',
-  desc: '依句意選成語、找意思相近或相反的成語。',
-  levelHint: { 1: '依句子的意思選出合適的成語。', 2: '加入「意思相近」的成語。', 3: '加入「意思相反」，選項會放反義成語當陷阱。' },
-  types(level) {
-    return level === 1 ? [['fill', 1]] : level === 2 ? [['fill', 6], ['syn', 4]] : [['fill', 4], ['syn', 3], ['ant', 3]];
-  },
-  make(rng, type, level) {
-    if (type === 'fill') {
-      const it = rng.fresh(CY_ITEMS, (x) => x.w);
-      return mc(rng, it.s, it.w, farIdioms(rng, it.w, it.w, 3), { key: 'f' + it.w, fill: true, stemLead: '依句意，空格中最適合填入哪一個成語？', ex: `完整句子：${it.s.replace('＿＿＿＿', `「${it.w}」`)}` });
-    }
-    const pairs = type === 'syn' ? CHENGYU.syn : CHENGYU.ant;
-    const p = rng.fresh(pairs, (x) => x.join());
-    const both = p.every((w) => groupOf.has(w));
-    const [q, a] = both ? rng.shuffle(p) : groupOf.has(p[0]) ? p : [p[1], p[0]];
-    let wrongs, trap = '';
-    if (type === 'syn' && level === 3) {
-      const ants = CHENGYU.ant.filter((x) => x.includes(q)).map((x) => (x[0] === q ? x[1] : x[0]));
-      const t = rng.take(ants, 1);
-      if (t.length) trap = `「${t[0]}」和「${q}」意思相反，是陷阱選項。`;
-      wrongs = [...t, ...farIdioms(rng, q, a, 3)].slice(0, 3);
-    } else if (type === 'ant') {
-      const syns = CHENGYU.syn.filter((x) => x.includes(q)).map((x) => (x[0] === q ? x[1] : x[0]));
-      const t = rng.take(syns, 1);
-      if (t.length) trap = `「${t[0]}」和「${q}」意思相近，是陷阱選項。`;
-      wrongs = [...t, ...farIdioms(rng, q, a, 3)].slice(0, 3);
-    } else wrongs = farIdioms(rng, q, a, 3);
-    const stem = type === 'syn' ? `下列哪一個成語和「${q}」的意思最接近？` : `下列哪一個成語和「${q}」的意思相反？`;
-    return mc(rng, stem, a, wrongs, { key: type + q, ex: `「${q}」和「${a}」意思${type === 'syn' ? '相近' : '相反'}。${trap}` });
-  },
-};
-
-// ---------- 文言常用字詞 ----------
-const XU = new Set(['之', '其', '而', '於', '為', '乃']);
-const hl = (s, c) => s.split(c).join(`【${c}】`);
-const wenyan = {
-  id: 'wenyan', code: 'WY', title: '文言常用字詞',
-  desc: '國中常見文言文裡的字詞意思、一字多義、古今異義。',
-  levelHint: { 1: '實詞與古今異義：選出字詞在句中的意思。', 2: '加入之、其、而、於、為等虛詞。', 3: '加入「哪一組意思相同」的一字多義題。' },
-  types(level) { return level === 3 ? [['mean', 7], ['pair', 3]] : [['mean', 1]]; },
-  make(rng, type, level) {
-    if (type === 'mean') {
-      const pool = level === 1 ? WENYAN.filter((x) => !XU.has(x.c)) : WENYAN;
-      const it = rng.fresh(pool, (x) => x.c + x.s);
-      return mc(rng, `「${hl(it.s, it.c)}」（${it.src}）句中【${it.c}】的意思是？`, it.a, it.d, { key: 'm' + it.c + it.s, ex: `「${it.s}」的「${it.c}」：${it.a}。` });
-    }
-    // which pair has the same meaning
-    const chars = ['之', '而'];
-    const c = rng.fresh(chars);
-    const list = WENYAN.filter((x) => x.c === c);
-    const keys = uniq(list.map((x) => x.k));
-    const sameKeys = keys.filter((k) => list.filter((x) => x.k === k).length >= 2);
-    const k = rng.pick(sameKeys);
-    const [s1, s2] = rng.take(list.filter((x) => x.k === k), 2);
-    const wrongs = [];
-    for (let t = 0; t < 50 && wrongs.length < 3; t++) {
-      const [x, y] = rng.take(list, 2);
-      if (x.k === y.k) continue;
-      const tag = [x.s, y.s].sort().join('|');
-      if (wrongs.some((w) => w.tag === tag)) continue;
-      wrongs.push({ tag, text: `${hl(x.s, c)}／${hl(y.s, c)}` });
-    }
-    const q = mc(rng, `下列各組文句中的「${c}」，哪一組意思相同？`, `${hl(s1.s, c)}／${hl(s2.s, c)}`, wrongs.map((w) => w.text), { key: 'p' + c + k });
-    const use = k === '代詞' ? '代詞' : s1.a;
-    q.note = `相同的一組都是「${use}」`;
-    q.ex = `「${s1.s}」和「${s2.s}」的「${c}」都是「${use}」。`;
-    return q;
-  },
-};
-
-// ---------- 修辭判斷 ----------
 export const BASIC_DEVICES = new Set(['譬喻', '轉化', '誇飾', '類疊', '摹寫', '引用', '設問']);
-const DEVICES = uniq(XIUCI.map((x) => x.d));
 /** 百宏自編的修辭簡要說明，各版本教科書的分類與名稱可能略有不同。 */
 export const DEVICE_NOTE = {
   譬喻: '用相似的事物來比方說明。', 轉化: '把物當人寫、把人當物寫，或把抽象的事寫得具體。',
@@ -208,32 +64,11 @@ export const DEVICE_NOTE = {
   引用: '引用名言、俗語或古人的話來說明。', 借代: '不直接說出事物名稱，用相關的事物來代替。',
   摹寫: '把看到、聽到、聞到、嘗到、摸到的感受具體寫出來。',
 };
-const devEx = (it) => `這句主要用了「${it.d}」：${DEVICE_NOTE[it.d]}${it.also.length ? `（句中也帶有${it.also.join('、')}的成分。）` : ''}`;
-const xiuci = {
-  id: 'xiuci', code: 'XC', title: '修辭判斷',
-  desc: '判斷句子用了哪一種修辭，或找出用了指定修辭的句子。',
-  levelHint: { 1: '譬喻、轉化、誇飾、類疊、摹寫、引用、設問。', 2: '加入映襯、排比、對偶、層遞、頂真、借代。', 3: '加入「哪一句用了某種修辭」。' },
-  types(level) { return level === 3 ? [['which', 5], ['find', 5]] : [['which', 1]]; },
-  make(rng, type, level) {
-    const pool = level === 1 ? XIUCI.filter((x) => BASIC_DEVICES.has(x.d)) : XIUCI;
-    const devs = level === 1 ? DEVICES.filter((d) => BASIC_DEVICES.has(d)) : DEVICES;
-    const it = rng.fresh(pool, (x) => x.s);
-    if (type === 'which') {
-      const wrongs = rng.take(devs.filter((d) => d !== it.d && !it.also.includes(d)), 3);
-      const inner = it.s.replace(/「/g, '『').replace(/」/g, '』');
-      return mc(rng, `「${inner}」這句話主要使用了哪一種修辭？`, it.d, wrongs, { key: 'w' + it.s, ex: devEx(it) });
-    }
-    const others = rng.take(pool.filter((x) => x.d !== it.d && !x.also.includes(it.d)), 3);
-    return mc(rng, `下列哪一句使用了「${it.d}」修辭？`, it.s, others.map((x) => x.s), { key: 'f' + it.s, ex: `「${it.d}」：${DEVICE_NOTE[it.d]}其他三句用的是${uniq(others.map((x) => x.d)).join('、')}。` });
-  },
-};
-
-// ---------- 國學常識與應用文 ----------
 export const LIUSHU_NOTE = {
   象形: '照著物體的樣子畫出來。', 指事: '用符號標出抽象的意思。',
   會意: '把兩個以上的字合起來，表示新的意思。', 形聲: '一部分表示意思，一部分表示讀音。',
 };
-const USAGE_NOTE = {
+const USAGE_NOTE_DEFAULT = {
   '改天請您來寒舍喝茶。': '「寒舍」謙稱自己的家；「府上」是尊稱別人的家。',
   '請問令尊最近身體好嗎？': '「令尊」尊稱對方的父親；「家父」是對人稱自己的父親。',
   '這是我的拙作，請您多多指教。': '「拙作」謙稱自己的作品；「大作」是稱讚別人的作品。',
@@ -243,45 +78,226 @@ const USAGE_NOTE = {
   '這篇文章寫得不好，請老師斧正。': '「斧正」是請別人修改自己的文章，不能用在幫別人改。',
   '關於這件事，不知您有何高見？': '「高見」尊稱別人的見解，說自己的看法不能用。',
 };
-const guoxue = {
-  id: 'guoxue', code: 'GX', title: '國學常識與應用文',
-  desc: '題辭、敬謙稱謂、書信用語、六書。',
-  levelHint: { 1: '敬謙稱謂與六書。', 2: '加入題辭與書信用語。', 3: '加入「敬謙用語使用正確」的句子判斷。' },
-  types(level) {
-    return level === 1 ? [['cheng', 6], ['liushu', 4]] : level === 2 ? [['tici', 3], ['cheng', 3], ['letter', 2], ['liushu', 2]] : [['tici', 3], ['cheng', 2], ['usage', 2], ['letter', 2], ['liushu', 1]];
-  },
-  make(rng, type) {
-    if (type === 'tici') {
-      const it = rng.fresh(GUOXUE.tici, (x) => x[0]);
-      const [occ, grp, ans] = it;
-      const others = GUOXUE.tici.filter((x) => x[1] !== grp).flatMap((x) => x[2]);
-      const a = rng.pick(ans);
-      return mc(rng, `${occ}，下列哪一個題辭最合適？`, a, rng.take(others, 3), { key: 't' + occ, ex: `「${a}」用於${occ}。` });
-    }
-    if (type === 'cheng') {
-      const [mean, ans, wrongs] = rng.fresh(GUOXUE.cheng, (x) => x[1]);
-      return mc(rng, `下列哪一個詞語的意思是「${mean}」？`, ans, wrongs, { key: 'c' + ans, ex: `「${ans}」：${mean}。` });
-    }
-    if (type === 'usage') {
-      const p = rng.fresh(GUOXUE.usage, (x) => x[0]);
-      const wrongs = rng.take(GUOXUE.usage.filter((x) => x !== p), 3).map((x) => x[1]);
-      return mc(rng, '下列哪一句的敬謙用語使用正確？', p[0], wrongs, { key: 'u' + p[0], ex: USAGE_NOTE[p[0]] });
-    }
-    if (type === 'letter') {
-      const [sit, ans, wrongs] = rng.fresh(GUOXUE.letter, (x) => x[0]);
-      return mc(rng, `${sit}哪一個？`, ans, wrongs, { key: 'l' + sit, ex: `${sit}「${ans}」。` });
-    }
-    const kinds = Object.keys(GUOXUE.liushu);
-    const k = rng.fresh(kinds);
-    const ch = rng.pick(GUOXUE.liushu[k]);
-    const kc = rng.take(kinds.filter((x) => x !== k), 3).map((x) => rng.pick(GUOXUE.liushu[x]));
-    const ex = `「${ch}」是${k}字。${k}：${LIUSHU_NOTE[k]}`;
-    if (rng.next() < 0.5) return mc(rng, `「${ch}」字屬於六書中的哪一種造字方法？`, k, kinds.filter((x) => x !== k), { key: 's' + ch, ex });
-    return mc(rng, `下列哪一個字是「${k}」字？`, ch, kc, { key: 's' + k + ch, ex });
-  },
-};
 
-export const TOPICS = [zixing, ziyin, chengyu, wenyan, xiuci, guoxue];
+/** 用一份題庫做出六個單元的出題器。練習卷用 bank.js；闖關遊戲各年級用 grade-bank.js。 */
+export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { pairChars = ['之', '而', '其', '為'] } = {}) {
+  // ---------- 字形辨正 ----------
+  const ZX = ZIXING.map(([lv, c, w]) => ({ lv, c, w }));
+  function zxPool(level) { return ZX.filter((x) => x.lv <= level); }
+  const zixing = {
+    id: 'zixing', code: 'ZX', title: '字形辨正',
+    desc: '常見錯別字：找出寫對的詞語、找出有錯字的詞語，或把錯字改正。',
+    levelHint: { 1: '常用詞語的錯別字。', 2: '加入較常考的成語與易混字。', 3: '加入較難的成語與詞語。' },
+    types(level) { return [['right', 3], ['wrong', 3], ['fix', 4]]; },
+    make(rng, type, level) {
+      const pool = zxPool(level);
+      const prefer = level === 1 ? pool : pool.filter((x) => x.lv >= level - 1);
+      const it = rng.fresh(prefer, (x) => x.c);
+      const others = rng.take(pool.filter((x) => x.c !== it.c), 3);
+      const ex = `正確寫法是「${it.c}」，常見錯寫成「${it.w}」。`;
+      if (type === 'right') return mc(rng, '下列哪一個詞語的用字完全正確？', it.c, others.map((x) => x.w), { key: 'r' + it.c, ex: ex + `其他三個的正確寫法：${others.map((x) => `${x.w}→${x.c}`).join('、')}。` });
+      if (type === 'wrong') return mc(rng, '下列哪一個詞語有錯別字？', it.w, others.map((x) => x.c), { key: 'w' + it.c, ex: `「${it.w}」應寫作「${it.c}」。` });
+      return { kind: 'fix', stem: `「${it.w}」有錯別字，請寫出正確的詞語。`, a: it.c, key: 'f' + it.c, ex };
+    },
+  };
+
+  // ---------- 字音辨別 ----------
+  const TONES = ['', 'ˊ', 'ˇ', 'ˋ'];
+  const toneVariants = (s) => { const b = s.replace(/[ˊˇˋ˙]/g, ''); return TONES.map((t) => b + t).filter((x) => x !== s); };
+  const mark = (w, c) => w.replace(c, `【${c}】`);
+  const MULTI = ZIYIN.multi.map((m) => ({ c: m.c, g: Object.entries(m.g) }));
+  const ziyin = {
+    id: 'ziyin', code: 'ZY', title: '字音辨別',
+    desc: '多音字與易唸錯的字：選出正確讀音，或找出讀音不同的一個。',
+    levelHint: { 1: '多音字在詞語裡的讀音、常見易唸錯字。', 2: '加入「哪一個讀音不同」。', 3: '以「哪一個讀音不同」與易唸錯字為主。' },
+    types(level) {
+      return level === 1 ? [['read', 6], ['easy', 4]] : level === 2 ? [['odd', 4], ['read', 3], ['easy', 3]] : [['odd', 5], ['easy', 5]];
+    },
+    make(rng, type) {
+      if (type === 'easy') {
+        const it = rng.fresh(ZIYIN.yi, (x) => x.w);
+        return mc(rng, `「${mark(it.w, it.c)}」中【${it.c}】的正確讀音是？`, it.r, it.d, { key: 'e' + it.w, ex: `「${it.w}」的「${it.c}」唸 ${it.r}。` });
+      }
+      if (type === 'read') {
+        const m = rng.fresh(MULTI, (x) => 'r' + x.c);
+        const [r, words] = rng.pick(m.g);
+        const w = rng.pick(words);
+        const readings = m.g.map(([x]) => x).filter((x) => x !== r);
+        const fill = uniq([...readings, ...toneVariants(r)]).filter((x) => x !== r);
+        const other = m.g.filter(([x]) => x !== r).map(([x, ws]) => `${x}（如「${ws[0]}」）`).join('、');
+        return mc(rng, `「${mark(w, m.c)}」中【${m.c}】的讀音是？`, r, fill.slice(0, 3), { key: 'r' + w, ex: `「${w}」的「${m.c}」唸 ${r}。「${m.c}」另有讀音 ${other}。` });
+      }
+      // odd one out: three words share one reading, one word has another
+      const cand = MULTI.filter((m) => m.g.some(([, ws]) => ws.length >= 3));
+      const m = rng.fresh(cand, (x) => 'o' + x.c);
+      const [r, ws] = rng.pick(m.g.filter(([, x]) => x.length >= 3));
+      const [r2, ws2] = rng.pick(m.g.filter(([x]) => x !== r));
+      const odd = rng.pick(ws2);
+      const same = rng.take(ws, 3);
+      const q = mc(rng, `下列「${m.c}」字的讀音，哪一個和其他三個不同？`, mark(odd, m.c), same.map((w) => mark(w, m.c)), { key: 'o' + m.c });
+      q.note = `${odd}：${r2}；其餘：${r}`;
+      q.ex = `「${odd}」的「${m.c}」唸 ${r2}，其他三個都唸 ${r}。`;
+      return q;
+    },
+  };
+
+  // ---------- 成語運用 ----------
+  const CY_ITEMS = CHENGYU.items;
+  const groupOf = new Map(CY_ITEMS.map((x) => [x.w, x.g]));
+  const relOf = (w) => new Set(CHENGYU.syn.concat(CHENGYU.ant).filter((p) => p.includes(w)).flat());
+  /** Idioms whose meaning is far from both `a` and `b` (different theme, not listed as their synonym/antonym). */
+  function farIdioms(rng, a, b, n) {
+    const ga = groupOf.get(a), gb = groupOf.get(b);
+    const near = new Set([...relOf(a), ...relOf(b)]);
+    const pool = CY_ITEMS.filter((x) => x.g !== 'H' && x.g !== ga && x.g !== gb && !near.has(x.w) && x.w !== a && x.w !== b);
+    return rng.take(pool, n).map((x) => x.w);
+  }
+  const chengyu = {
+    id: 'chengyu', code: 'CY', title: '成語運用',
+    desc: '依句意選成語、找意思相近或相反的成語。',
+    levelHint: { 1: '依句子的意思選出合適的成語。', 2: '加入「意思相近」的成語。', 3: '加入「意思相反」，選項會放反義成語當陷阱。' },
+    types(level) {
+      return level === 1 ? [['fill', 1]] : level === 2 ? [['fill', 6], ['syn', 4]] : [['fill', 4], ['syn', 3], ['ant', 3]];
+    },
+    make(rng, type, level) {
+      if (type === 'fill') {
+        const it = rng.fresh(CY_ITEMS, (x) => x.w);
+        return mc(rng, it.s, it.w, farIdioms(rng, it.w, it.w, 3), { key: 'f' + it.w, fill: true, stemLead: '依句意，空格中最適合填入哪一個成語？', ex: `完整句子：${it.s.replace('＿＿＿＿', `「${it.w}」`)}` });
+      }
+      const pairs = type === 'syn' ? CHENGYU.syn : CHENGYU.ant;
+      const p = rng.fresh(pairs, (x) => x.join());
+      const both = p.every((w) => groupOf.has(w));
+      const [q, a] = both ? rng.shuffle(p) : groupOf.has(p[0]) ? p : [p[1], p[0]];
+      let wrongs, trap = '';
+      if (type === 'syn' && level === 3) {
+        const ants = CHENGYU.ant.filter((x) => x.includes(q)).map((x) => (x[0] === q ? x[1] : x[0]));
+        const t = rng.take(ants, 1);
+        if (t.length) trap = `「${t[0]}」和「${q}」意思相反，是陷阱選項。`;
+        wrongs = [...t, ...farIdioms(rng, q, a, 3)].slice(0, 3);
+      } else if (type === 'ant') {
+        const syns = CHENGYU.syn.filter((x) => x.includes(q)).map((x) => (x[0] === q ? x[1] : x[0]));
+        const t = rng.take(syns, 1);
+        if (t.length) trap = `「${t[0]}」和「${q}」意思相近，是陷阱選項。`;
+        wrongs = [...t, ...farIdioms(rng, q, a, 3)].slice(0, 3);
+      } else wrongs = farIdioms(rng, q, a, 3);
+      const stem = type === 'syn' ? `下列哪一個成語和「${q}」的意思最接近？` : `下列哪一個成語和「${q}」的意思相反？`;
+      return mc(rng, stem, a, wrongs, { key: type + q, ex: `「${q}」和「${a}」意思${type === 'syn' ? '相近' : '相反'}。${trap}` });
+    },
+  };
+
+  // ---------- 文言常用字詞 ----------
+  const XU = new Set(['之', '其', '而', '於', '為', '乃']);
+  const hl = (s, c) => s.split(c).join(`【${c}】`);
+  /** 可出「哪一組意思相同」的字：至少兩種意思，而且其中一種有兩句以上。 */
+  const PAIR_CHARS = pairChars.filter((c) => {
+    const by = new Map();
+    for (const x of WENYAN) if (x.c === c) by.set(x.k, (by.get(x.k) || 0) + 1);
+    return by.size >= 2 && [...by.values()].some((n) => n >= 2);
+  });
+  const wenyan = {
+    id: 'wenyan', code: 'WY', title: '文言常用字詞',
+    desc: '國中常見文言文裡的字詞意思、一字多義、古今異義。',
+    levelHint: { 1: '實詞與古今異義：選出字詞在句中的意思。', 2: '加入之、其、而、於、為等虛詞。', 3: '加入「哪一組意思相同」的一字多義題。' },
+    types(level) { return level === 3 && PAIR_CHARS.length ? [['mean', 7], ['pair', 3]] : [['mean', 1]]; },
+    make(rng, type, level) {
+      if (type === 'mean') {
+        const pool = level === 1 ? WENYAN.filter((x) => !XU.has(x.c)) : WENYAN;
+        const it = rng.fresh(pool, (x) => x.c + x.s);
+        return mc(rng, `「${hl(it.s, it.c)}」（${it.src}）句中【${it.c}】的意思是？`, it.a, it.d, { key: 'm' + it.c + it.s, ex: `「${it.s}」的「${it.c}」：${it.a}。` });
+      }
+      // which pair has the same meaning
+      const c = rng.fresh(PAIR_CHARS);
+      const list = WENYAN.filter((x) => x.c === c);
+      const keys = uniq(list.map((x) => x.k));
+      const sameKeys = keys.filter((k) => list.filter((x) => x.k === k).length >= 2);
+      const k = rng.pick(sameKeys);
+      const [s1, s2] = rng.take(list.filter((x) => x.k === k), 2);
+      const wrongs = [];
+      for (let t = 0; t < 50 && wrongs.length < 3; t++) {
+        const [x, y] = rng.take(list, 2);
+        if (x.k === y.k) continue;
+        const tag = [x.s, y.s].sort().join('|');
+        if (wrongs.some((w) => w.tag === tag)) continue;
+        wrongs.push({ tag, text: `${hl(x.s, c)}／${hl(y.s, c)}` });
+      }
+      const q = mc(rng, `下列各組文句中的「${c}」，哪一組意思相同？`, `${hl(s1.s, c)}／${hl(s2.s, c)}`, wrongs.map((w) => w.text), { key: 'p' + c + k });
+      const use = k === '代詞' ? '代詞' : s1.a;
+      q.note = `相同的一組都是「${use}」`;
+      q.ex = `「${s1.s}」和「${s2.s}」的「${c}」都是「${use}」。`;
+      return q;
+    },
+  };
+
+  // ---------- 修辭判斷 ----------
+  const DEVICES = uniq(XIUCI.map((x) => x.d));
+  const devEx = (it) => `這句主要用了「${it.d}」：${DEVICE_NOTE[it.d]}${it.also.length ? `（句中也帶有${it.also.join('、')}的成分。）` : ''}`;
+  const xiuci = {
+    id: 'xiuci', code: 'XC', title: '修辭判斷',
+    desc: '判斷句子用了哪一種修辭，或找出用了指定修辭的句子。',
+    levelHint: { 1: '譬喻、轉化、誇飾、類疊、摹寫、引用、設問。', 2: '加入映襯、排比、對偶、層遞、頂真、借代。', 3: '加入「哪一句用了某種修辭」。' },
+    types(level) { return level === 3 ? [['which', 5], ['find', 5]] : [['which', 1]]; },
+    make(rng, type, level) {
+      const pool = level === 1 ? XIUCI.filter((x) => BASIC_DEVICES.has(x.d)) : XIUCI;
+      const devs = level === 1 ? DEVICES.filter((d) => BASIC_DEVICES.has(d)) : DEVICES;
+      const it = rng.fresh(pool, (x) => x.s);
+      if (type === 'which') {
+        const wrongs = rng.take(devs.filter((d) => d !== it.d && !it.also.includes(d)), 3);
+        const inner = it.s.replace(/「/g, '『').replace(/」/g, '』');
+        return mc(rng, `「${inner}」這句話主要使用了哪一種修辭？`, it.d, wrongs, { key: 'w' + it.s, ex: devEx(it) });
+      }
+      const others = rng.take(pool.filter((x) => x.d !== it.d && !x.also.includes(it.d)), 3);
+      return mc(rng, `下列哪一句使用了「${it.d}」修辭？`, it.s, others.map((x) => x.s), { key: 'f' + it.s, ex: `「${it.d}」：${DEVICE_NOTE[it.d]}其他三句用的是${uniq(others.map((x) => x.d)).join('、')}。` });
+    },
+  };
+
+  // ---------- 國學常識與應用文 ----------
+  const guoxue = {
+    id: 'guoxue', code: 'GX', title: '國學常識與應用文',
+    desc: '題辭、敬謙稱謂、書信用語、六書。',
+    levelHint: { 1: '敬謙稱謂與六書。', 2: '加入題辭與書信用語。', 3: '加入「敬謙用語使用正確」的句子判斷。' },
+    types(level) {
+      const all = level === 1 ? [['cheng', 6], ['liushu', 4]] : level === 2 ? [['tici', 3], ['cheng', 3], ['letter', 2], ['liushu', 2]] : [['tici', 3], ['cheng', 2], ['usage', 2], ['letter', 2], ['liushu', 1]];
+      const has = (t) => (t === 'liushu' ? Object.keys(GUOXUE.liushu).length >= 4 : t === 'usage' ? GUOXUE.usage.length >= 4 : GUOXUE[t].length > 0);
+      const out = all.filter(([t]) => has(t));
+      if (level === 1 && !has('cheng')) out.push(['usage', 1]);
+      if (level === 2 && !has('tici') && has('usage')) out.push(['usage', 2]);
+      return out;
+    },
+    make(rng, type) {
+      if (type === 'tici') {
+        const it = rng.fresh(GUOXUE.tici, (x) => x[0]);
+        const [occ, grp, ans] = it;
+        const others = GUOXUE.tici.filter((x) => x[1] !== grp).flatMap((x) => x[2]);
+        const a = rng.pick(ans);
+        return mc(rng, `${occ}，下列哪一個題辭最合適？`, a, rng.take(others, 3), { key: 't' + occ, ex: `「${a}」用於${occ}。` });
+      }
+      if (type === 'cheng') {
+        const [mean, ans, wrongs] = rng.fresh(GUOXUE.cheng, (x) => x[1]);
+        return mc(rng, `下列哪一個詞語的意思是「${mean}」？`, ans, wrongs, { key: 'c' + ans, ex: `「${ans}」：${mean}。` });
+      }
+      if (type === 'usage') {
+        const p = rng.fresh(GUOXUE.usage, (x) => x[0]);
+        const wrongs = rng.take(GUOXUE.usage.filter((x) => x !== p), 3).map((x) => x[1]);
+        return mc(rng, '下列哪一句的敬謙用語使用正確？', p[0], wrongs, { key: 'u' + p[0], ex: (GUOXUE.usageNote || USAGE_NOTE_DEFAULT)[p[0]] });
+      }
+      if (type === 'letter') {
+        const [sit, ans, wrongs] = rng.fresh(GUOXUE.letter, (x) => x[0]);
+        return mc(rng, `${sit}哪一個？`, ans, wrongs, { key: 'l' + sit, ex: `${sit}「${ans}」。` });
+      }
+      const kinds = Object.keys(GUOXUE.liushu);
+      const k = rng.fresh(kinds);
+      const ch = rng.pick(GUOXUE.liushu[k]);
+      const kc = rng.take(kinds.filter((x) => x !== k), 3).map((x) => rng.pick(GUOXUE.liushu[x]));
+      const ex = `「${ch}」是${k}字。${k}：${LIUSHU_NOTE[k]}`;
+      if (rng.next() < 0.5) return mc(rng, `「${ch}」字屬於六書中的哪一種造字方法？`, k, kinds.filter((x) => x !== k), { key: 's' + ch, ex });
+      return mc(rng, `下列哪一個字是「${k}」字？`, ch, kc, { key: 's' + k + ch, ex });
+    },
+  };
+
+  return [zixing, ziyin, chengyu, wenyan, xiuci, guoxue];
+}
+
+export const TOPICS = makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { pairChars: ['之', '而'] });
 
 /** Split `count` over weighted question types. */
 function plan(types, count) {
