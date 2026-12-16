@@ -217,7 +217,8 @@ export function startGame(root) {
     hud.hearts.textContent = '❤️'.repeat(p.hearts) + '🤍'.repeat(HEARTS - p.hearts);
     hud.hearts.setAttribute('aria-label', `剩 ${p.hearts} 顆心`);
     hud.score.textContent = String(p.score);
-    hud.combo.textContent = p.combo >= 2 ? `連對 ×${p.combo}` : '';
+    hud.combo.textContent = p.combo >= 2 ? `🔥×${p.combo}` : '';
+    hud.combo.setAttribute('aria-label', p.combo >= 2 ? `連對 ${p.combo} 題` : '');
     const frac = p.left / p.stage.seconds;
     hud.bar.style.width = (frac * 100).toFixed(1) + '%';
     hud.bar.classList.toggle('low', frac < 0.25);
@@ -391,7 +392,7 @@ export function startGame(root) {
           over = true;
           sfx.play('flip');
           el.classList.add('flip');
-          setTimeout(() => { el.querySelector('span').textContent = r.right; el.classList.add('fixed'); }, reduceMotion() ? 0 : 220);
+          setTimeout(() => { el.querySelector('span').textContent = r.right; el.setAttribute('aria-label', `第 ${k + 1} 個字，改成「${r.right}」`); el.classList.add('fixed'); }, reduceMotion() ? 0 : 220);
           tiles.forEach((t) => { t.disabled = true; });
           if (!dojoMode && !hit(true, el, 'fix')) return;
           setTimeout(() => (dojoMode ? done(!missed, area, r.ex) : explain(area, !missed, r.ex, done)), reduceMotion() ? 0 : 520);
@@ -535,7 +536,8 @@ export function startGame(root) {
     const levelSeg = h('div', { class: 'cg-seg', role: 'radiogroup', 'aria-label': '等級' }, STAGE_LEVELS.map(({ level: l, name }) => h('button', {
       type: 'button', role: 'radio', 'aria-checked': String(l === level), class: l === level ? 'on' : '', onclick: () => dojo(unitId, l),
     }, name)));
-    const paint = () => { counter.textContent = `完成 ${count} 回合・一次就對 ${clean} 回合`; };
+    const paint = () => { counter.textContent = `完成 ${count}・一次對 ${clean}`;
+      counter.setAttribute('aria-label', `完成 ${count} 回合，一次就對 ${clean} 回合`); };
     function next() {
       const r = handsOnRound(rng, unitId, level, seen) || handsOnRound(makeRng(newSeed()), unitId, level);
       const after = (ok, area, ex) => {

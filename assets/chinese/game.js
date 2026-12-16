@@ -51,7 +51,8 @@ function fixRound(rng, level, seen) {
   const prefer = pool.filter((x) => x.lv >= level - 1);
   const it = rng.pick(prefer.length ? prefer : pool);
   if (!it) return null;
-  seen.add('fx' + it.c);
+  // 同一關的選擇題不再考這個詞
+  for (const k of ['fx', 'r', 'w', 'f']) seen.add(k + it.c);
   const at = [...it.w].findIndex((ch, i) => ch !== it.c[i]);
   return {
     kind: 'fix', key: 'fx' + it.c, title: '抓錯字', prompt: '這個詞語有一個錯字，點出寫錯的字。',

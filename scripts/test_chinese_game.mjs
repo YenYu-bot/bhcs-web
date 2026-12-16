@@ -29,6 +29,9 @@ await test('every stage of every unit builds six rounds and enough boss question
     const keys = st.rounds.map((r) => r.key).concat(st.boss.map((q) => q.key));
     assert.equal(new Set(keys).size, keys.length, 'no question twice in a stage');
     assert.deepEqual(buildStage(u.id, level, seed), st, 'same seed, same stage');
+    for (const f of st.rounds.filter((r) => r.kind === 'fix')) {
+      assert.ok(![...st.rounds, ...st.boss].some((q) => q.kind === 'pick' && q.key.slice(1) === f.word), `${f.word} asked again in the quiz`);
+    }
   }
 });
 
@@ -126,6 +129,7 @@ globalThis.setInterval = () => 0; globalThis.clearInterval = () => {};
 globalThis.confirm = () => true;
 const { startGame } = await import('../assets/chinese/game-ui.js');
 
+const counter = (n) => n.all((x) => x.cls.has('cg-chip'))[1].textContent;
 const byClass = (n, c) => n.all((x) => x.cls.has(c));
 const buttonText = (n, t) => n.all((x) => x.tagName === 'button' && x.textContent.includes(t))[0];
 
@@ -243,7 +247,7 @@ await test('dojo: untimed hands-on rounds with an explanation and a next button'
     }
     assert.equal(byClass(rootEl, 'cg-explain').length, 1, `${u.id}: explanation shown`);
     assert.ok(buttonText(rootEl, '下一題'));
-    assert.ok(rootEl.textContent.includes('完成 1 回合'));
+    assert.ok(counter(rootEl).startsWith('完成 1・'));
   }
 });
 

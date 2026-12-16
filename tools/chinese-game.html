@@ -54,6 +54,7 @@ header.top .sep{color:var(--muted)}
 .cg-play{display:grid;gap:12px}
 .cg-hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cg-hud .cg-mute{margin-left:auto}
+@media (max-width:520px){.cg-hud{gap:6px}.cg-hud .cg-chip{padding:4px 9px;font-size:.82rem}.cg-mute,.cg-quit{width:40px;height:40px;font-size:17px}}
 .cg-hearts{font-size:1.05rem;letter-spacing:1px}
 .cg-score{font-size:.9rem;color:var(--muted)}.cg-score b{color:var(--ink);font-size:1.05rem}
 .cg-combo{color:#c2410c;font-weight:900;font-size:.9rem}
@@ -71,6 +72,7 @@ header.top .sep{color:var(--muted)}
 .cg-round-head p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
 .cg-stem{font-family:var(--serif);font-size:clamp(1.08rem,3.6vw,1.3rem);line-height:1.7;margin:4px 0 0;background:#fff;border-radius:16px;padding:14px 16px;border:1px solid var(--rule)}
 .cg-tip{margin:0;color:var(--muted);font-size:.9rem;min-height:1.5em}
+.cg-build .cg-tip{margin-top:14px}
 
 /* 選項：氣球、寶箱、魔王 */
 .cg-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
