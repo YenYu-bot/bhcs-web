@@ -4,10 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  UNITS, STAGE_LEVELS, HEARTS, BOSS_HP, buildStage, handsOnRound, pickQuestion,
+  UNITS, STAGE_LEVELS, HEARTS, BOSS_HP, GRADES, DEFAULT_GRADE, bossHpFor, bankCounts, buildStage, handsOnRound, pickQuestion,
   isSortRight, isFixRight, isBuildRight, starsFor, pointsFor, emptySave, recordResult, isUnlocked, totalStars, SAVE_KEY,
 } from '../assets/chinese/game.js';
 import { TOPICS, makeRng } from '../assets/chinese/core.js';
+import { GRADE_BANK } from '../assets/chinese/grade-bank.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -20,15 +21,30 @@ await test('six islands match the six worksheet units', () => {
   assert.equal(STAGE_LEVELS.length, 3);
 });
 
-await test('every stage of every unit builds six rounds and enough boss questions', () => {
-  for (const u of UNITS) for (const { level } of STAGE_LEVELS) for (let seed = 1; seed <= 150; seed++) {
-    const st = buildStage(u.id, level, seed);
-    assert.equal(st.rounds.length, 6, `${u.id} L${level} seed ${seed}`);
-    assert.ok(st.boss.length >= BOSS_HP, `${u.id} L${level} seed ${seed}: boss`);
+await test('five grades, 小五 to 國三, each with at least 50 questions per unit', () => {
+  assert.deepEqual(GRADES.map((g) => g.name), ['小五', '小六', '國一', '國二', '國三']);
+  assert.ok(GRADES.some((g) => g.id === DEFAULT_GRADE));
+  for (const g of GRADES) {
+    const n = bankCounts(g.id);
+    assert.deepEqual(Object.keys(n), UNITS.map((u) => u.id));
+    for (const [unit, c] of Object.entries(n)) assert.ok(c >= 50, `${g.name} ${unit}: ${c}`);
+  }
+});
+
+await test('every stage of every grade and unit builds six rounds and enough boss questions', () => {
+  for (const g of GRADES) for (const u of UNITS) for (const { level } of STAGE_LEVELS) for (let seed = 1; seed <= 40; seed++) {
+    const st = buildStage(u.id, level, seed, g.id);
+    assert.equal(st.grade, g.id);
+    assert.equal(st.rounds.length, 6, `${g.id} ${u.id} L${level} seed ${seed}`);
+    assert.equal(st.bossHp, bossHpFor(level));
+    assert.ok(st.bossHp >= BOSS_HP && st.boss.length >= st.bossHp, `${g.id} ${u.id} L${level} seed ${seed}: boss`);
     assert.deepEqual(st.rounds.map((r) => r.kind === 'pick'), [false, true, false, true, false, true]);
     const keys = st.rounds.map((r) => r.key).concat(st.boss.map((q) => q.key));
     assert.equal(new Set(keys).size, keys.length, 'no question twice in a stage');
-    assert.deepEqual(buildStage(u.id, level, seed), st, 'same seed, same stage');
+    assert.deepEqual(buildStage(u.id, level, seed, g.id), st, 'same seed, same stage');
+    for (const b of st.rounds.filter((r) => r.kind === 'build')) {
+      assert.ok(![...st.rounds, ...st.boss].some((q) => q.kind === 'pick' && q.key === 'f' + b.answer.join('')), `${b.answer.join('')} sentence asked again in the quiz`);
+    }
     for (const f of st.rounds.filter((r) => r.kind === 'fix')) {
       assert.ok(![...st.rounds, ...st.boss].some((q) => q.kind === 'pick' && q.key.slice(1) === f.word), `${f.word} asked again in the quiz`);
     }
@@ -37,7 +53,7 @@ await test('every stage of every unit builds six rounds and enough boss question
 
 await test('hands-on rounds are solvable and say why', () => {
   for (const u of UNITS) for (const { level } of STAGE_LEVELS) for (let seed = 1; seed <= 300; seed++) {
-    const r = handsOnRound(makeRng(seed), u.id, level, new Set());
+    const r = handsOnRound(makeRng(seed), u.id, level, new Set(), GRADES[seed % GRADES.length].id);
     assert.ok(r && r.ex && !r.ex.includes('undefined'), `${u.id} L${level} seed ${seed}`);
     if (r.kind === 'sort') {
       assert.equal(new Set(r.bins).size, r.bins.length, 'bin labels differ');
@@ -64,9 +80,9 @@ await test('hands-on rounds are solvable and say why', () => {
 });
 
 await test('修辭分類 never puts a sentence where it could also belong to another bin', async () => {
-  const { XIUCI } = await import('../assets/chinese/bank.js');
-  for (let seed = 1; seed <= 400; seed++) {
-    const r = handsOnRound(makeRng(seed), 'xiuci', 1 + (seed % 3), new Set());
+  for (const g of GRADES) for (let seed = 1; seed <= 200; seed++) {
+    const { XIUCI } = GRADE_BANK[g.id];
+    const r = handsOnRound(makeRng(seed), 'xiuci', 1 + (seed % 3), new Set(), g.id);
     for (const c of r.cards) {
       const it = XIUCI.find((x) => x.s === c.text);
       assert.equal(it.d, r.bins[c.bin]);
@@ -76,8 +92,8 @@ await test('修辭分類 never puts a sentence where it could also belong to ano
 });
 
 await test('quiz questions come with an explanation', () => {
-  for (const u of UNITS) for (let seed = 1; seed <= 60; seed++) {
-    const q = pickQuestion(makeRng(seed), u.id, 1 + (seed % 3));
+  for (const g of GRADES) for (const u of UNITS) for (let seed = 1; seed <= 60; seed++) {
+    const q = pickQuestion(makeRng(seed), u.id, 1 + (seed % 3), new Set(), g.id);
     assert.equal(q.opts.length, 4); assert.ok(q.ans >= 0 && q.ans < 4); assert.ok(q.ex);
   }
 });
@@ -89,12 +105,14 @@ await test('stars, points and saved progress', () => {
   assert.equal(starsFor({ cleared: true, mistakes: 0, secondsLeft: 40, seconds: 120 }), 3);
   assert.ok(pointsFor('pick', 3) > pointsFor('pick', 0));
   let s = emptySave();
-  assert.ok(isUnlocked(s, 'ziyin', 1)); assert.ok(!isUnlocked(s, 'ziyin', 2));
-  s = recordResult(s, 'ziyin', 1, 2, 900);
-  assert.ok(isUnlocked(s, 'ziyin', 2)); assert.ok(!isUnlocked(s, 'ziyin', 3));
-  s = recordResult(s, 'ziyin', 1, 1, 400);
-  assert.equal(s.stars['ziyin-1'], 2, 'best stars kept'); assert.equal(s.best['ziyin-1'], 900, 'best score kept');
-  assert.equal(totalStars(s), 2);
+  assert.ok(isUnlocked(s, 'j7', 'ziyin', 1)); assert.ok(!isUnlocked(s, 'j7', 'ziyin', 2));
+  s = recordResult(s, 'j7', 'ziyin', 1, 2, 900);
+  assert.ok(isUnlocked(s, 'j7', 'ziyin', 2)); assert.ok(!isUnlocked(s, 'j7', 'ziyin', 3));
+  assert.ok(!isUnlocked(s, 'g5', 'ziyin', 2), 'each grade unlocks on its own');
+  s = recordResult(s, 'j7', 'ziyin', 1, 1, 400);
+  assert.equal(s.stars['j7-ziyin-1'], 2, 'best stars kept'); assert.equal(s.best['j7-ziyin-1'], 900, 'best score kept');
+  s = recordResult(s, 'g5', 'ziyin', 1, 3, 500);
+  assert.equal(totalStars(s, 'j7'), 2); assert.equal(totalStars(s, 'g5'), 3);
 });
 
 // ---------- 假 DOM：只做這個遊戲用到的部分 ----------
@@ -163,7 +181,8 @@ function playStage(game, rootEl, wrong = 0) {
   }
   // 魔王
   while (game.state && !game.state.done) {
-    const shown = byClass(rootEl, 'cg-stem')[0].textContent + '|' + byClass(rootEl, 'cg-opt').map((b) => b.textContent).join('|');
+    const shown = byClass(rootEl, 'cg-stem')[0].textContent + '|' + byClass(rootEl, 'cg-opt-t').map((b) => b.textContent).join('|');
+    assert.deepEqual(byClass(rootEl, 'cg-opt-k').map((b) => b.textContent), ['A', 'B', 'C', 'D'], 'letter on each option');
     const q = [...st.boss, ...game.state.bossMissed].find((x) => plain([x.stem, ...x.opts].join('|')) === shown);
     assert.ok(q, 'boss question on screen');
     byClass(rootEl, 'cg-opt')[q.ans].click();
@@ -171,21 +190,55 @@ function playStage(game, rootEl, wrong = 0) {
   }
 }
 
-await test('a whole stage can be played on screen: rounds, boss, result, stars saved', () => {
-  for (const u of UNITS) {
+await test('a whole stage can be played on screen in every grade: rounds, boss, result, stars saved', () => {
+  for (const g of GRADES) for (const u of UNITS) {
     store.clear();
     const rootEl = new El('main');
     const game = startGame(rootEl);
     assert.ok(buttonText(rootEl, '練功房'), 'map shows the dojo');
     assert.equal(byClass(rootEl, 'cg-land').length, 6);
+    // 地圖上換年級
+    const gb = byClass(rootEl, 'cg-grades')[0].all((x) => x.tagName === 'button');
+    assert.deepEqual(gb.map((b) => b.textContent), GRADES.map((x) => x.name));
+    gb.find((b) => b.textContent === g.name).click();
+    assert.equal(byClass(rootEl, 'cg-grades')[0].all((x) => x.cls.has('on'))[0].textContent, g.name);
     game.startStage(u.id, 1, 12345);
+    assert.equal(game.state.stage.grade, g.id);
     assert.equal(byClass(rootEl, 'cg-hearts')[0].textContent, '❤️'.repeat(HEARTS));
     playStage(game, rootEl);
-    assert.ok(rootEl.textContent.includes('過關！'), `${u.id}: cleared`);
+    assert.ok(rootEl.textContent.includes('過關！'), `${g.id} ${u.id}: cleared`);
     assert.equal(byClass(rootEl, 'cg-stars')[0].attrs['aria-label'], '得到 3 顆星');
-    assert.equal(JSON.parse(store.get(SAVE_KEY)).stars[`${u.id}-1`], 3);
+    const saved = JSON.parse(store.get(SAVE_KEY));
+    assert.equal(saved.stars[`${g.id}-${u.id}-1`], 3);
+    assert.equal(saved.grade, g.id, 'grade remembered');
     assert.ok(buttonText(rootEl, '下一關：進階'));
   }
+});
+
+await test('boss shows a named ink monster with an HP bar', () => {
+  store.clear();
+  const rootEl = new El('main');
+  const game = startGame(rootEl);
+  game.startStage('wenyan', 3, 99);
+  const st = game.state.stage;
+  // 直接跳到魔王：把一般回合玩完
+  const rootText = () => rootEl.textContent;
+  for (const r of st.rounds) {
+    if (r.kind === 'pick') byClass(rootEl, 'cg-opt')[r.ans].click();
+    else if (r.kind === 'sort') { const cards = byClass(rootEl, 'cg-card'), bins = byClass(rootEl, 'cg-bin'); r.cards.forEach((c, k) => { cards[k].click(); bins[c.bin].querySelector('button').click(); }); }
+    else if (r.kind === 'fix') byClass(rootEl, 'cg-tile')[r.at].click();
+    else { const gems = byClass(rootEl, 'cg-gem'); const used = new Set(); for (const ch of r.answer) { const g = gems.find((x, i) => !used.has(i) && x.textContent === ch && !x.disabled); used.add(gems.indexOf(g)); g.click(); } }
+    buttonText(rootEl, '繼續').click();
+  }
+  assert.ok(rootText().includes('古文精・挑戰'), 'monster name and level');
+  assert.equal(byClass(rootEl, 'cg-monster')[0].className, 'cg-monster lv3');
+  assert.match(byClass(rootEl, 'cg-monster')[0].innerHTML, /mon-horn/, 'horns at 挑戰');
+  assert.equal(byClass(rootEl, 'cg-hp-n')[0].textContent, `HP ${st.bossHp}／${st.bossHp}`);
+  assert.ok(byClass(rootEl, 'cg-bubble')[0].textContent.length > 0, 'monster talks');
+  const shown = byClass(rootEl, 'cg-stem')[0].textContent + '|' + byClass(rootEl, 'cg-opt-t').map((b) => b.textContent).join('|');
+  const q = st.boss.find((x) => plain([x.stem, ...x.opts].join('|')) === shown);
+  byClass(rootEl, 'cg-opt')[q.ans].click();
+  assert.equal(byClass(rootEl, 'cg-hp-n')[0].textContent, `HP ${st.bossHp - 1}／${st.bossHp}`, 'a right answer takes one HP');
 });
 
 await test('mistakes cost hearts and are listed with the answer at the end', () => {
@@ -255,7 +308,7 @@ await test('page: loads the game module, credits the dictionary, resources page 
   const page = read('tools/chinese-game.html');
   assert.match(page, /from '\.\.\/assets\/chinese\/game-ui\.js'/);
   assert.match(page, /<link rel="canonical" href="https:\/\/www\.bhcs\.com\.tw\/tools\/chinese-game\.html">/);
-  assert.match(page, /2015_20220922/);
+  assert.match(page, /重編國語辭典修訂本》（臺灣學術網路第六版）/);
   assert.match(page, /#game \[hidden\]\{display:none!important\}/, 'placed cards leave the pool even though .cg-card sets display');
   assert.match(page, /href="chinese\.html"/, 'links back to the printable sheets');
   const res = read('ziyuan.html');
