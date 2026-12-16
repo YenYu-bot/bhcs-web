@@ -59,10 +59,18 @@ def grammar_topic_keys() -> set[str]:
     return keys
 
 
+def chinese_topic_keys() -> set[str]:
+    """Chinese worksheet units: each unit object in assets/chinese/core.js starts with id: '<key>', code: '<XX>'."""
+    source = (ROOT / "assets/chinese/core.js").read_text(encoding="utf-8")
+    return set(re.findall(r"id: '([a-z]+)', code: '[A-Z]{2}'", source))
+
+
 def topic_keys(target: Path) -> set[str] | None:
     """Topic keys of a drill engine: TOPICS=[[key,name],...] (g3–g9) or CONFIGS={key:config(),...} (g10–g11)."""
     if target == ROOT / "tools/english-grammar.html":
         return grammar_topic_keys()
+    if target == ROOT / "tools/chinese.html":
+        return chinese_topic_keys()
     source = target.read_text(encoding="utf-8", errors="ignore")
     match = TOPICS_RE.search(source)
     if match:

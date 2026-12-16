@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國文練習卷產生器｜國中國文｜百宏文教機構</title>
+<meta name="description" content="國中國文練習卷產生器：字形辨正、字音辨別、成語運用、文言常用字詞、修辭判斷、國學常識與應用文。分基礎、進階、挑戰三級，每按一次產生新題目，附教用版答案，可直接列印 A4。台中北屯百宏文教機構製作。">
+<link rel="canonical" href="https://www.bhcs.com.tw/tools/chinese.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#eaeef3; --panel:#fff; --ink:#1d2733; --muted:#5a6777; --rule:#d5dee8; --soft:#f3f6f9;
+  --accent:#2c66ad; --accent-ink:#fff; --red:#c8352b;
+  --zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; --serif:"Noto Serif TC","PMingLiU",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--zh);font-size:15px;line-height:1.55}
+.wrap{max-width:1280px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));display:grid;gap:18px}
+header.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+header.top h1{margin:0;font-size:1.45rem}
+header.top p{margin:0;color:var(--muted);font-size:.9rem}
+.back{margin-left:auto;color:var(--accent);text-decoration:none;font-size:.9rem}
+.main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px;display:grid;gap:16px;position:sticky;top:12px}
+@media (max-width:900px){.panel{position:static}}
+.grp{display:grid;gap:7px}
+.grp>.t{font-size:.78rem;letter-spacing:.1em;color:var(--muted)}
+select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--rule);border-radius:7px;padding:7px 9px;width:100%}
+.seg{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg label{flex:1;text-align:center;cursor:pointer;padding:7px 0;font-size:.92rem;position:relative}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){background:var(--accent);color:var(--accent-ink)}
+.seg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;font-weight:700;border-radius:8px;padding:10px 12px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border:0}
+button.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.codebox{display:grid;grid-template-columns:1fr auto;gap:8px}
+.codebox button{padding:7px 12px;font-weight:500}
+.hint{font-size:.8rem;color:var(--muted);margin:0}
+.status{font-size:.85rem;min-height:1.2em;margin:0}
+.status.err{color:var(--red)}
+.preview{min-width:0;overflow-x:auto}
+.source{font-size:.78rem;color:var(--muted);margin:0;line-height:1.5}
+
+/* ---------- worksheet ---------- */
+.sheet{width:210mm;min-height:297mm;margin:0 auto;background:#fff;color:#1b1f24;padding:14mm 15mm 16mm;box-shadow:0 1px 3px rgba(20,30,45,.12),0 8px 24px rgba(20,30,45,.1)}
+.sh-head{display:grid;gap:2.5mm;border-bottom:.5mm solid #1b1f24;padding-bottom:2.5mm}
+.sh-head .titles{display:flex;justify-content:space-between;align-items:baseline;gap:6mm;flex-wrap:wrap}
+.sh-head h2{margin:0;font-size:17pt;font-weight:700}
+.sh-head .sub{font-size:9pt;color:#5d6773}
+.fields{display:flex;gap:6mm;font-size:10.5pt;white-space:nowrap;justify-content:flex-end}
+.fields span{display:inline-block;border-bottom:.3mm solid #8a95a3;min-width:22mm;margin-left:1.5mm}
+.fields span.wide{min-width:30mm}
+.sec h3{font-size:11.5pt;margin:5mm 0 2mm;font-weight:700;break-after:avoid;page-break-after:avoid}
+.sec ol{margin:0;padding-left:8mm;display:grid;gap:3.6mm}
+.sec li{font-family:var(--serif);font-size:12.5pt;line-height:1.75;break-inside:avoid;padding-left:1mm}
+.sec li::marker{font-family:var(--zh);font-size:11pt;color:#3c4652}
+.paren{display:inline-block;min-width:11mm;text-align:center;font-family:var(--zh)}
+.paren .a,.wline .a,.note{visibility:hidden;color:var(--red);font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:.5mm 7mm;margin-top:.6mm}
+.opts.long{grid-template-columns:1fr}
+.opts.mid{grid-template-columns:repeat(2,auto)}
+.note{display:block;font-family:var(--zh);font-size:9.5pt;font-weight:400}
+.wline{display:inline-block;border-bottom:.3mm solid #1b1f24;min-width:40mm;text-align:center;font-family:var(--zh)}
+.sheet.teacher .paren .a,.sheet.teacher .wline .a,.sheet.teacher .note{visibility:visible}
+.teacher-tag{color:var(--red);font-weight:700;font-size:10pt;margin-left:3mm}
+.sh-foot{margin-top:7mm;padding-top:2mm;border-top:.25mm solid #c9d2de;font-size:8pt;color:#6b7480;line-height:1.45}
+
+@media print{
+  @page{size:A4;margin:12mm 13mm 14mm}
+  html,body{background:#fff}
+  .wrap>header,.panel{display:none!important}
+  .wrap{padding:0;display:block;max-width:none}
+  .main{display:block}
+  .preview{overflow:visible}
+  .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
+  .paren .a,.wline .a,.note{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>國文練習卷</h1>
+    <p>選單元與等級，每按一次產生一份新題目。學用版與教用版題目相同，教用版附答案。</p>
+    <a class="back" href="../ziyuan.html#res-chinese">← 回學習資源</a>
+  </header>
+  <div class="main">
+    <form class="panel" id="form" autocomplete="off">
+      <div class="grp"><span class="t">單元</span><select id="topic" aria-label="單元"></select><p class="hint" id="topicHint"></p></div>
+      <div class="grp"><span class="t">等級</span>
+        <div class="seg" role="radiogroup" aria-label="等級">
+          <label><input type="radio" name="level" id="lv1" value="1">基礎</label>
+          <label><input type="radio" name="level" id="lv2" value="2" checked>進階</label>
+          <label><input type="radio" name="level" id="lv3" value="3">挑戰</label>
+        </div>
+        <p class="hint" id="levelHint"></p>
+      </div>
+      <div class="grp"><span class="t">題數（10–40）</span><input type="number" id="count" min="10" max="40" step="1" value="20"></div>
+      <div class="grp"><span class="t">標題與機構</span><input type="text" id="title" aria-label="標題"><input type="text" id="org" value="百宏文教機構" aria-label="機構名稱"></div>
+      <div class="seg" role="radiogroup" aria-label="版本">
+        <label><input type="radio" name="ver" id="verS" value="s" checked>學用版</label>
+        <label><input type="radio" name="ver" id="verT" value="t">教用版</label>
+      </div>
+      <div class="btns"><button type="button" class="ghost" id="new">換一份題目</button><button type="button" class="primary" id="print">列印 A4</button></div>
+      <div class="grp"><span class="t">卷號（輸入卷號可還原同一份題目）</span>
+        <div class="codebox"><input type="text" id="codeIn" aria-label="卷號" spellcheck="false"><button type="button" class="ghost" id="restore">還原</button></div>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <p class="source">字形、字音、成語與詞語的答案，依教育部《重編國語辭典修訂本》核對；例句、題目與選項為百宏文教自編，文言文句出自古籍原文。修辭與應用文名稱各版本教科書可能略有不同，請以任課老師的說法為準。</p>
+    </form>
+    <section class="preview" aria-label="練習卷預覽"><div class="sheet" id="sheet"></div></section>
+  </div>
+</div>
+<script type="module">
+import { TOPICS, LEVELS, COUNT_MIN, COUNT_MAX, COUNT_DEFAULT, buildSheet, decodeCode, letterOf } from '../assets/chinese/core.js';
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const NUM = ['一', '二', '三', '四', '五', '六', '七', '八'];
+const SOURCE = '中華民國教育部（Ministry of Education, R.O.C.）。《重編國語辭典修訂本》（版本編號：2015_20220922）網址：https://dict.revised.moe.edu.tw/';
+let topic = TOPICS[0], seed = newSeed();
+
+function newSeed() { return 10000 + Math.floor(Math.random() * 90000); }
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/** 【字】 marks the character or word a question asks about: printed underlined, brackets removed. */
+const fmt = (s) => esc(s).replace(/【([^】]+)】/g, '<u>$1</u>').replace(/＿＿＿＿/g, '<span class="wline"></span>');
+
+for (const t of TOPICS) $('topic').append(new Option(t.title, t.id));
+
+function readOpts() {
+  const level = Number(document.querySelector('input[name=level]:checked').value);
+  let count = Math.round(Number($('count').value) || COUNT_DEFAULT);
+  count = Math.min(COUNT_MAX, Math.max(COUNT_MIN, count));
+  return { level, count, seed };
+}
+function selectTopic(id, keepTitle) {
+  topic = TOPICS.find((t) => t.id === id) || TOPICS[0];
+  $('topic').value = topic.id;
+  $('topicHint').textContent = topic.desc;
+  if (!keepTitle) $('title').value = `國文練習：${topic.title}`;
+}
+function optClass(opts) {
+  const len = Math.max(...opts.map((o) => o.length));
+  return len > 14 ? ' long' : len > 6 ? ' mid' : '';
+}
+function item(q) {
+  if (q.kind === 'fix') return `<li><span class="paren"></span>${fmt(q.stem)}　<span class="wline"><span class="a">${esc(q.a)}</span></span></li>`;
+  const opts = q.opts.map((o, i) => `<span>(${letterOf(i)}) ${fmt(o)}</span>`).join('');
+  return `<li><span class="paren">（<span class="a">${letterOf(q.ans)}</span>）</span>${fmt(q.stem)}<div class="opts${optClass(q.opts)}">${opts}</div>${q.note ? `<span class="note">${esc(q.note)}</span>` : ''}</li>`;
+}
+function render() {
+  const o = readOpts();
+  $('levelHint').textContent = topic.levelHint[o.level];
+  const sheet = buildSheet(topic, o);
+  const status = $('status');
+  status.textContent = sheet.total < o.count ? `這個等級最多出 ${sheet.total} 題，已全部列出。` : '';
+  status.classList.toggle('err', false);
+  const teacher = $('verT').checked;
+  const lv = LEVELS.find((l) => l.id === o.level).name;
+  let html = `<div class="sh-head"><div class="titles"><h2>${esc($('title').value || topic.title)}${teacher ? '<span class="teacher-tag">教用版</span>' : ''}</h2>
+    <div class="sub">${esc($('org').value)}　${esc(topic.title)}・${lv}　卷號 ${esc(sheet.code)}</div></div>
+    <div class="fields">班級<span></span>姓名<span class="wide"></span>日期<span></span></div></div>`;
+  let n = 1, s = 0;
+  for (const sec of sheet.sections) {
+    if (!sec.items.length) continue;
+    html += `<section class="sec"><h3>${NUM[s++]}、${esc(sec.title)}</h3><ol start="${n}">${sec.items.map(item).join('')}</ol></section>`;
+    n += sec.items.length;
+  }
+  html += `<div class="sh-foot">字形、字音、成語與詞語答案依據：${esc(SOURCE)}。例句、題目與選項為百宏文教自編。</div>`;
+  const el = $('sheet');
+  el.className = 'sheet' + (teacher ? ' teacher' : '');
+  el.innerHTML = html;
+  $('codeIn').value = sheet.code;
+}
+
+$('topic').addEventListener('change', () => { selectTopic($('topic').value); seed = newSeed(); render(); });
+document.querySelectorAll('input[name=level]').forEach((r) => r.addEventListener('change', () => { seed = newSeed(); render(); }));
+$('form').addEventListener('change', (e) => { if (!['topic', 'codeIn'].includes(e.target.id) && e.target.name !== 'level') render(); });
+$('title').addEventListener('input', render); $('org').addEventListener('input', render);
+$('new').addEventListener('click', () => { seed = newSeed(); render(); });
+$('print').addEventListener('click', () => window.print());
+$('restore').addEventListener('click', () => {
+  const r = decodeCode($('codeIn').value);
+  if (!r) { $('status').textContent = '卷號格式不對，請照卷頭印的卷號輸入。'; $('status').classList.add('err'); return; }
+  selectTopic(r.topic, false); $('lv' + r.opts.level).checked = true; $('count').value = r.opts.count; seed = r.opts.seed; render();
+});
+$('form').addEventListener('submit', (e) => e.preventDefault());
+
+const fromCode = params.get('code') && decodeCode(params.get('code'));
+if (fromCode) { selectTopic(fromCode.topic); $('lv' + fromCode.opts.level).checked = true; $('count').value = fromCode.opts.count; seed = fromCode.opts.seed; }
+else { selectTopic(params.get('topic') || TOPICS[0].id); $('count').value = COUNT_DEFAULT; }
+render();
+</script>
+<script src="../assets/site.js?v=20261005-site-analytics-1" defer></script>
+</body>
+</html>
