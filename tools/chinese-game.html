@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>國文闖關遊戲｜國中國文互動練習｜百宏文教機構</title>
+<meta name="description" content="國中國文闖關遊戲：字形辨正、字音辨別、成語運用、文言常用字詞、修辭判斷、國學常識六座島，每座島三關。抓錯字、讀音分類、成語拼圖、字義連連看、修辭分類、六書分類，答完都有解析，手機也能玩。台中北屯百宏文教機構製作。">
+<link rel="canonical" href="https://www.bhcs.com.tw/tools/chinese-game.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#f4efe6; --panel:#fff; --ink:#23262d; --muted:#5f6672; --rule:#e2dccf;
+  --accent:#2c66ad; --ok:#1f8a4c; --no:#c8352b; --gold:#f2b705;
+  --zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; --serif:"Noto Serif TC","PMingLiU",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--zh);font-size:16px;line-height:1.55}
+button{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-right,0px)) 40px max(14px,env(safe-area-inset-left,0px))}
+header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem}
+header.top a{color:var(--accent);text-decoration:none}
+header.top .sep{color:var(--muted)}
+.cg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cg-note{color:var(--muted);font-size:.85rem;margin:10px 2px}
+.cg-mk{text-decoration:none;border-bottom:3px solid var(--no);padding:0 1px;font-weight:700}
+.cg-blank{display:inline-block;width:4.2em;border-bottom:2px solid var(--ink);margin:0 3px;vertical-align:-2px}
+.cg-mute,.cg-quit{width:44px;height:44px;border-radius:50%;border:none;background:#fff;font-size:19px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12);flex-shrink:0}
+.cg-quit{font-size:17px;font-weight:700}
+.cg-chip{background:#fff;border:1px solid var(--rule);padding:5px 11px;border-radius:999px;font-weight:700;font-size:.88rem;white-space:nowrap}
+
+/* 地圖 */
+.cg-home-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.cg-home-top h1{margin:0;font-size:clamp(1.6rem,5vw,2.2rem);font-weight:900;letter-spacing:.02em}
+.cg-home-top p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.cg-home-side{display:flex;align-items:center;gap:8px}
+.cg-total{font-weight:900;font-size:1.05rem;background:#fff6d6;border:1px solid #f1dc8a;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.cg-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cg-land{background:linear-gradient(160deg,hsl(var(--hue) 70% 96%),hsl(var(--hue) 60% 90%));border:1px solid hsl(var(--hue) 40% 82%);border-radius:20px;padding:14px;display:grid;gap:10px;box-shadow:0 6px 16px -12px hsl(var(--hue) 50% 30%)}
+.cg-land-head{display:flex;gap:10px;align-items:center}
+.cg-land-icon{font-size:34px;width:54px;height:54px;display:grid;place-items:center;background:#fff;border-radius:16px;box-shadow:inset 0 -3px 0 hsl(var(--hue) 40% 85%)}
+.cg-land h2{margin:0;font-size:1.15rem}
+.cg-land p{margin:0;color:hsl(var(--hue) 30% 32%);font-size:.85rem}
+.cg-lvs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cg-lv{min-height:62px;border:none;border-radius:14px;background:#fff;cursor:pointer;display:grid;gap:2px;place-items:center;padding:6px 4px;box-shadow:inset 0 -4px 0 hsl(var(--hue) 45% 80%);transition:transform .08s}
+.cg-lv:active{transform:translateY(2px)}
+.cg-lv-name{font-weight:700;font-size:.92rem}
+.cg-lv-stars{color:var(--gold);letter-spacing:1px;font-size:1rem}
+.cg-lv.locked{opacity:.55;cursor:not-allowed}
+.cg-dojo-btn{min-height:44px;border:1px dashed hsl(var(--hue) 40% 60%);background:rgba(255,255,255,.6);border-radius:12px;cursor:pointer;font-weight:700;color:hsl(var(--hue) 45% 28%)}
+
+/* 闖關畫面 */
+.cg-play{display:grid;gap:12px}
+.cg-hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cg-hud .cg-mute{margin-left:auto}
+.cg-hearts{font-size:1.05rem;letter-spacing:1px}
+.cg-score{font-size:.9rem;color:var(--muted)}.cg-score b{color:var(--ink);font-size:1.05rem}
+.cg-combo{color:#c2410c;font-weight:900;font-size:.9rem}
+.cg-timebar{display:flex;align-items:center;gap:8px}
+.cg-timefill{flex:1;height:10px;background:#e7e1d4;border-radius:99px;overflow:hidden}
+.cg-timefill i{display:block;height:100%;background:linear-gradient(90deg,hsl(var(--hue) 70% 48%),hsl(var(--hue) 75% 60%));border-radius:99px;transition:width .2s linear}
+.cg-timefill i.low{background:linear-gradient(90deg,#d9412f,#f07b54);animation:cg-blink 1s steps(2) infinite}
+.cg-time{font-weight:700;font-size:.85rem;min-width:4.2em;text-align:right;font-variant-numeric:tabular-nums}
+.cg-dots{display:flex;gap:6px;justify-content:center}
+.cg-dot{width:12px;height:12px;border-radius:50%;background:#e1d9c8;display:block}
+.cg-dot.done{background:hsl(var(--hue) 60% 50%)}
+.cg-dot.now{background:#fff;box-shadow:0 0 0 3px hsl(var(--hue) 60% 50%)}
+.cg-dot.boss{width:16px;height:16px;margin-top:-2px;background:#7b4bd6}.cg-dot.boss.now{background:#fff;box-shadow:0 0 0 3px #7b4bd6}
+.cg-round-head h2{margin:0;font-size:1.2rem}
+.cg-round-head p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.cg-stem{font-family:var(--serif);font-size:clamp(1.08rem,3.6vw,1.3rem);line-height:1.7;margin:4px 0 0;background:#fff;border-radius:16px;padding:14px 16px;border:1px solid var(--rule)}
+.cg-tip{margin:0;color:var(--muted);font-size:.9rem;min-height:1.5em}
+
+/* 選項：氣球、寶箱、魔王 */
+.cg-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.cg-opt{border:none;cursor:pointer;touch-action:manipulation;font-weight:700;font-size:clamp(.95rem,3.4vw,1.1rem);line-height:1.4;word-break:break-word}
+.cg-opt-t{display:block}
+.cg-balloons{gap:20px 12px;padding-bottom:12px}
+.cg-balloons .cg-opt{--h:calc(var(--i) * 83 + 200);position:relative;min-height:112px;border-radius:50% 50% 46% 46% / 55% 55% 45% 45%;padding:16px 14px 18px;color:#fff;background:radial-gradient(circle at 30% 25%,hsl(var(--h) 90% 80%) 0,hsl(var(--h) 75% 56%) 38%,hsl(var(--h) 70% 44%) 100%);box-shadow:inset -6px -10px 18px rgba(0,0,0,.14),0 8px 14px -6px hsl(var(--h) 60% 35% / .55);animation:cg-bob 3s ease-in-out infinite;animation-delay:calc(var(--i) * -.7s);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.cg-balloons .cg-opt::after{content:'';position:absolute;left:50%;bottom:-12px;width:2px;height:12px;background:hsl(var(--h) 40% 55%)}
+.cg-balloons .cg-opt.ok{animation:cg-pop .5s ease forwards;background:radial-gradient(circle at 30% 25%,#9be7b4 0,#2fa35a 45%,#17663a 100%)}
+.cg-balloons .cg-opt.no{background:radial-gradient(circle at 30% 25%,#f6b4ad 0,#d2463a 50%,#9e2318 100%);animation:cg-shake .4s ease}
+.cg-chests .cg-opt{position:relative;min-height:108px;border-radius:14px 14px 12px 12px;padding:32px 8px 10px;background:linear-gradient(180deg,#b8763a,#8e5221);box-shadow:inset 0 -6px 0 #6d3d16,0 6px 12px -6px rgba(0,0,0,.4);display:flex;align-items:flex-end}
+.cg-chests .cg-opt-t{width:100%;background:#fff7e8;color:#3b2411;border-radius:10px;padding:8px 6px}
+.cg-lid{position:absolute;left:-3px;right:-3px;top:0;height:26px;border-radius:14px 14px 4px 4px;background:linear-gradient(180deg,#d69552,#a9652b);border-bottom:4px solid #e7b54a;transform-origin:50% 0;transition:transform .35s ease}
+.cg-chests .cg-opt.ok{background:linear-gradient(180deg,#f4c542,#c8901a);box-shadow:0 0 0 3px var(--ok),0 0 22px 4px rgba(244,197,66,.7)}
+.cg-chests .cg-opt.ok .cg-lid{transform:perspective(200px) rotateX(70deg) translateY(-10px)}
+.cg-chests .cg-opt.no{box-shadow:0 0 0 3px var(--no)}
+.cg-boss-opts .cg-opt{min-height:64px;border-radius:14px;background:#fff;border:2px solid #d8cdf3;padding:10px;box-shadow:inset 0 -4px 0 #e6dcfb}
+.cg-boss-opts .cg-opt.ok{border-color:var(--ok);background:#e6f6ec}.cg-boss-opts .cg-opt.no{border-color:var(--no);background:#fde9e6}
+.cg-opt:disabled{cursor:default}
+.cg-opts .cg-opt:disabled:not(.ok):not(.no){opacity:.45}
+
+/* 分類 */
+.cg-bins{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
+@media (max-width:560px){.cg-bins{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}}
+.cg-bin{min-height:120px;border:2px dashed hsl(var(--hue) 40% 70%);background:hsl(var(--hue) 70% 97%);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.cg-bin-label{border:none;background:hsl(var(--hue) 55% 45%);color:#fff;font-weight:700;border-radius:10px;padding:8px;min-height:44px;cursor:pointer;font-size:.95rem;line-height:1.35}
+.cg-bin-items{display:flex;flex-direction:column;gap:6px}
+.cg-bin.cg-over{background:hsl(var(--hue) 70% 90%);border-style:solid;transform:scale(1.02)}
+.cg-bin.cg-pulse{border-color:var(--ok);background:#e9f7ee}
+.cg-bin.cg-nope{border-color:var(--no);background:#fdecea;animation:cg-shake .4s ease}
+.cg-pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:6px 0}
+.cg-card{border:none;background:#fff;border-radius:12px;padding:10px 14px;min-height:48px;cursor:grab;font-family:var(--serif);font-size:1.02rem;line-height:1.5;box-shadow:0 2px 0 var(--rule),0 4px 10px -6px rgba(0,0,0,.3);touch-action:none;user-select:none;-webkit-user-select:none;text-align:left;display:flex;flex-direction:column;gap:2px;max-width:100%}
+.cg-card small{font-family:var(--zh);font-size:.75rem;color:var(--muted)}
+.cg-card.sel{box-shadow:0 0 0 3px hsl(var(--hue) 60% 50%),0 6px 14px -6px rgba(0,0,0,.35);transform:translateY(-2px)}
+.cg-card.in{cursor:default;font-size:.92rem;padding:7px 10px;min-height:0;background:#f3fbf6;box-shadow:inset 0 0 0 1px #bfe3cb;animation:cg-in .25s ease}
+.cg-lifted{opacity:.35}
+.cg-ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;opacity:.95;box-shadow:0 12px 24px -8px rgba(0,0,0,.45);transform-origin:0 0}
+
+/* 抓錯字 */
+.cg-tiles{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:20px 0}
+.cg-tile{width:clamp(64px,19vw,92px);height:clamp(64px,19vw,92px);border:none;border-radius:18px;background:#fff;font-family:var(--serif);font-size:clamp(2.1rem,8vw,3rem);font-weight:700;cursor:pointer;box-shadow:inset 0 -6px 0 #e4dccb,0 6px 14px -8px rgba(0,0,0,.35);transition:transform .22s ease;touch-action:manipulation}
+.cg-tile.flip{transform:rotateY(180deg)}.cg-tile.flip span{display:inline-block;transform:rotateY(180deg)}
+.cg-tile.fixed{background:#e6f6ec;color:var(--ok);box-shadow:inset 0 -6px 0 #bfe3cb,0 0 0 3px var(--ok)}
+.cg-tile.fine{opacity:.5}
+
+/* 成語拼圖 */
+.cg-slots{display:flex;gap:8px;justify-content:center;padding:12px;border-radius:18px;background:#fff;border:2px dashed #cdbfa6;margin-top:12px;transition:background .2s,border-color .2s}
+.cg-slots.ok{border:2px solid var(--ok);background:#e9f7ee}.cg-slots.no{border:2px solid var(--no);background:#fdecea;animation:cg-shake .4s ease}
+.cg-slots.cg-over{background:#fff8e6}
+.cg-slot{width:56px;height:62px;border-bottom:4px solid #cdbfa6;display:grid;place-items:center;font-family:var(--serif);font-size:2rem;font-weight:700}
+.cg-slot.full{border-bottom-color:hsl(var(--hue) 55% 45%);animation:cg-in .2s ease}
+.cg-gems{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.cg-gem{--c:217;width:60px;height:62px;border:none;border-radius:14px;color:#fff;font-family:var(--serif);font-size:1.8rem;font-weight:700;cursor:pointer;background:linear-gradient(160deg,hsl(var(--c) 85% 66%),hsl(var(--c) 70% 46%));box-shadow:inset 0 -5px 0 hsl(var(--c) 60% 34%),0 4px 8px -4px hsl(var(--c) 60% 30% / .6);text-shadow:0 1px 2px rgba(0,0,0,.25);touch-action:none;user-select:none;-webkit-user-select:none}
+.cg-gem:active{transform:translateY(3px)}
+.cg-gem.used{opacity:.18;transform:scale(.9);cursor:default}
+.c0{--c:217}.c1{--c:28}.c2{--c:142}.c3{--c:276}.c4{--c:350}.c5{--c:190}
+
+/* 魔王 */
+.cg-boss-top{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#2d1f52,#4b2c8a);color:#fff;border-radius:18px;padding:12px 16px}
+.cg-boss-top strong{display:block;font-size:1.1rem}
+.cg-boss-hp{font-size:1.2rem;letter-spacing:2px}
+.cg-monster{font-size:58px;line-height:1;animation:cg-bob 2.4s ease-in-out infinite}
+.cg-monster.hurt{animation:cg-hurt .45s ease}
+.cg-monster.gone{animation:cg-gone .6s ease forwards}
+
+/* 解析 */
+.cg-explain{border-radius:16px;padding:12px 14px;display:grid;gap:6px;margin-top:12px;animation:cg-in .25s ease}
+.cg-explain.ok{background:#e9f7ee;border:1px solid #bfe3cb}.cg-explain.no{background:#fff4e5;border:1px solid #f3d3a4}
+.cg-explain strong{font-size:1.05rem}.cg-explain.ok strong{color:var(--ok)}.cg-explain.no strong{color:#b45309}
+.cg-explain p{margin:0;line-height:1.7}
+.cg-go{justify-self:end;min-height:48px;padding:0 20px;border:none;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.cg-go.ghost{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+
+/* 結算 */
+.cg-result{background:#fff;border-radius:22px;padding:20px;text-align:center;display:grid;gap:10px;border:1px solid var(--rule)}
+.cg-result-icon{font-size:56px;animation:cg-in .4s ease}
+.cg-result h2{margin:0;font-size:1.5rem}
+.cg-stars{font-size:2.6rem;margin:0;letter-spacing:6px;color:#e0d8c6}
+.cg-stars .on{color:var(--gold);display:inline-block;animation:cg-star .5s ease backwards;animation-delay:calc(var(--k) * .25s + .2s)}
+.cg-stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0}
+.cg-stats div{background:#f7f3ea;border-radius:12px;padding:8px 14px;min-width:84px}
+.cg-stats dt{font-size:.78rem;color:var(--muted)}.cg-stats dd{margin:0;font-weight:900;font-size:1.2rem}
+.cg-star-rule{color:var(--muted);font-size:.8rem;margin:0}
+.cg-review{text-align:left;background:#fff8ec;border-radius:14px;padding:10px 14px}
+.cg-review summary{cursor:pointer;font-weight:700;min-height:32px}
+.cg-review ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:10px}
+.cg-review p{margin:0}.cg-review .ans{color:var(--ok);font-weight:700}.cg-review .ex{color:var(--muted);font-size:.9rem}
+.cg-result-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* 練功房 */
+.cg-seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff;justify-self:start}
+.cg-seg button{border:none;background:none;padding:0 18px;min-height:44px;cursor:pointer;font-weight:700}
+.cg-seg button.on{background:hsl(var(--hue) 55% 45%);color:#fff}
+.cg-dojo-stage{display:grid;gap:12px;position:relative}
+
+/* 特效 */
+.cg-float{position:fixed;transform:translate(-50%,-60%);z-index:60;pointer-events:none;font-weight:900;font-size:1.4rem;text-shadow:0 2px 0 #fff;animation:cg-rise .85s ease-out forwards}
+.cg-float.ok{color:var(--ok)}.cg-float.no{color:var(--no)}
+.cg-confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:70}
+.cg-confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;background:hsl(var(--h) 85% 58%);animation:cg-fall var(--d) ease-in forwards}
+.cg-sparks{position:absolute;left:50%;top:40%;pointer-events:none}
+.cg-sparks i{position:absolute;width:8px;height:8px;border-radius:2px;background:hsl(var(--h) 85% 58%);animation:cg-spark .8s ease-out forwards}
+.cg-shake{animation:cg-shake .4s ease}
+@keyframes cg-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes cg-pop{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1.05)}}
+@keyframes cg-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes cg-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes cg-blink{50%{opacity:.55}}
+@keyframes cg-rise{from{opacity:1;transform:translate(-50%,-60%)}to{opacity:0;transform:translate(-50%,-180%)}}
+@keyframes cg-fall{to{transform:translate(var(--x),105vh) rotate(540deg)}}
+@keyframes cg-spark{from{transform:rotate(var(--a)) translateX(0);opacity:1}to{transform:rotate(var(--a)) translateX(90px);opacity:0}}
+@keyframes cg-hurt{0%,100%{transform:none;filter:none}30%{transform:translateX(-10px) rotate(-8deg);filter:brightness(2)}60%{transform:translateX(8px) rotate(6deg)}}
+@keyframes cg-gone{to{transform:scale(.2) rotate(180deg);opacity:0}}
+@keyframes cg-star{from{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.3)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.source{color:var(--muted);font-size:.78rem;margin-top:26px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="../ziyuan.html#res-chinese">← 回學習資源</a><span class="sep">｜</span><a href="chinese.html">國文練習卷（列印）</a>
+  </header>
+  <main id="game" aria-label="國文闖關遊戲"><p>載入中…</p></main>
+  <noscript><p>這個遊戲需要開啟 JavaScript。也可以改用 <a href="chinese.html">國文練習卷</a> 列印練習。</p></noscript>
+  <p class="source">字形、字音、成語與詞語的答案，依教育部《重編國語辭典修訂本》核對；例句、題目與選項為百宏文教自編，文言文句出自古籍原文。修辭與應用文名稱各版本教科書可能略有不同，請以任課老師的說法為準。資料來源：中華民國教育部（Ministry of Education, R.O.C.）。《重編國語辭典修訂本》（版本編號：2015_20220922）網址：https://dict.revised.moe.edu.tw/ ，採用 創用CC 姓名標示-禁止改作 3.0 臺灣 授權條款。</p>
+</div>
+<script type="module">
+import { startGame } from '../assets/chinese/game-ui.js';
+startGame(document.getElementById('game'));
+</script>
+<script src="../assets/site.js?v=20261005-site-analytics-1" defer></script>
+</body>
+</html>

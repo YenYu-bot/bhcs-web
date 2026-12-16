@@ -196,7 +196,7 @@ const wenyan = {
 };
 
 // ---------- 修辭判斷 ----------
-const BASIC = new Set(['譬喻', '轉化', '誇飾', '類疊', '摹寫', '引用', '設問']);
+export const BASIC_DEVICES = new Set(['譬喻', '轉化', '誇飾', '類疊', '摹寫', '引用', '設問']);
 const DEVICES = uniq(XIUCI.map((x) => x.d));
 /** 百宏自編的修辭簡要說明，各版本教科書的分類與名稱可能略有不同。 */
 export const DEVICE_NOTE = {
@@ -215,8 +215,8 @@ const xiuci = {
   levelHint: { 1: '譬喻、轉化、誇飾、類疊、摹寫、引用、設問。', 2: '加入映襯、排比、對偶、層遞、頂真、借代。', 3: '加入「哪一句用了某種修辭」。' },
   types(level) { return level === 3 ? [['which', 5], ['find', 5]] : [['which', 1]]; },
   make(rng, type, level) {
-    const pool = level === 1 ? XIUCI.filter((x) => BASIC.has(x.d)) : XIUCI;
-    const devs = level === 1 ? DEVICES.filter((d) => BASIC.has(d)) : DEVICES;
+    const pool = level === 1 ? XIUCI.filter((x) => BASIC_DEVICES.has(x.d)) : XIUCI;
+    const devs = level === 1 ? DEVICES.filter((d) => BASIC_DEVICES.has(d)) : DEVICES;
     const it = rng.fresh(pool, (x) => x.s);
     if (type === 'which') {
       const wrongs = rng.take(devs.filter((d) => d !== it.d && !it.also.includes(d)), 3);
@@ -229,7 +229,7 @@ const xiuci = {
 };
 
 // ---------- 國學常識與應用文 ----------
-const LIUSHU_NOTE = {
+export const LIUSHU_NOTE = {
   象形: '照著物體的樣子畫出來。', 指事: '用符號標出抽象的意思。',
   會意: '把兩個以上的字合起來，表示新的意思。', 形聲: '一部分表示意思，一部分表示讀音。',
 };
