@@ -103,10 +103,11 @@ function ziyinSort(rng, level, seen, B) {
   const cand = fresh.filter((x) => x.g.length >= nBins);
   const m = rng.pick(cand.length ? cand : fresh.length ? fresh : MULTI.filter((x) => x.g.length >= 2));
   seen.add('zs' + m.c);
+  seen.add('o' + m.c);
   const groups = rng.take(m.g, Math.min(nBins, m.g.length));
   const per = groups.length === 2 ? 3 : 2;
   const cards = [];
-  groups.forEach(([r, ws], b) => rng.take(ws, per).forEach((w) => cards.push({ text: markIn(w, m.c), bin: b, note: `「${w}」的「${m.c}」唸 ${r}。` })));
+  groups.forEach(([r, ws], b) => rng.take(ws, per).forEach((w) => { seen.add('r' + w); cards.push({ text: markIn(w, m.c), bin: b, note: `「${w}」的「${m.c}」唸 ${r}。` }); }));
   return finishSort(rng, {
     key: 'zs' + m.c, title: '讀音分類', prompt: `把詞語放進「${m.c}」字正確的讀音格子。`,
     bins: groups.map(([r]) => r), cards,
@@ -118,7 +119,7 @@ function chengyuBuild(rng, level, seen, B) {
   const { CHENGYU } = B.bank;
   const pool = CHENGYU.items.filter((x) => !seen.has('cb' + x.w));
   const it = rng.pick(pool.length ? pool : CHENGYU.items);
-  seen.add('cb' + it.w);
+  seen.add('cb' + it.w); seen.add('f' + it.w);  // 選擇題不再用同一個句子
   const others = uniq(CHENGYU.items.flatMap((x) => [...x.w])).filter((ch) => !it.w.includes(ch));
   const decoys = rng.take(others, level === 1 ? 1 : level === 2 ? 2 : 3);
   return {
@@ -138,6 +139,7 @@ function chengyuMatch(rng, level, seen, B) {
     chosen.push(p);
   }
   const kind = ant ? '相反' : '相近';
+  for (const p of chosen) for (const w of p) { seen.add('syn' + w); seen.add('ant' + w); }
   return finishSort(rng, {
     key: 'cm' + chosen.map((p) => p[0]).join(''), title: ant ? '反義配對' : '近義配對',
     prompt: `把每個成語放到意思${kind}的成語旁邊。`,
@@ -168,7 +170,7 @@ function wenyanMatch(rng, level, seen, B) {
       items.push(x);
     }
   }
-  items.forEach((x) => seen.add('wy' + x.c + x.s));
+  items.forEach((x) => { seen.add('wy' + x.c + x.s); seen.add('m' + x.c + x.s); });
   return finishSort(rng, {
     key: 'wy' + items.map((x) => x.c + x.s).join('|'), title: '字義連連看',
     prompt: '把每個句子放到【】裡那個字正確的意思旁邊。',
@@ -188,7 +190,7 @@ function xiuciSort(rng, level, seen, B) {
     const groups = devs.map((d) => rng.take(pool.filter((x) => x.d === d && !x.also.some((a) => devs.includes(a)) && !seen.has('xc' + x.s)), 2));
     if (groups.some((g) => !g.length)) continue;
     const cards = [];
-    groups.forEach((g, b) => g.forEach((x) => { seen.add('xc' + x.s); cards.push({ text: x.s, bin: b, note: `「${x.d}」：${DEVICE_NOTE[x.d]}` }); }));
+    groups.forEach((g, b) => g.forEach((x) => { seen.add('xc' + x.s); seen.add('w' + x.s); seen.add('f' + x.s); cards.push({ text: x.s, bin: b, note: `「${x.d}」：${DEVICE_NOTE[x.d]}` }); }));
     return finishSort(rng, {
       key: 'xc' + cards.map((c) => c.text).join('|'), title: '修辭分類', prompt: '把每個句子放進它主要使用的修辭格子。',
       bins: devs, cards, ex: devs.map((d) => `${d}：${DEVICE_NOTE[d]}`).join(' '),
@@ -203,6 +205,7 @@ function liushuSort(rng, level, seen, B) {
   const cards = [];
   kinds.forEach((k, b) => rng.take(GUOXUE.liushu[k], level === 1 ? 3 : 2).forEach((ch) => cards.push({ text: ch, bin: b, note: `「${ch}」是${k}字。` })));
   seen.add('ls' + cards.map((c) => c.text).join(''));
+  cards.forEach((c) => { seen.add('s' + c.text); for (const k of kinds) seen.add('s' + k + c.text); });
   return finishSort(rng, {
     key: 'ls' + cards.map((c) => c.text).join(''), title: '六書分類', prompt: '把每個字放進它的造字方法。',
     bins: kinds, cards, ex: kinds.map((k) => `${k}：${LIUSHU_NOTE[k]}`).join(' '),
@@ -217,6 +220,7 @@ function chengMatch(rng, level, seen, B) {
     chosen.push(p);
   }
   seen.add('ch' + chosen.map((p) => p[1]).join(''));
+  chosen.forEach((p) => seen.add('c' + p[1]));
   return finishSort(rng, {
     key: 'ch' + chosen.map((p) => p[1]).join(''), title: '稱謂配對', prompt: '把每個稱謂放到正確的意思旁邊。',
     bins: chosen.map((p) => p[0]),

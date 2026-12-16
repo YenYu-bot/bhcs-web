@@ -42,6 +42,9 @@ await test('every stage of every grade and unit builds six rounds and enough bos
     const keys = st.rounds.map((r) => r.key).concat(st.boss.map((q) => q.key));
     assert.equal(new Set(keys).size, keys.length, 'no question twice in a stage');
     assert.deepEqual(buildStage(u.id, level, seed, g.id), st, 'same seed, same stage');
+    for (const b of st.rounds.filter((r) => r.kind === 'build')) {
+      assert.ok(![...st.rounds, ...st.boss].some((q) => q.kind === 'pick' && q.key === 'f' + b.answer.join('')), `${b.answer.join('')} sentence asked again in the quiz`);
+    }
     for (const f of st.rounds.filter((r) => r.kind === 'fix')) {
       assert.ok(![...st.rounds, ...st.boss].some((q) => q.kind === 'pick' && q.key.slice(1) === f.word), `${f.word} asked again in the quiz`);
     }
