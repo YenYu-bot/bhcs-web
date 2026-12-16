@@ -22,7 +22,11 @@ assert.equal(inlineSources.reduce((n,s)=>n+s.split(vocabularyMeta).length-1,0),1
 // 2026-11-21: the two featured picks point to the lab desks that replaced the removed researcher stations.
 const picksNow="'tools/lab/microscope/','tools/lab/circuit/'",picksBefore="'tools/microscope-lab.html','tools/circuit-lab.html'";
 assert.equal(inlineSources.reduce((n,s)=>n+s.split(picksNow).length-1,0),1,'exactly one approved featured-pick change');
-const inline=inlineSources.map(s=>crypto.createHash('sha256').update(s.replace(vocabularyMeta,'').replace(picksNow,picksBefore)).digest('hex'));
+// 2026-12-16: 國中國文練習卷 joins the finder as stage 國中, type print, subject 國文 (approved additions only).
+const chineseFilter=[[",'res-chinese':['國中','print']",''],[",'res-chinese':'國文'",''],["||sec==='res-chinese'",''],[",['國文','國文']",'']];
+for(const[now]of chineseFilter)assert.equal(inlineSources.reduce((n,s)=>n+s.split(now).length-1,0),1,'exactly one approved 國文 filter change: '+now);
+const withoutChinese=s=>chineseFilter.reduce((t,[now,before])=>t.replace(now,before),s);
+const inline=inlineSources.map(s=>crypto.createHash('sha256').update(withoutChinese(s).replace(vocabularyMeta,'').replace(picksNow,picksBefore)).digest('hex'));
 assert.deepEqual(inline,baseline.resource_inline_script_sha256,'resource finder must match the exact approved filter and shortcut behavior');
 
 // Execute the actual researcher shell: main children are redistributed into four screens.
