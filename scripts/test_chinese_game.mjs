@@ -31,6 +31,37 @@ await test('five grades, 小五 to 國三, each with at least 50 questions per u
   }
 });
 
+await test('each grade follows the textbook schedule (康軒、南一、翰林)', () => {
+  const G = (g) => GRADE_BANK[g].GUOXUE;
+  const topics = (g) => new Set(G(g).mc.map((x) => x[0]));
+  // 六書在國一下才教：國小考部首，不考六書
+  for (const g of ['g5', 'g6']) {
+    assert.equal(Object.keys(G(g).liushu).length, 0, `${g} 不考六書`);
+    assert.ok(Object.values(G(g).bushou).flat().length >= 20, `${g} 部首`);
+    assert.equal(G(g).tici.length, 0, `${g} 不考題辭`);
+  }
+  for (const g of ['j7', 'j8', 'j9']) assert.ok(Object.keys(G(g).liushu).length >= 4, `${g} 六書`);
+  // 題辭、書信提稱語在國二下
+  assert.equal(G('j7').tici.length + G('j7').letter.length, 0, '國一不考題辭與提稱語');
+  assert.ok(G('j8').tici.length >= 20 && G('j8').letter.length >= 8);
+  assert.deepEqual([...topics('g5')], ['絕句']);
+  assert.deepEqual([...topics('g6')], ['律詩']);
+  assert.deepEqual([...topics('j7')].sort(), ['字體演變', '標點符號'].sort());
+  assert.deepEqual([...topics('j8')].sort(), ['句型', '詞類'].sort());
+  assert.deepEqual([...topics('j9')], ['對聯']);
+  for (const g of GRADES) for (const [t, q, a, w, ex] of G(g.id).mc) {
+    assert.ok(t && q && a && ex, `${g.id} ${q}`);
+    assert.equal(w.length, 3); assert.equal(new Set([a, ...w]).size, 4, q);
+  }
+  // 部首：兩個年級不重複字，每個字只屬於一個部首
+  const chars = ['g5', 'g6'].flatMap((g) => Object.values(G(g).bushou).flat());
+  assert.equal(new Set(chars).size, chars.length);
+  // 文言：國小只有課本裡的詩與淺近古文，國中名篇放在課本教的那一年
+  const srcs = (g) => GRADE_BANK[g].WENYAN.map((x) => x.src).join('｜');
+  for (const g of ['g5', 'g6']) for (const s of ['桃花源記', '出師表', '岳陽樓記', '韓非子', '五柳']) assert.ok(!srcs(g).includes(s), `${g} 不出 ${s}`);
+  assert.ok(srcs('j7').includes('賣油翁') && srcs('j8').includes('愛蓮說') && srcs('j9').includes('湖心亭看雪'));
+});
+
 await test('every stage of every grade and unit builds six rounds and enough boss questions', () => {
   for (const g of GRADES) for (const u of UNITS) for (const { level } of STAGE_LEVELS) for (let seed = 1; seed <= 40; seed++) {
     const st = buildStage(u.id, level, seed, g.id);
