@@ -256,8 +256,11 @@ export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { 
     desc: '題辭、敬謙稱謂、書信用語、六書。',
     levelHint: { 1: '敬謙稱謂與六書。', 2: '加入題辭與書信用語。', 3: '加入「敬謙用語使用正確」的句子判斷。' },
     types(level) {
-      const all = level === 1 ? [['cheng', 6], ['liushu', 4]] : level === 2 ? [['tici', 3], ['cheng', 3], ['letter', 2], ['liushu', 2]] : [['tici', 3], ['cheng', 2], ['usage', 2], ['letter', 2], ['liushu', 1]];
-      const has = (t) => (t === 'liushu' ? Object.keys(GUOXUE.liushu).length >= 4 : t === 'usage' ? GUOXUE.usage.length >= 4 : GUOXUE[t].length > 0);
+      // mc（各年級課本的語文常識：詩體、標點、字體、詞類、對聯）與 bushou（部首）只在分級題庫裡有；
+      // 練習卷的題庫沒有這兩類，會被略過，出題結果不變。
+      const all = level === 1 ? [['cheng', 6], ['liushu', 4], ['mc', 6], ['bushou', 4]] : level === 2 ? [['tici', 3], ['cheng', 3], ['letter', 2], ['liushu', 2], ['mc', 5], ['bushou', 2]] : [['tici', 3], ['cheng', 2], ['usage', 2], ['letter', 2], ['liushu', 1], ['mc', 5], ['bushou', 2]];
+      const n = (t) => { const v = GUOXUE[t]; return !v ? 0 : Array.isArray(v) ? v.length : Object.keys(v).length; };
+      const has = (t) => (t === 'liushu' ? n('liushu') >= 4 : t === 'bushou' ? n('bushou') >= 4 : t === 'usage' ? n('usage') >= 4 : n(t) > 0);
       const out = all.filter(([t]) => has(t));
       if (level === 1 && !has('cheng')) out.push(['usage', 1]);
       if (level === 2 && !has('tici') && has('usage')) out.push(['usage', 2]);
@@ -283,6 +286,19 @@ export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { 
       if (type === 'letter') {
         const [sit, ans, wrongs] = rng.fresh(GUOXUE.letter, (x) => x[0]);
         return mc(rng, `${sit}哪一個？`, ans, wrongs, { key: 'l' + sit, ex: `${sit}「${ans}」。` });
+      }
+      if (type === 'mc') {
+        const [, q, a, wrongs, ex] = rng.fresh(GUOXUE.mc, (x) => x[1]);
+        return mc(rng, q, a, wrongs, { key: 'q' + q, ex });
+      }
+      if (type === 'bushou') {
+        const rads = Object.keys(GUOXUE.bushou);
+        const r = rng.fresh(rads);
+        const ch = rng.pick(GUOXUE.bushou[r]);
+        const ex = `「${ch}」的部首是「${r}」。`;
+        if (rng.next() < 0.5) return mc(rng, `「${ch}」字的部首是什麼？`, r, rng.take(rads.filter((x) => x !== r), 3), { key: 'b' + ch, ex });
+        const others = rng.take(rads.filter((x) => x !== r), 3).map((x) => rng.pick(GUOXUE.bushou[x]));
+        return mc(rng, `下列哪一個字的部首是「${r}」？`, ch, others, { key: 'b' + r + ch, ex: ex + `其他三個字：${others.map((c) => `「${c}」屬「${rads.find((x) => GUOXUE.bushou[x].includes(c))}」部`).join('，')}。` });
       }
       const kinds = Object.keys(GUOXUE.liushu);
       const k = rng.fresh(kinds);
@@ -314,7 +330,7 @@ export const SECTION_TITLE = {
   fill: '依句意選成語', syn: '意思相近的成語', ant: '意思相反的成語',
   mean: '字詞在句中的意思', pair: '一字多義',
   which: '判斷修辭', find: '找出使用指定修辭的句子',
-  tici: '題辭', cheng: '敬謙稱謂', usage: '敬謙用語的使用', letter: '書信用語', liushu: '六書',
+  tici: '題辭', cheng: '敬謙稱謂', usage: '敬謙用語的使用', letter: '書信用語', liushu: '六書', mc: '語文常識', bushou: '部首',
 };
 
 /** Build a sheet. Returns { code, sections:[{type,title,items}] }. */

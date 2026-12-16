@@ -30,7 +30,7 @@ export const STAGE_LEVELS = [
 export function unitName(unit, grade) {
   if (grade === 'g5' || grade === 'g6') {
     if (unit.id === 'wenyan') return '古詩文字詞';
-    if (unit.id === 'guoxue') return '稱謂、書信與六書';
+    if (unit.id === 'guoxue') return '部首、詩體與稱謂';
   }
   return unit.name;
 }
@@ -65,9 +65,12 @@ const markIn = (s, c) => s.split(c).join(`【${c}】`);
 /** One multiple-choice question from the worksheet engine (skips the write-in kind). */
 export function pickQuestion(rng, unitId, level, seen = new Set(), grade = DEFAULT_GRADE) {
   const topic = gradeCtx(grade).topics.find((t) => t.id === unitId);
-  const types = topic.types(level).map(([t]) => t).filter((t) => t !== 'fix');
+  // 依題型權重抽：各年級課本當學期的主題（例如國三的對聯）出現得比較多
+  const types = topic.types(level).filter(([t]) => t !== 'fix');
+  const total = types.reduce((s, [, w]) => s + w, 0);
+  const pickType = () => { let x = rng.next() * total; for (const [t, w] of types) { if ((x -= w) < 0) return t; } return types[types.length - 1][0]; };
   for (let tries = 0; tries < 60; tries++) {
-    const q = topic.make(rng, rng.pick(types), level);
+    const q = topic.make(rng, pickType(), level);
     if (!q || q.kind !== 'mc' || seen.has(q.key) || new Set(q.opts).size !== 4) continue;
     seen.add(q.key);
     return { kind: 'pick', key: q.key, stem: q.stem, opts: q.opts, ans: q.ans, ex: q.ex || q.note || '' };
@@ -201,6 +204,7 @@ function xiuciSort(rng, level, seen, B) {
 
 function liushuSort(rng, level, seen, B) {
   const { GUOXUE } = B.bank;
+  if (Object.keys(GUOXUE.liushu || {}).length < 2) return null;  // 國小不考六書
   const kinds = level === 1 ? rng.take(Object.keys(GUOXUE.liushu), 2) : Object.keys(GUOXUE.liushu);
   const cards = [];
   kinds.forEach((k, b) => rng.take(GUOXUE.liushu[k], level === 1 ? 3 : 2).forEach((ch) => cards.push({ text: ch, bin: b, note: `「${ch}」是${k}字。` })));
@@ -209,6 +213,22 @@ function liushuSort(rng, level, seen, B) {
   return finishSort(rng, {
     key: 'ls' + cards.map((c) => c.text).join(''), title: '六書分類', prompt: '把每個字放進它的造字方法。',
     bins: kinds, cards, ex: kinds.map((k) => `${k}：${LIUSHU_NOTE[k]}`).join(' '),
+  });
+}
+function bushouSort(rng, level, seen, B) {
+  const { GUOXUE } = B.bank;
+  const per = level === 1 ? 3 : 2;
+  const freshOf = (r) => GUOXUE.bushou[r].filter((ch) => !seen.has('b' + ch));
+  // 部首只在國小題庫；同一關已經考過的字不再用
+  const rads = Object.keys(GUOXUE.bushou || {}).filter((r) => freshOf(r).length >= per);
+  if (rads.length < (level === 1 ? 2 : 3)) return null;
+  const bins = rng.take(rads, level === 1 ? 2 : 3);
+  const cards = [];
+  bins.forEach((r, b) => rng.take(freshOf(r), per).forEach((ch) => cards.push({ text: ch, bin: b, note: `「${ch}」的部首是「${r}」。` })));
+  cards.forEach((c) => { seen.add('b' + c.text); for (const r of bins) seen.add('b' + r + c.text); });
+  return finishSort(rng, {
+    key: 'bs' + cards.map((c) => c.text).join(''), title: '部首分類', prompt: '把每個字放進它的部首格子。',
+    bins, cards, ex: bins.map((r) => `「${r}」部：${GUOXUE.bushou[r].slice(0, 3).join('、')}`).join('；') + '。',
   });
 }
 function chengMatch(rng, level, seen, B) {
@@ -240,7 +260,7 @@ const HANDS = {
   chengyu: [chengyuBuild, chengyuBuild, chengyuMatch],
   wenyan: [wenyanMatch],
   xiuci: [xiuciSort],
-  guoxue: [liushuSort, chengMatch],
+  guoxue: [liushuSort, bushouSort, chengMatch],
 };
 /** One hands-on round for the unit. */
 export function handsOnRound(rng, unitId, level, seen = new Set(), grade = DEFAULT_GRADE) {
@@ -320,6 +340,7 @@ export function bankCounts(grade) {
     chengyu: b.CHENGYU.items.length,
     wenyan: b.WENYAN.length,
     xiuci: b.XIUCI.length,
-    guoxue: G.tici.length + G.cheng.length + G.usage.length + G.letter.length + Object.values(G.liushu).reduce((n, a) => n + a.length, 0),
+    guoxue: G.tici.length + G.cheng.length + G.usage.length + G.letter.length + (G.mc || []).length
+      + [G.liushu, G.bushou || {}].reduce((n, o) => n + Object.values(o).reduce((k, a) => k + a.length, 0), 0),
   };
 }
