@@ -210,11 +210,10 @@ export function handsOnRound(rng, unitId, level, seen = new Set()) {
 export function buildStage(unitId, level, seed) {
   const rng = makeRng(seed);
   const seen = new Set();
-  const rounds = [];
-  for (let i = 0; i < 6; i++) {
-    const r = i % 2 === 0 ? handsOnRound(rng, unitId, level, seen) : pickQuestion(rng, unitId, level, seen);
-    if (r) rounds.push(r);
-  }
+  // 先出操作題，再出選擇題，選擇題才會避開操作題用過的詞
+  const hands = [0, 1, 2].map(() => handsOnRound(rng, unitId, level, seen));
+  const picks = [0, 1, 2].map(() => pickQuestion(rng, unitId, level, seen));
+  const rounds = hands.flatMap((r, i) => [r, picks[i]]).filter(Boolean);
   const boss = [];
   for (let i = 0; i < BOSS_HP + 2; i++) {
     const q = pickQuestion(rng, unitId, Math.min(3, level + 1), seen);
