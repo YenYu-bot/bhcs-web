@@ -33,9 +33,10 @@ test('every topic, level and many seeds builds a valid sheet', () => {
           assert.equal(new Set(q.opts).size, 4);
           assert.ok(Number.isInteger(q.ans) && q.ans >= 0 && q.ans < 4);
           assert.ok(q.stem && q.stem.length > 0);
+          assert.ok(q.ex && !q.ex.includes('undefined'), `${topic.id} ${sec.type}: explanation`);
         } else {
           assert.equal(q.kind, 'fix');
-          assert.ok(q.stem && q.a);
+          assert.ok(q.stem && q.a && q.ex);
         }
       }
     }
@@ -99,6 +100,73 @@ test('page imports the engine, resources page links every topic, sitemap lists t
   const res = read('ziyuan.html');
   for (const t of TOPICS) assert.ok(res.includes(`tools/chinese.html?topic=${t.id}"`), t.id);
   assert.match(read('sitemap.xml'), /tools\/chinese\.html/);
+});
+
+// ---------- 線上作答（以最小的假 DOM 執行，不需瀏覽器） ----------
+class FakeNode {
+  constructor(tag) { this.tagName = tag; this.children = []; this.listeners = {}; this.attrs = {}; this.dataset = {}; this.hidden = false; this.disabled = false; this.value = ''; this.own = ''; this.cls = new Set();
+    const cls = this.cls; this.classList = { add: (...c) => c.forEach((x) => cls.add(x)), remove: (...c) => c.forEach((x) => cls.delete(x)), toggle: (c, on) => (on ? cls.add(c) : cls.delete(c)), contains: (c) => cls.has(c) }; }
+  set className(v) { this.cls.clear(); String(v).split(/\s+/).filter(Boolean).forEach((c) => this.cls.add(c)); }
+  set textContent(v) { this.children = []; this.own = String(v); }
+  get textContent() { return this.own + this.children.map((c) => c.textContent).join(''); }
+  append(...ns) { for (const n of ns) { if (n.tagName === '#frag') this.children.push(...n.children); else this.children.push(typeof n === 'string' ? { textContent: n } : n); } }
+  replaceChildren(...ns) { this.children = []; this.own = ''; this.append(...ns); }
+  addEventListener(t, f) { (this.listeners[t] ??= []).push(f); }
+  click() { if (!this.disabled) for (const f of this.listeners.click || []) f({ preventDefault() {} }); }
+  setAttribute(k, v) { this.attrs[k] = String(v); } removeAttribute(k) { delete this.attrs[k]; }
+  focus() {} scrollIntoView() {}
+  find(pred, out = []) { for (const c of this.children) { if (c.tagName && pred(c)) out.push(c); if (c.find) c.find(pred, out); } return out; }
+}
+globalThis.document = { createElement: (t) => new FakeNode(t), createDocumentFragment: () => new FakeNode('#frag'), createTextNode: (t) => ({ textContent: t }) };
+const { installPractice, normalize, scoreOf } = await import('../assets/chinese/practice.js');
+
+test('online practice: instant marking, explanation, score, redo wrong items', () => {
+  const root = new FakeNode('section'), toggle = new FakeNode('button'), paper = new FakeNode('div');
+  let fresh = 0;
+  const p = installPractice({ root, toggle, paper, onNew: () => fresh++, shareUrl: () => '' });
+  toggle.click();
+  assert.equal(root.hidden, false); assert.ok(paper.classList.contains('pr-hide'));
+  const byClass = (c) => root.find((n) => n.classList.contains(c));
+  for (const topic of TOPICS) for (const level of [1, 2, 3]) {
+    const sheet = buildSheet(topic, { level, count: 20, seed: 31 * level });
+    p.setSheet(sheet, topic, '進階');
+    const qs = sheet.sections.flatMap((s) => s.items), items = byClass('pr-item');
+    assert.equal(items.length, qs.length);
+    qs.forEach((q, i) => {
+      const li = items[i], wrong = i % 2 === 1;
+      if (q.kind === 'mc') {
+        const opts = li.find((n) => n.classList.contains('pr-opt'));
+        assert.equal(opts.length, 4);
+        opts[wrong ? (q.ans + 1) % 4 : q.ans].click();
+        opts[(q.ans + 2) % 4].click(); // a second tap changes nothing
+        assert.ok(opts.every((b) => b.disabled)); assert.ok(opts[q.ans].classList.contains('is-right'));
+      } else {
+        li.find((n) => n.tagName === 'input')[0].value = wrong ? '錯字' : ` 「${q.a}」 `;
+        li.find((n) => n.tagName === 'button')[0].click();
+      }
+      const fb = li.find((n) => n.classList.contains('pr-feedback'))[0];
+      assert.equal(fb.hidden, false); assert.equal(fb.dataset.result, wrong ? 'wrong' : 'right');
+      assert.ok(fb.textContent.includes(q.ex));
+    });
+    const right = Math.ceil(qs.length / 2);
+    assert.equal(byClass('pr-progress')[0].textContent, `已作答 ${qs.length}／${qs.length} 題，答對 ${right} 題`);
+    const result = byClass('pr-result')[0];
+    assert.equal(result.hidden, false);
+    assert.ok(result.textContent.includes(`得分：${scoreOf(right, qs.length)} 分`));
+    result.find((n) => n.tagName === 'button' && n.textContent === '錯題再做一次')[0].click();
+    assert.equal(result.hidden, true);
+    assert.ok(byClass('pr-progress')[0].textContent.startsWith(`已作答 ${right}／`));
+  }
+  assert.equal(normalize('「集思 廣益」'), '集思廣益'); assert.equal(scoreOf(17, 20), 85);
+  toggle.click(); assert.equal(root.hidden, true); assert.equal(paper.classList.contains('pr-hide'), false);
+});
+
+test('page wires online practice, prints only the paper and opens it from a shared link', () => {
+  const page = read('tools/chinese.html');
+  assert.match(page, /from '\.\.\/assets\/chinese\/practice\.js'/);
+  assert.match(page, /id="online"/); assert.match(page, /id="practice"/);
+  assert.match(page, /@media print\{\s*\.practice\{display:none!important\}/);
+  assert.match(page, /params\.get\('mode'\) === 'online'/);
 });
 
 console.log(`chinese worksheets: ${checks} tests passed`);

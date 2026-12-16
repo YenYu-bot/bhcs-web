@@ -66,9 +66,10 @@ const zixing = {
     const prefer = level === 1 ? pool : pool.filter((x) => x.lv >= level - 1);
     const it = rng.fresh(prefer, (x) => x.c);
     const others = rng.take(pool.filter((x) => x.c !== it.c), 3);
-    if (type === 'right') return mc(rng, '下列哪一個詞語的用字完全正確？', it.c, others.map((x) => x.w), { key: 'r' + it.c });
-    if (type === 'wrong') return mc(rng, '下列哪一個詞語有錯別字？', it.w, others.map((x) => x.c), { key: 'w' + it.c });
-    return { kind: 'fix', stem: `「${it.w}」有錯別字，請寫出正確的詞語。`, a: it.c, key: 'f' + it.c };
+    const ex = `正確寫法是「${it.c}」，常見錯寫成「${it.w}」。`;
+    if (type === 'right') return mc(rng, '下列哪一個詞語的用字完全正確？', it.c, others.map((x) => x.w), { key: 'r' + it.c, ex: ex + `其他三個的正確寫法：${others.map((x) => `${x.w}→${x.c}`).join('、')}。` });
+    if (type === 'wrong') return mc(rng, '下列哪一個詞語有錯別字？', it.w, others.map((x) => x.c), { key: 'w' + it.c, ex: `「${it.w}」應寫作「${it.c}」。` });
+    return { kind: 'fix', stem: `「${it.w}」有錯別字，請寫出正確的詞語。`, a: it.c, key: 'f' + it.c, ex };
   },
 };
 
@@ -87,7 +88,7 @@ const ziyin = {
   make(rng, type) {
     if (type === 'easy') {
       const it = rng.fresh(ZIYIN.yi, (x) => x.w);
-      return mc(rng, `「${mark(it.w, it.c)}」中【${it.c}】的正確讀音是？`, it.r, it.d, { key: 'e' + it.w });
+      return mc(rng, `「${mark(it.w, it.c)}」中【${it.c}】的正確讀音是？`, it.r, it.d, { key: 'e' + it.w, ex: `「${it.w}」的「${it.c}」唸 ${it.r}。` });
     }
     if (type === 'read') {
       const m = rng.fresh(MULTI, (x) => 'r' + x.c);
@@ -95,7 +96,8 @@ const ziyin = {
       const w = rng.pick(words);
       const readings = m.g.map(([x]) => x).filter((x) => x !== r);
       const fill = uniq([...readings, ...toneVariants(r)]).filter((x) => x !== r);
-      return mc(rng, `「${mark(w, m.c)}」中【${m.c}】的讀音是？`, r, fill.slice(0, 3), { key: 'r' + w });
+      const other = m.g.filter(([x]) => x !== r).map(([x, ws]) => `${x}（如「${ws[0]}」）`).join('、');
+      return mc(rng, `「${mark(w, m.c)}」中【${m.c}】的讀音是？`, r, fill.slice(0, 3), { key: 'r' + w, ex: `「${w}」的「${m.c}」唸 ${r}。「${m.c}」另有讀音 ${other}。` });
     }
     // odd one out: three words share one reading, one word has another
     const cand = MULTI.filter((m) => m.g.some(([, ws]) => ws.length >= 3));
@@ -106,6 +108,7 @@ const ziyin = {
     const same = rng.take(ws, 3);
     const q = mc(rng, `下列「${m.c}」字的讀音，哪一個和其他三個不同？`, mark(odd, m.c), same.map((w) => mark(w, m.c)), { key: 'o' + m.c });
     q.note = `${odd}：${r2}；其餘：${r}`;
+    q.ex = `「${odd}」的「${m.c}」唸 ${r2}，其他三個都唸 ${r}。`;
     return q;
   },
 };
@@ -131,22 +134,26 @@ const chengyu = {
   make(rng, type, level) {
     if (type === 'fill') {
       const it = rng.fresh(CY_ITEMS, (x) => x.w);
-      return mc(rng, it.s, it.w, farIdioms(rng, it.w, it.w, 3), { key: 'f' + it.w, fill: true, stemLead: '依句意，空格中最適合填入哪一個成語？' });
+      return mc(rng, it.s, it.w, farIdioms(rng, it.w, it.w, 3), { key: 'f' + it.w, fill: true, stemLead: '依句意，空格中最適合填入哪一個成語？', ex: `完整句子：${it.s.replace('＿＿＿＿', `「${it.w}」`)}` });
     }
     const pairs = type === 'syn' ? CHENGYU.syn : CHENGYU.ant;
     const p = rng.fresh(pairs, (x) => x.join());
     const both = p.every((w) => groupOf.has(w));
     const [q, a] = both ? rng.shuffle(p) : groupOf.has(p[0]) ? p : [p[1], p[0]];
-    let wrongs;
+    let wrongs, trap = '';
     if (type === 'syn' && level === 3) {
       const ants = CHENGYU.ant.filter((x) => x.includes(q)).map((x) => (x[0] === q ? x[1] : x[0]));
-      wrongs = [...rng.take(ants, 1), ...farIdioms(rng, q, a, 3)].slice(0, 3);
+      const t = rng.take(ants, 1);
+      if (t.length) trap = `「${t[0]}」和「${q}」意思相反，是陷阱選項。`;
+      wrongs = [...t, ...farIdioms(rng, q, a, 3)].slice(0, 3);
     } else if (type === 'ant') {
       const syns = CHENGYU.syn.filter((x) => x.includes(q)).map((x) => (x[0] === q ? x[1] : x[0]));
-      wrongs = [...rng.take(syns, 1), ...farIdioms(rng, q, a, 3)].slice(0, 3);
+      const t = rng.take(syns, 1);
+      if (t.length) trap = `「${t[0]}」和「${q}」意思相近，是陷阱選項。`;
+      wrongs = [...t, ...farIdioms(rng, q, a, 3)].slice(0, 3);
     } else wrongs = farIdioms(rng, q, a, 3);
     const stem = type === 'syn' ? `下列哪一個成語和「${q}」的意思最接近？` : `下列哪一個成語和「${q}」的意思相反？`;
-    return mc(rng, stem, a, wrongs, { key: type + q });
+    return mc(rng, stem, a, wrongs, { key: type + q, ex: `「${q}」和「${a}」意思${type === 'syn' ? '相近' : '相反'}。${trap}` });
   },
 };
 
@@ -162,7 +169,7 @@ const wenyan = {
     if (type === 'mean') {
       const pool = level === 1 ? WENYAN.filter((x) => !XU.has(x.c)) : WENYAN;
       const it = rng.fresh(pool, (x) => x.c + x.s);
-      return mc(rng, `「${hl(it.s, it.c)}」（${it.src}）句中【${it.c}】的意思是？`, it.a, it.d, { key: 'm' + it.c + it.s });
+      return mc(rng, `「${hl(it.s, it.c)}」（${it.src}）句中【${it.c}】的意思是？`, it.a, it.d, { key: 'm' + it.c + it.s, ex: `「${it.s}」的「${it.c}」：${it.a}。` });
     }
     // which pair has the same meaning
     const chars = ['之', '而'];
@@ -181,7 +188,9 @@ const wenyan = {
       wrongs.push({ tag, text: `${hl(x.s, c)}／${hl(y.s, c)}` });
     }
     const q = mc(rng, `下列各組文句中的「${c}」，哪一組意思相同？`, `${hl(s1.s, c)}／${hl(s2.s, c)}`, wrongs.map((w) => w.text), { key: 'p' + c + k });
-    q.note = `相同的一組都是「${s1.a}」`;
+    const use = k === '代詞' ? '代詞' : s1.a;
+    q.note = `相同的一組都是「${use}」`;
+    q.ex = `「${s1.s}」和「${s2.s}」的「${c}」都是「${use}」。`;
     return q;
   },
 };
@@ -189,6 +198,17 @@ const wenyan = {
 // ---------- 修辭判斷 ----------
 const BASIC = new Set(['譬喻', '轉化', '誇飾', '類疊', '摹寫', '引用', '設問']);
 const DEVICES = uniq(XIUCI.map((x) => x.d));
+/** 百宏自編的修辭簡要說明，各版本教科書的分類與名稱可能略有不同。 */
+export const DEVICE_NOTE = {
+  譬喻: '用相似的事物來比方說明。', 轉化: '把物當人寫、把人當物寫，或把抽象的事寫得具體。',
+  誇飾: '故意說得比事實誇大或縮小，加深印象。', 映襯: '把相反或對比的兩種情形放在一起，凸顯差別。',
+  類疊: '同一個字、詞或句子重複或接連出現。', 排比: '三個以上結構相似、語氣一致的句子或詞組連用。',
+  對偶: '上下兩句字數相等、句法相似、詞性相對。', 設問: '故意用問句引起注意，再說出答案或讓答案藏在問句裡。',
+  層遞: '三個以上的事物依大小、輕重或先後，一層一層推進。', 頂真: '用前一句的結尾作為下一句的開頭。',
+  引用: '引用名言、俗語或古人的話來說明。', 借代: '不直接說出事物名稱，用相關的事物來代替。',
+  摹寫: '把看到、聽到、聞到、嘗到、摸到的感受具體寫出來。',
+};
+const devEx = (it) => `這句主要用了「${it.d}」：${DEVICE_NOTE[it.d]}${it.also.length ? `（句中也帶有${it.also.join('、')}的成分。）` : ''}`;
 const xiuci = {
   id: 'xiuci', code: 'XC', title: '修辭判斷',
   desc: '判斷句子用了哪一種修辭，或找出用了指定修辭的句子。',
@@ -200,14 +220,29 @@ const xiuci = {
     const it = rng.fresh(pool, (x) => x.s);
     if (type === 'which') {
       const wrongs = rng.take(devs.filter((d) => d !== it.d && !it.also.includes(d)), 3);
-      return mc(rng, `「${it.s}」這句話主要使用了哪一種修辭？`, it.d, wrongs, { key: 'w' + it.s });
+      const inner = it.s.replace(/「/g, '『').replace(/」/g, '』');
+      return mc(rng, `「${inner}」這句話主要使用了哪一種修辭？`, it.d, wrongs, { key: 'w' + it.s, ex: devEx(it) });
     }
     const others = rng.take(pool.filter((x) => x.d !== it.d && !x.also.includes(it.d)), 3);
-    return mc(rng, `下列哪一句使用了「${it.d}」修辭？`, it.s, others.map((x) => x.s), { key: 'f' + it.s });
+    return mc(rng, `下列哪一句使用了「${it.d}」修辭？`, it.s, others.map((x) => x.s), { key: 'f' + it.s, ex: `「${it.d}」：${DEVICE_NOTE[it.d]}其他三句用的是${uniq(others.map((x) => x.d)).join('、')}。` });
   },
 };
 
 // ---------- 國學常識與應用文 ----------
+const LIUSHU_NOTE = {
+  象形: '照著物體的樣子畫出來。', 指事: '用符號標出抽象的意思。',
+  會意: '把兩個以上的字合起來，表示新的意思。', 形聲: '一部分表示意思，一部分表示讀音。',
+};
+const USAGE_NOTE = {
+  '改天請您來寒舍喝茶。': '「寒舍」謙稱自己的家；「府上」是尊稱別人的家。',
+  '請問令尊最近身體好嗎？': '「令尊」尊稱對方的父親；「家父」是對人稱自己的父親。',
+  '這是我的拙作，請您多多指教。': '「拙作」謙稱自己的作品；「大作」是稱讚別人的作品。',
+  '家母要我向您問好。': '「家母」是對人稱自己的母親；「令堂」是稱對方的母親。',
+  '聽說令郎考上大學了，恭喜！': '「令郎」稱對方的兒子；稱自己的兒子要用謙稱，例如「犬子」。',
+  '這本書送給您，請惠存。': '「惠存」是送東西給人時，請對方保存；自己收下時不能用。',
+  '這篇文章寫得不好，請老師斧正。': '「斧正」是請別人修改自己的文章，不能用在幫別人改。',
+  '關於這件事，不知您有何高見？': '「高見」尊稱別人的見解，說自己的看法不能用。',
+};
 const guoxue = {
   id: 'guoxue', code: 'GX', title: '國學常識與應用文',
   desc: '題辭、敬謙稱謂、書信用語、六書。',
@@ -220,27 +255,29 @@ const guoxue = {
       const it = rng.fresh(GUOXUE.tici, (x) => x[0]);
       const [occ, grp, ans] = it;
       const others = GUOXUE.tici.filter((x) => x[1] !== grp).flatMap((x) => x[2]);
-      return mc(rng, `${occ}，下列哪一個題辭最合適？`, rng.pick(ans), rng.take(others, 3), { key: 't' + occ });
+      const a = rng.pick(ans);
+      return mc(rng, `${occ}，下列哪一個題辭最合適？`, a, rng.take(others, 3), { key: 't' + occ, ex: `「${a}」用於${occ}。` });
     }
     if (type === 'cheng') {
       const [mean, ans, wrongs] = rng.fresh(GUOXUE.cheng, (x) => x[1]);
-      return mc(rng, `下列哪一個詞語的意思是「${mean}」？`, ans, wrongs, { key: 'c' + ans });
+      return mc(rng, `下列哪一個詞語的意思是「${mean}」？`, ans, wrongs, { key: 'c' + ans, ex: `「${ans}」：${mean}。` });
     }
     if (type === 'usage') {
       const p = rng.fresh(GUOXUE.usage, (x) => x[0]);
       const wrongs = rng.take(GUOXUE.usage.filter((x) => x !== p), 3).map((x) => x[1]);
-      return mc(rng, '下列哪一句的敬謙用語使用正確？', p[0], wrongs, { key: 'u' + p[0] });
+      return mc(rng, '下列哪一句的敬謙用語使用正確？', p[0], wrongs, { key: 'u' + p[0], ex: USAGE_NOTE[p[0]] });
     }
     if (type === 'letter') {
       const [sit, ans, wrongs] = rng.fresh(GUOXUE.letter, (x) => x[0]);
-      return mc(rng, `${sit}哪一個？`, ans, wrongs, { key: 'l' + sit });
+      return mc(rng, `${sit}哪一個？`, ans, wrongs, { key: 'l' + sit, ex: `${sit}「${ans}」。` });
     }
     const kinds = Object.keys(GUOXUE.liushu);
     const k = rng.fresh(kinds);
     const ch = rng.pick(GUOXUE.liushu[k]);
     const kc = rng.take(kinds.filter((x) => x !== k), 3).map((x) => rng.pick(GUOXUE.liushu[x]));
-    if (rng.next() < 0.5) return mc(rng, `「${ch}」字屬於六書中的哪一種造字方法？`, k, kinds.filter((x) => x !== k), { key: 's' + ch });
-    return mc(rng, `下列哪一個字是「${k}」字？`, ch, kc, { key: 's' + k + ch });
+    const ex = `「${ch}」是${k}字。${k}：${LIUSHU_NOTE[k]}`;
+    if (rng.next() < 0.5) return mc(rng, `「${ch}」字屬於六書中的哪一種造字方法？`, k, kinds.filter((x) => x !== k), { key: 's' + ch, ex });
+    return mc(rng, `下列哪一個字是「${k}」字？`, ch, kc, { key: 's' + k + ch, ex });
   },
 };
 
