@@ -344,7 +344,12 @@ await test('page: loads the game module, credits the dictionary, resources page 
   assert.match(page, /href="chinese\.html"/, 'links back to the printable sheets');
   const res = read('ziyuan.html');
   assert.equal((res.match(/href="tools\/chinese-game\.html"/g) || []).length, 1);
-  assert.match(res, /國中國文 · 練習卷與闖關遊戲<span class="count">7 項<\/span>/);
+  const chineseSection = res.match(/<section class="res-sec" id="res-chinese">([\s\S]*?)<\/section>/);
+  assert.ok(chineseSection, 'junior high Chinese resources are listed');
+  assert.match(chineseSection[1], /href="tools\/chinese-game\.html"/);
+  const count = chineseSection[1].match(/國中國文 · 練習卷與闖關遊戲<span class="count">(\d+) 項<\/span>/);
+  assert.ok(count, 'section shows its resource count');
+  assert.equal(Number(count[1]), [...chineseSection[1].matchAll(/<a\b[^>]*\bhref=/g)].length, 'section count matches its links');
   assert.match(read('sitemap.xml'), /tools\/chinese-game\.html/);
 });
 
