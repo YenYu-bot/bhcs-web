@@ -455,7 +455,8 @@ export function startGame(root) {
   function fixRound(r, done, { dojoMode = false } = {}) {
     let over = false, missed = false;
     const area = h('div', { class: 'cg-fix' });
-    const tiles = r.tiles.map((ch, k) => h('button', {
+    const PUNC = /[，。、！？；：「」『』（）《》〈〉…—．·\s]/;
+    const tiles = r.tiles.map((ch, k) => (r.sentence && PUNC.test(ch) ? h('span', { class: 'cg-punc', 'aria-hidden': 'true' }, ch) : h('button', {
       type: 'button', class: 'cg-tile', 'aria-label': `第 ${k + 1} 個字「${ch}」`,
       onclick: (e) => {
         if (over || (play && play.done)) return;
@@ -465,7 +466,7 @@ export function startGame(root) {
           sfx.play('flip');
           el.classList.add('flip');
           setTimeout(() => { el.querySelector('span').textContent = r.right; el.setAttribute('aria-label', `第 ${k + 1} 個字，改成「${r.right}」`); el.classList.add('fixed'); }, reduceMotion() ? 0 : 220);
-          tiles.forEach((t) => { t.disabled = true; });
+          tiles.forEach((t) => { if (t.tagName === 'BUTTON') t.disabled = true; });
           if (!dojoMode && !hit(true, el, 'fix')) return;
           setTimeout(() => (dojoMode ? done(!missed, area, r.ex) : explain(area, !missed, r.ex, done)), reduceMotion() ? 0 : 520);
         } else {
@@ -477,9 +478,9 @@ export function startGame(root) {
           hint.textContent = `「${ch}」沒有寫錯，再找找看。`;
         }
       },
-    }, h('span', {}, ch)));
+    }, h('span', {}, ch))));
     const hint = h('p', { class: 'cg-tip' }, '點一下寫錯的字，它會翻成正確的寫法。');
-    area.append(h('div', { class: 'cg-tiles' }, tiles), hint);
+    area.append(h('div', { class: r.sentence ? 'cg-tiles cg-sent' : 'cg-tiles' }, tiles), hint);
     if (dojoMode) return area;
     frame(area, { title: '🔍 ' + r.title, sub: r.prompt });
   }
