@@ -100,7 +100,14 @@ async function overflowingElements(p){
       assert.equal(await p.locator('#res-jh-math a[href*="/g8-drills"]:visible').count(),0,'grade excludes grade 8');
       assert.equal(await shortcuts.isVisible(),false,'unfiltered shortcuts are outside the filtered results');
       await subject.selectOption('自然');
+      const pk=p.locator('#res-pk a[href="game/"]');
+      assert.ok(await pk.isVisible(),'cross-grade PK serves grade 7 science');
+      assert.ok(await p.locator('a[href="tools/chinese-game.html"]').isHidden(),'science excludes the Chinese game');
+      assert.match(await p.locator('#resource-filter-status').textContent(),/符合 1 項/);
+      assert.equal(await shortcuts.isVisible(),false,'filtered results do not show unrelated shortcuts');
+      await grade.selectOption('g10');
       assert.match(await p.locator('#resource-filter-status').textContent(),/找不到/);
+      assert.equal(await pk.isVisible(),false,'PK does not serve high school');
       assert.equal(await shortcuts.isVisible(),false,'empty results do not show unrelated shortcuts');
       await grade.selectOption('all');await subject.selectOption('英文');
       const vocab=p.locator('#res-english a[href="tools/english-vocab.html"]');
