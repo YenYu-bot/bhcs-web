@@ -113,7 +113,8 @@ const clash = (seen, ids) => ids.some((id) => seen.has(idOf(id)));
 /** One multiple-choice question from the worksheet engine (skips the write-in kind). */
 export function pickQuestion(rng, unitId, level, seen = new Set(), grade = DEFAULT_GRADE, recent) {
   const cost = costOf(seen, recent);
-  const topic = gradeCtx(grade).topics.find((t) => t.id === unitId);
+  const context = gradeCtx(grade);
+  const topic = context.topics.find((t) => t.id === unitId);
   // 依題型權重抽：各年級課本當學期的主題（例如國三的對聯）出現得比較多
   const types = topic.types(level).filter(([t]) => t !== 'fix');
   const total = types.reduce((s, [, w]) => s + w, 0);
@@ -124,9 +125,25 @@ export function pickQuestion(rng, unitId, level, seen = new Set(), grade = DEFAU
     const ids = roundIds(unitId, q);
     if (tries < 40 && clash(seen, ids)) continue;
     seen.add(q.key); markSeen(seen, ids);
-    return { kind: 'pick', key: q.key, stem: q.stem, opts: q.opts, ans: q.ans, ex: q.ex || q.note || '', ids };
+    const wording = unitId === 'wenyan' ? wenyanPairWording(q, context.bank.WENYAN) : null;
+    return { kind: 'pick', key: q.key, stem: wording?.stem ?? q.stem, opts: q.opts, ans: q.ans, ex: wording?.ex ?? (q.ex || q.note || ''), ids };
   }
   return null;
+}
+
+// The worksheet has its own wording. In the game, distinguish use from what a pronoun refers to.
+function wenyanPairWording(q, bank) {
+  if (!q.ids?.[0]?.startsWith('一字多義') || q.ids.length !== 3) return null;
+  const char = q.ids[0].slice('一字多義'.length);
+  const examples = q.ids.slice(1).map(sentence =>
+    bank.find(entry => entry.c === char && entry.s === sentence && q.key === 'p' + char + entry.k));
+  if (!examples.every(Boolean)) return null;
+  const pronoun = examples[0].k === '代詞';
+  return {
+    stem: `下列各組文句中的「${char}」，哪一組${pronoun ? '文法功能' : '用法'}相同？`,
+    ex: (pronoun ? `這兩句的「${char}」都作代詞，但要各自看它在句中指什麼。` : '') +
+      examples.map(entry => `「${entry.s}」的「${char}」：${entry.a}。`).join(''),
+  };
 }
 
 // ---------- 操作式回合 ----------
