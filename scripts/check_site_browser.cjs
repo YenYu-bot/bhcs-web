@@ -86,12 +86,15 @@ async function overflowingElements(p){
      if(file==='guozhong-shuxue.html'){await stopNavigation(p);await p.locator('.subject-cta a[href*="lianluo.html"]').click();assert.deepEqual(await eventsOf(p),[['cta_trial',{page_group:'junior_math',cta_location:'mid'}]]);}
      if(await p.locator('script[src*="assets/site.js"]').count())assert.equal(await p.locator('script[src*="googletagmanager"]').count(),0,'page must not insert a second GA loader when gtag exists');
      if(file==='ziyuan.html'){
+      const filters=p.getByRole('button',{name:'篩選',exact:true});
+      await filters.click();
+      assert.equal(await filters.getAttribute('aria-expanded'),'true');
       const clipped=await p.locator('.res-stages').evaluate(el=>el.scrollWidth>el.clientWidth+1);assert.equal(clipped,false,'all stage choices fit');
       await p.locator('.res-stages [data-val="升學"]').click();assert.ok(await p.locator('#res-exam').isVisible());assert.equal(await p.locator('#res-hs-math').isVisible(),false);
       await p.locator('.res-stages [data-val="全部"]').click();await p.locator('#resource-search').fill('透鏡');assert.ok(await p.locator('#res-science').isVisible());
       await p.locator('#resource-search').fill('不存在的教材測試');assert.match(await p.locator('#resource-filter-status').textContent(),/找不到/);
       await p.locator('#resource-search').fill('');
-      const grade=p.getByRole('combobox',{name:'年級'}),subject=p.getByRole('combobox',{name:'科目'});
+      const grade=p.getByRole('combobox',{name:'年級',includeHidden:true}),subject=p.getByRole('combobox',{name:'科目',includeHidden:true});
       const shortcuts=p.locator('#resource-science-shortcuts');
       assert.ok(await shortcuts.isVisible(),'default directory keeps science shortcuts');
       assert.equal(await p.getByRole('combobox',{name:'版本',exact:true}).count(),0,'no misleading publisher filter');
@@ -102,8 +105,8 @@ async function overflowingElements(p){
       await subject.selectOption('自然');
       const pk=p.locator('#res-pk a[href="game/"]');
       assert.ok(await pk.isVisible(),'cross-grade PK serves grade 7 science');
-      assert.ok(await p.locator('a[href="tools/chinese-game.html"]').isHidden(),'science excludes the Chinese game');
-      assert.match(await p.locator('#resource-filter-status').textContent(),/符合 1 項/);
+      assert.ok(await p.locator('#res-chinese a[href="tools/chinese-game.html"]').isHidden(),'science excludes the Chinese game');
+      assert.ok(await p.locator('#res-science .science-category a:visible').count(),'grade 7 includes shared junior-high science');
       assert.equal(await shortcuts.isVisible(),false,'filtered results do not show unrelated shortcuts');
       await grade.selectOption('g10');
       assert.match(await p.locator('#resource-filter-status').textContent(),/找不到/);
@@ -122,7 +125,34 @@ async function overflowingElements(p){
       }finally{await workbook.close()}
       await subject.selectOption('all');
       assert.ok(await shortcuts.isVisible(),'reset restores the directory shortcut');
-      await p.locator('#resource-search').blur();await p.evaluate(()=>scrollTo(0,0));
+      const field=p.locator('#resource-search');
+      const status=p.locator('#resource-filter-status');
+      await grade.selectOption('g3');await subject.selectOption('自然');
+      assert.ok(await p.locator('#res-elem-science a[href="tools/mini-lab/"]').isVisible());
+      await grade.selectOption('g7');await subject.selectOption('國文');
+      assert.ok(await p.locator('#res-chinese a[href^="tools/chinese.html"]:visible').count());
+      await subject.selectOption('英文');await p.locator('.res-types [data-val="print"]').click();await field.fill('現在簡單式');
+      assert.ok(await p.locator('#res-english a[href="tools/english-grammar.html?topic=simple"]').isVisible());
+      await p.getByRole('button',{name:'清除全部',exact:true}).click();
+      assert.equal(await grade.inputValue(),'all');assert.equal(await subject.inputValue(),'all');assert.equal(await field.inputValue(),'');
+      assert.equal(await filters.getAttribute('aria-expanded'),'false');
+      await field.fill('自然實驗');assert.ok(await shortcuts.isVisible());assert.doesNotMatch(await status.textContent(),/找不到/);
+      await field.fill('三視圖');await field.blur();
+      const entry=p.locator('#res-jh-math a[href$="?topic=views"]');
+      await entry.evaluate(a=>a.scrollIntoView({block:'center',behavior:'instant'}));await settle(p);
+      const beforeBack=await p.evaluate(()=>scrollY);
+      await entry.click();assert.match(new URL(p.url()).search,/topic=views/);
+      await p.goBack();await settle(p);assert.equal(await field.inputValue(),'三視圖');assert.ok(await entry.isVisible());
+      const afterBack=await p.evaluate(()=>scrollY);
+      assert.ok(Math.abs(afterBack-beforeBack)<90,'return restores the result position: '+beforeBack+' → '+afterBack);
+      await field.fill('分數');await field.blur();await p.evaluate(()=>scrollTo(0,650));await settle(p);
+      if(width===390){
+       assert.ok((await p.locator('.res-bar').boundingBox()).height<110,'compact sticky search on phone');
+       assert.ok(await status.isVisible(),'result count remains visible while scrolling');
+       await filters.click();assert.ok(await p.locator('.res-types').isVisible(),'filter controls are reachable from a scrolled list');
+       await grade.focus();await p.keyboard.press('Escape');assert.equal(await filters.getAttribute('aria-expanded'),'false');
+      }
+      await field.fill('');await field.blur();await p.evaluate(()=>scrollTo(0,0));
      }
      if(/^guozhong-(shuxue|lihua|yingwen)\.html$/.test(file)){assert.doesNotMatch(await p.locator('main').innerText(),/八成不是不會算|有一半是數學的問題|兩週後剩不到三成|真正的原因只有那一個單元/,'unsupported claims removed');assert.equal(await p.locator('.subject-jump a').count(),4,'subject jump nav');}
      if(file==='app.html'){const text=await p.locator('main').innerText();assert.match(await p.locator('#auto').textContent(),/選擇/,'desktop detect note');assert.equal(await p.locator('a[href^="https://apps.apple.com/"]').count(),1,'App Store link');assert.equal(await p.locator('a[href^="https://play.google.com/"]').count(),1,'Google Play link');assert.doesNotMatch(text,/QR code|認明開發者|開發者為百宏/,'no stale store claims');}

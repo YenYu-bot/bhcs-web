@@ -79,7 +79,16 @@
 .res-js .res-nav{display:none}
 .res-picks .prose h2{margin-top:0}
 .res-bar{position:sticky;top:0;z-index:30;background:#F7F9FC;border-bottom:1px solid #E1E7F0;padding:10px 0 8px}
-.res-bar .resource-search{max-width:none}
+.res-bar .resource-search{max-width:none;min-width:0;margin:0}
+.res-bar .resource-search input{min-width:0}
+.res-quick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.res-quick .resource-search{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px}
+.res-filter-toggle,.res-clear{border:1px solid #A7B6C7;border-radius:8px;background:#fff;color:#16233A;min-height:44px;padding:0 12px;font:inherit;font-weight:700;cursor:pointer}
+.res-panel{border-bottom:1px solid #E1E7F0;background:#F7F9FC;padding:8px 0 14px;scroll-margin-top:170px}
+.res-panel[hidden]{display:none}
+.res-panel .res-clear{margin-top:10px}
+.res-quick :focus-visible,.res-panel :focus-visible{outline:2px solid #3D5481;outline-offset:2px}
+.res-finder-hint{font-size:13px;color:#5A6474;margin:6px 0 0}
 .res-stages,.res-types{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .res-selects{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.res-selects label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}.res-selects select{min-height:40px;padding:6px 10px;border:1px solid #B9C4D3;border-radius:10px;background:#fff;font:inherit;color:#16233A}
 .res-stages button,.res-types button{flex:0 0 auto;min-height:44px;padding:0 16px;border:1.5px solid #DDE3EC;border-radius:999px;background:#fff;color:#16233A;font:inherit;font-size:15px;cursor:pointer}
@@ -87,7 +96,7 @@
 .res-stages button[aria-pressed=true]{background:#16233A;border-color:#16233A;color:#fff}
 .res-types button[aria-pressed=true]{background:#C8352B;border-color:#C8352B;color:#fff}
 .res-stages small{opacity:.7;margin-left:2px}
-.res-bar .resource-filter-status{margin:8px 0 0;font-size:13px}
+.res-bar .resource-filter-status{margin:4px 0 0;font-size:13px}
 .res-picks{padding:18px 0 4px}.res-picks h2{font-size:18px;margin:0 0 10px}
 .res-pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .res-pick{display:block;padding:12px 14px;border:1px solid #DDE3EC;border-radius:14px;background:#fff;color:#16233A;text-decoration:none}
@@ -102,8 +111,8 @@
 .res-toggle:focus-visible{outline:2px solid #16233A;outline-offset:-2px}
 .res-type{font-size:12px;font-weight:500;color:#C8352B;border:1px solid #E5B9B4;border-radius:999px;padding:1px 8px;white-space:nowrap}
 .res-body{padding:0 16px 14px}
-@media(max-width:640px){.res-bar.is-stuck .res-types,.res-bar.is-stuck .resource-filter-status,.res-bar.is-stuck .resource-search label{display:none}.res-bar.is-stuck{padding:6px 0}.res-bar.is-stuck .res-stages button{min-height:40px}.res-pick-grid{grid-template-columns:1fr 1fr}.res-js .hero,.res-js section:first-of-type{--res-tight:1}.res-toggle{font-size:17px}}
-@media print{.res-bar,.res-picks{display:none}.res-body[hidden]{display:block!important}}
+@media(max-width:640px){.res-bar{padding:6px 0}.res-quick .resource-search{grid-template-columns:minmax(0,1fr)}.res-quick .resource-search label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.res-pick-grid{grid-template-columns:1fr 1fr}.res-js .hero,.res-js section:first-of-type{--res-tight:1}.res-toggle{font-size:17px;flex-wrap:wrap}.res-selects select{max-width:100%}.res-stages button,.res-types button{min-height:44px}}
+@media print{.res-bar,.res-panel,.res-picks{display:none}.res-body[hidden]{display:block!important}}
 </style>
 </head>
 <body>
@@ -190,7 +199,7 @@
 
       <section class="res-sec" id="res-elem-science">
         <h3>國小自然<span class="count">1 項</span></h3>
-        <div class="trow"><div class="tlabel">虛擬實驗室</div><div class="tpills"><a href="tools/mini-lab/" title="跟著余老師，戴上護目鏡和實驗衣才能進門！七個動手實驗：做過濾器把髒水變清水、用紫甘藍汁測酸鹼、疊密度彩虹塔、看水草行光合作用冒泡泡、小蘇打加醋、肥皂乳化去油、太陽能發電。每關有小問題，全破拿「小小研究員」徽章，進度自動存在自己的瀏覽器裡。">小小研究員虛擬實驗室（七個動手實驗）</a></div></div>
+        <div class="trow"><div class="tlabel">虛擬實驗室</div><div class="tpills"><a href="tools/mini-lab/" data-grades="g3 g4 g6 elem" title="跟著余老師，戴上護目鏡和實驗衣才能進門！七個動手實驗：做過濾器把髒水變清水、用紫甘藍汁測酸鹼、疊密度彩虹塔、看水草行光合作用冒泡泡、小蘇打加醋、肥皂乳化去油、太陽能發電。每關有小問題，全破拿「小小研究員」徽章，進度自動存在自己的瀏覽器裡。">小小研究員虛擬實驗室（七個動手實驗）</a></div></div>
       </section>
 
       <section class="res-sec" id="res-jh-math">
@@ -318,7 +327,7 @@
 (()=>{'use strict';
  const META={'res-math':['國小','print'],'res-elem-science':['國小','lab'],'res-jh-math':['國中','print'],'res-science':['國中','lab'],'res-chinese':['國中','print'],'res-pk':['國中','lab'],'res-english':['國中','quiz'],'res-hs-math':['高中','print'],'res-hs-english':['高中','quiz'],'res-exam':['升學','quiz']};
  const TYPES={print:'列印練習卷',lab:'互動教材',quiz:'線上練習'};
- const PICKS=['tools/fraction.html','tools/math/g7-drills.html?topic=signed','tools/lab/microscope/','tools/lab/circuit/','tools/math/g10-drills.html?topic=multiplication','https://script.google.com/macros/s/AKfycby3GGiT4EzfyhmUBirNQSTrM3Cgnj24pSm21iqfDgD4AbuJ4J0ZhE2M0miKjVPl7ugBwg/exec'];
+ const PICKS=['tools/chinese-game.html','game/','tools/fraction.html','tools/math/g7-drills.html?topic=signed','tools/lab/microscope/','tools/lab/circuit/','tools/math/g10-drills.html?topic=multiplication','https://script.google.com/macros/s/AKfycby3GGiT4EzfyhmUBirNQSTrM3Cgnj24pSm21iqfDgD4AbuJ4J0ZhE2M0miKjVPl7ugBwg/exec'];
  const $=id=>document.getElementById(id);
  const input=$('resource-search'),status=$('resource-filter-status'),finder=document.querySelector('.resource-finder');
  if(!input||!status||!finder)return;
@@ -336,19 +345,28 @@
   if(sec==='res-math')return 'g6';if(sec==='res-elem-science')return 'elem';if(sec==='res-science'||sec==='res-chinese'||sec==='res-english')return 'jh';
   if(sec==='res-hs-english')return 'hs';if(sec==='res-exam')return /會考/.test(a.textContent)?'jh':'hs';return 'all'};
  const words=(value,fallback)=>value?value.split(/\s+/):[fallback];
+ const typeOf=(a,fallback)=>a.dataset.type?[a.dataset.type]:/^tools\/english-(?:grammar(?:-mix)?|vocab)\.html(?:\?|$)/.test(a.getAttribute('href'))?['print','quiz']:[fallback];
+ const matchesGrade=(grades,chosen)=>chosen==='all'||grades.includes(chosen)||
+   (grades.includes('jh')&&['g7','g8','g9'].includes(chosen))||(grades.includes('hs')&&['g10','g11'].includes(chosen));
  const metadata=new Map(links.map(a=>{const sec=a.closest('.res-sec').id,[st,ty]=META[sec];return [a,{
-  stages:words(a.dataset.stages,st),type:a.dataset.type||ty,subjects:words(a.dataset.subjects,SUBJ[sec]),grades:words(a.dataset.grades,gradeOf(a))
+  stages:words(a.dataset.stages,st),types:typeOf(a,ty),subjects:words(a.dataset.subjects,SUBJ[sec]),grades:words(a.dataset.grades,gradeOf(a))
  }]}));
  document.documentElement.classList.add('res-js');
 
  // 1. 每個分類變成可收合區塊（沒有 JavaScript 時維持全部展開）
  sections.forEach(sec=>{const h3=sec.querySelector('h3');if(!h3)return;const body=document.createElement('div');body.className='res-body';body.id=sec.id+'-body';while(h3.nextSibling)body.appendChild(h3.nextSibling);sec.appendChild(body);
   const btn=document.createElement('button');btn.type='button';btn.className='res-toggle';btn.setAttribute('aria-controls',body.id);while(h3.firstChild)btn.appendChild(h3.firstChild);
-  const tag=document.createElement('span');tag.className='res-type';tag.textContent=[...new Set([...body.querySelectorAll(LINKS)].map(a=>TYPES[metadata.get(a).type]))].join('・');btn.appendChild(tag);h3.appendChild(btn);
+  const tag=document.createElement('span');tag.className='res-type';tag.textContent=[...new Set([...body.querySelectorAll(LINKS)].flatMap(a=>metadata.get(a).types.map(t=>TYPES[t])))].join('・');btn.appendChild(tag);h3.appendChild(btn);
   btn.addEventListener('click',()=>{manual.set(sec.id,btn.getAttribute('aria-expanded')!=='true');apply()});});
 
  // 2. 固定在上方的搜尋＋學段＋類型列
  const bar=document.createElement('div');bar.className='res-bar';const inner=document.createElement('div');inner.className='res-wrap prose';bar.appendChild(inner);
+ const panel=document.createElement('div');panel.id='resource-filters';panel.className='res-panel';panel.hidden=true;
+ const panelInner=document.createElement('div');panelInner.className='res-wrap prose';panel.appendChild(panelInner);
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='res-filter-toggle';
+ toggle.setAttribute('aria-controls',panel.id);toggle.setAttribute('aria-expanded','false');
+ const quick=document.createElement('div');quick.className='res-quick';quick.append(finder.querySelector('.resource-search'),toggle);
+ const clear=document.createElement('button');clear.className='res-clear';clear.type='button';clear.textContent='清除全部';
  const count=f=>links.filter(a=>f(metadata.get(a))).length;
  const group=(label,cls,items,get,set)=>{const g=document.createElement('div');g.className=cls;g.setAttribute('role','group');g.setAttribute('aria-label',label);items.forEach(([val,text,n])=>{const b=document.createElement('button');b.type='button';b.dataset.val=val;b.innerHTML=text+(n!=null?' <small>'+n+'</small>':'');b.addEventListener('click',()=>{set(val);manual.clear();apply()});g.appendChild(b)});g.sync=()=>[...g.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.val===get())));return g};
  const stages=group('學段','res-stages',[['全部','全部',links.length],...['國小','國中','高中','升學'].map(st=>[st,st,count(meta=>meta.stages.includes(st))])],()=>stage,v=>stage=v);
@@ -357,28 +375,64 @@
  const mkSelect=(label,items,set)=>{const l=document.createElement('label');l.textContent=label;const sel=document.createElement('select');sel.setAttribute('aria-label',label);items.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)});sel.addEventListener('change',()=>{set(sel.value);manual.clear();apply()});l.appendChild(sel);selects.appendChild(l);return sel};
  const gradeSel=mkSelect('年級',[['all','全部年級'],['g2','國小低年級'],['g3','國小三年級'],['g4','國小中年級'],['g6','國小高年級'],['elem','國小自然'],['g7','國一'],['g8','國二'],['g9','國三'],['jh','國中（不分年級）'],['g10','高一'],['g11','高二'],['hs','高中（不分年級）']],v=>grade=v);
  const subjectSel=mkSelect('科目',[['all','全部科目'],['數學','數學'],['自然','自然'],['國文','國文'],['英文','英文'],['升學考試','升學考試']],v=>subject=v);
- inner.append(finder.querySelector('.resource-search'),stages,types,selects,status);
- finder.after(bar);const oldNav=finder.querySelector('.res-nav');if(oldNav)oldNav.hidden=true;
+ const hint=document.createElement('p');hint.className='res-finder-hint';hint.textContent='選特定年級時，也會列出該學段共用教材。';
+ panelInner.append(stages,types,selects,hint,clear);
+ inner.append(quick,status);
+ finder.after(bar,panel);const oldNav=finder.querySelector('.res-nav');if(oldNav)oldNav.hidden=true;
  const head=document.querySelector('.masthead');const setTop=()=>{const sticky=head&&/sticky|fixed/.test(getComputedStyle(head).position);bar.style.top=(sticky?head.getBoundingClientRect().height:0)+'px'};setTop();addEventListener('resize',setTop);
- const sentinel=document.createElement('div');sentinel.setAttribute('aria-hidden','true');bar.before(sentinel);if('IntersectionObserver'in window)new IntersectionObserver(([e])=>bar.classList.toggle('is-stuck',!e.isIntersecting&&e.boundingClientRect.top<120),{rootMargin:'-70px 0px 0px 0px'}).observe(sentinel);
+ function openFilters(open){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));}
+ toggle.addEventListener('click',()=>{
+  const opening=panel.hidden;openFilters(opening);
+  if(opening&&panel.getBoundingClientRect().top<bar.getBoundingClientRect().bottom-1)panel.scrollIntoView({block:'start'});
+  saveState();
+ });
+ panel.addEventListener('keydown',e=>{if(e.key==='Escape'){openFilters(false);toggle.focus();saveState();}});
+
 
  // 3. 第一次來的精選入口（只取頁面上已存在的連結）
  const picks=document.createElement('section');picks.className='res-picks';picks.innerHTML='<div class="res-wrap prose"><h2>第一次來？從這裡開始</h2><div class="res-pick-grid"></div></div>';
- PICKS.forEach(href=>{const a=links.find(l=>l.getAttribute('href')===href);if(!a)return;const sec=a.closest('.res-sec');const c=document.createElement('a');c.className='res-pick';c.href=a.href;const b=document.createElement('b');b.textContent=a.textContent.trim();const sp=document.createElement('span');sp.textContent=META[sec.id][0]+'・'+TYPES[META[sec.id][1]];c.append(b,sp);const sourceNote=noteOf(a);if(sourceNote){const note=document.createElement('small');note.className='res-pick-note';note.textContent=sourceNote.textContent;c.appendChild(note)}picks.querySelector('.res-pick-grid').appendChild(c)});
- if(picks.querySelector('.res-pick'))bar.after(picks);
+ PICKS.forEach(href=>{const a=links.find(l=>l.getAttribute('href')===href);if(!a)return;const c=document.createElement('a');c.className='res-pick';c.href=a.href;const b=document.createElement('b');b.textContent=a.textContent.trim();const sp=document.createElement('span');sp.textContent=metadata.get(a).stages.join('／')+'・'+metadata.get(a).types.map(t=>TYPES[t]).join('／');
+ if(href==='game/'||href==='tools/chinese-game.html')sp.textContent='小一至國三・互動教材・免登入';c.append(b,sp);const sourceNote=noteOf(a);if(sourceNote){const note=document.createElement('small');note.className='res-pick-note';note.textContent=sourceNote.textContent;c.appendChild(note)}picks.querySelector('.res-pick-grid').appendChild(c)});
+ if(picks.querySelector('.res-pick'))panel.after(picks);
  const entry=$('resource-science-shortcuts');
 
  function apply(){term=norm(input.value);let shown=0;const filtering=!!term||stage!=='全部'||type!=='all'||grade!=='all'||subject!=='all';
   sections.forEach(sec=>{let n=0;
-   sec.querySelectorAll(LINKS).forEach(a=>{const meta=metadata.get(a);const ok=(stage==='全部'||meta.stages.includes(stage))&&(type==='all'||meta.type===type)&&(subject==='all'||meta.subjects.includes(subject))&&(grade==='all'||meta.grades.includes(grade))&&(!term||hay.get(a).includes(term));n+=ok?1:0;(a.closest('.science-category li')||a).classList.toggle('resource-hidden',!ok);noteOf(a)?.classList.toggle('resource-hidden',!ok)});
+   sec.querySelectorAll(LINKS).forEach(a=>{const meta=metadata.get(a);const ok=(stage==='全部'||meta.stages.includes(stage))&&(type==='all'||meta.types.includes(type))&&(subject==='all'||meta.subjects.includes(subject))&&matchesGrade(meta.grades,grade)&&(!term||hay.get(a).includes(term));n+=ok?1:0;(a.closest('.science-category li')||a).classList.toggle('resource-hidden',!ok);noteOf(a)?.classList.toggle('resource-hidden',!ok)});
    sec.querySelectorAll('.trow').forEach(r=>r.classList.toggle('resource-hidden',![...r.querySelectorAll('.tpills>a')].some(a=>!a.classList.contains('resource-hidden'))));
    sec.querySelectorAll('.science-category').forEach(c=>c.classList.toggle('resource-hidden',![...c.querySelectorAll('li')].some(li=>!li.classList.contains('resource-hidden'))));
    sec.classList.toggle('resource-hidden',n===0);shown+=n;
    const open=manual.has(sec.id)?manual.get(sec.id):filtering;const btn=sec.querySelector('.res-toggle'),body=sec.querySelector('.res-body');if(btn&&body){btn.setAttribute('aria-expanded',String(open));body.hidden=!open}});
-  stages.sync();types.sync();picks.hidden=filtering;if(entry)entry.classList.toggle('resource-hidden',filtering);
-  status.textContent=!filtering?'共 '+links.length+' 項。選學段、點分類展開，或直接搜尋。':shown?'符合 '+shown+' 項':'找不到符合的教材，試試較短的關鍵字或改選「全部」。';}
- function fromHash(){const sec=sections.find(x=>'#'+x.id===location.hash);if(!sec)return;stage='全部';type='all';grade='all';subject='all';gradeSel.value='all';subjectSel.value='all';input.value='';manual.set(sec.id,true);apply();requestAnimationFrame(()=>sec.scrollIntoView())}
- input.addEventListener('input',()=>{manual.clear();apply()});addEventListener('hashchange',fromHash);apply();fromHash();
+  stages.sync();types.sync();picks.hidden=filtering;
+  const catalogMatch=!!term&&['自然實驗','自然實驗室','自然科學','虛擬實驗室','自然教材','科學實驗','實驗室'].some(word=>norm(word).includes(term))
+    &&['全部','國小','國中'].includes(stage)&&['all','lab'].includes(type)&&['all','自然'].includes(subject)
+    &&!['g10','g11','hs'].includes(grade);
+  if(entry)entry.classList.toggle('resource-hidden',filtering&&!catalogMatch);
+  const filters=[stage!=='全部',type!=='all',grade!=='all',subject!=='all'].filter(Boolean).length;
+  toggle.textContent=filters?'篩選（'+filters+'）':'篩選';
+  status.textContent=!filtering?'共 '+links.length+' 項。可搜尋或選擇篩選。':shown?'符合 '+shown+' 項'+(catalogMatch?'，另有自然實驗總覽。':''):catalogMatch?'可從下方開啟自然實驗總覽。':'找不到符合的教材。請調整篩選或清除全部。';
+  saveState();
+ }
+ function saveState(scroll){
+  try{
+   const previous=history.state||{};
+   const snapshot={stage,type,grade,subject,query:input.value,manual:[...manual],open:!panel.hidden,scroll:typeof scroll==='number'?scroll:null};
+   history.replaceState({...previous,bhcsResources:snapshot},'');
+  }catch{}
+ }
+ function reset(){stage='全部';type='all';grade='all';subject='all';gradeSel.value='all';subjectSel.value='all';input.value='';manual.clear();}
+ function fromHash(){const sec=sections.find(x=>'#'+x.id===location.hash);if(!sec)return;reset();manual.set(sec.id,true);apply();requestAnimationFrame(()=>sec.scrollIntoView());}
+ clear.addEventListener('click',()=>{reset();apply();openFilters(false);saveState();input.focus();});
+ input.addEventListener('input',()=>{manual.clear();apply();});
+ addEventListener('hashchange',fromHash);
+ document.addEventListener('click',e=>{if(e.target.closest?.('.res-sec a,.res-pick,#resource-science-shortcuts a'))saveState(scrollY);},true);
+ addEventListener('pagehide',()=>saveState(scrollY));
+ const prior=history.state?.bhcsResources;
+ if(prior){
+  ({stage,type,grade,subject}=prior);gradeSel.value=grade;subjectSel.value=subject;input.value=prior.query;
+  prior.manual.forEach(([key,value])=>manual.set(key,value));openFilters(prior.open);apply();
+  if(prior.scroll>0)requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,prior.scroll)));
+ }else{apply();fromHash();}
 })();
 </script>
 <script src="assets/site.js?v=20261005-site-analytics-1" defer></script>

@@ -27,9 +27,9 @@ const chineseFilter=[[",'res-chinese':['國中','print']",''],[",'res-chinese':'
 for(const[now]of chineseFilter)assert.equal(inlineSources.reduce((n,s)=>n+s.split(now).length-1,0),1,'exactly one approved 國文 filter change: '+now);
 const withoutChinese=s=>chineseFilter.reduce((t,[now,before])=>t.replace(now,before),s);
 const inline=inlineSources.map(s=>crypto.createHash('sha256').update(withoutChinese(s).replace(vocabularyMeta,'').replace(picksNow,picksBefore)).digest('hex'));
-// The game entries add per-link filter metadata. Approve this one normalized
-// finder revision; other inline scripts still use the historical hash.
-const gameFinderRevision=new Map([['ae2dee34353c359abd981da47a32005dbe5752fc4f8c744f3d1302447a5a9cdc','51dd015b7af384a62a5d5a0d5f2ebb8c0b62d97034a813ee5f302c730d29b559']]);
+// Approve only the exact normalized finder for per-link tags, the compact
+// filter panel and the return-state fix; other inline scripts keep their historical hashes.
+const gameFinderRevision=new Map([['ae2dee34353c359abd981da47a32005dbe5752fc4f8c744f3d1302447a5a9cdc','1ef4a54fc45e825c54750dbe6e22fb0b2fb28218570bb9fab5ed576d892f5e9c']]);
 assert.deepEqual(inline,baseline.resource_inline_script_sha256.map(hash=>gameFinderRevision.get(hash)??hash),'resource finder must match the exact approved filter and shortcut behavior');
 
 // Execute the actual researcher shell: main children are redistributed into four screens.

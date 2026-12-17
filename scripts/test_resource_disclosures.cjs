@@ -98,4 +98,20 @@ test('both games are discoverable without duplicating links or classifying PK as
  search('');assert.match(document.querySelector('.resource-filter-status').textContent,/共 273 項/);
  assert.equal(document.querySelectorAll('a[href="tools/chinese-game.html"],a[href="game/"]').length,2);
 });
+test('cross-grade entries, printable English and searchable natural science catalog',()=>{
+ const select=(name,value)=>{const f=document.querySelector(`select[aria-label="${name}"]`);f.value=value;f.dispatchEvent(new dom.window.Event('change',{bubbles:true}));};
+ const visible=a=>a&&!a.closest('.resource-hidden,[hidden]');
+ document.querySelector('.res-filter-toggle').click();select('年級','g3');select('科目','自然');
+ assert.ok(visible(document.querySelector('#res-elem-science a[href="tools/mini-lab/"]')));
+ select('年級','g7');select('科目','國文');
+ assert.ok(visible(document.querySelector('#res-chinese a[href^="tools/chinese.html"]')));
+ select('科目','英文');document.querySelector('.res-types [data-val="print"]').click();search('現在簡單式');
+ assert.ok(visible(document.querySelector('#res-english a[href="tools/english-grammar.html?topic=simple"]')));
+ document.querySelector('.res-clear').click();assert.equal(document.querySelector('#resource-search').value,'');
+ assert.equal(document.querySelector('.res-filter-toggle').getAttribute('aria-expanded'),'false');
+ search('自然實驗');assert.ok(visible(document.getElementById('resource-science-shortcuts')));
+ assert.doesNotMatch(document.getElementById('resource-filter-status').textContent,/找不到/);
+ assert.equal(dom.window.history.state.bhcsResources.query,'自然實驗');
+ assert.equal(dom.window.history.length,1,'typing does not add history entries');
+});
 dom.window.close();console.log(`Resource disclosure checks: ${checks} passed (DOM/static, not browser layout or external backend).`);
