@@ -199,7 +199,7 @@
 
       <section class="res-sec" id="res-elem-science">
         <h3>國小自然<span class="count">1 項</span></h3>
-        <div class="trow"><div class="tlabel">虛擬實驗室</div><div class="tpills"><a href="tools/mini-lab/" data-grades="g3 g4 g6 elem" title="跟著余老師，戴上護目鏡和實驗衣才能進門！七個動手實驗：做過濾器把髒水變清水、用紫甘藍汁測酸鹼、疊密度彩虹塔、看水草行光合作用冒泡泡、小蘇打加醋、肥皂乳化去油、太陽能發電。每關有小問題，全破拿「小小研究員」徽章，進度自動存在自己的瀏覽器裡。">小小研究員虛擬實驗室（七個動手實驗）</a></div></div>
+        <div class="trow"><div class="tlabel">虛擬實驗室</div><div class="tpills"><a href="tools/mini-lab/" title="跟著余老師，戴上護目鏡和實驗衣才能進門！七個動手實驗：做過濾器把髒水變清水、用紫甘藍汁測酸鹼、疊密度彩虹塔、看水草行光合作用冒泡泡、小蘇打加醋、肥皂乳化去油、太陽能發電。每關有小問題，全破拿「小小研究員」徽章，進度自動存在自己的瀏覽器裡。">小小研究員虛擬實驗室（七個動手實驗）</a></div></div>
       </section>
 
       <section class="res-sec" id="res-jh-math">
@@ -342,9 +342,9 @@
  const gradeOf=a=>{const href=a.getAttribute('href')||'',label=a.closest('.trow')?.querySelector('.tlabel')?.textContent||'',sec=a.closest('.res-sec')?.id;
   const m=href.match(/\/g(\d+)(?:x)?-/);if(m)return 'g'+m[1];
   if(/低年級/.test(label))return 'g2';if(/中年級/.test(label))return 'g4';if(/私中/.test(label))return 'g6';
-  if(sec==='res-math')return 'g6';if(sec==='res-elem-science')return 'elem';if(sec==='res-science'||sec==='res-chinese'||sec==='res-english')return 'jh';
+  if(sec==='res-math')return 'g6';if(sec==='res-elem-science')return 'g3 g4 g6 elem';if(sec==='res-science'||sec==='res-chinese'||sec==='res-english')return 'jh';
   if(sec==='res-hs-english')return 'hs';if(sec==='res-exam')return /會考/.test(a.textContent)?'jh':'hs';return 'all'};
- const words=(value,fallback)=>value?value.split(/\s+/):[fallback];
+ const words=(value,fallback)=>(value||fallback).split(/\s+/);
  const typeOf=(a,fallback)=>a.dataset.type?[a.dataset.type]:/^tools\/english-(?:grammar(?:-mix)?|vocab)\.html(?:\?|$)/.test(a.getAttribute('href'))?['print','quiz']:[fallback];
  const matchesGrade=(grades,chosen)=>chosen==='all'||grades.includes(chosen)||
    (grades.includes('jh')&&['g7','g8','g9'].includes(chosen))||(grades.includes('hs')&&['g10','g11'].includes(chosen));
