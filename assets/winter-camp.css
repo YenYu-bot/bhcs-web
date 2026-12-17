@@ -1,0 +1,49 @@
+/* Winter camp landing page. Keep shared course pages unchanged. */
+.winter{--winter-ink:#22384c;--winter-muted:#475c6a;--winter-red:#9b3c29;--winter-line:#e1d5bf;color:var(--winter-ink);background:#fffdf8}
+.winter section{padding:0}
+.winter .winter-hero{padding:clamp(42px,8vw,100px) 0;background:#faf0dc}
+.winter-hero-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.winter .winter-kicker{margin:0 0 10px;font-weight:700;color:var(--winter-red);letter-spacing:.08em;font-size:.9rem}
+.winter h1,.winter h2,.winter h3{color:var(--winter-ink);margin:0;line-height:1.2}
+.winter h1{font-size:clamp(3rem,7.4vw,6.65rem);letter-spacing:-.045em;font-weight:900;line-height:1.08}
+.winter h2{font-size:clamp(1.8rem,4vw,2.8rem)}
+.winter h3{font-size:1.22rem}
+.winter .winter-lead{margin:18px 0 22px;font-size:clamp(1rem,2vw,1.22rem);max-width:32ch;line-height:1.7}
+.winter-at-a-glance{margin:0 0 16px;font-size:.94rem;font-weight:700}
+.winter-actions{display:flex;flex-wrap:wrap;gap:10px}
+.winter .winter-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 17px;border-radius:8px;border:2px solid transparent;text-decoration:none;font-weight:700;line-height:1.35}
+.winter .winter-primary{color:#fff;background:#8c3829}
+.winter .winter-primary:hover{background:#6e291e}
+.winter .winter-secondary{color:var(--winter-ink);background:#fffdf8;border-color:#bfaa87}
+.winter .winter-secondary:hover{background:#f6e6c6}
+.winter :is(a,summary):focus-visible{outline:3px solid #295d81;outline-offset:3px}
+.winter .winter-note{font-size:.92rem;font-weight:400;line-height:1.6;color:var(--winter-muted);margin:12px 0 0}
+.winter-art svg{display:block;width:100%;height:auto;max-width:590px;margin:auto}
+.winter .winter-section{padding:clamp(36px,6vw,76px) 0}
+#camp-details{scroll-margin-top:86px}
+.winter-facts,.winter-cards,.winter-day{display:grid;gap:14px;margin:22px 0 0;padding:0;list-style:none}
+.winter-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.winter-facts>div,.winter-cards>li,.winter-day>li{background:#fffdf8;border:1px solid var(--winter-line);border-radius:14px;padding:18px}
+.winter-facts dt{color:var(--winter-red);font-size:.9rem;font-weight:700}
+.winter-facts dd{margin:8px 0 0;font-size:1.08rem;font-weight:700;line-height:1.5}
+.winter .winter-missions{background:#eef1e8}
+.winter-cards,.winter-day{grid-template-columns:repeat(3,minmax(0,1fr))}
+.winter-cards span{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fbe5af;color:#643817;font-weight:700;margin-bottom:12px}
+.winter-cards p,.winter-day p,.winter-faq p,.winter-contact p{margin:8px 0 0;line-height:1.65}
+.winter-day b{display:block;margin-bottom:9px;color:var(--winter-red);font-variant-numeric:tabular-nums}
+.winter .winter-questions{background:#f8f0e1}
+.winter-faq{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:24px}
+.winter-faq details{border-bottom:1px solid #cbbd9f}
+.winter-faq summary{cursor:pointer;font-weight:700;padding:13px 3px;min-height:45px}
+.winter-faq details p{padding:0 3px 14px;margin:0}
+.winter .winter-contact{background:#e9eee6}
+.winter-contact .winter-actions{margin-top:18px}
+@media(max-width:850px){.winter-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+  .winter-hero-grid,.winter-cards,.winter-day,.winter-faq{grid-template-columns:minmax(0,1fr)}
+  .winter-art svg{max-width:360px}
+  .winter-day>li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:9px;align-items:baseline}
+  .winter-day b{margin:0}
+}
+@media(max-width:350px){.winter-facts{grid-template-columns:minmax(0,1fr)}.winter .winter-button{width:100%}}
+
