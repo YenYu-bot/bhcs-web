@@ -4,6 +4,7 @@ import {
   UNITS, STAGE_LEVELS, HEARTS, GRADES, DEFAULT_GRADE, isGrade, unitName, buildStage, pickQuestion, handsOnRound,
   isPickRight, isSortRight, isFixRight, isBuildRight, pointsFor, starsFor, timeBonus, SORT_CLEAR_BONUS,
   SAVE_KEY, emptySave, stageId, isUnlocked, recordResult, totalStars,
+  RECENT_KEY, pushRecent, recentCosts, roundIds,
 } from './game.js';
 import { makeRng } from './core.js';
 
@@ -80,6 +81,19 @@ function loadSave() {
   return emptySave();
 }
 function storeSave(s) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch {} }
+// 最近出過的題目：每個年級、每座島各一份，下一次先出沒做過的
+function loadRecent(grade, unitId) {
+  try { const all = JSON.parse(localStorage.getItem(RECENT_KEY)) || {}; return Array.isArray(all[grade + '-' + unitId]) ? all[grade + '-' + unitId] : []; } catch { return []; }
+}
+function noteShown(grade, unitId, ids) {
+  if (!ids || !ids.length) return;
+  try {
+    const all = JSON.parse(localStorage.getItem(RECENT_KEY)) || {};
+    const k = grade + '-' + unitId;
+    all[k] = pushRecent(Array.isArray(all[k]) ? all[k] : [], ids);
+    localStorage.setItem(RECENT_KEY, JSON.stringify(all));
+  } catch {}
+}
 
 // ---------- 拖曳／點選 ----------
 /** Makes `el` draggable onto any element with data-drop; a tap without moving calls onTap. */
@@ -235,7 +249,7 @@ export function startGame(root) {
   // ===== 闖關 =====
   function startStage(unitId, level, seed = newSeed()) {
     if (save.grade !== grade) { save = { ...save, grade }; storeSave(save); }
-    const stage = buildStage(unitId, level, seed, grade);
+    const stage = buildStage(unitId, level, seed, grade, loadRecent(grade, unitId));
     play = {
       unit: UNITS.find((u) => u.id === unitId), stage, grade, i: 0, hearts: HEARTS, score: 0, combo: 0, mistakes: 0,
       left: stage.seconds, paused: false, bossHp: stage.bossHp, bossI: 0, bossMissed: [], wrongs: [], done: false,
@@ -298,6 +312,7 @@ export function startGame(root) {
     const p = play;
     if (p.i < p.stage.rounds.length) {
       const r = p.stage.rounds[p.i];
+      noteShown(p.grade, p.unit.id, r.ids || roundIds(p.unit.id, r));
       ({ pick: pickRound, sort: sortRound, fix: fixRound, build: buildRound })[r.kind](r, roundDone);
     } else bossRound();
   }
@@ -569,9 +584,12 @@ export function startGame(root) {
     if (p.bossHp <= 0) { bossUi.mon.classList.add('gone'); return setTimeout(() => finish(true), reduceMotion() ? 0 : 900); }
     let q = p.stage.boss[p.bossI++];
     if (!q) {
-      // 題目用完還沒打倒：答錯的題目再來一次，再不夠就出新題
-      q = p.bossMissed.shift() || pickQuestion(makeRng(p.stage.seed + p.bossI), p.unit.id, Math.min(3, p.stage.level + 1), undefined, p.grade);
+      // 題目用完還沒打倒：先出這一關沒出過的新題，真的沒有了才把答錯的再考一次
+      q = pickQuestion(makeRng(p.stage.seed + p.bossI), p.unit.id, Math.min(3, p.stage.level + 1), p.stage.seen, p.grade, p.stage.recent)
+        || p.bossMissed.shift()
+        || pickQuestion(makeRng(p.stage.seed + p.bossI), p.unit.id, Math.min(3, p.stage.level + 1), undefined, p.grade);
     }
+    noteShown(p.grade, p.unit.id, q.ids || roundIds(p.unit.id, q));
     play.i = p.stage.rounds.length; paintHud();
     pickRound(q, bossNext, { boss: true, host: bossUi.host });
   }
@@ -619,6 +637,7 @@ export function startGame(root) {
     let count = 0, clean = 0;
     const seen = new Set();
     const rng = makeRng(newSeed());
+    const recent = recentCosts(loadRecent(grade, unitId));
     const stage = h('div', { class: 'cg-dojo-stage' });
     const counter = h('span', { class: 'cg-chip' });
     const levelSeg = h('div', { class: 'cg-seg', role: 'radiogroup', 'aria-label': '等級' }, STAGE_LEVELS.map(({ level: l, name }) => h('button', {
@@ -627,7 +646,8 @@ export function startGame(root) {
     const paint = () => { counter.textContent = `完成 ${count}・一次對 ${clean}`;
       counter.setAttribute('aria-label', `完成 ${count} 回合，一次就對 ${clean} 回合`); };
     function next() {
-      const r = handsOnRound(rng, unitId, level, seen, grade) || handsOnRound(makeRng(newSeed()), unitId, level, undefined, grade);
+      const r = handsOnRound(rng, unitId, level, seen, grade, recent) || handsOnRound(makeRng(newSeed()), unitId, level, undefined, grade);
+      noteShown(grade, unitId, r.ids || roundIds(unitId, r));
       const after = (ok, area, ex) => {
         count++; if (ok) clean++; paint();
         const btn = h('button', { type: 'button', class: 'cg-go', onclick: next }, '下一題 →');

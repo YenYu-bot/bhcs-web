@@ -1,7 +1,7 @@
 // 國文闖關：關卡、回合與計分的規則。不碰 DOM，方便測試。
 // 題目從 grade-bank.js 各年級的題庫抽，選擇題沿用 core.js 的出題方式（含解析）。
 import { GRADE_BANK } from './grade-bank.js';
-import { makeTopics, makeRng, DEVICE_NOTE, LIUSHU_NOTE, BASIC_DEVICES } from './core.js';
+import { makeTopics, makeRng, itemId, leastUsed, DEVICE_NOTE, LIUSHU_NOTE, BASIC_DEVICES } from './core.js';
 
 export const GRADES = [
   { id: 'g5', name: '小五' },
@@ -61,19 +61,60 @@ export function gradeCtx(grade = DEFAULT_GRADE) {
 const uniq = (a) => [...new Set(a)];
 const markIn = (s, c) => s.split(c).join(`【${c}】`);
 
+// ---------- 不重複出題 ----------
+// 每一題都有「識別」：一個詞語、成語、句子或字。同一關裡同一個識別只出一次；
+// 這台裝置最近玩過的識別（recent，舊的在前）排在沒做過的後面，越久以前做過的越先回來。
+const SEEN = 1000;
+const idOf = (s) => '#' + itemId(s);
+/** recent（舊→新）換成 id → 1..4：越新越大。 */
+export function recentCosts(recent = []) {
+  const m = new Map();
+  const n = recent.length;
+  recent.forEach((id, i) => m.set(itemId(id), 1 + Math.floor((4 * i) / Math.max(1, n))));
+  return m;
+}
+function costOf(seen, recent) {
+  return (id) => (seen.has(idOf(id)) ? SEEN : (recent && recent.get(itemId(id))) || 0);
+}
+/** 一個回合（或一題選擇題）用到的識別。 */
+export function roundIds(unitId, r) {
+  if (!r) return [];
+  if (r.ids) return r.ids.map(itemId);
+  if (r.kind === 'fix') return [r.word];
+  if (r.kind === 'build') return [r.answer.join('')];
+  if (r.kind === 'sort') {
+    const out = r.cards.map((c) => itemId(c.text));
+    if (unitId === 'chengyu') out.push(...r.bins);
+    if (r.char) out.push('字' + r.char);
+    return out;
+  }
+  const m = /^([a-z]+)(.*)$/s.exec(r.key);
+  const [, p, v] = m || [null, '', r.key];
+  if (unitId === 'ziyin' && p === 'o') return ['字' + v];
+  if (unitId === 'ziyin' && p === 'r') { const c = /【(.)】/.exec(r.stem); return c ? [v, '字' + c[1]] : [v]; }
+  if (unitId === 'guoxue' && (p === 'b' || p === 's')) return [v.slice(-1)];
+  if (unitId === 'chengyu' && (p === 'syn' || p === 'ant')) return [v, itemId(r.opts[r.ans])];
+  return [itemId(v)];
+}
+const markSeen = (seen, ids) => ids.forEach((id) => seen.add(idOf(id)));
+const clash = (seen, ids) => ids.some((id) => seen.has(idOf(id)));
+
 // ---------- 選擇題（氣球、寶箱） ----------
 /** One multiple-choice question from the worksheet engine (skips the write-in kind). */
-export function pickQuestion(rng, unitId, level, seen = new Set(), grade = DEFAULT_GRADE) {
+export function pickQuestion(rng, unitId, level, seen = new Set(), grade = DEFAULT_GRADE, recent) {
+  const cost = costOf(seen, recent);
   const topic = gradeCtx(grade).topics.find((t) => t.id === unitId);
   // 依題型權重抽：各年級課本當學期的主題（例如國三的對聯）出現得比較多
   const types = topic.types(level).filter(([t]) => t !== 'fix');
   const total = types.reduce((s, [, w]) => s + w, 0);
   const pickType = () => { let x = rng.next() * total; for (const [t, w] of types) { if ((x -= w) < 0) return t; } return types[types.length - 1][0]; };
   for (let tries = 0; tries < 60; tries++) {
-    const q = topic.make(rng, pickType(), level);
+    const q = topic.make(rng, pickType(), level, cost);
     if (!q || q.kind !== 'mc' || seen.has(q.key) || new Set(q.opts).size !== 4) continue;
-    seen.add(q.key);
-    return { kind: 'pick', key: q.key, stem: q.stem, opts: q.opts, ans: q.ans, ex: q.ex || q.note || '' };
+    const ids = roundIds(unitId, q);
+    if (tries < 40 && clash(seen, ids)) continue;
+    seen.add(q.key); markSeen(seen, ids);
+    return { kind: 'pick', key: q.key, stem: q.stem, opts: q.opts, ans: q.ans, ex: q.ex || q.note || '', ids };
   }
   return null;
 }
@@ -83,10 +124,9 @@ export function pickQuestion(rng, unitId, level, seen = new Set(), grade = DEFAU
 // fix：點出詞語裡寫錯的那個字，字會翻成正確的寫法。
 // build：把打散的字排回正確的成語。
 
-function fixRound(rng, level, seen, B) {
+function fixRound(rng, level, seen, B, cost) {
   const pool = B.ZX_ONE.filter((x) => x.lv <= level && !seen.has('fx' + x.c));
-  const prefer = pool.filter((x) => x.lv >= level - 1);
-  const it = rng.pick(prefer.length ? prefer : pool);
+  const it = rng.fresh(pool, (x) => x.c, (x) => cost(x.c) * 2 + (x.lv >= level - 1 ? 0 : 1));
   if (!it) return null;
   // 同一關的選擇題不再考這個詞
   for (const k of ['fx', 'r', 'w', 'f']) seen.add(k + it.c);
@@ -98,30 +138,30 @@ function fixRound(rng, level, seen, B) {
   };
 }
 
-function ziyinSort(rng, level, seen, B) {
+function ziyinSort(rng, level, seen, B, cost) {
   const { MULTI } = B;
   const nBins = level === 1 ? 2 : 3;
-  // 三個讀音的字不多：用完了就改出兩個讀音、還沒出過的字，同一關不重複
-  const fresh = MULTI.filter((x) => x.g.length >= 2 && !seen.has('zs' + x.c));
-  const cand = fresh.filter((x) => x.g.length >= nBins);
-  const m = rng.pick(cand.length ? cand : fresh.length ? fresh : MULTI.filter((x) => x.g.length >= 2));
+  // 三個讀音的字不多：用完了就改出兩個讀音的字；同一關同一個字只出一次，先出最近沒玩過的字
+  const two = MULTI.filter((x) => x.g.length >= 2 && !seen.has('zs' + x.c));
+  const cand = two.length ? two : MULTI.filter((x) => x.g.length >= 2);
+  const wordsCost = (x) => leastUsed(rng, x.g.flatMap(([, ws]) => ws), 4, cost).reduce((n, w) => n + cost(w), 0);
+  const m = rng.fresh(cand, (x) => x.c, (x) => cost('字' + x.c) * 4 + (x.g.length >= nBins ? 0 : 2) + Math.min(1, wordsCost(x)));
   seen.add('zs' + m.c);
   seen.add('o' + m.c);
   const groups = rng.take(m.g, Math.min(nBins, m.g.length));
   const per = groups.length === 2 ? 3 : 2;
   const cards = [];
-  groups.forEach(([r, ws], b) => rng.take(ws, per).forEach((w) => { seen.add('r' + w); cards.push({ text: markIn(w, m.c), bin: b, note: `「${w}」的「${m.c}」唸 ${r}。` }); }));
+  groups.forEach(([r, ws], b) => leastUsed(rng, ws, per, cost).forEach((w) => { seen.add('r' + w); cards.push({ text: markIn(w, m.c), bin: b, note: `「${w}」的「${m.c}」唸 ${r}。` }); }));
   return finishSort(rng, {
-    key: 'zs' + m.c, title: '讀音分類', prompt: `把詞語放進「${m.c}」字正確的讀音格子。`,
+    key: 'zs' + m.c, char: m.c, title: '讀音分類', prompt: `把詞語放進「${m.c}」字正確的讀音格子。`,
     bins: groups.map(([r]) => r), cards,
     ex: `「${m.c}」的讀音：${groups.map(([r, ws]) => `${r}（${ws.slice(0, 2).join('、')}）`).join('；')}。`,
   });
 }
 
-function chengyuBuild(rng, level, seen, B) {
+function chengyuBuild(rng, level, seen, B, cost) {
   const { CHENGYU } = B.bank;
-  const pool = CHENGYU.items.filter((x) => !seen.has('cb' + x.w));
-  const it = rng.pick(pool.length ? pool : CHENGYU.items);
+  const it = rng.fresh(CHENGYU.items, (x) => x.w, (x) => cost(x.w));
   seen.add('cb' + it.w); seen.add('f' + it.w);  // 選擇題不再用同一個句子
   const others = uniq(CHENGYU.items.flatMap((x) => [...x.w])).filter((ch) => !it.w.includes(ch));
   const decoys = rng.take(others, level === 1 ? 1 : level === 2 ? 2 : 3);
@@ -131,12 +171,12 @@ function chengyuBuild(rng, level, seen, B) {
     ex: `答案是「${it.w}」：${it.s.replace('＿＿＿＿', `「${it.w}」`)}`,
   };
 }
-function chengyuMatch(rng, level, seen, B) {
+function chengyuMatch(rng, level, seen, B, cost) {
   const { CHENGYU } = B.bank;
   const ant = level === 3 && rng.next() < 0.5;
   const list = ant ? CHENGYU.ant : CHENGYU.syn;
   const chosen = [];
-  for (const p of rng.shuffle(list)) {
+  for (const p of leastUsed(rng, list, list.length, (q) => cost(q[0]) + cost(q[1]))) {
     if (chosen.length === 3) break;
     if (chosen.some((q) => q.some((w) => p.includes(w)))) continue;
     chosen.push(p);
@@ -154,24 +194,26 @@ function chengyuMatch(rng, level, seen, B) {
 
 const XU = new Set(['之', '其', '而', '於', '為', '乃']);
 const wyLabel = (x) => (x.k === '代詞' ? '代詞' : x.a);
-function wenyanMatch(rng, level, seen, B) {
+function wenyanMatch(rng, level, seen, B, cost) {
   const { WENYAN } = B.bank;
+  const ok = (x) => !seen.has('wy' + x.c + x.s) && cost(x.s) < SEEN;
   let items;
   if (level >= 2 && rng.next() < 0.6) {
     // 一字多義：同一個字、不同意思
     const c = rng.pick(['之', '而', '其', '為']);
     const byK = new Map();
-    for (const x of rng.shuffle(WENYAN.filter((y) => y.c === c && !seen.has('wy' + y.c + y.s)))) if (!byK.has(x.k)) byK.set(x.k, x);
+    for (const x of leastUsed(rng, WENYAN.filter((y) => y.c === c && ok(y)), 99, (y) => cost(y.s))) if (!byK.has(x.k)) byK.set(x.k, x);
     items = [...byK.values()].slice(0, 3);
   }
   if (!items || items.length < 3) {
-    const pool = (level === 1 ? WENYAN.filter((x) => !XU.has(x.c)) : WENYAN).filter((x) => !seen.has('wy' + x.c + x.s));
+    const pool = (level === 1 ? WENYAN.filter((x) => !XU.has(x.c)) : WENYAN).filter(ok);
     items = [];
-    for (const x of rng.shuffle(pool)) {
+    for (const x of leastUsed(rng, pool, pool.length, (y) => cost(y.s))) {
       if (items.length === (level === 1 ? 3 : 4)) break;
-      if (items.some((y) => y.c === x.c || wyLabel(y) === wyLabel(x))) continue;
+      if (items.some((y) => y.c === x.c || y.s === x.s || wyLabel(y) === wyLabel(x))) continue;
       items.push(x);
     }
+    if (items.length < 3) return null;
   }
   items.forEach((x) => { seen.add('wy' + x.c + x.s); seen.add('m' + x.c + x.s); });
   return finishSort(rng, {
@@ -183,14 +225,16 @@ function wenyanMatch(rng, level, seen, B) {
   });
 }
 
-function xiuciSort(rng, level, seen, B) {
+function xiuciSort(rng, level, seen, B, cost) {
   const { XIUCI } = B.bank;
   const pool = level === 1 ? XIUCI.filter((x) => BASIC_DEVICES.has(x.d)) : XIUCI;
   const want = level === 1 ? 2 : 3;
   for (let tries = 0; tries < 30; tries++) {
-    const devs = rng.take(uniq(pool.map((x) => x.d)), want);
+    // 先挑還有兩句以上沒做過的修辭
+    const freshN = (d) => pool.filter((x) => x.d === d && cost(x.s) === 0).length;
+    const devs = leastUsed(rng, uniq(pool.map((x) => x.d)), want, (d) => (freshN(d) >= 2 ? 0 : 1));
     // 每個句子只能屬於一個格子：同時帶有另一格修辭的句子不用
-    const groups = devs.map((d) => rng.take(pool.filter((x) => x.d === d && !x.also.some((a) => devs.includes(a)) && !seen.has('xc' + x.s)), 2));
+    const groups = devs.map((d) => leastUsed(rng, pool.filter((x) => x.d === d && !x.also.some((a) => devs.includes(a)) && cost(x.s) < SEEN), 2, (x) => cost(x.s)));
     if (groups.some((g) => !g.length)) continue;
     const cards = [];
     groups.forEach((g, b) => g.forEach((x) => { seen.add('xc' + x.s); seen.add('w' + x.s); seen.add('f' + x.s); cards.push({ text: x.s, bin: b, note: `「${x.d}」：${DEVICE_NOTE[x.d]}` }); }));
@@ -202,12 +246,16 @@ function xiuciSort(rng, level, seen, B) {
   return null;
 }
 
-function liushuSort(rng, level, seen, B) {
+function liushuSort(rng, level, seen, B, cost) {
   const { GUOXUE } = B.bank;
   if (Object.keys(GUOXUE.liushu || {}).length < 2) return null;  // 國小不考六書
-  const kinds = level === 1 ? rng.take(Object.keys(GUOXUE.liushu), 2) : Object.keys(GUOXUE.liushu);
+  const per = level === 1 ? 3 : 2;
+  const freshOf = (k) => GUOXUE.liushu[k].filter((ch) => cost(ch) < SEEN);
+  const all = Object.keys(GUOXUE.liushu).filter((k) => freshOf(k).length >= per);
+  if (all.length < 2) return null;
+  const kinds = level === 1 ? rng.take(all, 2) : all;
   const cards = [];
-  kinds.forEach((k, b) => rng.take(GUOXUE.liushu[k], level === 1 ? 3 : 2).forEach((ch) => cards.push({ text: ch, bin: b, note: `「${ch}」是${k}字。` })));
+  kinds.forEach((k, b) => leastUsed(rng, freshOf(k), per, cost).forEach((ch) => cards.push({ text: ch, bin: b, note: `「${ch}」是${k}字。` })));
   seen.add('ls' + cards.map((c) => c.text).join(''));
   cards.forEach((c) => { seen.add('s' + c.text); for (const k of kinds) seen.add('s' + k + c.text); });
   return finishSort(rng, {
@@ -215,30 +263,31 @@ function liushuSort(rng, level, seen, B) {
     bins: kinds, cards, ex: kinds.map((k) => `${k}：${LIUSHU_NOTE[k]}`).join(' '),
   });
 }
-function bushouSort(rng, level, seen, B) {
+function bushouSort(rng, level, seen, B, cost) {
   const { GUOXUE } = B.bank;
   const per = level === 1 ? 3 : 2;
-  const freshOf = (r) => GUOXUE.bushou[r].filter((ch) => !seen.has('b' + ch));
+  const freshOf = (r) => GUOXUE.bushou[r].filter((ch) => !seen.has('b' + ch) && cost(ch) < SEEN);
   // 部首只在國小題庫；同一關已經考過的字不再用
   const rads = Object.keys(GUOXUE.bushou || {}).filter((r) => freshOf(r).length >= per);
   if (rads.length < (level === 1 ? 2 : 3)) return null;
-  const bins = rng.take(rads, level === 1 ? 2 : 3);
+  const bins = leastUsed(rng, rads, level === 1 ? 2 : 3, (r) => leastUsed(rng, freshOf(r), per, cost).reduce((n, ch) => n + cost(ch), 0));
   const cards = [];
-  bins.forEach((r, b) => rng.take(freshOf(r), per).forEach((ch) => cards.push({ text: ch, bin: b, note: `「${ch}」的部首是「${r}」。` })));
+  bins.forEach((r, b) => leastUsed(rng, freshOf(r), per, cost).forEach((ch) => cards.push({ text: ch, bin: b, note: `「${ch}」的部首是「${r}」。` })));
   cards.forEach((c) => { seen.add('b' + c.text); for (const r of bins) seen.add('b' + r + c.text); });
   return finishSort(rng, {
     key: 'bs' + cards.map((c) => c.text).join(''), title: '部首分類', prompt: '把每個字放進它的部首格子。',
     bins, cards, ex: bins.map((r) => `「${r}」部：${GUOXUE.bushou[r].slice(0, 3).join('、')}`).join('；') + '。',
   });
 }
-function chengMatch(rng, level, seen, B) {
+function chengMatch(rng, level, seen, B, cost) {
   const { GUOXUE } = B.bank;
   const chosen = [];
-  for (const p of rng.shuffle(GUOXUE.cheng)) {
+  for (const p of leastUsed(rng, GUOXUE.cheng.filter((x) => cost(x[1]) < SEEN), GUOXUE.cheng.length, (x) => cost(x[1]))) {
     if (chosen.length === (level === 1 ? 3 : 4)) break;
-    if (chosen.some((q) => q[1] === p[1])) continue;
+    if (chosen.some((q) => q[1] === p[1] || q[0] === p[0])) continue;
     chosen.push(p);
   }
+  if (chosen.length < 3) return null;
   seen.add('ch' + chosen.map((p) => p[1]).join(''));
   chosen.forEach((p) => seen.add('c' + p[1]));
   return finishSort(rng, {
@@ -263,32 +312,52 @@ const HANDS = {
   guoxue: [liushuSort, bushouSort, chengMatch],
 };
 /** One hands-on round for the unit. */
-export function handsOnRound(rng, unitId, level, seen = new Set(), grade = DEFAULT_GRADE) {
+export function handsOnRound(rng, unitId, level, seen = new Set(), grade = DEFAULT_GRADE, recent) {
   const B = gradeCtx(grade);
+  const cost = costOf(seen, recent);
   for (let tries = 0; tries < 20; tries++) {
-    const r = rng.pick(HANDS[unitId])(rng, level, seen, B);
-    if (r) return r;
+    const r = rng.pick(HANDS[unitId])(rng, level, seen, B, cost);
+    if (!r) continue;
+    const ids = roundIds(unitId, r);
+    if (tries < 14 && clash(seen, ids)) continue;
+    markSeen(seen, ids);
+    return { ...r, ids };
   }
   return null;
 }
 
 // ---------- 關卡 ----------
 /** A stage: hands-on and quiz rounds take turns, then a boss with BOSS_HP questions. */
-export function buildStage(unitId, level, seed, grade = DEFAULT_GRADE) {
+/**
+ * recent：這台裝置最近在這個年級、這座島出過的題目識別（舊的在前）。
+ * 有給的話，先出沒做過的，再出最久以前做過的。
+ */
+export function buildStage(unitId, level, seed, grade = DEFAULT_GRADE, recent = []) {
   if (!isGrade(grade)) grade = DEFAULT_GRADE;
   const rng = makeRng(seed);
   const seen = new Set();
+  const rc = recentCosts(recent);
   // 先出操作題，再出選擇題，選擇題才會避開操作題用過的詞
-  const hands = [0, 1, 2].map(() => handsOnRound(rng, unitId, level, seen, grade));
-  const picks = [0, 1, 2].map(() => pickQuestion(rng, unitId, level, seen, grade));
+  const hands = [0, 1, 2].map(() => handsOnRound(rng, unitId, level, seen, grade, rc));
+  const picks = [0, 1, 2].map(() => pickQuestion(rng, unitId, level, seen, grade, rc));
   const rounds = hands.flatMap((r, i) => [r, picks[i]]).filter(Boolean);
   const bossHp = bossHpFor(level);
   const boss = [];
-  for (let i = 0; i < bossHp + 2; i++) {
-    const q = pickQuestion(rng, unitId, Math.min(3, level + 1), seen, grade);
+  for (let i = 0; i < bossHp + 4; i++) {
+    const q = pickQuestion(rng, unitId, Math.min(3, level + 1), seen, grade, rc);
     if (q) boss.push(q);
   }
-  return { unitId, level, seed, grade, rounds, boss, bossHp, seconds: STAGE_LEVELS[level - 1].seconds };
+  return { unitId, level, seed, grade, rounds, boss, bossHp, seen, recent: rc, seconds: STAGE_LEVELS[level - 1].seconds };
+}
+
+// ---------- 最近玩過的題目（只存在這台裝置的瀏覽器） ----------
+export const RECENT_KEY = 'bhcs-chinese-game-recent-v1';
+export const RECENT_MAX = 400;
+/** 把這次出過的識別加到最近清單的尾端（重複的移到尾端），保留最新 RECENT_MAX 個。 */
+export function pushRecent(list = [], ids = []) {
+  const add = ids.map(itemId);
+  const drop = new Set(add);
+  return [...list.filter((x) => !drop.has(x)), ...uniq(add)].slice(-RECENT_MAX);
 }
 
 /** Checks for one answer. */

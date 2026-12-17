@@ -22,14 +22,18 @@ export function makeRng(seed) {
       for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(next() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
       return b;
     },
-    /** Pick among the items used least so far on this sheet, so a sheet spreads over the whole bank. */
-    fresh(arr, key = (x) => x) {
+    /**
+     * Pick among the items used least so far on this sheet, so a sheet spreads over the whole bank.
+     * costOf (遊戲用): 同一關出過、或最近幾次玩過的題目成本較高，先出沒做過的。練習卷不傳，結果不變。
+     */
+    fresh(arr, key = (x) => x, costOf) {
       if (!arr.length) return undefined;
+      const score = costOf ? (x) => costOf(x) * 1e4 + (used.get(key(x)) || 0) : (x) => used.get(key(x)) || 0;
       let min = Infinity;
-      for (const x of arr) min = Math.min(min, used.get(key(x)) || 0);
-      const pool = arr.filter((x) => (used.get(key(x)) || 0) === min);
+      for (const x of arr) min = Math.min(min, score(x));
+      const pool = arr.filter((x) => score(x) === min);
       const x = pool[Math.floor(next() * pool.length)];
-      used.set(key(x), min + 1);
+      used.set(key(x), (used.get(key(x)) || 0) + 1);
       return x;
     },
     /** n distinct items from arr (fewer if arr is short). */
@@ -46,12 +50,22 @@ export const LEVELS = [
 export const COUNT_MIN = 10, COUNT_MAX = 40, COUNT_DEFAULT = 20;
 const LETTERS = ['A', 'B', 'C', 'D'];
 
+/** n items with the lowest cost, ties broken at random. */
+export function leastUsed(rng, arr, n, cost) {
+  return rng.shuffle(arr).map((x, i) => [x, cost(x), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).slice(0, n).map((x) => x[0]);
+}
+
 /** Multiple choice: options shuffled, `ans` = index of the right one. */
 function mc(rng, stem, right, wrongs, extra = {}) {
   const opts = rng.shuffle([right, ...wrongs]);
   return { kind: 'mc', stem, opts, ans: opts.indexOf(right), key: extra.key ?? stem, ...extra };
 }
 const uniq = (arr) => [...new Set(arr)];
+/** 遊戲用的題目識別：一個字、詞、成語或句子；同一個識別在同一關只出一次。 */
+export const itemId = (s) => String(s).replace(/[【】]/g, '');
+/** cost(id) → 0 沒做過；越大越不想再出。沒傳 cost 時一律 0。 */
+const costFn = (cost) => (cost ? (id) => cost(itemId(id)) : null);
+const minBy = (arr, f) => { let m = Infinity; for (const x of arr) m = Math.min(m, f(x)); return m; };
 
 export const BASIC_DEVICES = new Set(['譬喻', '轉化', '誇飾', '類疊', '摹寫', '引用', '設問']);
 /** 百宏自編的修辭簡要說明，各版本教科書的分類與名稱可能略有不同。 */
@@ -89,10 +103,12 @@ export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { 
     desc: '常見錯別字：找出寫對的詞語、找出有錯字的詞語，或把錯字改正。',
     levelHint: { 1: '常用詞語的錯別字。', 2: '加入較常考的成語與易混字。', 3: '加入較難的成語與詞語。' },
     types(level) { return [['right', 3], ['wrong', 3], ['fix', 4]]; },
-    make(rng, type, level) {
+    make(rng, type, level, cost) {
+      const C = costFn(cost);
       const pool = zxPool(level);
       const prefer = level === 1 ? pool : pool.filter((x) => x.lv >= level - 1);
-      const it = rng.fresh(prefer, (x) => x.c);
+      // 遊戲：先用這一級偏好的詞，用完了再往全部的詞找沒做過的
+      const it = C ? rng.fresh(pool, (x) => x.c, (x) => C(x.c) * 2 + (prefer.includes(x) ? 0 : 1)) : rng.fresh(prefer, (x) => x.c);
       const others = rng.take(pool.filter((x) => x.c !== it.c), 3);
       const ex = `正確寫法是「${it.c}」，常見錯寫成「${it.w}」。`;
       if (type === 'right') return mc(rng, '下列哪一個詞語的用字完全正確？', it.c, others.map((x) => x.w), { key: 'r' + it.c, ex: ex + `其他三個的正確寫法：${others.map((x) => `${x.w}→${x.c}`).join('、')}。` });
@@ -113,15 +129,23 @@ export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { 
     types(level) {
       return level === 1 ? [['read', 6], ['easy', 4]] : level === 2 ? [['odd', 4], ['read', 3], ['easy', 3]] : [['odd', 5], ['easy', 5]];
     },
-    make(rng, type) {
+    make(rng, type, level, cost) {
+      const C = costFn(cost);
       if (type === 'easy') {
-        const it = rng.fresh(ZIYIN.yi, (x) => x.w);
+        const it = rng.fresh(ZIYIN.yi, (x) => x.w, C && ((x) => C(x.w)));
         return mc(rng, `「${mark(it.w, it.c)}」中【${it.c}】的正確讀音是？`, it.r, it.d, { key: 'e' + it.w, ex: `「${it.w}」的「${it.c}」唸 ${it.r}。` });
       }
       if (type === 'read') {
-        const m = rng.fresh(MULTI, (x) => 'r' + x.c);
-        const [r, words] = rng.pick(m.g);
-        const w = rng.pick(words);
+        let m, r, w;
+        if (C) {
+          // 選還沒做過的詞；同一個字不要在同一關一直出
+          const all = MULTI.flatMap((x) => x.g.flatMap(([rr, ws]) => ws.map((ww) => ({ m: x, r: rr, w: ww }))));
+          ({ m, r, w } = rng.fresh(all, (x) => 'r' + x.w, (x) => C(x.w) + C('字' + x.m.c)));
+        } else {
+          m = rng.fresh(MULTI, (x) => 'r' + x.c);
+          let words; [r, words] = rng.pick(m.g);
+          w = rng.pick(words);
+        }
         const readings = m.g.map(([x]) => x).filter((x) => x !== r);
         const fill = uniq([...readings, ...toneVariants(r)]).filter((x) => x !== r);
         const other = m.g.filter(([x]) => x !== r).map(([x, ws]) => `${x}（如「${ws[0]}」）`).join('、');
@@ -129,11 +153,11 @@ export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { 
       }
       // odd one out: three words share one reading, one word has another
       const cand = MULTI.filter((m) => m.g.some(([, ws]) => ws.length >= 3));
-      const m = rng.fresh(cand, (x) => 'o' + x.c);
+      const m = rng.fresh(cand, (x) => 'o' + x.c, C && ((x) => C('字' + x.c)));
       const [r, ws] = rng.pick(m.g.filter(([, x]) => x.length >= 3));
       const [r2, ws2] = rng.pick(m.g.filter(([x]) => x !== r));
-      const odd = rng.pick(ws2);
-      const same = rng.take(ws, 3);
+      const odd = C ? rng.fresh(ws2, (x) => 'w' + x, C) : rng.pick(ws2);
+      const same = C ? leastUsed(rng, ws, 3, C) : rng.take(ws, 3);
       const q = mc(rng, `下列「${m.c}」字的讀音，哪一個和其他三個不同？`, mark(odd, m.c), same.map((w) => mark(w, m.c)), { key: 'o' + m.c });
       q.note = `${odd}：${r2}；其餘：${r}`;
       q.ex = `「${odd}」的「${m.c}」唸 ${r2}，其他三個都唸 ${r}。`;
@@ -159,13 +183,14 @@ export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { 
     types(level) {
       return level === 1 ? [['fill', 1]] : level === 2 ? [['fill', 6], ['syn', 4]] : [['fill', 4], ['syn', 3], ['ant', 3]];
     },
-    make(rng, type, level) {
+    make(rng, type, level, cost) {
+      const C = costFn(cost);
       if (type === 'fill') {
-        const it = rng.fresh(CY_ITEMS, (x) => x.w);
+        const it = rng.fresh(CY_ITEMS, (x) => x.w, C && ((x) => C(x.w)));
         return mc(rng, it.s, it.w, farIdioms(rng, it.w, it.w, 3), { key: 'f' + it.w, fill: true, stemLead: '依句意，空格中最適合填入哪一個成語？', ex: `完整句子：${it.s.replace('＿＿＿＿', `「${it.w}」`)}` });
       }
       const pairs = type === 'syn' ? CHENGYU.syn : CHENGYU.ant;
-      const p = rng.fresh(pairs, (x) => x.join());
+      const p = rng.fresh(pairs, (x) => x.join(), C && ((x) => C(x[0]) + C(x[1])));
       const both = p.every((w) => groupOf.has(w));
       const [q, a] = both ? rng.shuffle(p) : groupOf.has(p[0]) ? p : [p[1], p[0]];
       let wrongs, trap = '';
@@ -199,19 +224,20 @@ export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { 
     desc: '國中常見文言文裡的字詞意思、一字多義、古今異義。',
     levelHint: { 1: '實詞與古今異義：選出字詞在句中的意思。', 2: '加入之、其、而、於、為等虛詞。', 3: '加入「哪一組意思相同」的一字多義題。' },
     types(level) { return level === 3 && PAIR_CHARS.length ? [['mean', 7], ['pair', 3]] : [['mean', 1]]; },
-    make(rng, type, level) {
+    make(rng, type, level, cost) {
+      const C = costFn(cost);
       if (type === 'mean') {
         const pool = level === 1 ? WENYAN.filter((x) => !XU.has(x.c)) : WENYAN;
-        const it = rng.fresh(pool, (x) => x.c + x.s);
-        return mc(rng, `「${hl(it.s, it.c)}」（${it.src}）句中【${it.c}】的意思是？`, it.a, it.d, { key: 'm' + it.c + it.s, ex: `「${it.s}」的「${it.c}」：${it.a}。` });
+        const it = rng.fresh(pool, (x) => x.c + x.s, C && ((x) => C(x.s)));
+        return mc(rng, `「${hl(it.s, it.c)}」（${it.src}）句中【${it.c}】的意思是？`, it.a, it.d, { key: 'm' + it.c + it.s, ex: `「${it.s}」的「${it.c}」：${it.a}。`, ...(C ? { ids: [it.s] } : {}) });
       }
       // which pair has the same meaning
-      const c = rng.fresh(PAIR_CHARS);
+      const c = rng.fresh(PAIR_CHARS, (x) => x, C && ((x) => C('一字多義' + x)));
       const list = WENYAN.filter((x) => x.c === c);
       const keys = uniq(list.map((x) => x.k));
       const sameKeys = keys.filter((k) => list.filter((x) => x.k === k).length >= 2);
       const k = rng.pick(sameKeys);
-      const [s1, s2] = rng.take(list.filter((x) => x.k === k), 2);
+      const [s1, s2] = C ? leastUsed(rng, list.filter((x) => x.k === k), 2, (x) => C(x.s)) : rng.take(list.filter((x) => x.k === k), 2);
       const wrongs = [];
       for (let t = 0; t < 50 && wrongs.length < 3; t++) {
         const [x, y] = rng.take(list, 2);
@@ -220,7 +246,7 @@ export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { 
         if (wrongs.some((w) => w.tag === tag)) continue;
         wrongs.push({ tag, text: `${hl(x.s, c)}／${hl(y.s, c)}` });
       }
-      const q = mc(rng, `下列各組文句中的「${c}」，哪一組意思相同？`, `${hl(s1.s, c)}／${hl(s2.s, c)}`, wrongs.map((w) => w.text), { key: 'p' + c + k });
+      const q = mc(rng, `下列各組文句中的「${c}」，哪一組意思相同？`, `${hl(s1.s, c)}／${hl(s2.s, c)}`, wrongs.map((w) => w.text), { key: 'p' + c + k, ...(C ? { ids: ['一字多義' + c, s1.s, s2.s] } : {}) });
       const use = k === '代詞' ? '代詞' : s1.a;
       q.note = `相同的一組都是「${use}」`;
       q.ex = `「${s1.s}」和「${s2.s}」的「${c}」都是「${use}」。`;
@@ -236,10 +262,11 @@ export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { 
     desc: '判斷句子用了哪一種修辭，或找出用了指定修辭的句子。',
     levelHint: { 1: '譬喻、轉化、誇飾、類疊、摹寫、引用、設問。', 2: '加入映襯、排比、對偶、層遞、頂真、借代。', 3: '加入「哪一句用了某種修辭」。' },
     types(level) { return level === 3 ? [['which', 5], ['find', 5]] : [['which', 1]]; },
-    make(rng, type, level) {
+    make(rng, type, level, cost) {
+      const C = costFn(cost);
       const pool = level === 1 ? XIUCI.filter((x) => BASIC_DEVICES.has(x.d)) : XIUCI;
       const devs = level === 1 ? DEVICES.filter((d) => BASIC_DEVICES.has(d)) : DEVICES;
-      const it = rng.fresh(pool, (x) => x.s);
+      const it = rng.fresh(pool, (x) => x.s, C && ((x) => C(x.s)));
       if (type === 'which') {
         const wrongs = rng.take(devs.filter((d) => d !== it.d && !it.also.includes(d)), 3);
         const inner = it.s.replace(/「/g, '『').replace(/」/g, '』');
@@ -266,43 +293,45 @@ export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { 
       if (level === 2 && !has('tici') && has('usage')) out.push(['usage', 2]);
       return out;
     },
-    make(rng, type) {
+    make(rng, type, level, cost) {
+      const C = costFn(cost);
+      const f = (k) => C && ((x) => C(k(x)));
       if (type === 'tici') {
-        const it = rng.fresh(GUOXUE.tici, (x) => x[0]);
+        const it = rng.fresh(GUOXUE.tici, (x) => x[0], f((x) => x[0]));
         const [occ, grp, ans] = it;
         const others = GUOXUE.tici.filter((x) => x[1] !== grp).flatMap((x) => x[2]);
         const a = rng.pick(ans);
         return mc(rng, `${occ}，下列哪一個題辭最合適？`, a, rng.take(others, 3), { key: 't' + occ, ex: `「${a}」用於${occ}。` });
       }
       if (type === 'cheng') {
-        const [mean, ans, wrongs] = rng.fresh(GUOXUE.cheng, (x) => x[1]);
+        const [mean, ans, wrongs] = rng.fresh(GUOXUE.cheng, (x) => x[1], f((x) => x[1]));
         return mc(rng, `下列哪一個詞語的意思是「${mean}」？`, ans, wrongs, { key: 'c' + ans, ex: `「${ans}」：${mean}。` });
       }
       if (type === 'usage') {
-        const p = rng.fresh(GUOXUE.usage, (x) => x[0]);
+        const p = rng.fresh(GUOXUE.usage, (x) => x[0], f((x) => x[0]));
         const wrongs = rng.take(GUOXUE.usage.filter((x) => x !== p), 3).map((x) => x[1]);
         return mc(rng, '下列哪一句的敬謙用語使用正確？', p[0], wrongs, { key: 'u' + p[0], ex: (GUOXUE.usageNote || USAGE_NOTE_DEFAULT)[p[0]] });
       }
       if (type === 'letter') {
-        const [sit, ans, wrongs] = rng.fresh(GUOXUE.letter, (x) => x[0]);
+        const [sit, ans, wrongs] = rng.fresh(GUOXUE.letter, (x) => x[0], f((x) => x[0]));
         return mc(rng, `${sit}哪一個？`, ans, wrongs, { key: 'l' + sit, ex: `${sit}「${ans}」。` });
       }
       if (type === 'mc') {
-        const [, q, a, wrongs, ex] = rng.fresh(GUOXUE.mc, (x) => x[1]);
+        const [, q, a, wrongs, ex] = rng.fresh(GUOXUE.mc, (x) => x[1], f((x) => x[1]));
         return mc(rng, q, a, wrongs, { key: 'q' + q, ex });
       }
       if (type === 'bushou') {
         const rads = Object.keys(GUOXUE.bushou);
-        const r = rng.fresh(rads);
-        const ch = rng.pick(GUOXUE.bushou[r]);
+        const r = rng.fresh(rads, (x) => x, C && ((x) => minBy(GUOXUE.bushou[x], C)));
+        const ch = C ? rng.fresh(GUOXUE.bushou[r], (x) => 'b' + x, C) : rng.pick(GUOXUE.bushou[r]);
         const ex = `「${ch}」的部首是「${r}」。`;
         if (rng.next() < 0.5) return mc(rng, `「${ch}」字的部首是什麼？`, r, rng.take(rads.filter((x) => x !== r), 3), { key: 'b' + ch, ex });
         const others = rng.take(rads.filter((x) => x !== r), 3).map((x) => rng.pick(GUOXUE.bushou[x]));
         return mc(rng, `下列哪一個字的部首是「${r}」？`, ch, others, { key: 'b' + r + ch, ex: ex + `其他三個字：${others.map((c) => `「${c}」屬「${rads.find((x) => GUOXUE.bushou[x].includes(c))}」部`).join('，')}。` });
       }
       const kinds = Object.keys(GUOXUE.liushu);
-      const k = rng.fresh(kinds);
-      const ch = rng.pick(GUOXUE.liushu[k]);
+      const k = rng.fresh(kinds, (x) => x, C && ((x) => minBy(GUOXUE.liushu[x], C)));
+      const ch = C ? rng.fresh(GUOXUE.liushu[k], (x) => 's' + x, C) : rng.pick(GUOXUE.liushu[k]);
       const kc = rng.take(kinds.filter((x) => x !== k), 3).map((x) => rng.pick(GUOXUE.liushu[x]));
       const ex = `「${ch}」是${k}字。${k}：${LIUSHU_NOTE[k]}`;
       if (rng.next() < 0.5) return mc(rng, `「${ch}」字屬於六書中的哪一種造字方法？`, k, kinds.filter((x) => x !== k), { key: 's' + ch, ex });
