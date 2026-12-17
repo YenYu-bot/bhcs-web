@@ -421,4 +421,21 @@ await test('every grade has enough different items for several plays', () => {
   }
 });
 
+await test('文言闖關的代詞配對比較文法功能，不混淆各句指代', () => {
+  const grade = 'j7';
+  const stage = buildStage('wenyan', 3, 1, grade);
+  const pair = [...stage.rounds, ...stage.boss].find(q => q.key === 'p之代詞');
+  assert.ok(pair);
+  assert.match(pair.stem, /文法功能相同/);
+  assert.match(pair.ex, /都作代詞/);
+  for (const sentence of pair.ids.slice(1)) {
+    const evidence = GRADE_BANK[grade].WENYAN.find(row => row.c === '之' && row.s === sentence && row.k === '代詞');
+    assert.ok(evidence);
+    assert.ok(pair.ex.includes(`「${sentence}」的「之」：${evidence.a}`));
+  }
+  const [sheetTopic] = TOPICS.filter(t => t.id === 'wenyan');
+  const sheetQuestion = sheetTopic.make(makeRng(1), 'pair', 3);
+  assert.match(sheetQuestion.stem, /意思相同/, '原有卷號產生器不改題面');
+});
+
 console.log(`chinese game: ${checks} tests passed`);
