@@ -116,6 +116,7 @@ print(json.dumps({'pageCount':len(pages),'questions':placements,'noClippedText':
   });
   const resourcePage=await resourceContext.newPage();await resourcePage.goto('http://127.0.0.1:4173/ziyuan.html');
   assert.equal(await resourcePage.locator('#res-hs-english').count(),1);
+  await resourcePage.getByRole('button',{name:'篩選',exact:true}).click();
   await resourcePage.locator('.res-stages button[data-val="高中"]').click();
   await resourcePage.fill('#resource-search','單字');
   const link=resourcePage.locator('#res-hs-english a[href*="english-vocabulary-109-115.html"]');
