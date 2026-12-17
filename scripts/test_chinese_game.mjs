@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import {
   UNITS, STAGE_LEVELS, HEARTS, BOSS_HP, GRADES, DEFAULT_GRADE, bossHpFor, bankCounts, buildStage, handsOnRound, pickQuestion,
   isSortRight, isFixRight, isBuildRight, starsFor, pointsFor, emptySave, recordResult, isUnlocked, totalStars, SAVE_KEY,
+  roundIds, pushRecent, RECENT_MAX,
 } from '../assets/chinese/game.js';
 import { TOPICS, makeRng } from '../assets/chinese/core.js';
 import { GRADE_BANK } from '../assets/chinese/grade-bank.js';
@@ -346,6 +347,48 @@ await test('page: loads the game module, credits the dictionary, resources page 
   assert.equal((res.match(/href="tools\/chinese-game\.html"/g) || []).length, 1);
   assert.match(res, /國中國文 · 練習卷與闖關遊戲<span class="count">7 項<\/span>/);
   assert.match(read('sitemap.xml'), /tools\/chinese-game\.html/);
+});
+
+const shownIn = (st) => [...st.rounds, ...st.boss.slice(0, st.bossHp)];
+await test('no word, idiom or sentence comes back inside one stage', () => {
+  for (const g of GRADES) for (const u of UNITS) for (const level of [1, 2, 3]) for (let seed = 1; seed <= 25; seed++) {
+    const st = buildStage(u.id, level, seed * 101 + level, g.id);
+    const seen = new Set();
+    for (const r of shownIn(st)) {
+      const ids = r.ids || roundIds(u.id, r);
+      for (const id of new Set(ids)) { assert.ok(!seen.has(id), `${g.id} ${u.id} L${level} seed ${seed}: 「${id}」出現兩次`); }
+      ids.forEach((id) => seen.add(id));
+    }
+  }
+});
+await test('playing again starts with questions not seen last time', () => {
+  for (const g of GRADES) for (const u of UNITS) for (let seed = 1; seed <= 10; seed++) {
+    let recent = [];
+    const first = buildStage(u.id, 1, seed, g.id, recent);
+    for (const r of shownIn(first)) recent = pushRecent(recent, r.ids || roundIds(u.id, r));
+    // 「字」開頭的是讀音題的那個字：同一個字換不同詞語再考可以，詞語本身不重複
+    const before = new Set(recent.filter((id) => !id.startsWith('字')));
+    const again = buildStage(u.id, 1, seed + 5000, g.id, recent);
+    const old = shownIn(again).filter((r) => (r.ids || roundIds(u.id, r)).some((id) => before.has(id)));
+    assert.ok(old.length <= (u.id === 'guoxue' ? 1 : 0), `${g.id} ${u.id}: 第二次有 ${old.length} 回合是上次出過的`);
+  }
+});
+await test('recent list keeps the newest items once, up to the limit', () => {
+  let r = pushRecent([], ['甲', '乙', '丙']);
+  r = pushRecent(r, ['甲']);
+  assert.deepEqual(r, ['乙', '丙', '甲']);
+  r = pushRecent([], Array.from({ length: RECENT_MAX + 50 }, (_, i) => 'x' + i));
+  assert.equal(r.length, RECENT_MAX);
+  assert.equal(r[r.length - 1], 'x' + (RECENT_MAX + 49));
+});
+await test('every grade has enough different items for several plays', () => {
+  for (const g of GRADES) {
+    const b = GRADE_BANK[g.id];
+    assert.ok(new Set(b.WENYAN.map((x) => x.s)).size >= 55, g.id + ' 文言不同句子');
+    assert.ok(b.XIUCI.length >= 110, g.id + ' 修辭句子');
+    assert.ok(b.CHENGYU.items.length >= 80 && b.CHENGYU.syn.length >= 30 && b.CHENGYU.ant.length >= 24, g.id + ' 成語');
+    assert.ok(b.GUOXUE.cheng.length >= 20, g.id + ' 稱謂');
+  }
 });
 
 console.log(`chinese game: ${checks} tests passed`);
