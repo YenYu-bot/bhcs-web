@@ -79,4 +79,23 @@ test('disclosure CSS wraps within pills and featured cards',()=>{
  assert.match(source,/\.resource-entry-note\{[^}]*flex:1 0 100%[^}]*min-width:0[^}]*overflow-wrap:anywhere/);
  assert.match(source,/\.res-pick \.res-pick-note\{[^}]*display:block[^}]*overflow-wrap:anywhere/);
 });
+test('both games are discoverable without duplicating links or classifying PK as Chinese',()=>{
+ const click=(group,val)=>document.querySelector(`${group} button[data-val="${val}"]`).click();
+ const select=(name,value)=>{const field=document.querySelector(`select[aria-label="${name}"]`);field.value=value;field.dispatchEvent(new dom.window.Event('change',{bubbles:true}));};
+ const chinese=document.querySelector('a[href="tools/chinese-game.html"]');
+ const pk=document.querySelector('a[href="game/"]');
+ const visible=a=>!a.closest('.resource-hidden,[hidden]');
+ const verify=(cn,p)=>assert.deepEqual([visible(chinese),visible(pk)],[cn,p]);
+ click('.res-stages','國小');click('.res-types','lab');verify(true,true);
+ select('年級','g7');click('.res-stages','國中');verify(true,true);
+ select('科目','英文');verify(false,true);
+ select('科目','國文');verify(true,false);
+ select('科目','自然');verify(false,true);
+ select('科目','數學');verify(false,true);
+ select('科目','all');click('.res-types','print');verify(false,false);
+ click('.res-types','all');click('.res-stages','全部');select('年級','all');
+ search('搶答');verify(false,true);
+ search('');assert.match(document.querySelector('.resource-filter-status').textContent,/共 273 項/);
+ assert.equal(document.querySelectorAll('a[href="tools/chinese-game.html"],a[href="game/"]').length,2);
+});
 dom.window.close();console.log(`Resource disclosure checks: ${checks} passed (DOM/static, not browser layout or external backend).`);
