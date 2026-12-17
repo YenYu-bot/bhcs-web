@@ -4,6 +4,10 @@ import { GRADE_BANK } from './grade-bank.js';
 import { makeTopics, makeRng, itemId, leastUsed, DEVICE_NOTE, LIUSHU_NOTE, BASIC_DEVICES } from './core.js';
 
 export const GRADES = [
+  { id: 'g1', name: '小一' },
+  { id: 'g2', name: '小二' },
+  { id: 'g3', name: '小三' },
+  { id: 'g4', name: '小四' },
   { id: 'g5', name: '小五' },
   { id: 'g6', name: '小六' },
   { id: 'j7', name: '國一' },
@@ -27,7 +31,13 @@ export const STAGE_LEVELS = [
   { level: 3, name: '挑戰', seconds: 120 },
 ];
 /** 國小的古文、國學單元內容比較淺，名稱跟著調整。 */
+export const LOWER = new Set(['g1', 'g2', 'g3', 'g4']);
 export function unitName(unit, grade) {
+  if (LOWER.has(grade)) {
+    if (unit.id === 'chengyu') return '成語與四字語詞';
+    if (unit.id === 'wenyan') return '古詩字詞';
+    if (unit.id === 'guoxue') return '部首、量詞與稱謂';
+  }
   if (grade === 'g5' || grade === 'g6') {
     if (unit.id === 'wenyan') return '古詩文字詞';
     if (unit.id === 'guoxue') return '部首、詩體與稱謂';
@@ -45,7 +55,7 @@ export function gradeCtx(grade = DEFAULT_GRADE) {
   if (!isGrade(grade)) grade = DEFAULT_GRADE;
   if (CTX.has(grade)) return CTX.get(grade);
   const bank = GRADE_BANK[grade];
-  const zx = bank.ZIXING.map(([lv, c, w]) => ({ lv, c, w }));
+  const zx = bank.ZIXING.map(([lv, c, w, s]) => ({ lv, c, w, s }));
   const c = {
     grade, bank, topics: makeTopics(bank),
     ZX_ONE: zx.filter((x) => {
@@ -130,11 +140,16 @@ function fixRound(rng, level, seen, B, cost) {
   if (!it) return null;
   // 同一關的選擇題不再考這個詞
   for (const k of ['fx', 'r', 'w', 'f']) seen.add(k + it.c);
-  const at = [...it.w].findIndex((ch, i) => ch !== it.c[i]);
+  const k = [...it.w].findIndex((ch, i) => ch !== it.c[i]);
+  // 有例句就整句出（學生比較看得懂題意）；成語本身意思完整，可以單獨出
+  const s = it.s && it.s.includes(it.c) ? it.s : null;
+  const i0 = s ? s.indexOf(it.c) : 0;
+  const shown = s ? s.slice(0, i0) + it.w + s.slice(i0 + it.c.length) : it.w;
+  const what = s ? '這句話' : it.c.length === 4 ? '這個成語' : '這個詞語';
   return {
-    kind: 'fix', key: 'fx' + it.c, title: '抓錯字', prompt: '這個詞語有一個錯字，點出寫錯的字。',
-    tiles: [...it.w], at, right: it.c[at], word: it.c,
-    ex: `正確寫法是「${it.c}」，「${it.w[at]}」要改成「${it.c[at]}」。`,
+    kind: 'fix', key: 'fx' + it.c, title: '抓錯字', prompt: `${what}有一個錯字，點出寫錯的字。`,
+    tiles: [...shown], at: i0 + k, right: it.c[k], word: it.c, sentence: !!s,
+    ex: `正確寫法是「${it.c}」，「${it.w[k]}」要改成「${it.c[k]}」。` + (s ? `正確的句子：${s}` : ''),
   };
 }
 
@@ -282,7 +297,7 @@ function bushouSort(rng, level, seen, B, cost) {
 function chengMatch(rng, level, seen, B, cost) {
   const { GUOXUE } = B.bank;
   const chosen = [];
-  for (const p of leastUsed(rng, GUOXUE.cheng.filter((x) => cost(x[1]) < SEEN), GUOXUE.cheng.length, (x) => cost(x[1]))) {
+  for (const p of leastUsed(rng, GUOXUE.cheng.filter((x) => cost(x[0]) < SEEN && !seen.has('c' + x[1])), GUOXUE.cheng.length, (x) => cost(x[0]))) {
     if (chosen.length === (level === 1 ? 3 : 4)) break;
     if (chosen.some((q) => q[1] === p[1] || q[0] === p[0])) continue;
     chosen.push(p);
@@ -291,6 +306,7 @@ function chengMatch(rng, level, seen, B, cost) {
   seen.add('ch' + chosen.map((p) => p[1]).join(''));
   chosen.forEach((p) => seen.add('c' + p[1]));
   return finishSort(rng, {
+    ids: chosen.map((p) => p[0]),
     key: 'ch' + chosen.map((p) => p[1]).join(''), title: '稱謂配對', prompt: '把每個稱謂放到正確的意思旁邊。',
     bins: chosen.map((p) => p[0]),
     cards: chosen.map((p, b) => ({ text: p[1], bin: b, note: `「${p[1]}」：${p[0]}。` })),

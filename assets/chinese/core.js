@@ -96,7 +96,7 @@ const USAGE_NOTE_DEFAULT = {
 /** 用一份題庫做出六個單元的出題器。練習卷用 bank.js；闖關遊戲各年級用 grade-bank.js。 */
 export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { pairChars = ['之', '而', '其', '為'] } = {}) {
   // ---------- 字形辨正 ----------
-  const ZX = ZIXING.map(([lv, c, w]) => ({ lv, c, w }));
+  const ZX = ZIXING.map(([lv, c, w, s]) => ({ lv, c, w, s }));
   function zxPool(level) { return ZX.filter((x) => x.lv <= level); }
   const zixing = {
     id: 'zixing', code: 'ZX', title: '字形辨正',
@@ -111,6 +111,12 @@ export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { 
       const it = C ? rng.fresh(pool, (x) => x.c, (x) => C(x.c) * 2 + (prefer.includes(x) ? 0 : 1)) : rng.fresh(prefer, (x) => x.c);
       const others = rng.take(pool.filter((x) => x.c !== it.c), 3);
       const ex = `正確寫法是「${it.c}」，常見錯寫成「${it.w}」。`;
+      // 遊戲：有例句的詞放進整句出，學生比較看得懂題意（練習卷維持原樣）
+      if (C && (it.s || others.some((x) => x.s))) {
+        const sent = (x, bad) => (x.s && x.s.includes(x.c) ? x.s.replace(x.c, bad ? x.w : x.c) : bad ? x.w : x.c);
+        if (type === 'right') return mc(rng, '下列哪一個選項的用字完全正確？', sent(it, false), others.map((x) => sent(x, true)), { key: 'r' + it.c, ids: [it.c], ex: ex + `其他三個的正確寫法：${others.map((x) => `${x.w}→${x.c}`).join('、')}。` });
+        if (type === 'wrong') return mc(rng, '下列哪一個選項有錯別字？', sent(it, true), others.map((x) => sent(x, false)), { key: 'w' + it.c, ids: [it.c], ex: `「${it.w}」應寫作「${it.c}」。` });
+      }
       if (type === 'right') return mc(rng, '下列哪一個詞語的用字完全正確？', it.c, others.map((x) => x.w), { key: 'r' + it.c, ex: ex + `其他三個的正確寫法：${others.map((x) => `${x.w}→${x.c}`).join('、')}。` });
       if (type === 'wrong') return mc(rng, '下列哪一個詞語有錯別字？', it.w, others.map((x) => x.c), { key: 'w' + it.c, ex: `「${it.w}」應寫作「${it.c}」。` });
       return { kind: 'fix', stem: `「${it.w}」有錯別字，請寫出正確的詞語。`, a: it.c, key: 'f' + it.c, ex };
@@ -304,8 +310,9 @@ export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { 
         return mc(rng, `${occ}，下列哪一個題辭最合適？`, a, rng.take(others, 3), { key: 't' + occ, ex: `「${a}」用於${occ}。` });
       }
       if (type === 'cheng') {
-        const [mean, ans, wrongs] = rng.fresh(GUOXUE.cheng, (x) => x[1], f((x) => x[1]));
-        return mc(rng, `下列哪一個詞語的意思是「${mean}」？`, ans, wrongs, { key: 'c' + ans, ex: `「${ans}」：${mean}。` });
+        // 遊戲：低年級同一個稱謂會用不同的問法出現，以「問法」當識別
+        const [mean, ans, wrongs] = rng.fresh(GUOXUE.cheng, (x) => x[1], f((x) => x[0]));
+        return mc(rng, `下列哪一個詞語的意思是「${mean}」？`, ans, wrongs, { key: 'c' + ans, ex: `「${ans}」：${mean}。`, ...(C ? { ids: [mean] } : {}) });
       }
       if (type === 'usage') {
         const p = rng.fresh(GUOXUE.usage, (x) => x[0], f((x) => x[0]));

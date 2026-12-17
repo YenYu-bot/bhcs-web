@@ -22,8 +22,8 @@ await test('six islands match the six worksheet units', () => {
   assert.equal(STAGE_LEVELS.length, 3);
 });
 
-await test('five grades, 小五 to 國三, each with at least 50 questions per unit', () => {
-  assert.deepEqual(GRADES.map((g) => g.name), ['小五', '小六', '國一', '國二', '國三']);
+await test('nine grades, 小一 to 國三, each with at least 50 questions per unit', () => {
+  assert.deepEqual(GRADES.map((g) => g.name), ['小一', '小二', '小三', '小四', '小五', '小六', '國一', '國二', '國三']);
   assert.ok(GRADES.some((g) => g.id === DEFAULT_GRADE));
   for (const g of GRADES) {
     const n = bankCounts(g.id);
@@ -54,12 +54,25 @@ await test('each grade follows the textbook schedule (康軒、南一、翰林)'
     assert.ok(t && q && a && ex, `${g.id} ${q}`);
     assert.equal(w.length, 3); assert.equal(new Set([a, ...w]).size, 4, q);
   }
-  // 部首：兩個年級不重複字，每個字只屬於一個部首
-  const chars = ['g5', 'g6'].flatMap((g) => Object.values(G(g).bushou).flat());
+  // 小一到小四：考部首、量詞、標點與稱謂，不考六書、題辭、書信
+  for (const g of ['g1', 'g2', 'g3', 'g4']) {
+    assert.equal(Object.keys(G(g).liushu).length + G(g).tici.length + G(g).letter.length, 0, `${g} 不考六書、題辭、書信`);
+    assert.ok(Object.values(G(g).bushou).flat().length >= 40, `${g} 部首`);
+    for (const t of topics(g)) assert.ok(['量詞', '標點符號'].includes(t), `${g} ${t}`);
+    assert.ok(topics(g).has('量詞'), `${g} 量詞`);
+  }
+  // 部首：國小各年級不重複字，每個字只屬於一個部首
+  const chars = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'].flatMap((g) => Object.values(G(g).bushou).flat());
   assert.equal(new Set(chars).size, chars.length);
   // 文言：國小只有課本裡的詩與淺近古文，國中名篇放在課本教的那一年
   const srcs = (g) => GRADE_BANK[g].WENYAN.map((x) => x.src).join('｜');
-  for (const g of ['g5', 'g6']) for (const s of ['桃花源記', '出師表', '岳陽樓記', '韓非子', '五柳']) assert.ok(!srcs(g).includes(s), `${g} 不出 ${s}`);
+  for (const g of ['g1', 'g2', 'g3', 'g4', 'g5', 'g6']) for (const s of ['桃花源記', '出師表', '岳陽樓記', '韓非子', '五柳']) assert.ok(!srcs(g).includes(s), `${g} 不出 ${s}`);
+  // 同一首詩（〈篇名〉）只放在一個年級；論語各章可以分散在不同年級
+  const poemAt = new Map();
+  for (const g of GRADES) for (const x of GRADE_BANK[g.id].WENYAN.filter((y) => y.src.includes('〈'))) {
+    assert.ok(!poemAt.has(x.src) || poemAt.get(x.src) === g.id, `${x.src} 出現在 ${poemAt.get(x.src)} 和 ${g.id}`);
+    poemAt.set(x.src, g.id);
+  }
   assert.ok(srcs('j7').includes('賣油翁') && srcs('j8').includes('愛蓮說') && srcs('j9').includes('湖心亭看雪'));
 });
 
@@ -97,9 +110,12 @@ await test('hands-on rounds are solvable and say why', () => {
         r.bins.forEach((_, b) => b !== c.bin && assert.ok(!isSortRight(r, c.id, b)));
       }
     } else if (r.kind === 'fix') {
-      assert.equal(r.tiles.filter((ch, i) => ch !== r.word[i]).length, 1, 'exactly one wrong character');
+      const fixed = r.tiles.map((ch, i) => (i === r.at ? r.right : ch)).join('');
       assert.ok(isFixRight(r, r.at)); assert.notEqual(r.tiles[r.at], r.right);
-      assert.equal(r.tiles.map((ch, i) => (i === r.at ? r.right : ch)).join(''), r.word);
+      r.tiles.forEach((_, i) => i !== r.at && assert.ok(!isFixRight(r, i)));
+      // 有例句就整句出，沒有例句的只能是四字成語
+      if (r.sentence) assert.ok(fixed.includes(r.word) && fixed.length > r.word.length && /[。！？][」』]?$/.test(fixed), fixed);
+      else { assert.equal(fixed, r.word); assert.equal(r.word.length, 4, `${r.word} needs a sentence`); }
     } else {
       assert.equal(r.kind, 'build');
       assert.ok(r.sentence.includes('＿＿＿＿'));
@@ -200,7 +216,9 @@ function playStage(game, rootEl, wrong = 0) {
       r.cards.forEach((c, k) => { cards[k].click(); bins[c.bin].querySelector('button').click(); });
       assert.equal(byClass(rootEl, 'cg-bin-items').reduce((n, b) => n + b.children.length, 0), r.cards.length, 'all cards placed');
     } else if (r.kind === 'fix') {
-      const tiles = byClass(rootEl, 'cg-tile');
+      // 句子裡的標點不是按鈕，所以照排列順序找第 at 個
+      const tiles = byClass(rootEl, 'cg-tiles')[0].children;
+      assert.equal(tiles.length, r.tiles.length);
       tiles[r.at].click();
       assert.equal(tiles[r.at].textContent, r.right, 'the wrong character turns into the right one');
     } else {
@@ -258,7 +276,7 @@ await test('boss shows a named ink monster with an HP bar', () => {
   for (const r of st.rounds) {
     if (r.kind === 'pick') byClass(rootEl, 'cg-opt')[r.ans].click();
     else if (r.kind === 'sort') { const cards = byClass(rootEl, 'cg-card'), bins = byClass(rootEl, 'cg-bin'); r.cards.forEach((c, k) => { cards[k].click(); bins[c.bin].querySelector('button').click(); }); }
-    else if (r.kind === 'fix') byClass(rootEl, 'cg-tile')[r.at].click();
+    else if (r.kind === 'fix') byClass(rootEl, 'cg-tiles')[0].children[r.at].click();
     else { const gems = byClass(rootEl, 'cg-gem'); const used = new Set(); for (const ch of r.answer) { const g = gems.find((x, i) => !used.has(i) && x.textContent === ch && !x.disabled); used.add(gems.indexOf(g)); g.click(); } }
     buttonText(rootEl, '繼續').click();
   }
@@ -389,10 +407,17 @@ await test('recent list keeps the newest items once, up to the limit', () => {
 await test('every grade has enough different items for several plays', () => {
   for (const g of GRADES) {
     const b = GRADE_BANK[g.id];
-    assert.ok(new Set(b.WENYAN.map((x) => x.s)).size >= 55, g.id + ' 文言不同句子');
-    assert.ok(b.XIUCI.length >= 110, g.id + ' 修辭句子');
-    assert.ok(b.CHENGYU.items.length >= 80 && b.CHENGYU.syn.length >= 30 && b.CHENGYU.ant.length >= 24, g.id + ' 成語');
+    // 小一到小四的課本內容比較少，門檻低一點，但一關用的量（約 20～30）仍要能撐好幾次
+    const low = ['g1', 'g2', 'g3', 'g4'].includes(g.id);
+    assert.ok(new Set(b.WENYAN.map((x) => x.s)).size >= (low ? 40 : 55), g.id + ' 文言不同句子');
+    assert.ok(b.XIUCI.length >= (low ? 95 : 110), g.id + ' 修辭句子');
+    assert.ok(b.CHENGYU.items.length >= (low ? 75 : 80) && b.CHENGYU.syn.length >= (low ? 26 : 30) && b.CHENGYU.ant.length >= (low ? 22 : 24), g.id + ' 成語');
     assert.ok(b.GUOXUE.cheng.length >= 20, g.id + ' 稱謂');
+    // 改錯：每一筆都有完整例句（成語也有），例句裡正確詞語只出現一次
+    for (const [lv, c, w, s] of b.ZIXING) {
+      assert.ok([1, 2, 3].includes(lv) && c.length === w.length && c !== w, `${g.id} ${c}`);
+      assert.ok(s && s.split(c).length === 2 && /[。！？][」』]?$/.test(s), `${g.id} ${c}：${s}`);
+    }
   }
 });
 
