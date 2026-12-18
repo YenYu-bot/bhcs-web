@@ -154,11 +154,12 @@
   <section class="resource-finder" aria-labelledby="resource-finder-title">
     <div class="res-wrap prose">
       <h2 id="resource-finder-title">快速找教材</h2>
-      <p class="lead">目前共 273 項教材與工具；登入需求與紀錄處理方式依各系統說明。多數教材依 108 課綱共同內容三版通用，英文單字卷可依翰林／康軒／南一選課次。</p>
+      <p class="lead">目前共 274 項教材與工具；登入需求與紀錄處理方式依各系統說明。多數教材依 108 課綱共同內容三版通用，英文單字卷可依翰林／康軒／南一選課次。</p>
       <div class="resource-search"><label for="resource-search">搜尋</label><input id="resource-search" type="search" placeholder="例如：分數、透鏡、機率" autocomplete="off"></div>
       <nav class="res-nav" aria-label="資源分類">
         <a href="#res-math">國小數學<span>50</span></a>
         <a href="#res-elem-science">國小自然<span>1</span></a>
+        <a href="#res-elem-english">國小英文<span>1</span></a>
         <a href="#res-jh-math">國中數學<span>59</span></a>
         <a href="#res-science">國中自然<span>51</span></a>
         <a href="#res-chinese">國文練習與闖關<span>7</span></a>
@@ -168,7 +169,7 @@
         <a href="#res-hs-english">高中英文<span>1</span></a>
         <a href="#res-exam">升學考試<span>2</span></a>
       </nav>
-      <p id="resource-filter-status" class="resource-filter-status" role="status" aria-live="polite">顯示全部 273 項資源</p>
+      <p id="resource-filter-status" class="resource-filter-status" role="status" aria-live="polite">顯示全部 274 項資源</p>
     </div>
   </section>
 
@@ -200,6 +201,12 @@
       <section class="res-sec" id="res-elem-science">
         <h3>國小自然<span class="count">1 項</span></h3>
         <div class="trow"><div class="tlabel">虛擬實驗室</div><div class="tpills"><a href="tools/mini-lab/" title="跟著余老師，戴上護目鏡和實驗衣才能進門！七個動手實驗：做過濾器把髒水變清水、用紫甘藍汁測酸鹼、疊密度彩虹塔、看水草行光合作用冒泡泡、小蘇打加醋、肥皂乳化去油、太陽能發電。每關有小問題，全破拿「小小研究員」徽章，進度自動存在自己的瀏覽器裡。">小小研究員虛擬實驗室（七個動手實驗）</a></div></div>
+      </section>
+
+      <section class="res-sec" id="res-elem-english">
+        <h3>國小英文 · 自然拼讀<span class="count">1 項</span></h3>
+        <p class="lead">百宏自編的 40 堂自然拼讀課，給老師上課投影使用：從字母音、短母音、長母音到拆音節與長字聽寫，每堂有圖卡、中文意思、書寫、連連看、聽音拼寫，每 8 堂一次過關測驗。</p>
+        <div class="trow"><div class="tlabel">上課投影</div><div class="tpills"><a href="https://yenyu-bot.github.io/bhcs-phonics/" data-grades="g2 g3 g4 g6 elem" data-type="lab" title="40 堂自然拼讀互動教學：字母大小寫與字母音、短母音 CVC、長母音與字尾 e、子音組合與音節、總複習與長字聽寫。附老師工具（計時、分組計分、抽籤）。" aria-describedby="phonics-entry-note" target="_blank" rel="noopener">百宏自然拼讀 40 堂互動教學</a><p class="resource-entry-note" id="phonics-entry-note">另開新分頁，不用登入，練習結果不會上傳。老師在頁面上錄的聲音只存在那台電腦的瀏覽器。保存期限、查閱與刪除方式請洽櫃檯 04-2232-0448。</p></div></div>
       </section>
 
       <section class="res-sec" id="res-jh-math">
@@ -325,7 +332,7 @@
 <!-- site-dock:end -->
 <script>
 (()=>{'use strict';
- const META={'res-math':['國小','print'],'res-elem-science':['國小','lab'],'res-jh-math':['國中','print'],'res-science':['國中','lab'],'res-chinese':['國中','print'],'res-pk':['國中','lab'],'res-english':['國中','quiz'],'res-hs-math':['高中','print'],'res-hs-english':['高中','quiz'],'res-exam':['升學','quiz']};
+ const META={'res-math':['國小','print'],'res-elem-science':['國小','lab'],'res-elem-english':['國小','lab'],'res-jh-math':['國中','print'],'res-science':['國中','lab'],'res-chinese':['國中','print'],'res-pk':['國中','lab'],'res-english':['國中','quiz'],'res-hs-math':['高中','print'],'res-hs-english':['高中','quiz'],'res-exam':['升學','quiz']};
  const TYPES={print:'列印練習卷',lab:'互動教材',quiz:'線上練習'};
  const PICKS=['tools/chinese-game.html','game/','tools/fraction.html','tools/math/g7-drills.html?topic=signed','tools/lab/microscope/','tools/lab/circuit/','tools/math/g10-drills.html?topic=multiplication','https://script.google.com/macros/s/AKfycby3GGiT4EzfyhmUBirNQSTrM3Cgnj24pSm21iqfDgD4AbuJ4J0ZhE2M0miKjVPl7ugBwg/exec'];
  const $=id=>document.getElementById(id);
@@ -338,7 +345,7 @@
  const noteOf=a=>document.getElementById(a.getAttribute('aria-describedby'));
  const hay=new Map(links.map(a=>[a,norm([a.textContent,a.title,noteOf(a)?.textContent,a.closest('.trow')?.querySelector('.tlabel')?.textContent,a.closest('.science-category')?.querySelector('h4')?.textContent,a.closest('.res-sec')?.querySelector('h3')?.textContent].filter(Boolean).join(' '))]));
  let stage='全部',type='all',term='',grade='all',subject='all';const manual=new Map();
- const SUBJ={'res-math':'數學','res-elem-science':'自然','res-jh-math':'數學','res-science':'自然','res-chinese':'國文','res-english':'英文','res-hs-math':'數學','res-hs-english':'英文','res-exam':'升學考試'};
+ const SUBJ={'res-math':'數學','res-elem-science':'自然','res-elem-english':'英文','res-jh-math':'數學','res-science':'自然','res-chinese':'國文','res-english':'英文','res-hs-math':'數學','res-hs-english':'英文','res-exam':'升學考試'};
  const gradeOf=a=>{const href=a.getAttribute('href')||'',label=a.closest('.trow')?.querySelector('.tlabel')?.textContent||'',sec=a.closest('.res-sec')?.id;
   const m=href.match(/\/g(\d+)(?:x)?-/);if(m)return 'g'+m[1];
   if(/低年級/.test(label))return 'g2';if(/中年級/.test(label))return 'g4';if(/私中/.test(label))return 'g6';
