@@ -2,6 +2,7 @@
 // 題庫在 bank.js；這裡負責亂數、出題、選項排列與卷號。
 import { ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE } from './bank.js';
 import { READING, WRITING } from './contexts.js';
+import { CULTURE } from './culture.js';
 
 /** Seeded PRNG (mulberry32): the same seed always gives the same sheet. */
 export function makeRng(seed) {
@@ -364,8 +365,31 @@ function contextTopic(id, code, title, desc, bank, types, levelHint) {
   };
 }
 export const TOPICS = makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { pairChars: ['之', '而'] });
+// GX 卷號是既發紙本／分享連結的舊題型配置，保留精確還原。新卷改用 GY。
+export const LEGACY_CULTURE = TOPICS.find((t) => t.id === 'guoxue');
+const CULTURE_WORKSHEET = {
+  ...LEGACY_CULTURE, code: 'GY',
+  desc: '從書信和生活情境練敬謙用語、借代、題辭和應用文，也保留少量六書。',
+  levelHint: {
+    1: '以實用書信為主，搭配借代、敬謙稱謂及其他國學常識。',
+    2: '加入較多生活應用文，練習從情境判斷正確用語。',
+    3: '增加借代的辨識與比較，不只背名詞。',
+  },
+  types(level) {
+    return [['letterctx', 3], ['metonym', level === 3 ? 3 : 2],
+      ['cheng', level === 1 ? 2 : 1], ['applied', level === 2 ? 2 : 1], ['tici', 1], ['liushu', 1]];
+  },
+  make(rng, type, level) {
+    if (!CULTURE[type]) {
+      const q = LEGACY_CULTURE.make(rng, type, level);
+      return { ...q, printExplanation: true };
+    }
+    const q = rng.fresh(CULTURE[type], (item) => item.key);
+    return mc(rng, q.stem, q.right, q.wrongs, { key: q.key, ex: q.ex, printExplanation: true });
+  },
+};
 export const WORKSHEET_TOPICS = [
-  ...TOPICS,
+  ...TOPICS.map((t) => t.id === CULTURE_WORKSHEET.id ? CULTURE_WORKSHEET : t),
   contextTopic('reading', 'RD', '閱讀理解', '讀公告、觀察紀錄和生活短文，找線索、作推論。每題可獨立作答。', READING, ['detail', 'infer'], {
     1: '以找出明寫的資訊為主。', 2: '找線索與作推論各占一半。', 3: '增加需要整合線索的推論題。',
   }),
@@ -390,6 +414,7 @@ export const SECTION_TITLE = {
   fill: '依句意選成語', syn: '意思相近的成語', ant: '意思相反的成語',
   mean: '字詞在句中的意思', pair: '一字多義',
   which: '判斷修辭', find: '找出使用指定修辭的句子',
+  letterctx: '書信格式與情境', metonym: '借代：讀懂詞語所指', applied: '生活應用文',
   tici: '題辭', cheng: '敬謙稱謂', usage: '敬謙用語的使用', letter: '書信用語', liushu: '六書', mc: '語文常識', bushou: '部首',
 };
 
@@ -419,8 +444,9 @@ export function encodeCode(topic, o) { return [topic.code, o.level, o.count, o.s
 export function decodeCode(code) {
   const m = /^([A-Z]{2})-([123])-(\d+)-(\d+)$/.exec(String(code).trim().toUpperCase());
   if (!m) return null;
-  const topic = WORKSHEET_TOPICS.find((t) => t.code === m[1]);
+  const legacy = m[1] === LEGACY_CULTURE.code;
+  const topic = legacy ? LEGACY_CULTURE : WORKSHEET_TOPICS.find((t) => t.code === m[1]);
   const count = Number(m[3]);
   if (!topic || count < COUNT_MIN || count > (topic.maxCount ?? COUNT_MAX)) return null;
-  return { topic: topic.id, opts: { level: Number(m[2]), count, seed: Number(m[4]) } };
+  return { topic: topic.id, opts: { level: Number(m[2]), count, seed: Number(m[4]) }, ...(legacy ? { legacy: true } : {}) };
 }

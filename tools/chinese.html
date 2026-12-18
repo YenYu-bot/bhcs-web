@@ -153,7 +153,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   </div>
 </div>
 <script type="module">
-import { WORKSHEET_TOPICS as TOPICS, LEVELS, COUNT_MIN, COUNT_MAX, COUNT_DEFAULT, buildSheet, decodeCode, letterOf } from '../assets/chinese/core.js';
+import { WORKSHEET_TOPICS as TOPICS, LEGACY_CULTURE, LEVELS, COUNT_MIN, COUNT_MAX, COUNT_DEFAULT, buildSheet, decodeCode, letterOf } from '../assets/chinese/core.js';
 import { installPractice } from '../assets/chinese/practice.js';
 
 const $ = (id) => document.getElementById(id);
@@ -163,7 +163,7 @@ const SOURCE = '中華民國教育部（Ministry of Education, R.O.C.）。《�
 let topic = TOPICS[0], seed = newSeed(), lastCode = '';
 const practice = installPractice({
   root: $('practice'), toggle: $('online'), paper: $('sheet'),
-  onNew: () => { seed = newSeed(); render(); window.scrollTo({ top: 0 }); },
+  onNew: () => { newSheet(); window.scrollTo({ top: 0 }); },
   shareUrl: () => `${location.origin}${location.pathname}?code=${encodeURIComponent(lastCode)}&mode=online`,
 });
 
@@ -185,15 +185,20 @@ function readOpts() {
   count = Math.min(topic.maxCount ?? COUNT_MAX, Math.max(COUNT_MIN, count));
   return { level, count, seed };
 }
-function selectTopic(id, keepTitle) {
-  topic = TOPICS.find((t) => t.id === id) || TOPICS[0];
+function selectTopic(id, keepTitle, legacy = false) {
+  topic = legacy && id === LEGACY_CULTURE.id ? LEGACY_CULTURE : TOPICS.find((t) => t.id === id) || TOPICS[0];
   $('topic').value = topic.id;
-  $('topicHint').textContent = topic.desc;
+  $('topicHint').textContent = topic === LEGACY_CULTURE ? '已還原舊版國學卷。按「換一份題目」可改出新版。' : topic.desc;
   const max = topic.maxCount ?? COUNT_MAX;
   $('count').max = max;
   $('countLabel').textContent = `題數（${COUNT_MIN}–${max}）`;
   if (Number($('count').value) > max) $('count').value = max;
   if (!keepTitle) $('title').value = `國文練習：${topic.title}`;
+}
+function newSheet() {
+  if (topic === LEGACY_CULTURE) selectTopic(topic.id, true);
+  seed = newSeed();
+  render();
 }
 function optClass(opts) {
   const len = Math.max(...opts.map((o) => o.length));
@@ -239,17 +244,17 @@ $('form').addEventListener('change', (e) => {
   if (!['topic', 'codeIn'].includes(e.target.id) && e.target.name !== 'level') render();
  });
 $('title').addEventListener('input', render); $('org').addEventListener('input', render);
-$('new').addEventListener('click', () => { seed = newSeed(); render(); });
+$('new').addEventListener('click', newSheet);
 $('print').addEventListener('click', () => window.print());
 $('restore').addEventListener('click', () => {
   const r = decodeCode($('codeIn').value);
   if (!r) { $('status').textContent = '卷號格式不對，請照卷頭印的卷號輸入。'; $('status').classList.add('err'); return; }
-  selectTopic(r.topic, false); $('lv' + r.opts.level).checked = true; $('count').value = r.opts.count; seed = r.opts.seed; render();
+  selectTopic(r.topic, false, r.legacy); $('lv' + r.opts.level).checked = true; $('count').value = r.opts.count; seed = r.opts.seed; render();
 });
 $('form').addEventListener('submit', (e) => e.preventDefault());
 
 const fromCode = params.get('code') && decodeCode(params.get('code'));
-if (fromCode) { selectTopic(fromCode.topic); $('lv' + fromCode.opts.level).checked = true; $('count').value = fromCode.opts.count; seed = fromCode.opts.seed; }
+if (fromCode) { selectTopic(fromCode.topic, false, fromCode.legacy); $('lv' + fromCode.opts.level).checked = true; $('count').value = fromCode.opts.count; seed = fromCode.opts.seed; }
 else { selectTopic(params.get('topic') || TOPICS[0].id); $('count').value = COUNT_DEFAULT; }
 if (params.get('mode') === 'online') practice.open();
 render();
