@@ -1,9 +1,10 @@
 // 國中國文練習卷：題庫與出題邏輯的不變條件（無瀏覽器）。
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { TOPICS, LEVELS, COUNT_MIN, COUNT_MAX, buildSheet, encodeCode, decodeCode, SECTION_TITLE } from '../assets/chinese/core.js';
+import { TOPICS, WORKSHEET_TOPICS, LEVELS, COUNT_MIN, COUNT_MAX, buildSheet, encodeCode, decodeCode, SECTION_TITLE } from '../assets/chinese/core.js';
 import { ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE } from '../assets/chinese/bank.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -15,6 +16,37 @@ test('six topics with unique ids and codes', () => {
   assert.deepEqual(TOPICS.map((t) => t.id), ['zixing', 'ziyin', 'chengyu', 'wenyan', 'xiuci', 'guoxue']);
   assert.equal(new Set(TOPICS.map((t) => t.code)).size, 6);
   assert.equal(LEVELS.length, 3);
+});
+
+test('new originals have distinct questions and keep the original worksheet codes byte-for-byte', () => {
+  const old = TOPICS.flatMap((topic) => [1, 2, 3].flatMap((level) => [42, 48213].map((seed) => buildSheet(topic, { level, count: 20, seed }))));
+  assert.equal(createHash('sha256').update(JSON.stringify(old)).digest('hex'), '733c816bea6ff495feb05f1320b652211556ed726ee2233d54b17cad283ed77f');
+  assert.deepEqual(WORKSHEET_TOPICS.slice(6).map(t => t.id), ['reading', 'expression']);
+  assert.equal(new Set(WORKSHEET_TOPICS.map(t => t.code)).size, 8);
+  for (const topic of WORKSHEET_TOPICS.slice(6)) {
+    for (const level of [1, 2, 3]) {
+      const seen = new Set();
+      for (let seed = 1; seed <= 45; seed++) {
+        for (const count of [10, 17, 20]) {
+          const o = { seed, level, count };
+          const sheet = buildSheet(topic, o);
+          assert.equal(sheet.total, count);
+          assert.deepEqual(decodeCode(sheet.code), { topic: topic.id, opts: o });
+          assert.deepEqual(buildSheet(topic, o), sheet);
+          assert.equal(sheet.sections.length, 2);
+          assert.equal(sheet.sections[0].items.length, Math.ceil(count * (7 - level) / 10));
+          for (const q of sheet.sections.flatMap(sec => sec.items)) {
+            assert.equal(new Set(q.opts).size, 4);
+            assert.ok(q.opts[q.ans]?.length && q.ex.length && q.stem.length);
+            assert.equal(Boolean(q.context), topic.id === 'reading');
+            seen.add(q.key);
+          }
+        }
+      }
+      assert.equal(seen.size, 24, topic.id + ' questions are all reachable');
+    }
+    assert.equal(decodeCode(topic.code + '-2-21-42'), null);
+  }
 });
 
 test('every topic, level and many seeds builds a valid sheet', () => {
@@ -127,11 +159,12 @@ test('online practice: instant marking, explanation, score, redo wrong items', (
   toggle.click();
   assert.equal(root.hidden, false); assert.ok(paper.classList.contains('pr-hide'));
   const byClass = (c) => root.find((n) => n.classList.contains(c));
-  for (const topic of TOPICS) for (const level of [1, 2, 3]) {
+  for (const topic of WORKSHEET_TOPICS) for (const level of [1, 2, 3]) {
     const sheet = buildSheet(topic, { level, count: 20, seed: 31 * level });
     p.setSheet(sheet, topic, '進階');
     const qs = sheet.sections.flatMap((s) => s.items), items = byClass('pr-item');
     assert.equal(items.length, qs.length);
+    assert.equal(byClass('q-context').length, topic.id === 'reading' ? qs.length : 0);
     qs.forEach((q, i) => {
       const li = items[i], wrong = i % 2 === 1;
       if (q.kind === 'mc') {

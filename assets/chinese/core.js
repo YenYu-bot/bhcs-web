@@ -1,6 +1,7 @@
-// 國中國文練習卷產生器：六個單元共用的出題引擎。
+// 國中國文練習卷產生器：各單元共用的出題引擎。
 // 題庫在 bank.js；這裡負責亂數、出題、選項排列與卷號。
 import { ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE } from './bank.js';
+import { READING, WRITING } from './contexts.js';
 
 /** Seeded PRNG (mulberry32): the same seed always gives the same sheet. */
 export function makeRng(seed) {
@@ -349,7 +350,29 @@ export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { 
   return [zixing, ziyin, chengyu, wenyan, xiuci, guoxue];
 }
 
+// 練習卷新增單元與闖關遊戲的六個單元分開，不改既有卷號的出題順序。
+function contextTopic(id, code, title, desc, bank, types, levelHint) {
+  return {
+    id, code, title, desc, levelHint, maxCount: 20,
+    types(level) { return [[types[0], 7 - level], [types[1], 3 + level]]; },
+    make(rng, type) {
+      const q = rng.fresh(bank.filter((item) => item.type === type), (item) => item.key);
+      return mc(rng, q.stem, q.right, q.wrongs, {
+        key: q.key, ex: q.ex, printExplanation: true, ...(q.context ? { context: q.context } : {}),
+      });
+    },
+  };
+}
 export const TOPICS = makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { pairChars: ['之', '而'] });
+export const WORKSHEET_TOPICS = [
+  ...TOPICS,
+  contextTopic('reading', 'RD', '閱讀理解', '讀公告、觀察紀錄和生活短文，找線索、作推論。每題可獨立作答。', READING, ['detail', 'infer'], {
+    1: '以找出明寫的資訊為主。', 2: '找線索與作推論各占一半。', 3: '增加需要整合線索的推論題。',
+  }),
+  contextTopic('expression', 'EX', '語句與段落', '練習改寫句子、銜接段落與寫清楚生活通知。', WRITING, ['sentence', 'paragraph'], {
+    1: '以句子銜接、改寫與保留原意為主。', 2: '語句和段落練習各占一半。', 3: '增加段落組織、主旨和情境表達。',
+  }),
+];
 
 /** Split `count` over weighted question types. */
 function plan(types, count) {
@@ -361,6 +384,7 @@ function plan(types, count) {
 }
 
 export const SECTION_TITLE = {
+  detail: '從文中找線索', infer: '整合線索與推論', sentence: '語句銜接與改寫', paragraph: '段落組織與情境表達',
   right: '選出用字正確的詞語', wrong: '選出有錯別字的詞語', fix: '改正錯別字',
   read: '選出正確的讀音', easy: '易唸錯的字', odd: '找出讀音不同的一個',
   fill: '依句意選成語', syn: '意思相近的成語', ant: '意思相反的成語',
@@ -395,8 +419,8 @@ export function encodeCode(topic, o) { return [topic.code, o.level, o.count, o.s
 export function decodeCode(code) {
   const m = /^([A-Z]{2})-([123])-(\d+)-(\d+)$/.exec(String(code).trim().toUpperCase());
   if (!m) return null;
-  const topic = TOPICS.find((t) => t.code === m[1]);
+  const topic = WORKSHEET_TOPICS.find((t) => t.code === m[1]);
   const count = Number(m[3]);
-  if (!topic || count < COUNT_MIN || count > COUNT_MAX) return null;
+  if (!topic || count < COUNT_MIN || count > (topic.maxCount ?? COUNT_MAX)) return null;
   return { topic: topic.id, opts: { level: Number(m[2]), count, seed: Number(m[4]) } };
 }
