@@ -234,7 +234,10 @@ function render() {
 
 $('topic').addEventListener('change', () => { selectTopic($('topic').value); seed = newSeed(); render(); });
 document.querySelectorAll('input[name=level]').forEach((r) => r.addEventListener('change', () => { seed = newSeed(); render(); }));
-$('form').addEventListener('change', (e) => { if (!['topic', 'codeIn'].includes(e.target.id) && e.target.name !== 'level') render(); });
+$('form').addEventListener('change', (e) => { 
+  if (e.target.id === 'count') $('count').value = readOpts().count;
+  if (!['topic', 'codeIn'].includes(e.target.id) && e.target.name !== 'level') render();
+ });
 $('title').addEventListener('input', render); $('org').addEventListener('input', render);
 $('new').addEventListener('click', () => { seed = newSeed(); render(); });
 $('print').addEventListener('click', () => window.print());
