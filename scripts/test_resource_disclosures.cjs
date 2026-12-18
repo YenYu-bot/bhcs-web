@@ -11,6 +11,7 @@ const links=[...original.querySelectorAll(selector)];
 const contracts=[
  ['gept-entry-note','AKfycbzFOHfIic9mrBdJEw69B5IINKacgAlr7Ivxk9p1qIHfAR-RDeQUXN8508vn85RxmoD9zw',['姓名必填','班級選填','麥克風','交卷時會上傳錄音供老師評閱']],
  ['vocab-entry-note','https://yenyu-bot.github.io/vocabmaster/',['帳號登入','練習進度與積分','請洽老師']],
+ ['phonics-entry-note','https://yenyu-bot.github.io/bhcs-phonics/',['不用登入','不會上傳','錄的聲音只存在那台電腦']],
  ['cap-entry-note','AKfycby3GGiT4EzfyhmUBirNQSTrM3Cgnj24pSm21iqfDgD4AbuJ4J0ZhE2M0miKjVPl7ugBwg',['姓名','班級','系統公告','老師覆核','閱讀與聽力']],
  ['gsat-entry-note','AKfycbxi11grwSKRsF7KwjoCRkE6b6t05K1n1gWcU2Pvyt3-AquVmLezYRqY31MEI_3V3wzx',['姓名','班級','系統公告','非選擇題','老師評閱']]
 ];
@@ -95,7 +96,7 @@ test('both games are discoverable without duplicating links or classifying PK as
  select('科目','all');click('.res-types','print');verify(false,false);
  click('.res-types','all');click('.res-stages','全部');select('年級','all');
  search('搶答');verify(false,true);
- search('');assert.match(document.querySelector('.resource-filter-status').textContent,/共 273 項/);
+ search('');assert.match(document.querySelector('.resource-filter-status').textContent,new RegExp('共 '+links.length+' 項'));
  assert.equal(document.querySelectorAll('a[href="tools/chinese-game.html"],a[href="game/"]').length,2);
 });
 test('cross-grade entries, printable English and searchable natural science catalog',()=>{
