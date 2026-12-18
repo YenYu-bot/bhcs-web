@@ -96,50 +96,81 @@ function noteShown(grade, unitId, ids) {
 }
 
 // ---------- 拖曳／點選 ----------
-/** Makes `el` draggable onto any element with data-drop; a tap without moving calls onTap. */
-function draggable(el, { onTap, onDrop }) {
+/** A tap selects; a drag only submits to a target in this round. */
+function draggable(el, { targets, onTap, onDrop, onMiss, onLift }) {
   let start = null, ghost = null, over = null;
   const target = (x, y) => {
-    if (ghost) ghost.style.visibility = 'hidden';
-    const t = document.elementFromPoint(x, y)?.closest('[data-drop]');
-    if (ghost) ghost.style.visibility = '';
-    return t;
+    if (x < 0 || y < 0 || x >= window.innerWidth || y >= window.innerHeight) return null;
+    const direct = document.elementFromPoint(x, y)?.closest('[data-drop]');
+    if (targets.includes(direct)) return direct;
+    // A finger can be just outside a bin while the card itself is over it.
+    // Accept only an unambiguous overlap; a gap between two bins is not an answer.
+    const left = x - start.dx, top = y - start.dy;
+    const overlaps = targets.filter((bin) => bin.isConnected).map((bin) => {
+      const r = bin.getBoundingClientRect();
+      const w = Math.max(0, Math.min(left + start.width, r.right, window.innerWidth) - Math.max(left, r.left, 0));
+      const h = Math.max(0, Math.min(top + start.height, r.bottom, window.innerHeight) - Math.max(top, r.top, 0));
+      return { bin, share: (w * h) / Math.min(start.width * start.height, r.width * r.height) };
+    }).filter(({ share }) => share >= .2);
+    return overlaps.length === 1 && overlaps[0].share >= .35 ? overlaps[0].bin : null;
   };
+  function lift() {
+    ghost = el.cloneNode(true);
+    ghost.classList.remove('sel');
+    ghost.classList.add('cg-ghost');
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.tabIndex = -1;
+    ghost.style.width = start.width + 'px';
+    ghost.style.height = start.height + 'px';
+    document.body.append(ghost);
+    el.classList.add('cg-lifted');
+    onLift?.();
+  }
+  function clean() {
+    start = null;
+    document.removeEventListener('lostpointercapture', cancel, true);
+    ghost?.remove(); ghost = null;
+    over?.classList.remove('cg-over'); over = null;
+    el.classList.remove('cg-lifted');
+  }
   el.addEventListener('pointerdown', (e) => {
-    if (el.disabled || e.button > 0) return;
-    start = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    if (el.disabled || start || !e.isPrimary || e.button !== 0) return;
+    const r = el.getBoundingClientRect();
+    start = { x: e.clientX, y: e.clientY, id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top, width: r.width, height: r.height };
+    // Capture immediately: a fast move can leave the card before the first move event.
+    try {
+      el.setPointerCapture(e.pointerId);
+      document.addEventListener('lostpointercapture', cancel, true);
+    } catch {}
   });
   el.addEventListener('pointermove', (e) => {
     if (!start || e.pointerId !== start.id) return;
     if (!ghost && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 8) return;
-    if (!ghost) {
-      try { el.setPointerCapture(e.pointerId); } catch {}
-      const r = el.getBoundingClientRect();
-      ghost = el.cloneNode(true);
-      ghost.classList.add('cg-ghost');
-      ghost.style.width = r.width + 'px';
-      start.dx = start.x - r.left; start.dy = start.y - r.top;
-      document.body.append(ghost);
-      el.classList.add('cg-lifted');
-    }
+    if (!ghost) lift();
     ghost.style.transform = `translate(${e.clientX - start.dx}px,${e.clientY - start.dy}px)`;
     const t = target(e.clientX, e.clientY);
     if (t !== over) { over?.classList.remove('cg-over'); over = t; over?.classList.add('cg-over'); }
   });
-  const end = (e) => {
+  el.addEventListener('pointerup', (e) => {
     if (!start || e.pointerId !== start.id) return;
-    const dragged = !!ghost;
+    const dragged = !!ghost || Math.hypot(e.clientX - start.x, e.clientY - start.y) >= 8;
+    if (dragged && !ghost) onLift?.();
     const t = dragged ? target(e.clientX, e.clientY) : null;
-    ghost?.remove(); ghost = null; over?.classList.remove('cg-over'); over = null;
-    el.classList.remove('cg-lifted');
-    start = null;
+    clean();
+    if (el.disabled || !el.isConnected) return;
     if (!dragged) onTap();
     else if (t) onDrop(t);
+    else onMiss?.();
+  });
+  const cancel = (e) => {
+    if (!start || e.pointerId !== start.id) return;
+    const dragged = !!ghost;
+    clean();
+    if (dragged && el.isConnected && !el.disabled) onMiss?.();
   };
-  el.addEventListener('pointerup', end);
-  el.addEventListener('pointercancel', (e) => { if (start) { ghost?.remove(); ghost = null; over?.classList.remove('cg-over'); el.classList.remove('cg-lifted'); start = null; } });
+  el.addEventListener('pointercancel', cancel);
   // 鍵盤：Enter／空白鍵等於點一下（button 本身就會送出 click）
-  el.addEventListener('click', (e) => { if (e.detail === 0) onTap(); });
+  el.addEventListener('click', (e) => { if (e.detail === 0 && !el.disabled) onTap(); });
 }
 
 function confetti(root) {
@@ -404,11 +435,18 @@ export function startGame(root) {
     const cards = r.cards.map((c) => {
       const el = h('button', { type: 'button', class: 'cg-card', 'aria-pressed': 'false' }, h('span', {}, rich(c.text)), c.sub ? h('small', {}, c.sub) : null);
       draggable(el, {
+        targets: bins,
+        onLift: clearSelection,
+        onMiss: () => {
+          tip.textContent = '卡片沒有放進格子，沒有扣分。再拖一次，或先點卡片、再點格子。';
+          say(tip.textContent);
+        },
         onTap: () => {
           if (el.disabled) return;
           sfx.play('tap');
-          cards.forEach((x) => { x.el.classList.remove('sel'); x.el.setAttribute('aria-pressed', 'false'); });
-          if (selected === c) { selected = null; return; }
+          const togglingOff = selected === c;
+          clearSelection();
+          if (togglingOff) return;
           selected = c; el.classList.add('sel'); el.setAttribute('aria-pressed', 'true');
           say(`選了「${c.text.replace(/[【】]/g, '')}」，再點要放進去的格子。`);
         },
@@ -418,15 +456,20 @@ export function startGame(root) {
       return { c, el };
     });
     const tip = h('p', { class: 'cg-tip' }, '把卡片拖進格子，或先點卡片、再點格子。');
+    function clearSelection() {
+      selected = null;
+      cards.forEach(({ el }) => { el.classList.remove('sel'); el.setAttribute('aria-pressed', 'false'); });
+    }
     function drop(c, b) {
       if (play && play.done) return;
       const card = cards.find((x) => x.c === c);
       if (!card || card.el.disabled) return;
       if (isSortRight(r, c.id, b)) {
-        card.el.disabled = true; card.el.classList.remove('sel'); card.el.hidden = true;
+        clearSelection();
+        card.el.disabled = true; card.el.hidden = true;
         bins[b].querySelector('.cg-bin-items').append(h('span', { class: 'cg-card in' }, rich(c.text)));
         bins[b].classList.add('cg-pulse'); setTimeout(() => bins[b].classList.remove('cg-pulse'), 400);
-        selected = null; placed++;
+        placed++;
         if (dojoMode) sfx.play('ok'); else if (!hit(true, bins[b], 'card')) return;
         tip.textContent = c.note;
         if (placed === r.cards.length) {
@@ -520,7 +563,10 @@ export function startGame(root) {
           else hit(false, el, 'build', { stem: '成語拼圖：' + r.sentence, right: r.answer.join(''), ex: r.ex });
         }
       };
-      draggable(el, { onTap: use, onDrop: use });
+      draggable(el, { targets: [slotRow], onTap: use, onDrop: use, onMiss: () => {
+        tip.textContent = '字卡沒有放進格子，沒有扣分。再拖一次，或直接點要放入的字。';
+        say(tip.textContent);
+      } });
       return el;
     });
     area.append(h('p', { class: 'cg-stem' }, rich(r.sentence)), slotRow, h('div', { class: 'cg-gems' }, gems), tip);
