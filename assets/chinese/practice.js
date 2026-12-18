@@ -168,6 +168,7 @@ export function installPractice({ root, toggle, paper, onNew, shareUrl }) {
         const li = el('li', 'pr-item');
         li.tabIndex = -1;
         if (q.stemLead) li.append(el('p', 'pr-lead', q.stemLead));
+        if (q.context) li.append(el('p', 'q-context', q.context));
         const stem = el('p', 'pr-stem');
         stem.append(rich(q.stem));
         li.append(stem);

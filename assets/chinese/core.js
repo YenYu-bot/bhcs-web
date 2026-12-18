@@ -1,6 +1,8 @@
-// 國中國文練習卷產生器：六個單元共用的出題引擎。
+// 國中國文練習卷產生器：各單元共用的出題引擎。
 // 題庫在 bank.js；這裡負責亂數、出題、選項排列與卷號。
 import { ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE } from './bank.js';
+import { READING, WRITING } from './contexts.js';
+import { CULTURE } from './culture.js';
 
 /** Seeded PRNG (mulberry32): the same seed always gives the same sheet. */
 export function makeRng(seed) {
@@ -349,7 +351,52 @@ export function makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { 
   return [zixing, ziyin, chengyu, wenyan, xiuci, guoxue];
 }
 
+// 練習卷新增單元與闖關遊戲的六個單元分開，不改既有卷號的出題順序。
+function contextTopic(id, code, title, desc, bank, types, levelHint) {
+  return {
+    id, code, title, desc, levelHint, maxCount: 20,
+    types(level) { return [[types[0], 7 - level], [types[1], 3 + level]]; },
+    make(rng, type) {
+      const q = rng.fresh(bank.filter((item) => item.type === type), (item) => item.key);
+      return mc(rng, q.stem, q.right, q.wrongs, {
+        key: q.key, ex: q.ex, printExplanation: true, ...(q.context ? { context: q.context } : {}),
+      });
+    },
+  };
+}
 export const TOPICS = makeTopics({ ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE }, { pairChars: ['之', '而'] });
+// GX 卷號是既發紙本／分享連結的舊題型配置，保留精確還原。新卷改用 GY。
+export const LEGACY_CULTURE = TOPICS.find((t) => t.id === 'guoxue');
+const CULTURE_WORKSHEET = {
+  ...LEGACY_CULTURE, code: 'GY',
+  desc: '從書信和生活情境練敬謙用語、借代、題辭和應用文，也保留少量六書。',
+  levelHint: {
+    1: '以實用書信為主，搭配借代、敬謙稱謂及其他國學常識。',
+    2: '加入較多生活應用文，練習從情境判斷正確用語。',
+    3: '增加借代的辨識與比較，不只背名詞。',
+  },
+  types(level) {
+    return [['letterctx', 3], ['metonym', level === 3 ? 3 : 2],
+      ['cheng', level === 1 ? 2 : 1], ['applied', level === 2 ? 2 : 1], ['tici', 1], ['liushu', 1]];
+  },
+  make(rng, type, level) {
+    if (!CULTURE[type]) {
+      const q = LEGACY_CULTURE.make(rng, type, level);
+      return { ...q, printExplanation: true };
+    }
+    const q = rng.fresh(CULTURE[type], (item) => item.key);
+    return mc(rng, q.stem, q.right, q.wrongs, { key: q.key, ex: q.ex, printExplanation: true });
+  },
+};
+export const WORKSHEET_TOPICS = [
+  ...TOPICS.map((t) => t.id === CULTURE_WORKSHEET.id ? CULTURE_WORKSHEET : t),
+  contextTopic('reading', 'RD', '閱讀理解', '讀公告、觀察紀錄和生活短文，找線索、作推論。每題可獨立作答。', READING, ['detail', 'infer'], {
+    1: '以找出明寫的資訊為主。', 2: '找線索與作推論各占一半。', 3: '增加需要整合線索的推論題。',
+  }),
+  contextTopic('expression', 'EX', '語句與段落', '練習改寫句子、銜接段落與寫清楚生活通知。', WRITING, ['sentence', 'paragraph'], {
+    1: '以句子銜接、改寫與保留原意為主。', 2: '語句和段落練習各占一半。', 3: '增加段落組織、主旨和情境表達。',
+  }),
+];
 
 /** Split `count` over weighted question types. */
 function plan(types, count) {
@@ -361,11 +408,13 @@ function plan(types, count) {
 }
 
 export const SECTION_TITLE = {
+  detail: '從文中找線索', infer: '整合線索與推論', sentence: '語句銜接與改寫', paragraph: '段落組織與情境表達',
   right: '選出用字正確的詞語', wrong: '選出有錯別字的詞語', fix: '改正錯別字',
   read: '選出正確的讀音', easy: '易唸錯的字', odd: '找出讀音不同的一個',
   fill: '依句意選成語', syn: '意思相近的成語', ant: '意思相反的成語',
   mean: '字詞在句中的意思', pair: '一字多義',
   which: '判斷修辭', find: '找出使用指定修辭的句子',
+  letterctx: '書信格式與情境', metonym: '借代：讀懂詞語所指', applied: '生活應用文',
   tici: '題辭', cheng: '敬謙稱謂', usage: '敬謙用語的使用', letter: '書信用語', liushu: '六書', mc: '語文常識', bushou: '部首',
 };
 
@@ -395,8 +444,9 @@ export function encodeCode(topic, o) { return [topic.code, o.level, o.count, o.s
 export function decodeCode(code) {
   const m = /^([A-Z]{2})-([123])-(\d+)-(\d+)$/.exec(String(code).trim().toUpperCase());
   if (!m) return null;
-  const topic = TOPICS.find((t) => t.code === m[1]);
+  const legacy = m[1] === LEGACY_CULTURE.code;
+  const topic = legacy ? LEGACY_CULTURE : WORKSHEET_TOPICS.find((t) => t.code === m[1]);
   const count = Number(m[3]);
-  if (!topic || count < COUNT_MIN || count > COUNT_MAX) return null;
-  return { topic: topic.id, opts: { level: Number(m[2]), count, seed: Number(m[4]) } };
+  if (!topic || count < COUNT_MIN || count > (topic.maxCount ?? COUNT_MAX)) return null;
+  return { topic: topic.id, opts: { level: Number(m[2]), count, seed: Number(m[4]) }, ...(legacy ? { legacy: true } : {}) };
 }

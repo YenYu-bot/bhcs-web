@@ -1,9 +1,10 @@
 // 國中國文練習卷：題庫與出題邏輯的不變條件（無瀏覽器）。
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { TOPICS, LEVELS, COUNT_MIN, COUNT_MAX, buildSheet, encodeCode, decodeCode, SECTION_TITLE } from '../assets/chinese/core.js';
+import { TOPICS, WORKSHEET_TOPICS, LEVELS, COUNT_MIN, COUNT_MAX, buildSheet, encodeCode, decodeCode, SECTION_TITLE } from '../assets/chinese/core.js';
 import { ZIXING, ZIYIN, CHENGYU, WENYAN, XIUCI, GUOXUE } from '../assets/chinese/bank.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -15,6 +16,68 @@ test('six topics with unique ids and codes', () => {
   assert.deepEqual(TOPICS.map((t) => t.id), ['zixing', 'ziyin', 'chengyu', 'wenyan', 'xiuci', 'guoxue']);
   assert.equal(new Set(TOPICS.map((t) => t.code)).size, 6);
   assert.equal(LEVELS.length, 3);
+});
+
+test('new originals have distinct questions and keep the original worksheet codes byte-for-byte', () => {
+  const old = TOPICS.flatMap((topic) => [1, 2, 3].flatMap((level) => [42, 48213].map((seed) => buildSheet(topic, { level, count: 20, seed }))));
+  assert.equal(createHash('sha256').update(JSON.stringify(old)).digest('hex'), '733c816bea6ff495feb05f1320b652211556ed726ee2233d54b17cad283ed77f');
+  assert.deepEqual(WORKSHEET_TOPICS.slice(6).map(t => t.id), ['reading', 'expression']);
+  assert.equal(new Set(WORKSHEET_TOPICS.map(t => t.code)).size, 8);
+  for (const topic of WORKSHEET_TOPICS.slice(6)) {
+    for (const level of [1, 2, 3]) {
+      const seen = new Set();
+      for (let seed = 1; seed <= 45; seed++) {
+        for (const count of [10, 17, 20]) {
+          const o = { seed, level, count };
+          const sheet = buildSheet(topic, o);
+          assert.equal(sheet.total, count);
+          assert.deepEqual(decodeCode(sheet.code), { topic: topic.id, opts: o });
+          assert.deepEqual(buildSheet(topic, o), sheet);
+          assert.equal(sheet.sections.length, 2);
+          assert.equal(sheet.sections[0].items.length, Math.ceil(count * (7 - level) / 10));
+          for (const q of sheet.sections.flatMap(sec => sec.items)) {
+            assert.equal(new Set(q.opts).size, 4);
+            assert.ok(q.opts[q.ans]?.length && q.ex.length && q.stem.length);
+            assert.equal(Boolean(q.context), topic.id === 'reading');
+            seen.add(q.key);
+          }
+        }
+      }
+      assert.equal(seen.size, 24, topic.id + ' questions are all reachable');
+    }
+    assert.equal(decodeCode(topic.code + '-2-21-42'), null);
+  }
+});
+
+test('national culture: new GY sheets always include letters and metonymy, old GX codes still restore', () => {
+  const topic = WORKSHEET_TOPICS.find(t => t.id === 'guoxue');
+  const original = TOPICS.find(t => t.id === 'guoxue');
+  const seen = new Set();
+  assert.equal(topic.code, 'GY');
+  for (const level of [1, 2, 3]) for (let seed = 1; seed <= 36; seed++) {
+    for (let count = 10; count <= 40; count++) {
+      const opts = { level, seed, count };
+      const sheet = buildSheet(topic, opts);
+      assert.equal(sheet.total, count);
+      assert.deepEqual(decodeCode(sheet.code), { topic: 'guoxue', opts });
+      const freq = Object.fromEntries(sheet.sections.map(({ type, items }) => [type, items.length]));
+      assert.equal(Object.keys(freq).length, 6);
+      assert.ok(freq.letterctx >= 3 && freq.metonym >= 2);
+      assert.ok(freq.liushu >= 1 && freq.liushu <= Math.ceil(count / 10));
+      assert.ok(freq.liushu < freq.letterctx && freq.liushu < freq.metonym);
+      const questions = sheet.sections.flatMap(s => s.items);
+      assert.equal(new Set(questions.map(q => q.key)).size, count);
+      for (const q of questions) {
+        assert.equal(new Set(q.opts).size, 4);
+        assert.ok(q.opts[q.ans]?.length && q.ex && q.printExplanation);
+        seen.add(q.key);
+      }
+    }
+  }
+  assert.equal([...seen].filter(k => /^(d[0-9]+|a[0-9]+|opening|subject|message|attachment|identity|invitation|reply|closing|envelope|title|respect|signature)$/.test(k)).length, 32);
+  const old = decodeCode('GX-2-20-48213');
+  assert.deepEqual(old, { topic: 'guoxue', opts: { level: 2, count: 20, seed: 48213 }, legacy: true });
+  assert.equal(buildSheet(original, old.opts).code, 'GX-2-20-48213');
 });
 
 test('every topic, level and many seeds builds a valid sheet', () => {
@@ -48,7 +111,7 @@ test('same code gives the same sheet; codes round-trip', () => {
     const o = { level: 2, count: 20, seed: 48213 };
     assert.deepEqual(buildSheet(topic, o), buildSheet(topic, o));
     const back = decodeCode(encodeCode(topic, o));
-    assert.deepEqual(back, { topic: topic.id, opts: o });
+    assert.deepEqual(back, { topic: topic.id, opts: o, ...(topic.code === 'GX' ? { legacy: true } : {}) });
   }
   assert.equal(decodeCode('ZX-4-20-1'), null);
   assert.equal(decodeCode('ZX-1-99-1'), null);
@@ -127,11 +190,12 @@ test('online practice: instant marking, explanation, score, redo wrong items', (
   toggle.click();
   assert.equal(root.hidden, false); assert.ok(paper.classList.contains('pr-hide'));
   const byClass = (c) => root.find((n) => n.classList.contains(c));
-  for (const topic of TOPICS) for (const level of [1, 2, 3]) {
+  for (const topic of WORKSHEET_TOPICS) for (const level of [1, 2, 3]) {
     const sheet = buildSheet(topic, { level, count: 20, seed: 31 * level });
     p.setSheet(sheet, topic, '進階');
     const qs = sheet.sections.flatMap((s) => s.items), items = byClass('pr-item');
     assert.equal(items.length, qs.length);
+    assert.equal(byClass('q-context').length, topic.id === 'reading' ? qs.length : 0);
     qs.forEach((q, i) => {
       const li = items[i], wrong = i % 2 === 1;
       if (q.kind === 'mc') {
