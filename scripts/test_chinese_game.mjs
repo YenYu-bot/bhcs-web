@@ -356,7 +356,7 @@ await test('dojo: untimed hands-on rounds with an explanation and a next button'
 
 await test('page: loads the game module, credits the dictionary, resources page and sitemap list it', () => {
   const page = read('tools/chinese-game.html');
-  assert.match(page, /from '\.\.\/assets\/chinese\/game-ui\.js'/);
+  assert.match(page, /from '\.\.\/assets\/chinese\/game-ui\.js\?v=[\w-]+'/);
   assert.match(page, /<link rel="canonical" href="https:\/\/www\.bhcs\.com\.tw\/tools\/chinese-game\.html">/);
   assert.match(page, /重編國語辭典修訂本》（臺灣學術網路第六版）/);
   assert.match(page, /#game \[hidden\]\{display:none!important\}/, 'placed cards leave the pool even though .cg-card sets display');

@@ -134,6 +134,10 @@ jobs:
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules
         run: node scripts/check_vocabulary_practice_browser.cjs
+      - name: Check Chinese game mouse and touch card placement
+        env:
+          NODE_PATH: /tmp/bhcs-composition/node_modules
+        run: node scripts/check_chinese_drag_browser.cjs
       - name: Check public site pages and contact flows
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules
