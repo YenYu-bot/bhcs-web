@@ -10,7 +10,7 @@
     'guoxiao.html': 'elementary', 'guozhong.html': 'junior_high', 'gaozhong.html': 'senior_high',
     'guozhong-shuxue.html': 'junior_math', 'guozhong-lihua.html': 'junior_science', 'guozhong-yingwen.html': 'junior_english',
     'shizi.html': 'teachers', 'xuexi-xitong.html': 'learning_system', 'chengguo.html': 'results',
-    'ziyuan.html': 'resources', 'lianluo.html': 'contact', 'app.html': 'app'
+    'ziyuan.html': 'resources', 'lianluo.html': 'contact', 'app.html': 'app', 'donglingying.html': 'winter_camp'
   };
   function analyticsAllowed() {
     // 自己人排除：任何主站頁面網址加 ?noga=1 開啟一次，這台瀏覽器從此不計入統計（localStorage bhcs_noga=1）。
