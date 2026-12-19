@@ -83,6 +83,30 @@ async function overflowingElements(p){
       await stopNavigation(p);await p.locator('.hero .hero-actions a[href*="line.me"]').first().click();await p.locator('.hero .hero-actions a[href*="lianluo.html"]').first().click();if(width===390)await p.locator('.dock a[href^="tel:"]').click();
       const ev=await eventsOf(p);assert.deepEqual(ev[0],['cta_line',{page_group:'home',cta_location:'hero'}]);assert.deepEqual(ev[1],['cta_trial',{page_group:'home',cta_location:'hero'}]);if(width===390)assert.deepEqual(ev[2],['cta_phone',{page_group:'home',cta_location:'dock'}]);assert.equal(ev.length,width===390?3:2,'no extra events');
      }
+     if(file==='lianluo.html'||file==='donglingying.html'){
+      await stopNavigation(p);
+      const winter=file==='donglingying.html', group=winter?'winter_camp':'contact';
+      const direct=winter?'.winter-contact':'.direct-contact';
+      if(winter)await p.locator('.winter-hero a[href^="https://line.me/"]').click();
+      await p.locator(direct+' a[href^="https://line.me/"]').first().click();
+      await p.locator(direct+' a[href^="tel:"]').first().press('Enter');
+      if(width===390){
+       await p.locator('.dock a[href^="https://line.me/"]').click();
+       await p.locator('.dock a[href^="tel:"]').click();
+      }
+      const expected=(winter?[['cta_line',{page_group:group,cta_location:'hero'}]]:[]).concat([
+       ['cta_line',{page_group:group,cta_location:'direct'}],
+       ['cta_phone',{page_group:group,cta_location:'direct'}]
+      ]);
+      if(width===390)expected.push(['cta_line',{page_group:group,cta_location:'dock'}],['cta_phone',{page_group:group,cta_location:'dock'}]);
+      await p.evaluate(()=>{
+       for(const href of ['https://notline.me/invite','https://example.test/?url=https://line.me/test','https://line.me/R/oaMessage/%40bhcs/?private_draft','https://lin.ee/test?private_value']){
+        const a=document.createElement('a');a.href=href;const label=document.createElement('span');a.append(label);document.body.append(a);label.click();a.remove();
+       }
+      });
+      expected.push(['cta_line',{page_group:group,cta_location:'mid'}]);
+      assert.deepEqual(await eventsOf(p),expected,'clicks counted once and only fixed categories sent');
+     }
      if(file==='guozhong-shuxue.html'){await stopNavigation(p);await p.locator('.subject-cta a[href*="lianluo.html"]').click();assert.deepEqual(await eventsOf(p),[['cta_trial',{page_group:'junior_math',cta_location:'mid'}]]);}
      if(await p.locator('script[src*="assets/site.js"]').count())assert.equal(await p.locator('script[src*="googletagmanager"]').count(),0,'page must not insert a second GA loader when gtag exists');
      if(file==='ziyuan.html'){

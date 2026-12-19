@@ -53,6 +53,10 @@ Legacy tool pages under `tools/` that are not part of the science station set al
 
 Conversion events (`cta_trial`, `cta_line`, `cta_phone`, `cta_map`, `trial_form_start`, `trial_line_open`, `trial_copy`) carry only the fixed `page_group` and `cta_location` categories. Conversion events never include form field values or free text.
 
+- `cta_line` records taps/clicks on direct LINE contact links (`line.me` or `lin.ee`); the appointment form continues to record `trial_line_open` separately. Neither proves a message was sent.
+- `cta_phone` records activation of a `tel:` link, not whether a call connected. Neither event sends the destination phone number, full link, or prefilled appointment message as a custom parameter.
+- To report by page or placement, create event-scoped custom dimensions for `page_group` and `cta_location` in the existing GA4 property if not already configured. The winter camp reports as `winter_camp`, with `hero` and `direct` for its two main contact areas. For inquiry goals, optionally mark `cta_line` and `cta_phone` as key events. Verify with GA4 Realtime or DebugView from an analytics-enabled test profile; `?noga=1` intentionally suppresses collection.
+
 ## 已完成自然實驗桌入口
 
 比熱、溶解度與金屬置換實驗桌和舊版自由探究在自然總覽及資源頁依主題並列；新舊頁面互相連結。自然總覽為 63 項，資源頁共 257 個有效入口。舊版功能與紀錄不會轉移或刪除。移植來源、驗證範圍與限制見 `docs/science-desk-entry-integration.md`。

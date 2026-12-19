@@ -10,7 +10,8 @@
     'guoxiao.html': 'elementary', 'guozhong.html': 'junior_high', 'gaozhong.html': 'senior_high',
     'guozhong-shuxue.html': 'junior_math', 'guozhong-lihua.html': 'junior_science', 'guozhong-yingwen.html': 'junior_english',
     'shizi.html': 'teachers', 'xuexi-xitong.html': 'learning_system', 'chengguo.html': 'results',
-    'ziyuan.html': 'resources', 'lianluo.html': 'contact', 'app.html': 'app'
+    'ziyuan.html': 'resources', 'lianluo.html': 'contact', 'app.html': 'app',
+    'donglingying.html': 'winter_camp'
   };
   function analyticsAllowed() {
     // 自己人排除：任何主站頁面網址加 ?noga=1 開啟一次，這台瀏覽器從此不計入統計（localStorage bhcs_noga=1）。
@@ -45,8 +46,8 @@
     if (el.closest('.masthead')) return 'header';
     if (el.closest('.foot')) return 'footer';
     if (el.closest('#trial-form')) return 'form';
-    if (el.closest('.direct-contact')) return 'direct';
-    if (el.closest('.hero')) return 'hero';
+    if (el.closest('.direct-contact, .winter-contact')) return 'direct';
+    if (el.closest('.hero, .winter-hero')) return 'hero';
     return 'mid';
   }
   function track(name, params) {
@@ -58,14 +59,21 @@
     });
     window.gtag('event', name, safe);
   }
+  function isLineContact(href) {
+    var url;
+    try { url = new URL(href, location.href); } catch (_) { return false; }
+    if (url.protocol !== 'https:') return false;
+    if (url.hostname === 'lin.ee') return true;
+    // The trial form records its own LINE handoff without sending the draft URL to Analytics.
+    return url.hostname === 'line.me' && !/^\/R\/oaMessage(?:\/|$)/i.test(url.pathname);
+  }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href]');
+    var a = e.target instanceof Element ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
     var group = pageGroup();
     if (/^tel:/i.test(href)) { track('cta_phone', { page_group: group, cta_location: ctaLocation(a) }); return; }
-    if (/line\.me\/R\/oaMessage\//.test(href)) return; // 預約表單送出由 trial_line_open 記錄
-    if (/line\.me\//.test(href)) { track('cta_line', { page_group: group, cta_location: ctaLocation(a) }); return; }
+    if (isLineContact(href)) { track('cta_line', { page_group: group, cta_location: ctaLocation(a) }); return; }
     if (/google\.com\/maps\/dir/.test(href)) { track('cta_map', { page_group: group }); return; }
     if (/(^|\/)lianluo\.html(#|$)/.test(href) && a.classList.contains('btn')) track('cta_trial', { page_group: group, cta_location: ctaLocation(a) });
   });
