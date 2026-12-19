@@ -1029,7 +1029,7 @@ td .num{font-weight:600}
 /* 免費資源 */
 .home-page .home-resources{border-top:1px solid var(--grid);border-bottom:1px solid var(--grid)}
 .home-page .home-resources-lede{max-width:52ch;margin-bottom:2.2rem}
-.home-page .resource-links{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.home-page .resource-links{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
 .home-page .resource-links a{
   display:block;background:var(--paper);border:1px solid var(--grid-strong);border-top:3px solid var(--ink);
   border-radius:var(--radius);padding:1.3rem 1.3rem 1.2rem;text-decoration:none;color:inherit;
