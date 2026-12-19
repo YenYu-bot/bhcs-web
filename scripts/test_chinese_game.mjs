@@ -366,7 +366,7 @@ await test('page: loads the game module, credits the dictionary, resources page 
   const chineseSection = res.match(/<section class="res-sec" id="res-chinese">([\s\S]*?)<\/section>/);
   assert.ok(chineseSection, 'junior high Chinese resources are listed');
   assert.match(chineseSection[1], /href="tools\/chinese-game\.html"/);
-  const count = chineseSection[1].match(/國中國文 · 練習卷與闖關遊戲<span class="count">(\d+) 項<\/span>/);
+  const count = chineseSection[1].match(/<h3>[^<]+<span class="count">(\d+) 項<\/span><\/h3>/);
   assert.ok(count, 'section shows its resource count');
   assert.equal(Number(count[1]), [...chineseSection[1].matchAll(/<a\b[^>]*\bhref=/g)].length, 'section count matches its links');
   assert.match(read('sitemap.xml'), /tools\/chinese-game\.html/);
