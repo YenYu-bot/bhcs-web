@@ -30,7 +30,10 @@ const withoutChinese=s=>chineseFilter.reduce((t,[now,before])=>t.replace(now,bef
 const elemEnglishFilter=[",'res-elem-english':['國小','lab']",",'res-elem-english':'英文'"];
 for(const now of elemEnglishFilter)assert.equal(inlineSources.reduce((n,s)=>n+s.split(now).length-1,0),1,'exactly one approved 國小英文 filter change: '+now);
 const withoutElemEnglish=s=>elemEnglishFilter.reduce((t,now)=>t.replace(now,''),s);
-const inline=inlineSources.map(s=>crypto.createHash('sha256').update(withoutChinese(withoutElemEnglish(s)).replace(vocabularyMeta,'').replace(picksNow,picksBefore)).digest('hex'));
+// 2026-12-19: scoped per-link aliases for 國文 search; the finder must otherwise remain unchanged.
+const searchAliasNow='a.title,a.dataset.searchTerms,noteOf(a)',searchAliasBefore='a.title,noteOf(a)';
+assert.equal(inlineSources.reduce((n,s)=>n+s.split(searchAliasNow).length-1,0),1,'exactly one approved per-link search alias input');
+const inline=inlineSources.map(s=>crypto.createHash('sha256').update(withoutChinese(withoutElemEnglish(s)).replace(searchAliasNow,searchAliasBefore).replace(vocabularyMeta,'').replace(picksNow,picksBefore)).digest('hex'));
 // Approve only the exact normalized finder for per-link tags, the compact
 // filter panel and the return-state fix; other inline scripts keep their historical hashes.
 const gameFinderRevision=new Map([['ae2dee34353c359abd981da47a32005dbe5752fc4f8c744f3d1302447a5a9cdc','d65ec41c143823eb6983a88d3f4822d385233adbaf8b6560afd22bc5956245f7']]);
