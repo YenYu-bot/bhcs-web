@@ -127,4 +127,16 @@ test('cross-grade entries, printable English and searchable natural science cata
  assert.equal(dom.window.history.state.bhcsResources.query,'自然實驗');
  assert.equal(dom.window.history.length,1,'typing does not add history entries');
 });
+
+test('the reading pilot is separately discoverable as a printable Grade 7–9 resource',()=>{
+ const section=document.querySelector('#res-chinese');
+ const rows=[...section.querySelectorAll('.tpills>a')];
+ const reading=rows.find(a=>a.getAttribute('href')==='tools/chinese-reading.html');
+ assert.equal(rows.length,8);
+ assert.equal(reading?.dataset.type,'print');
+ assert.equal(reading?.dataset.grades,'g7 g8 g9 jh');
+ search('閱讀理解');
+ assert.deepEqual(rows.filter(a=>!a.closest('.resource-hidden,[hidden]')),[reading]);
+ search('');
+});
 dom.window.close();console.log(`Resource disclosure checks: ${checks} passed (DOM/static, not browser layout or external backend).`);
