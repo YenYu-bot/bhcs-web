@@ -133,7 +133,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
         </div>
         <p class="hint" id="levelHint"></p>
       </div>
-      <div class="grp"><span class="t">題數（10–40）</span><input type="number" id="count" min="10" max="40" step="1" value="20"></div>
+      <div class="grp"><label class="t" for="count">題數（10–40）</label><input type="number" id="count" min="10" max="40" step="1" value="20" aria-describedby="countHint"><p class="hint" id="countHint"></p></div>
       <div class="grp"><span class="t">標題與機構</span><input type="text" id="title" aria-label="標題"><input type="text" id="org" value="百宏文教機構" aria-label="機構名稱"></div>
       <div class="seg" role="radiogroup" aria-label="版本">
         <label><input type="radio" name="ver" id="verS" value="s" checked>學用版</label>
@@ -197,8 +197,12 @@ function render() {
   const o = readOpts();
   $('levelHint').textContent = topic.levelHint[o.level];
   const sheet = buildSheet(topic, o);
+  const countAt40 = o.count === COUNT_MAX ? sheet.total : buildSheet(topic, { ...o, count: COUNT_MAX }).total;
+  $('countHint').textContent = `選 ${COUNT_MAX} 題時，這個單元和等級可出 ${countAt40} 題（依目前題型比例）。`;
   const status = $('status');
-  status.textContent = sheet.total < o.count ? `這個等級最多出 ${sheet.total} 題，已全部列出。` : '';
+  status.textContent = sheet.total < o.count
+    ? `這份設定 ${o.count} 題，依題型比例實際出 ${sheet.total} 題。`
+    : `這份共 ${sheet.total} 題。`;
   status.classList.toggle('err', false);
   const teacher = $('verT').checked;
   const lv = LEVELS.find((l) => l.id === o.level).name;
