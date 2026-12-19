@@ -5728,6 +5728,13 @@
       "approved_blob": "8c69581e81c74f5121a82a201203b3a0d37890b2",
       "reason": "Legacy motion-graphs desk links folded under a details element labelled only for checking old records, so students use the current desk by default.",
       "pull_request": null
+    },
+    {
+      "path": "assets/site.js",
+      "baseline_blob": "6d24a3298b15c460c6a0a2faaf14c3b9a854049f",
+      "approved_blob": "1c2c8f3355f15a0d3c531ed61cded809ab812a47",
+      "reason": "GA4 winter-camp page_group for the existing LINE and phone click events; no loader, payload or tools change.",
+      "pull_request": 360
     }
   ]
 }
