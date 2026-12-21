@@ -1,7 +1,7 @@
 // 浮力實驗桌
 // 彈簧秤讀數與排開液體沿用 tools/buoyancy-lab/model.mjs；密封盒浮沉用 ./float-model.mjs（液體密度同一來源）。
 import { reading, FLUIDS } from '../../buoyancy-lab/model.mjs';
-import { blockOutcome, blockMassG, BLOCK, LIQUIDS } from './float-model.mjs';
+import { blockOutcome, blockMassG, floatEvidence, BLOCK, LIQUIDS } from './float-model.mjs';
 import { $, Teacher, renderSteps, fly, bump, reduceMotion } from '../shared/lab.js';
 import { openNotebook } from '../shared/notebook.mjs';
 
@@ -40,9 +40,9 @@ const TASK = {
   brine: { title: '換成濃鹽水再做一次', goal: '同一個鋁塊放進濃鹽水（密度 1.2 g/cm³），完全浸沒後收下觀察，和清水比一比。',
     intro: '濃鹽水比清水「重」。浮力會變大還是變小？',
     found: ['液體密度越大，浮力越大。', '1.35 − 0.75 ＝ 0.6 N；排開的鹽水 60 g，重 0.6 N'] },
-  float: { title: '浮還是沉？用密封盒找規律', goal: '盒子體積 100 cm³，加減砝碼改變質量，放進液體觀察。要找到：清水中會浮的、會沉的，以及「清水會沉、濃鹽水卻會浮」的情形。',
+  float: { title: '浮還是沉？用密封盒找規律', goal: '盒子體積 100 cm³，加減砝碼改變質量，放進液體觀察。先各記一筆清水中浮在液面、沉到底的結果。再找一個在清水中懸浮的盒子，維持砝碼不變，換濃鹽水觀察它是否浮到液面。兩次都要收下。',
     intro: '密封盒體積 100 cm³。加減砝碼，放進液體看看浮還是沉！',
-    found: ['物體密度比液體小就會浮，比液體大就會沉，一樣時懸浮。', '浮著時：浸入比例 ＝ 物體密度 ÷ 液體密度'] },
+    found: ['物體密度比液體小就會浮，比液體大就會沉，一樣時懸浮。', '同一盒：清水中懸浮 → 濃鹽水中浮在液面'] },
   quiz: { title: '說說看：用證據回答', goal: '三題都答對就完成。答錯沒關係，余老師會說明原因。',
     intro: '最後三題！想想你收下的證據。',
     found: ['你找到浮力的規律了！', '浮力 ＝ 排開液體的重量'] }
@@ -56,10 +56,10 @@ const QUIZ = [
     { text: '變大，因為濃鹽水密度比較大，排開的液體比較重。', ok: true },
     { text: '一樣，因為鋁塊的體積沒有變。', why: '排開的體積一樣，但濃鹽水比較重：60 g 比 50 g，浮力 0.6 N 比 0.5 N。' },
     { text: '變小，因為濃鹽水比較黏。', why: '你的證據：濃鹽水中讀數 0.75 N，比清水的 0.85 N 還小，代表浮力變大。' }] },
-  { q: '一個盒子在清水中會沉，放進濃鹽水會怎樣？', options: [
-    { text: '一定還是會沉。', why: '不一定。盒子密度如果比濃鹽水小，就會浮起來。你的證據：3 個砝碼的盒子在清水懸浮、在濃鹽水浮起。' },
-    { text: '一定會浮起來。', why: '也不一定。盒子密度如果比濃鹽水還大（例如 5、6 個砝碼），還是會沉。' },
-    { text: '要看盒子密度有沒有比濃鹽水小，小的話就會浮起來。', ok: true }] }
+  { q: '同一個在清水中懸浮的盒子，換到濃鹽水後會怎樣？', options: [
+    { text: '沉到底。', why: '盒子的質量和體積不變；濃鹽水比清水密，盒子不會下沉。' },
+    { text: '仍然懸浮在中間。', why: '懸浮需要盒子和液體密度相同。換成更密的濃鹽水，這個盒子會浮到液面。' },
+    { text: '浮在液面，因為盒子比濃鹽水密度小。', ok: true }] }
 ];
 const CALC = [
   { id: 'buoy', name: '浮力', eq: '空氣中 1.35 N − 水中 0.85 N', answer: 0.5, unit: 'N' },
@@ -235,16 +235,19 @@ function setP(v, animate) {
 /* ---------- 浮沉操作 ---------- */
 function setSlots(n) {
   if (n < BLOCK.slotsMin || n > BLOCK.slotsMax) { oops(n < 0 ? '盒子裡已經沒有砝碼了。' : '盒子最多放 6 個砝碼。'); return; }
-  S.slots = n; S.dropped = false; S.saved = false; lastNote = null; foundShown = null; save(); render();
+  cancelFloatDrop(); S.slots = n; S.dropped = false; S.saved = false; lastNote = null; foundShown = null; save(); render();
 }
-function pickFluid(f) { S.step = 'float'; S.ffluid = f; S.dropped = false; S.saved = false; lastNote = null; foundShown = null; save(); teacher.last = ''; render(); }
+function pickFluid(f) { cancelFloatDrop(); S.step = 'float'; S.ffluid = f; S.dropped = false; S.saved = false; lastNote = null; foundShown = null; save(); teacher.last = ''; render(); }
 let dropGeneration = 0;
+function cancelFloatDrop() { dropGeneration++; dropAnim = null; }
 function drop() {
+  if (dropAnim) return;
   if (S.dropped) { oops('已經放進去了。換砝碼數或換液體再試。'); return; }
   const o = blockOutcome({ slots: S.slots, liquidId: S.ffluid }), target = floatTarget(o);
   lastNote = null;
   if (reduceMotion()) { S.dropped = true; save(); render(); return; }
   const t0 = performance.now(), from = 96, generation = dropGeneration;
+  dropAnim = { y: from };
   const f = now => {
     if (generation !== dropGeneration) return;
     const t = Math.min(1, (now - t0) / 900);
@@ -280,11 +283,11 @@ function renderReadouts() {
 /* ---------- 余老師 ---------- */
 function oops(t) { teacher.last = ''; teacher.say(t, { pose: 'think', tone: 'oops' }); lastNote = t; }
 function floatHint() {
-  const rs = floatRecs(), has = (f, o) => rs.some(r => r.fluid === f && r.outcome === o);
-  if (!has('water', 'float')) return '先在清水裡試一個會浮的盒子（砝碼少一點）。';
-  if (!has('water', 'sink')) return '加砝碼，找一個在清水裡會沉的盒子。';
-  const contrast = rs.some(a => rs.some(b => a.slots === b.slots && a.fluid !== b.fluid && a.outcome !== b.outcome));
-  if (!contrast) return '找一個在清水裡會沉或懸浮的砝碼數，換到濃鹽水再放一次。';
+  const ev = floatEvidence(floatRecs());
+  if (!ev.waterFloat) return '先在清水裡收下一筆浮在液面的紀錄（砝碼少一點）。';
+  if (!ev.waterSink) return '加砝碼，收下一筆在清水中沉到底的紀錄。';
+  if (!ev.waterStay) return '找出在清水中懸浮（停在液體中間）的盒子，收下這筆觀察。';
+  if (!ev.pair) return '保留剛才讓盒子在清水中懸浮的砝碼數，只換濃鹽水，再放進去、收下觀察。';
   return '';
 }
 function talk() {
@@ -310,6 +313,7 @@ function talk() {
   }
   if (step === 'float') {
     const o = blockOutcome({ slots: S.slots, liquidId: S.ffluid }), d = r3(blockMassG(S.slots) / 100), ld = LIQUIDS[S.ffluid].density;
+    if (done && !S.dropped && !floatEvidence(floatRecs()).pair) { teacher.say('已保留舊版完成進度。可以直接下一步，也可以挑戰同一盒在清水懸浮、在濃鹽水浮在液面的新版對照。', { pose: 'thumb' }); return; }
     if (S.saved) { const h = floatHint(); teacher.say(h ? `收下了！${h}` : '比較完了！按任務卡的「下一步」。', { pose: 'thumb' }); return; }
     if (!S.dropped) { teacher.say(floatRecs().length ? (floatHint() || '再試試別的組合。') : task.intro, { pose: 'point' }); return; }
     const msg = o.outcome === 'float' ? `浮起來了！盒子密度 ${d} 比液體 ${ld} 小，浸入 ${Math.round(o.immersionFraction * 100)}%。收下這次觀察。`
@@ -440,7 +444,7 @@ const isVisible = n => { const r = n.getBoundingClientRect(); return r.top < inn
 
 /* ---------- 步驟 ---------- */
 function goStep(id) {
-  S.step = id; foundShown = null; lastNote = null; warned = false;
+  cancelFloatDrop(); S.step = id; foundShown = null; lastNote = null; warned = false;
   if (id === 'air' || LOWER.has(id)) { S.p = 0; S.saved = false; }
   if (id === 'float') { S.dropped = false; S.saved = false; }
   if (id === 'quiz' && !S.done.includes('quiz')) S.quiz = { i: 0, pick: null };
@@ -472,11 +476,15 @@ function openFinish() {
   $('#stars').innerHTML = STEPS.map(s => S.done.includes(s.id) ? STAR : STAR.replace('<svg', '<svg class="off"')).join('');
   $('#stars').setAttribute('aria-label', `完成 ${STEPS.length} 個任務中的 ${got} 個`);
   const w = S.records.find(r => r.device === 'water'), b = S.records.find(r => r.device === 'brine');
+  const floatRecords = floatRecs(), comparison = floatEvidence(floatRecords).pair;
+  const floatSummary = comparison
+    ? `；同一個 ${comparison.mass} g 盒子在清水中懸浮，換濃鹽水後浮在液面`
+    : S.done.includes('float') ? '；保留舊版完成進度，手冊未記錄新版同盒對照' : '';
   $('#finish-list').innerHTML = [
     `<li><b>空氣中</b>：鋁塊重 ${W_AIR} N</li>`,
     w && `<li><b>清水</b>：讀數 ${w.force} N → 浮力 ${r3(W_AIR - w.force)} N；排開的水 ${w.mass} g，重 ${r3(w.mass / 100)} N</li>`,
     b && `<li><b>濃鹽水</b>：讀數 ${b.force} N → 浮力 ${r3(W_AIR - b.force)} N；排開的鹽水 ${b.mass} g，重 ${r3(b.mass / 100)} N</li>`,
-    floatRecs().length && `<li><b>浮還是沉</b>：試了 ${floatRecs().length} 次</li>`
+    (floatRecords.length || S.done.includes('float')) && `<li><b>浮還是沉</b>：試了 ${floatRecords.length} 次${floatSummary}</li>`
   ].filter(Boolean).join('');
   $('#finish-dialog').showModal();
 }
@@ -489,7 +497,7 @@ async function clearAll() {
   try { cleared = await db.clear(); }
   finally { resettingNotebook = false; }
   if (!cleared) return;
-  cancelAnimationFrame(tween); dropGeneration++; dropAnim = null; dragging = null; dripping = false; document.body.classList.remove("dragging");
+  cancelAnimationFrame(tween); cancelFloatDrop(); dragging = null; dripping = false; document.body.classList.remove("dragging");
   S = fresh(); shownP = 0; foundShown = null; lastNote = null; teacher.last = ''; calcBuilt = false;
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   render(); if (narrow.matches) scrollTo({ top: 0 });
