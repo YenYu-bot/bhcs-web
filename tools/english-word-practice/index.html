@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>百宏英文單字練習</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style id="gs">
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#ffcf3f;color:#16233f;font:17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei UI","Microsoft JhengHei",system-ui,sans-serif}
+form{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:32px 28px;box-shadow:0 1px 2px rgba(22,35,63,.1),0 10px 30px rgba(22,35,63,.14)}
+h1{margin:0 0 4px;font-size:1.7rem;line-height:1.3}p{margin:0}
+label{display:block;font-weight:700;margin:22px 0 6px}
+input[type=password],input[type=text]{width:100%;font:inherit;font-size:1.25rem;padding:12px 14px;border:2px solid #b9c3d4;border-radius:12px;color:inherit;background:#fff}
+label.s{display:flex;gap:8px;align-items:center;font-weight:400;margin:12px 0 0}label.s input{width:20px;height:20px}
+button{width:100%;margin-top:20px;font:inherit;font-size:1.15rem;font-weight:700;padding:13px;border:0;border-radius:999px;background:#1c4fa3;color:#fff;cursor:pointer}button:disabled{opacity:.65;cursor:default}
+:focus-visible{outline:3px solid #1c4fa3;outline-offset:2px}
+#m{min-height:1.6em;margin-top:14px;font-weight:700}#m.e{color:#b3261e}
+progress{width:100%;height:12px;margin-top:4px;accent-color:#1c4fa3}
+</style></head><body>
+<form id="gf"><h1>百宏英文單字練習</h1><p>請輸入老師給的密碼。</p>
+<label for="pw">密碼</label><input type="password" id="pw" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus>
+<label class="s"><input type="checkbox" id="sh">顯示密碼</label>
+<button id="ok">開始</button><p id="m" role="status"></p><progress id="pg" max="100" value="0" hidden></progress></form>
+<script>
+{const q=s=>document.querySelector(s),un=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0)),C={"salt":"SE/KoujxH46NEo3wj1sZvg==","it":1000000,"iv":"mnjxxdOSxLOgUbY1","civ":"JFFEqHUUdP/A+F1q","chk":"UIYGJtINymDtJeP4on3qvXJ6","file":"data-bb35ae4722.bin","size":20714369},SK='bhvocab:pw';
+const keep=v=>{try{v===null?sessionStorage.removeItem(SK):sessionStorage.setItem(SK,v)}catch{}},kept=()=>{try{return sessionStorage.getItem(SK)}catch{return null}};
+const msg=(t,e)=>{q('#m').textContent=t;q('#m').className=e?'e':''};
+async function open(pw){
+  if(!window.crypto?.subtle||!window.DecompressionStream)throw Error('這個瀏覽器太舊，請更新，或改用最新版的 Chrome、Edge、Safari。');
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(C.salt),iterations:C.it},k,{name:'AES-GCM',length:256},false,['decrypt']);
+  try{await crypto.subtle.decrypt({name:'AES-GCM',iv:un(C.civ)},key,un(C.chk))}catch{keep(null);throw Error('密碼不對，請再試一次。')}
+  keep(pw);msg('教材下載中，第一次會比較久');q('#pg').hidden=false;
+  let buf;
+  try{const r=await fetch(C.file);if(!r.ok)throw 0;const rd=r.body.getReader();buf=new Uint8Array(C.size);let n=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;buf.set(value,n);n+=value.length;q('#pg').value=n/C.size*100}
+    if(n!==C.size)throw 0}catch{throw Error('下載沒有完成，請檢查網路後再按一次「開始」。')}
+  msg('正在開啟');
+  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:un(C.iv)},key,buf);
+  const d=JSON.parse(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  q('#gs').remove();const st=document.createElement('style');st.textContent=d.css;document.head.append(st);
+  document.body.innerHTML=d.body;for(const c of d.js){const s=document.createElement('script');s.textContent=c;document.body.append(s)}
+}
+const go=async pw=>{if(!pw){msg('請先輸入密碼。',1);q('#pw').focus();return}q('#ok').disabled=true;msg('確認密碼中');
+  try{await open(pw)}catch(e){if(q('#gf')){q('#ok').disabled=false;q('#pg').hidden=true;msg(e.message,1);q('#pw').select()}}};
+q('#gf').onsubmit=e=>{e.preventDefault();go(q('#pw').value.trim())};
+q('#sh').onchange=e=>{q('#pw').type=e.target.checked?'text':'password'};
+const o=kept();if(o)go(o)}
+</script></body></html>
