@@ -203,17 +203,18 @@ function draw() {
 
 /* ---------- 拉動 ---------- */
 function toSvg(e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
-function sFromPointer(p) {
-  const origin = add(add(G.B, G.nrm, BOX / 2), G.u, BOX / 2 + LEAD);  // s = 0 時把手的位置
-  return ((p.x - origin[0]) * G.u[0] + (p.y - origin[1]) * G.u[1]) / SC;
-}
 const needGuess = () => S.step === 'sand' && !S.guess;
 const canPull = () => PULL.has(S.step) && !S.saved && !needGuess();
 function bindHandle(node) {
   node.addEventListener('pointerdown', e => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || dragging) return;
     if (!canPull()) { blocked(); return; }
-    e.preventDefault(); dragging = { id: e.pointerId };
+    e.preventDefault();
+    // 按鈕已提交讀值；拖曳不讓未播完的動畫改寫預覽。
+    cancelAnimationFrame(tween);
+    shownS = S.s;
+    const { x, y } = toSvg(e);
+    dragging = { id: e.pointerId, x, y, startS: S.s };
     document.body.classList.add('dragging');
   });
   node.addEventListener('keydown', e => {
@@ -223,7 +224,9 @@ function bindHandle(node) {
 addEventListener('pointermove', e => {
   if (!dragging || dragging.id !== e.pointerId) return;
   e.preventDefault();
-  let s = sFromPointer(toSvg(e));
+  const { x, y } = toSvg(e);
+  const alongSlope = (x - dragging.x) * G.u[0] + (y - dragging.y) * G.u[1];
+  let s = dragging.startS + alongSlope / SC;
   if (s < S.s - 1 && !warnedDown) { warnedDown = true; oops('這個實驗只往上拉；想重來，按任務卡的「重來這一步」。'); }
   s = Math.max(S.s, Math.min(LENGTH_CM, s));
   shownS = s; draw(); renderReadouts();
