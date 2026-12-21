@@ -243,6 +243,10 @@ jobs:
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules
         run: node scripts/check_friction_efficiency_lab_browser.cjs
+      - name: Check friction and pulley relative drag on desktop and phone
+        env:
+          NODE_PATH: /tmp/bhcs-composition/node_modules
+        run: node scripts/check_relative_lab_drag_browser.cjs
       - name: Check shared-engine lab desks full flow on desktop and phone
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules

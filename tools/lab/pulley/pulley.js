@@ -201,19 +201,20 @@ function draw() {
 
 /* ---------- 拉繩 ---------- */
 function toSvg(e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
-function hFromPointer(dev, py) {
-  if (COMBOS[dev]) { const n = COMBOS[dev].segments; return (py - 100 - COMBO_GEO[dev].endY0) / (n * SCC); }
-  const endY = py + (dev === 'movable' ? 100 : -100);
-  const endCm = (BASE[dev] - endY) / SC;
-  return dev === 'fixed' ? 40 - endCm : (endCm - 30) / 2;
+function liftFromDrag(dev, dy) {
+  if (COMBOS[dev]) return dy / (COMBOS[dev].segments * SCC);
+  return dev === 'fixed' ? dy / SC : -dy / (2 * SC);
 }
 function canPull() { return PULL_STEPS.has(S.step) && !S.saved; }
 function bindHandle(node, dev) {
   node.addEventListener('pointerdown', e => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || dragging) return;
     if (!canPull()) { pullBlocked(); return; }
     e.preventDefault();
-    dragging = { dev, id: e.pointerId };
+    // 按鈕已提交讀值；拖曳不讓未播完的動畫改寫預覽。
+    cancelAnimationFrame(tween);
+    shownH = S.h;
+    dragging = { dev, id: e.pointerId, startY: toSvg(e).y, startH: S.h };
     document.body.classList.add('dragging');
   });
   node.addEventListener('keydown', e => {
@@ -225,7 +226,7 @@ function bindHandle(node, dev) {
 addEventListener('pointermove', e => {
   if (!dragging || dragging.id !== e.pointerId) return;
   e.preventDefault();
-  let h = hFromPointer(dragging.dev, toSvg(e).y);
+  let h = dragging.startH + liftFromDrag(dragging.dev, toSvg(e).y - dragging.startY);
   if (h < S.h - 0.5 && !warnedDown) { warnedDown = true; oops('這個實驗只往上升；想重來，按任務卡的「重來這一步」。'); }
   h = Math.max(S.h, Math.min(TARGET_CM, h));
   shownH = h; draw(); renderReadouts();
