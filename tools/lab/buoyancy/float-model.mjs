@@ -19,3 +19,21 @@ export function blockOutcome({ slots, liquidId }) {
   const outcome = Math.abs(diff) <= EPS ? 'stay' : diff < 0 ? 'float' : 'sink';
   return Object.freeze({ massG, volumeCm3: BLOCK.volumeCm3, outcome, immersionFraction: outcome === 'float' ? d / liquid.density : null });
 }
+
+/** 只採已收下、與模型相符的觀察。兩筆要是同一砝碼數，不能用另一個盒子補成配對。 */
+export function floatEvidence(records) {
+  const saved = records.filter(r => {
+    if (r?.device !== 'float' || !Number.isInteger(r.slots) || r.slots < BLOCK.slotsMin ||
+        r.slots > BLOCK.slotsMax || !Object.hasOwn(LIQUIDS, r.fluid)) return false;
+    const actual = blockOutcome({ slots: r.slots, liquidId: r.fluid });
+    return r.mass === actual.massG && r.outcome === actual.outcome;
+  });
+  const water = outcome => saved.find(r => r.fluid === 'water' && r.outcome === outcome);
+  const waterStay = water('stay');
+  const brineFloat = waterStay && saved.find(r =>
+    r.fluid === 'brine' && r.outcome === 'float' && r.slots === waterStay.slots);
+  return {
+    waterFloat: !!water('float'), waterSink: !!water('sink'), waterStay: !!waterStay,
+    pair: brineFloat ? { mass: waterStay.mass } : null
+  };
+}
