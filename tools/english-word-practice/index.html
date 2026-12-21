@@ -21,7 +21,7 @@ progress{width:100%;height:12px;margin-top:4px;accent-color:#1c4fa3}
 <label class="s"><input type="checkbox" id="sh">顯示密碼</label>
 <button id="ok">開始</button><p id="m" role="status"></p><progress id="pg" max="100" value="0" hidden></progress></form>
 <script>
-{const q=s=>document.querySelector(s),un=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0)),C={"salt":"SE/KoujxH46NEo3wj1sZvg==","it":1000000,"iv":"mnjxxdOSxLOgUbY1","civ":"JFFEqHUUdP/A+F1q","chk":"UIYGJtINymDtJeP4on3qvXJ6","file":"data-bb35ae4722.bin","size":20714369},SK='bhvocab:pw';
+{const q=s=>document.querySelector(s),un=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0)),C={"salt":"etXnsB3vYOxHXT9sYDp9Hg==","it":1000000,"iv":"wbw58r+VrSZRfRMe","civ":"91pW6FphTwgiylzs","chk":"JhMlWyrOzBuPnqSt2fCelbvp","file":"data-bd0b611bf6.bin","size":20721210},SK='bhvocab:pw';
 const keep=v=>{try{v===null?sessionStorage.removeItem(SK):sessionStorage.setItem(SK,v)}catch{}},kept=()=>{try{return sessionStorage.getItem(SK)}catch{return null}};
 const msg=(t,e)=>{q('#m').textContent=t;q('#m').className=e?'e':''};
 async function open(pw){
