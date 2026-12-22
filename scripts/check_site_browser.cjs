@@ -75,8 +75,8 @@ async function overflowingElements(p){
    await p.evaluate(()=>document.fonts.dispatchEvent(new Event('loadingdone')));await settle(p);
    const pins=p.locator('#islands .isl-pin'),bs=[];for(let i=0;i<await pins.count();i++)bs.push(await pins.nth(i).boundingBox());
    for(let i=0;i<bs.length;i++)for(let j=0;j<i;j++){const a=bs[i],b=bs[j];assert.ok(a.x+a.width<=b.x+1||b.x+b.width<=a.x+1||a.y+a.height<=b.y+1||b.y+b.height<=a.y+1,width+': island labels do not overlap after the web font widens them')}
-   await p.evaluate(()=>{const bar=document.querySelector('.res-bar').getBoundingClientRect(),isl=document.querySelector('#islands');scrollTo(0,isl.getBoundingClientRect().top+scrollY-bar.bottom)});await settle(p);
-   {const bar=await p.locator('.res-bar').boundingBox(),st2=await p.locator('#islands .isl-stage').boundingBox();assert.ok(st2.y>=bar.y+bar.height-1&&st2.y+st2.height<=height+1,width+': the whole map shows at once under the pinned search bar')}
+   await p.evaluate(()=>{const bar=document.querySelector('.res-bar'),pinned=(parseFloat(getComputedStyle(bar).top)||0)+bar.getBoundingClientRect().height,isl=document.querySelector('#islands');scrollTo(0,isl.getBoundingClientRect().top+scrollY-pinned)});await settle(p);
+   {const bar=await p.locator('.res-bar').boundingBox(),st2=await p.locator('#islands .isl-stage').boundingBox();assert.ok(st2.y>=bar.y+bar.height-1&&st2.y+st2.height<=height+1,width+': the whole map shows at once under the pinned search bar ('+JSON.stringify({bar:Math.round(bar.y+bar.height),top:Math.round(st2.y),bottom:Math.round(st2.y+st2.height)})+')')}
    await p.screenshot({path:path.join(out,width+'-ziyuan-wide.png')});
    await ctx.close();
   }
