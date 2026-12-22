@@ -11,7 +11,9 @@
 .isl-bar [hidden]{display:none}
 .isl-where{font-weight:700;color:#16233A;background:#FFFDF8;border:2px solid var(--c,#16233A);border-radius:14px;padding:5px 12px}
 .isl-where:empty{display:none}
-.isl-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.isl-links{display:grid;gap:10px;margin:10px 0 0;padding:0;list-style:none}
+.isl-links li{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.isl-links b{min-width:7.5em;color:#16233A;font-size:15px}
 .isl-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:#FFFDF8;color:#16233A;border:1px solid #DDE3EC;text-decoration:none;font-size:15px}
 .isl-stage{display:none;position:relative;margin:0 auto;width:min(100%,calc(78vh * 1.5));aspect-ratio:3/2;border-radius:18px;overflow:hidden;box-shadow:0 6px 24px #0003}
 .isl-on .isl-stage{display:block}
