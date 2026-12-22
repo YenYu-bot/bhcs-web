@@ -1,4 +1,5 @@
-/* 學習資源頁的島嶼地圖（assets/islands/islands.js）。沒有 JavaScript 時只顯示 .isl-links 文字入口。 */
+/* 學習資源頁的島嶼地圖（assets/islands/islands.js）。沒有 JavaScript 時只顯示 .isl-links 文字入口。
+   地圖高度：桌機最多 min(55vh,560px)，手機最多 62vh，讓上方的搜尋列和地圖都在首屏。 */
 .isl{padding:18px 0 8px;background:#86cac3;transition:background .4s}
 .isl.isl-night{background:#0a3e74}
 .isl-wrap{max-width:1180px;margin:0 auto;padding:0 16px}
@@ -13,10 +14,10 @@
 .isl-where:empty{display:none}
 .isl-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
 .isl-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:#FFFDF8;color:#16233A;border:1px solid #DDE3EC;text-decoration:none;font-size:15px}
-.isl-stage{display:none;position:relative;margin:0 auto;width:min(100%,calc(78vh * 1.5));aspect-ratio:3/2;border-radius:18px;overflow:hidden;box-shadow:0 6px 24px #0003}
+.isl-stage{display:none;position:relative;margin:0 auto;width:min(100%,calc(min(55vh,560px) * 1.5));aspect-ratio:3/2;border-radius:18px;overflow:hidden;box-shadow:0 6px 24px #0003}
 .isl-on .isl-stage{display:block}
 .isl-on .isl-links{display:none}
-.isl-stage.isl-sq{aspect-ratio:1/1;width:min(100%,78vh)}
+.isl-stage.isl-sq{aspect-ratio:1/1;width:min(100%,min(55vh,560px))}
 .isl-count{display:none;margin:8px auto 0;text-align:center;font-size:13px;color:#16233A}
 .isl-on .isl-count{display:block}
 .isl-night .isl-count{color:#E9F1FF}
@@ -64,8 +65,8 @@
 @media(max-width:600px),(max-aspect-ratio:4/5){
  .isl{padding-top:12px}.isl-wrap{padding:0 10px}
  .isl-bar h2{font-size:17px;padding:5px 10px}.isl-bar .isl-tip{display:none}
- .isl-stage{aspect-ratio:2/3;width:100%}
- .isl-stage.isl-sq{aspect-ratio:1/1;width:100%}
+ .isl-stage{aspect-ratio:2/3;width:min(100%,calc(62vh * 2 / 3))}
+ .isl-stage.isl-sq{aspect-ratio:1/1;width:min(100%,62vh)}
  .isl-pin{gap:6px;padding:3px 9px 3px 3px;border-radius:11px}.isl-pin i{min-width:24px;height:24px;font-size:12px;border-radius:7px}
  .isl-pin b{font-size:14px}.isl-pin em{font-size:12px}.isl-pin small{display:none}
  .isl-pin::after{width:9px;height:9px;bottom:-7px}.isl-pin.up::after{top:-7px;bottom:auto}
