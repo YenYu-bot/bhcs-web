@@ -62,6 +62,24 @@ async function overflowingElements(p){
 (async()=>{
  fs.mkdirSync(out,{recursive:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,browser=await chromium.launch(),results=[];
  try{
+  // 寬螢幕（1440、1920）：地圖跟著畫面放大，不再縮在中間；網頁字型晚載入讓名牌變寬時，名牌仍不互相蓋住。
+  for(const [width,height] of [[1440,900],[1920,1080]]){
+   const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});
+   await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());await ctx.addInitScript(gtagStub);
+   const p=await ctx.newPage();await p.goto(base+'/ziyuan.html',{waitUntil:'networkidle'});await settle(p);
+   const sb=await p.locator('#resource-search').boundingBox(),st=await p.locator('#islands .isl-stage').boundingBox(),wrap=await p.locator('#islands .isl-wrap').evaluate(w=>w.clientWidth-parseFloat(getComputedStyle(w).paddingLeft)-parseFloat(getComputedStyle(w).paddingRight));
+   assert.ok(sb&&sb.y>=0&&sb.y+sb.height<=height,width+': search box is visible on the first screen');
+   assert.ok(st.width>=Math.min(wrap,(Math.min(height-230,680))*1.5)-2,width+': the map grows with the screen ('+Math.round(st.width)+'px)');
+   assert.ok(st.height<=Math.min(height-230,680)+1,width+': the whole map fits under the header and the search bar');
+   await p.addStyleTag({content:'#islands .isl-pin b,#islands .isl-pin small{letter-spacing:3px}'});
+   await p.evaluate(()=>document.fonts.dispatchEvent(new Event('loadingdone')));await settle(p);
+   const pins=p.locator('#islands .isl-pin'),bs=[];for(let i=0;i<await pins.count();i++)bs.push(await pins.nth(i).boundingBox());
+   for(let i=0;i<bs.length;i++)for(let j=0;j<i;j++){const a=bs[i],b=bs[j];assert.ok(a.x+a.width<=b.x+1||b.x+b.width<=a.x+1||a.y+a.height<=b.y+1||b.y+b.height<=a.y+1,width+': island labels do not overlap after the web font widens them')}
+   await p.evaluate(()=>{const bar=document.querySelector('.res-bar').getBoundingClientRect(),isl=document.querySelector('#islands');scrollTo(0,isl.getBoundingClientRect().top+scrollY-bar.bottom)});await settle(p);
+   {const bar=await p.locator('.res-bar').boundingBox(),st2=await p.locator('#islands .isl-stage').boundingBox();assert.ok(st2.y>=bar.y+bar.height-1&&st2.y+st2.height<=height+1,width+': the whole map shows at once under the pinned search bar')}
+   await p.screenshot({path:path.join(out,width+'-ziyuan-wide.png')});
+   await ctx.close();
+  }
   for(const width of [390,1280]){
    const ctx=await browser.newContext({viewport:{width,height:width===390?844:800},reducedMotion:'reduce'});
    await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());await ctx.addInitScript(gtagStub);
@@ -92,10 +110,10 @@ async function overflowingElements(p){
        await p.locator('#islands .isl-dn').click();await p.waitForFunction(()=>{const i=document.querySelector('#islands .isl-n img,#islands img.isl-n');return i&&i.complete&&i.naturalWidth>0});
        assert.ok(requested.some(u=>u.includes('/assets/islands/art/map-')&&u.includes('-night.webp')),'switching to night loads the night map');
        await p.locator('#islands .isl-dn').click();await settle(p);}
-      // 首屏：搜尋框在地圖上方、一打開就看得到；地圖高度不超過桌機 min(55vh,560px)、手機 62vh；捲過地圖時搜尋列仍固定在上方。
+      // 首屏：搜尋框在地圖上方、一打開就看得到；地圖高度不超過桌機 min(畫面高度-230px,680px)、手機 62vh；捲過地圖時搜尋列仍固定在上方。
       {const vh=p.viewportSize().height;const sb=await p.locator('#resource-search').boundingBox(),st=await p.locator('#islands .isl-stage').boundingBox();
        assert.ok(sb&&sb.y>=0&&sb.y+sb.height<=vh,'search box is visible on the first screen');assert.ok(sb.y<st.y,'search box sits above the map');
-       assert.ok(st.height<=(width<=600?0.62*vh:Math.min(0.55*vh,560))+1,'map height stays within the first-screen limit');
+       assert.ok(st.height<=(width<=600?0.62*vh:Math.min(vh-230,680))+1,'map height stays within the first-screen limit');
        await p.evaluate(()=>{const s=document.querySelector('#islands .isl-stage');scrollTo(0,s.getBoundingClientRect().bottom+scrollY-200)});await settle(p);
        const bar=await p.locator('.res-bar').boundingBox();assert.ok(bar&&bar.y>=-1&&bar.y<120,'search bar stays pinned while scrolling past the map');
        await p.evaluate(()=>scrollTo(0,0));await settle(p);}

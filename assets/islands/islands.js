@@ -203,5 +203,7 @@ var tick=0;
 ['input','change','click'].forEach(function(ev){document.addEventListener(ev,function(e){if(e.target.closest&&e.target.closest('#islands,.isl-panel'))return;clearTimeout(tick);tick=setTimeout(refresh,60)},true)});
 (mq.addEventListener?mq.addEventListener('change',function(){if(!cur)mapPins()}):mq.addListener(function(){if(!cur)mapPins()}));
 window.addEventListener('resize',function(){requestAnimationFrame(unclash)});
+// 網頁字型（Noto Sans TC）晚一點才載入，名牌會變寬；字型載完再避讓一次，名牌才不會互相蓋住。
+if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(function(){requestAnimationFrame(unclash)});if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',function(){requestAnimationFrame(unclash)})}
 drawMap();if(/^#isl-/.test(location.hash))route();
 })();
