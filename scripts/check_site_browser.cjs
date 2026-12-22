@@ -86,6 +86,22 @@ async function overflowingElements(p){
      if(file==='guozhong-shuxue.html'){await stopNavigation(p);await p.locator('.subject-cta a[href*="lianluo.html"]').click();assert.deepEqual(await eventsOf(p),[['cta_trial',{page_group:'junior_math',cta_location:'mid'}]]);}
      if(await p.locator('script[src*="assets/site.js"]').count())assert.equal(await p.locator('script[src*="googletagmanager"]').count(),0,'page must not insert a second GA loader when gtag exists');
      if(file==='ziyuan.html'){
+      // 島嶼地圖：五個名牌不互相重疊、不超出地圖；進國中島、開數學村清單、Escape 關閉、回到全島。
+      const islPins=p.locator('#islands .isl-pin');assert.equal(await islPins.count(),5,'four islands and the dock');
+      const boxes=async()=>{const st=await p.locator('#islands .isl-stage').boundingBox();const bs=[];for(let i=0;i<await islPins.count();i++)bs.push(await islPins.nth(i).boundingBox());return{st,bs}};
+      {const{st,bs}=await boxes();for(const b of bs)assert.ok(b.x>=st.x-1&&b.x+b.width<=st.x+st.width+1&&b.y>=st.y-1&&b.y+b.height<=st.y+st.height+1,'island label stays inside the map');
+       for(let i=0;i<bs.length;i++)for(let j=0;j<i;j++){const a=bs[i],b=bs[j];assert.ok(a.x+a.width<=b.x+1||b.x+b.width<=a.x+1||a.y+a.height<=b.y+1||b.y+b.height<=a.y+1,'island labels do not overlap')}}
+      await p.locator('#islands').screenshot({path:path.join(out,width+'-ziyuan-islands.png')});
+      await p.locator('#islands .isl-pin[data-i="jh"]').click();await settle(p);
+      assert.equal(await islPins.count(),5,'five subject areas on 國中島');
+      await p.waitForFunction(()=>[...document.querySelectorAll('#islands img')].every(i=>i.complete));await settle(p);
+      await p.locator('#islands').screenshot({path:path.join(out,width+'-ziyuan-island-jh.png')});
+      await islPins.first().click();await settle(p);
+      assert.ok(await p.locator('.isl-panel').isVisible(),'subject list opens');assert.equal(await p.locator('.isl-panel .isl-pb li a').count(),59,'59 junior-high math entries');
+      await p.screenshot({path:path.join(out,width+'-ziyuan-island-panel.png')});
+      await p.keyboard.press('Escape');assert.equal(await p.locator('.isl-panel').count(),0,'Escape closes the list');
+      await p.locator('#islands .isl-back').click();await settle(p);assert.equal(await islPins.count(),5);assert.equal(new URL(p.url()).hash,'','back to the whole map');
+      await p.evaluate(()=>scrollTo(0,0));await settle(p);
       const filters=p.getByRole('button',{name:'篩選',exact:true});
       await filters.click();
       assert.equal(await filters.getAttribute('aria-expanded'),'true');
