@@ -85,7 +85,10 @@ function pin(o,num,cls,x,y,c){
 // 夜晚圖只在切到夜晚時才載入（記住夜晚模式的人一開頁就載），首屏只載白天圖。
 function mapPicture(t){var p=el('picture',{'class':t==='night'?'isl-n':''});
  p.appendChild(el('source',{media:'(max-width: 600px), (max-aspect-ratio: 4/5)',srcset:BASE+'map-phone-'+t+'.webp',width:'1024',height:'1536'}));
- p.appendChild(el('img',{src:BASE+'map-desktop-'+t+'.webp',alt:'',width:'1536',height:'576',decoding:'async'}));return p}
+ var img=el('img',{src:BASE+'map-desktop-'+t+'.webp',alt:'',width:'1536',height:'576',decoding:'async'});
+ // 桌機全景圖的邊緣會淡進色帶；夜晚圖載好後把底下的白天圖藏起來，邊緣才不會透出白天的淺色。
+ if(t==='night')img.addEventListener('load',function(){if(p.parentNode)p.parentNode.classList.add('isl-nready')});
+ p.appendChild(img);return p}
 function islandImg(I,t){return el('img',{'class':t==='night'?'isl-n':'',src:BASE+I.img+'-'+t+'.webp',alt:'',width:'1024',height:'1024',decoding:'async'})}
 function mapImages(){var frag=document.createDocumentFragment();frag.appendChild(mapPicture('day'));if(night)frag.appendChild(mapPicture('night'));return frag}
 function islandImages(I){var frag=document.createDocumentFragment();frag.appendChild(islandImg(I,'day'));if(night)frag.appendChild(islandImg(I,'night'));return frag}

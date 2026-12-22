@@ -31,6 +31,7 @@
 .isl-stage img{object-fit:cover;user-select:none;-webkit-user-drag:none}
 .isl-stage .isl-n{opacity:0;transition:opacity .6s}
 .isl-night .isl-stage .isl-n{opacity:1}
+.isl-night:not(.isl-in) .isl-stage.isl-nready picture:not(.isl-n){opacity:0;transition:opacity .2s .6s}
 .isl-hot{position:absolute;transform:translate(-50%,-50%);border:0;padding:0;background:none;cursor:pointer;border-radius:40%}
 .isl-pin{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;background:#FFFDF8;color:#16233A;border:2px solid var(--c);border-radius:14px;box-shadow:0 4px 12px #0003;font:inherit;text-align:left;white-space:nowrap;cursor:pointer;transition:transform .2s,opacity .3s}
 .isl-pin:hover{transform:translate(-50%,-100%) translateY(-3px)}
