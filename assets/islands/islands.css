@@ -17,6 +17,9 @@
 .isl-on .isl-stage{display:block}
 .isl-on .isl-links{display:none}
 .isl-stage.isl-sq{aspect-ratio:1/1;width:min(100%,78vh)}
+.isl-count{display:none;margin:8px auto 0;text-align:center;font-size:13px;color:#16233A}
+.isl-on .isl-count{display:block}
+.isl-night .isl-count{color:#E9F1FF}
 .isl-stage picture,.isl-stage img{position:absolute;inset:0;display:block;width:100%;height:100%}
 .isl-stage img{object-fit:cover;user-select:none;-webkit-user-drag:none}
 .isl-stage .isl-n{opacity:0;transition:opacity .6s}

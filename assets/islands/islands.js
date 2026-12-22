@@ -161,6 +161,8 @@ function route(){var m=/^#isl-([a-z]+)(?:-([a-z]+))?$/.exec(location.hash);close
 function setNight(v){night=v;root.classList.toggle('isl-night',v);var b=$('.isl-dn',bar);b.setAttribute('aria-pressed',String(v));b.textContent=v?'☀ 白天':'☾ 夜晚';try{localStorage.setItem('bhcs-isl-night',v?'1':'0')}catch(e){}}
 function refresh(){if(cur)islandPins(cur);else mapPins()}
 
+// 總數說明：跨學段教材（例如 VocabMaster、雙人 PK）會出現在多座島，所以各島項數加總會多於總數。
+var countNote=$('#isl-count',root);if(countNote)countNote.textContent='共 '+document.querySelectorAll('.res-sec .tpills > a, .res-sec .science-category li > a').length+' 項；跨學段教材會出現在多座島，各島項數加總會多於總數。';
 root.classList.add('isl-on');setNight(night);
 stage.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
  if(t.getAttribute('data-i'))openIsland(t.getAttribute('data-i'),null,true);
