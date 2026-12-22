@@ -82,18 +82,14 @@ function pin(o,num,cls,x,y,c){
   [el('i',{text:num}),el('span',{},[el('b',{text:o.name},[]),el('em',{text:(filtering()&&o.id!=='picks'?n+' / '+total:total)+' 項'}),o.sub&&!cls?el('small',{text:o.sub}):null])]);
  return b;
 }
-function mapImages(){
- var frag=document.createDocumentFragment();
- ['day','night'].forEach(function(t){var p=el('picture',{'class':t==='night'?'isl-n':''});
-  p.appendChild(el('source',{media:'(max-width: 600px), (max-aspect-ratio: 4/5)',srcset:BASE+'map-phone-'+t+'.webp',width:'1024',height:'1536'}));
-  p.appendChild(el('img',{src:BASE+'map-desktop-'+t+'.webp',alt:'',width:'1536',height:'1024',decoding:'async'}));frag.appendChild(p)});
- return frag;
-}
-function islandImages(I){
- var frag=document.createDocumentFragment();
- ['day','night'].forEach(function(t){frag.appendChild(el('img',{'class':t==='night'?'isl-n':'',src:BASE+I.img+'-'+t+'.webp',alt:'',width:'1024',height:'1024',decoding:'async'}))});
- return frag;
-}
+// 夜晚圖只在切到夜晚時才載入（記住夜晚模式的人一開頁就載），首屏只載白天圖。
+function mapPicture(t){var p=el('picture',{'class':t==='night'?'isl-n':''});
+ p.appendChild(el('source',{media:'(max-width: 600px), (max-aspect-ratio: 4/5)',srcset:BASE+'map-phone-'+t+'.webp',width:'1024',height:'1536'}));
+ p.appendChild(el('img',{src:BASE+'map-desktop-'+t+'.webp',alt:'',width:'1536',height:'1024',decoding:'async'}));return p}
+function islandImg(I,t){return el('img',{'class':t==='night'?'isl-n':'',src:BASE+I.img+'-'+t+'.webp',alt:'',width:'1024',height:'1024',decoding:'async'})}
+function mapImages(){var frag=document.createDocumentFragment();frag.appendChild(mapPicture('day'));if(night)frag.appendChild(mapPicture('night'));return frag}
+function islandImages(I){var frag=document.createDocumentFragment();frag.appendChild(islandImg(I,'day'));if(night)frag.appendChild(islandImg(I,'night'));return frag}
+function loadNight(){var day=stage.querySelector('picture,img');if(!day||stage.querySelector('.isl-n'))return;day.parentNode.insertBefore(cur?islandImg(cur,'night'):mapPicture('night'),day.nextSibling)}
 function clearStage(){stage.querySelectorAll('picture,img,.isl-pin,.isl-hot').forEach(function(n){n.remove()})}
 function mapPins(){
  stage.querySelectorAll('.isl-pin,.isl-hot').forEach(function(n){n.remove()});
@@ -165,7 +161,7 @@ function openIsland(id,did,push){
 }
 function go(h){if(location.hash!==h)history.pushState({isl:1},'',h)}
 function route(){var m=/^#isl-([a-z]+)(?:-([a-z]+))?$/.exec(location.hash);closePanel(true);if(!m){if(cur||root.classList.contains('isl-in'))drawMap();return}openIsland(m[1],m[2],false)}
-function setNight(v){night=v;root.classList.toggle('isl-night',v);var b=$('.isl-dn',bar);b.setAttribute('aria-pressed',String(v));b.textContent=v?'☀ 白天':'☾ 夜晚';try{localStorage.setItem('bhcs-isl-night',v?'1':'0')}catch(e){}}
+function setNight(v){night=v;if(v)loadNight();root.classList.toggle('isl-night',v);var b=$('.isl-dn',bar);b.setAttribute('aria-pressed',String(v));b.textContent=v?'☀ 白天':'☾ 夜晚';try{localStorage.setItem('bhcs-isl-night',v?'1':'0')}catch(e){}}
 function refresh(){if(cur)islandPins(cur);else mapPins()}
 
 // 搜尋列在地圖上方（頁面順序）；篩選程式把「第一次來？」精選區插在搜尋列下方，移到地圖下方，讓首屏先看到搜尋框和地圖。

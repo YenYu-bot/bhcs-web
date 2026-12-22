@@ -35,6 +35,9 @@ test('every illustration exists as WebP, day and night',()=>{
   const files=['map-desktop','map-phone',...islands.filter(I=>I.img).map(I=>I.img)].flatMap(n=>[n+'-day.webp',n+'-night.webp']);
   for(const f of files){const p=path.join(root,'assets/islands/art',f);assert.ok(fs.existsSync(p),f);const b=fs.readFileSync(p);assert.equal(b.subarray(8,12).toString(),'WEBP',f+' is WebP');assert.ok(b.length<400_000,f+' stays under 400 KB')}
 });
+test('the first-screen map pictures stay within 220 KB',()=>{
+  for(const f of ['map-desktop-day.webp','map-phone-day.webp'])assert.ok(fs.statSync(path.join(root,'assets/islands/art',f)).size<=220*1024,f+' is at most 220 KB');
+});
 test('the page keeps crawlable text entrances and loads the map as separate files',()=>{
   assert.match(page,/<section class="isl" id="islands" aria-labelledby="isl-title">/);
   for(const id of ['res-math','res-jh-math','res-hs-math','res-exam'])assert.ok(page.includes(`<li><a href="#${id}">`),'text entrance to '+id);
@@ -141,5 +144,18 @@ test('GA4: a search sends resource_search with has_result only, never the words,
   assert.ok(!JSON.stringify(tracked).includes('透鏡'));
 });
 field.value='';field.dispatchEvent(new window.Event('input',{bubbles:true}));await flush();
+{const back=document.querySelector('.isl-back');if(!back.hidden){back.click();await flush()}}
+test('night pictures are only added after switching to night',()=>{
+  const st=document.querySelector('#islands .isl-stage');
+  assert.equal(st.querySelectorAll('.isl-n').length,0,'no night picture on the day map');
+  document.querySelector('#islands .isl-dn').click();
+  assert.equal(st.querySelectorAll('picture.isl-n').length,1,'night map added');
+  assert.match(st.querySelector('picture.isl-n img').getAttribute('src'),/map-desktop-night\.webp$/);
+});
+pins().find(p=>p.getAttribute('data-i')==='hs').click();await flush();
+test('an island opened at night comes with its night picture',()=>{
+  assert.match(document.querySelector('#islands .isl-stage img.isl-n').getAttribute('src'),/island-hs-night\.webp$/);
+});
+document.querySelector('#islands .isl-dn').click();document.querySelector('.isl-back').click();await flush();
 test('no runtime errors',()=>assert.deepEqual(errors,[]));
 console.log(`islands: ${checks} checks passed`);
