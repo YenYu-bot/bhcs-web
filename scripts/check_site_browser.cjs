@@ -69,8 +69,8 @@ async function overflowingElements(p){
    const p=await ctx.newPage();await p.goto(base+'/ziyuan.html',{waitUntil:'networkidle'});await settle(p);
    const sb=await p.locator('#resource-search').boundingBox(),st=await p.locator('#islands .isl-stage').boundingBox(),wrap=await p.locator('#islands .isl-wrap').evaluate(w=>w.clientWidth-parseFloat(getComputedStyle(w).paddingLeft)-parseFloat(getComputedStyle(w).paddingRight));
    assert.ok(sb&&sb.y>=0&&sb.y+sb.height<=height,width+': search box is visible on the first screen');
-   assert.ok(st.width>=Math.min(wrap,(Math.min(height-230,680))*1.5)-2,width+': the map grows with the screen ('+Math.round(st.width)+'px)');
-   assert.ok(st.height<=Math.min(height-230,680)+1,width+': the whole map fits under the header and the search bar');
+   assert.ok(st.width>=Math.min(wrap,(Math.min(height-270,680))*1.5)-2,width+': the map grows with the screen ('+Math.round(st.width)+'px)');
+   assert.ok(st.height<=Math.min(height-270,680)+1,width+': the whole map fits under the header and the search bar');
    await p.addStyleTag({content:'#islands .isl-pin b,#islands .isl-pin small{letter-spacing:3px}'});
    await p.evaluate(()=>document.fonts.dispatchEvent(new Event('loadingdone')));await settle(p);
    const pins=p.locator('#islands .isl-pin'),bs=[];for(let i=0;i<await pins.count();i++)bs.push(await pins.nth(i).boundingBox());
@@ -110,10 +110,10 @@ async function overflowingElements(p){
        await p.locator('#islands .isl-dn').click();await p.waitForFunction(()=>{const i=document.querySelector('#islands .isl-n img,#islands img.isl-n');return i&&i.complete&&i.naturalWidth>0});
        assert.ok(requested.some(u=>u.includes('/assets/islands/art/map-')&&u.includes('-night.webp')),'switching to night loads the night map');
        await p.locator('#islands .isl-dn').click();await settle(p);}
-      // 首屏：搜尋框在地圖上方、一打開就看得到；地圖高度不超過桌機 min(畫面高度-230px,680px)、手機 62vh；捲過地圖時搜尋列仍固定在上方。
+      // 首屏：搜尋框在地圖上方、一打開就看得到；地圖高度不超過桌機 min(畫面高度-270px,680px)、手機 62vh；捲過地圖時搜尋列仍固定在上方。
       {const vh=p.viewportSize().height;const sb=await p.locator('#resource-search').boundingBox(),st=await p.locator('#islands .isl-stage').boundingBox();
        assert.ok(sb&&sb.y>=0&&sb.y+sb.height<=vh,'search box is visible on the first screen');assert.ok(sb.y<st.y,'search box sits above the map');
-       assert.ok(st.height<=(width<=600?0.62*vh:Math.min(vh-230,680))+1,'map height stays within the first-screen limit');
+       assert.ok(st.height<=(width<=600?0.62*vh:Math.min(vh-270,680))+1,'map height stays within the first-screen limit');
        await p.evaluate(()=>{const s=document.querySelector('#islands .isl-stage');scrollTo(0,s.getBoundingClientRect().bottom+scrollY-200)});await settle(p);
        const bar=await p.locator('.res-bar').boundingBox();assert.ok(bar&&bar.y>=-1&&bar.y<120,'search bar stays pinned while scrolling past the map');
        await p.evaluate(()=>scrollTo(0,0));await settle(p);}
