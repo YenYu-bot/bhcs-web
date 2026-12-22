@@ -66,7 +66,7 @@ async function overflowingElements(p){
    const ctx=await browser.newContext({viewport:{width,height:width===390?844:800},reducedMotion:'reduce'});
    await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());await ctx.addInitScript(gtagStub);
    for(const file of pages){
-    const p=await ctx.newPage(),errors=[],httpErrors=[];p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)httpErrors.push(r.status()+' '+r.url())});
+    const p=await ctx.newPage(),errors=[],httpErrors=[];p.on('pageerror',e=>errors.push(e.message));const requested=[];p.on('request',r=>requested.push(r.url()));p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)httpErrors.push(r.status()+' '+r.url())});
     const row={file,width};
     try{
      await p.goto(base+'/'+file,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
@@ -87,6 +87,11 @@ async function overflowingElements(p){
      if(await p.locator('script[src*="assets/site.js"]').count())assert.equal(await p.locator('script[src*="googletagmanager"]').count(),0,'page must not insert a second GA loader when gtag exists');
      if(file==='ziyuan.html'){
       // 島嶼地圖：五個名牌不互相重疊、不超出地圖；進國中島、開數學村清單、Escape 關閉、回到全島。
+      // 首載只下載白天的地圖（≤220KB），夜晚圖要切到夜晚才下載。
+      {const art=requested.filter(u=>u.includes('/assets/islands/art/'));assert.equal(art.filter(u=>u.includes('-night')).length,0,'no night art on first load: '+art.join(' '));assert.equal(art.length,1,'exactly one map picture on first load: '+art.join(' '));
+       await p.locator('#islands .isl-dn').click();await p.waitForFunction(()=>{const i=document.querySelector('#islands .isl-n img,#islands img.isl-n');return i&&i.complete&&i.naturalWidth>0});
+       assert.ok(requested.some(u=>u.includes('/assets/islands/art/map-')&&u.includes('-night.webp')),'switching to night loads the night map');
+       await p.locator('#islands .isl-dn').click();await settle(p);}
       const islPins=p.locator('#islands .isl-pin');assert.equal(await islPins.count(),5,'four islands and the dock');
       const boxes=async()=>{const st=await p.locator('#islands .isl-stage').boundingBox();const bs=[];for(let i=0;i<await islPins.count();i++)bs.push(await islPins.nth(i).boundingBox());return{st,bs}};
       {const{st,bs}=await boxes();for(const b of bs)assert.ok(b.x>=st.x-1&&b.x+b.width<=st.x+st.width+1&&b.y>=st.y-1&&b.y+b.height<=st.y+st.height+1,'island label stays inside the map');
