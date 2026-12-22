@@ -149,7 +149,9 @@ async function overflowingElements(p){
       assert.ok(await p.locator('#res-chinese a[href^="tools/chinese.html"]:visible').count());
       await subject.selectOption('英文');await p.locator('.res-types [data-val="print"]').click();await field.fill('現在簡單式');
       assert.ok(await p.locator('#res-english a[href="tools/english-grammar.html?topic=simple"]').isVisible());
-      await p.getByRole('button',{name:'清除全部',exact:true}).click();
+      {const btn=p.getByRole('button',{name:'清除全部',exact:true});console.log('DBG before clear',JSON.stringify(await btn.evaluate(b=>{const r=b.getBoundingClientRect();const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return{sy:scrollY,r:[r.left,r.top,r.width,r.height],hit:e&&(e.tagName+'.'+e.className+' '+(e.textContent||'').trim().slice(0,30)),vis:b.offsetParent!==null,grade:document.querySelector('#resource-grade,select')?.value}})));
+       await p.evaluate(()=>{window.__dl=[];['pointerdown','mousedown','mouseup','click'].forEach(ev=>document.addEventListener(ev,e=>__dl.push(ev+' '+e.target.tagName+'.'+e.target.className+' '+(e.target.textContent||'').trim().slice(0,20)+' y'+e.clientY+' sy'+Math.round(scrollY)),true));let t;addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>__dl.push('scrolled '+Math.round(scrollY)),40)})});
+       await btn.click();await p.waitForTimeout(300);console.log('DBG after clear',JSON.stringify(await p.evaluate(()=>({log:__dl,sy:scrollY,sel:[...document.querySelectorAll('select')].map(s=>s.id+'='+s.value)}))));}
       assert.equal(await grade.inputValue(),'all');assert.equal(await subject.inputValue(),'all');assert.equal(await field.inputValue(),'');
       assert.equal(await filters.getAttribute('aria-expanded'),'false');
       await field.fill('自然實驗');assert.ok(await shortcuts.isVisible());assert.doesNotMatch(await status.textContent(),/找不到/);
