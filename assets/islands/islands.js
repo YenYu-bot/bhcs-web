@@ -37,7 +37,7 @@ var BASE=(document.currentScript&&document.currentScript.src||'assets/islands/is
 var stage=root.querySelector('.isl-stage'),bar=root.querySelector('.isl-bar'),$=function(s,r){return (r||document).querySelector(s)};
 var mq=window.matchMedia('(max-width: 600px), (max-aspect-ratio: 4/5)');
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-var night=false,cur=null,lastFocus=null,panel=null;
+var night=false,cur=null,lastFocus=null,lastKey='',panel=null,panelEntry=false;
 try{night=localStorage.getItem('bhcs-isl-night')==='1'}catch(e){}
 
 function el(tag,attrs,kids){var n=document.createElement(tag);for(var k in attrs||{}){if(k==='text')n.textContent=attrs[k];else if(k==='style')n.style.cssText=attrs[k];else n.setAttribute(k,attrs[k])}(kids||[]).forEach(function(c){if(c)n.appendChild(c)});return n}
@@ -125,11 +125,11 @@ function unclash(){
  ps.forEach(function(p){var r=p.getBoundingClientRect();if(r.left<sr.left+2)p.style.marginLeft=(sr.left+2-r.left)+'px';else if(r.right>sr.right-2)p.style.marginLeft=(sr.right-2-r.right)+'px'});
 }
 function openPanel(title,sub,c,groups,mark,more){
- closePanel(true);lastFocus=document.activeElement;
+ closePanel(true);lastFocus=document.activeElement;if(lastFocus&&lastFocus.closest&&lastFocus.closest('.isl-pin'))lastKey=lastFocus.getAttribute('data-d')||lastFocus.getAttribute('data-i');
  var filt=filtering();
  groups=groups.map(function(g){return {g:g.g,links:g.links.filter(function(a){return !filt||shown(a)})}}).filter(function(g){return g.links.length});
  var total=groups.reduce(function(n,g){return n+g.links.length},0);
- panel=el('aside',{'class':'isl-panel',role:'dialog','aria-modal':'false','aria-label':title,style:'--c:'+c});
+ panel=el('aside',{'class':'isl-panel',role:'dialog','aria-modal':'true','aria-label':title,style:'--c:'+c});
  var head=el('div',{'class':'isl-ph'},[el('i',{text:mark}),el('div',{},[el('h3',{text:title},[]),el('p',{text:total+' 項'+(sub?' · '+sub:'')+(filt?' · 依目前篩選':'')})]),el('button',{type:'button','class':'isl-x','aria-label':'關閉'},[document.createTextNode('×')])]);
  panel.appendChild(head);
  var tabs=null;if(groups.length>1){tabs=el('div',{'class':'isl-tabs',role:'group','aria-label':'分類'});groups.forEach(function(g,j){tabs.appendChild(el('button',{type:'button','data-t':String(j),'aria-pressed':String(j===0),text:g.g+' '+g.links.length}))});panel.appendChild(tabs)}
@@ -144,34 +144,44 @@ function openPanel(title,sub,c,groups,mark,more){
  if(more&&more.length){var mp=el('div',{'class':'isl-more'},[el('h4',{text:'其他入口'})]);more.forEach(function(a){var na=el('a',{href:a.getAttribute('href'),text:a.textContent.replace(/\s+/g,' ').trim()});if(a.target)na.target=a.target;if(a.rel)na.rel=a.rel;mp.appendChild(na)});body.appendChild(mp)}
  body.appendChild(el('a',{'class':'isl-full',href:'#resource-finder-title',text:'看完整清單與篩選 ↓'}));
  panel.appendChild(body);document.body.appendChild(panel);
- requestAnimationFrame(function(){panel.classList.add('open');$('.isl-x',panel).focus()});
+ document.documentElement.classList.add('isl-lock');
+ panel.addEventListener('keydown',trapTab);
+ requestAnimationFrame(function(){if(!panel)return;panel.classList.add('open');$('.isl-x',panel).focus()});
 }
-function closePanel(silent){if(!panel)return;var p=panel;panel=null;p.remove();if(!silent&&lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+function closePanel(silent){if(!panel)return;var p=panel;panel=null;panelEntry=false;p.remove();document.documentElement.classList.remove('isl-lock');if(!silent)refocus()}
+// 關閉清單後，把焦點放回剛才點的名牌（名牌可能因為重畫而換成新的元素）。
+function refocus(){var t=(lastKey&&stage.querySelector('.isl-pin[data-d="'+lastKey+'"],.isl-pin[data-i="'+lastKey+'"]'))||(lastFocus&&lastFocus!==document.body&&document.contains(lastFocus)?lastFocus:null);if(t)t.focus()}
+// 清單開著時，Tab／Shift+Tab 只在清單裡循環。
+function trapTab(e){if(e.key!=='Tab'||!panel)return;var f=[].slice.call(panel.querySelectorAll('a[href],button')).filter(function(n){return !n.closest('[hidden]')});if(!f.length)return;
+ var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}else if(f.indexOf(document.activeElement)<0){e.preventDefault();first.focus()}}
+// 關清單：如果開清單時有新增一筆瀏覽紀錄，就用「上一頁」關，讓返回鍵和 Esc、× 的結果一樣。
+function dismissPanel(){if(!panel)return;if(panelEntry){panelEntry=false;history.back();return}closePanel();if(/^#isl-/.test(location.hash))history.replaceState(null,'',cur?'#isl-'+cur.id:location.pathname+location.search)}
 function openIsland(id,did,push){
  var I=ISLANDS.filter(function(x){return x.id===id})[0];
- if(id==='picks'){openPanel('第一次來？從這裡開始','精選入口',DOCK.c,[{g:'精選入口',links:picksLinks()}],'★');if(push)go('#isl-picks');return}
+ if(id==='picks'){openPanel('第一次來？從這裡開始','精選入口',DOCK.c,[{g:'精選入口',links:picksLinks()}],'★');if(push)panelEntry=go('#isl-picks');return}
  if(!I)return;
- if(I.direct){drawMap();openPanel(I.name,I.sub,I.c,groupsOf(I.direct),'燈',moreOf(I.direct));if(push)go('#isl-'+id);return}
- drawIsland(I);if(push)go('#isl-'+id+(did?'-'+did:''));
+ if(I.direct){drawMap();openPanel(I.name,I.sub,I.c,groupsOf(I.direct),'燈',moreOf(I.direct));if(push)panelEntry=go('#isl-'+id);return}
+ drawIsland(I);var pushed=push&&go('#isl-'+id+(did?'-'+did:''));
  var d=I.ds.filter(function(x){return x.id===did})[0];
  if(d)openPanel(d.name,I.name,I.c,groupsOfD(d),d.name.charAt(0),d.stage?[]:moreOf(d.secs));
+ if(d&&pushed)panelEntry=true;
 }
-function go(h){if(location.hash!==h)history.pushState({isl:1},'',h)}
-function route(){var m=/^#isl-([a-z]+)(?:-([a-z]+))?$/.exec(location.hash);closePanel(true);if(!m){if(cur||root.classList.contains('isl-in'))drawMap();return}openIsland(m[1],m[2],false)}
+function go(h){if(location.hash===h)return false;history.pushState({isl:1},'',h);return true}
+function route(){var m=/^#isl-([a-z]+)(?:-([a-z]+))?$/.exec(location.hash),had=!!panel;closePanel(true);if(!m){if(cur||root.classList.contains('isl-in'))drawMap()}else openIsland(m[1],m[2],false);if(had&&!panel)refocus()}
 function setNight(v){night=v;root.classList.toggle('isl-night',v);var b=$('.isl-dn',bar);b.setAttribute('aria-pressed',String(v));b.textContent=v?'☀ 白天':'☾ 夜晚';try{localStorage.setItem('bhcs-isl-night',v?'1':'0')}catch(e){}}
 function refresh(){if(cur)islandPins(cur);else mapPins()}
 
 root.classList.add('isl-on');setNight(night);
-stage.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+stage.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;lastKey=t.getAttribute('data-d')||t.getAttribute('data-i')||'';
  if(t.getAttribute('data-i'))openIsland(t.getAttribute('data-i'),null,true);
  else if(t.getAttribute('data-d')&&cur)openIsland(cur.id,t.getAttribute('data-d'),true)});
 document.addEventListener('click',function(e){var t=e.target.closest('.isl-panel button,.isl-panel .isl-full');if(!t)return;
- if(t.classList.contains('isl-x')){closePanel();if(/^#isl-/.test(location.hash))history.replaceState(null,'',cur?'#isl-'+cur.id:location.pathname+location.search)}
+ if(t.classList.contains('isl-x'))dismissPanel();
  else if(t.classList.contains('isl-full'))closePanel(true);
  else if(t.getAttribute('data-t')){panel.querySelectorAll('.isl-tabs button').forEach(function(b){b.setAttribute('aria-pressed',String(b===t))});panel.querySelectorAll('[data-g]').forEach(function(g){g.hidden=g.getAttribute('data-g')!==t.getAttribute('data-t')})}});
 $('.isl-back',bar).addEventListener('click',function(){closePanel(true);history.pushState(null,'',location.pathname+location.search);drawMap()});
 $('.isl-dn',bar).addEventListener('click',function(){setNight(!night)});
-document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(panel){closePanel();if(/^#isl-/.test(location.hash))history.replaceState(null,'',cur?'#isl-'+cur.id:location.pathname+location.search)}else if(cur&&root.contains(document.activeElement)){history.pushState(null,'',location.pathname+location.search);drawMap();var f=stage.querySelector('.isl-pin');if(f)f.focus()}});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(panel){dismissPanel()}else if(cur&&root.contains(document.activeElement)){history.pushState(null,'',location.pathname+location.search);drawMap();var f=stage.querySelector('.isl-pin');if(f)f.focus()}});
 window.addEventListener('popstate',route);
 var tick=0;
 ['input','change','click'].forEach(function(ev){document.addEventListener(ev,function(e){if(e.target.closest&&e.target.closest('#islands,.isl-panel'))return;clearTimeout(tick);tick=setTimeout(refresh,60)},true)});

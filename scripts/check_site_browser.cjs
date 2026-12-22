@@ -99,7 +99,12 @@ async function overflowingElements(p){
       await islPins.first().click();await settle(p);
       assert.ok(await p.locator('.isl-panel').isVisible(),'subject list opens');assert.equal(await p.locator('.isl-panel .isl-pb li a').count(),59,'59 junior-high math entries');
       await p.screenshot({path:path.join(out,width+'-ziyuan-island-panel.png')});
-      await p.keyboard.press('Escape');assert.equal(await p.locator('.isl-panel').count(),0,'Escape closes the list');
+      assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).overflow),'hidden','page behind the list does not scroll');
+      for(let i=0;i<70;i++)await p.keyboard.press('Tab');assert.ok(await p.evaluate(()=>!!document.activeElement.closest('.isl-panel')),'Tab stays inside the open list');
+      await p.keyboard.press('Escape');await p.locator('.isl-panel').waitFor({state:'detached'});assert.equal(new URL(p.url()).hash,'#isl-jh','Escape closes the list and stays on the island');
+      assert.notEqual(await p.evaluate(()=>getComputedStyle(document.documentElement).overflow),'hidden','page scrolls again');
+      await islPins.first().click();await p.locator('.isl-panel').waitFor();await p.goBack();await p.locator('.isl-panel').waitFor({state:'detached'});
+      assert.equal(new URL(p.url()).hash,'#isl-jh','browser back closes the list before leaving the island');assert.equal(await islPins.count(),5);
       await p.locator('#islands .isl-back').click();await settle(p);assert.equal(await islPins.count(),5);assert.equal(new URL(p.url()).hash,'','back to the whole map');
       await p.evaluate(()=>scrollTo(0,0));await settle(p);
       const filters=p.getByRole('button',{name:'篩選',exact:true});

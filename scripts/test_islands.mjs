@@ -70,8 +70,24 @@ test('數學村 lists the 59 junior-high math generators by grade',()=>{
   assert.equal(document.querySelectorAll('.isl-pb [data-g]:not([hidden]) li a').length,17);
   assert.equal(panelLinks(),59);
 });
+test('the open list is a modal dialog that keeps Tab inside and locks the page behind it',()=>{
+  const panel=document.querySelector('.isl-panel');assert.equal(panel.getAttribute('aria-modal'),'true');
+  assert.ok(document.documentElement.classList.contains('isl-lock'),'background scroll is locked');
+  const f=[...panel.querySelectorAll('a[href],button')].filter(n=>!n.closest('[hidden]'));const first=f[0],last=f[f.length-1];
+  last.focus();last.dispatchEvent(new window.KeyboardEvent('keydown',{key:'Tab',bubbles:true,cancelable:true}));assert.equal(document.activeElement,first,'Tab on the last item wraps to the first');
+  first.dispatchEvent(new window.KeyboardEvent('keydown',{key:'Tab',shiftKey:true,bubbles:true,cancelable:true}));assert.equal(document.activeElement,last,'Shift+Tab on the first item wraps to the last');
+});
 document.dispatchEvent(new window.KeyboardEvent('keydown',{key:'Escape'}));await flush();
 test('Escape closes the list',()=>assert.equal(document.querySelector('.isl-panel'),null));
+test('closing the list unlocks the page and returns to the island it came from',()=>{
+  assert.ok(!document.documentElement.classList.contains('isl-lock'));assert.equal(window.location.hash,'#isl-jh');
+  assert.equal(document.activeElement&&document.activeElement.getAttribute('data-d'),'math','focus returns to the 數學村 label');
+});
+pins()[0].click();await flush();
+window.history.back();await flush();
+test('the browser back button closes the list first and stays on the island',()=>{
+  assert.equal(document.querySelector('.isl-panel'),null);assert.equal(window.location.hash,'#isl-jh');assert.equal(pins().length,5);
+});
 pins()[4].click();await flush();
 test('國文書院 lists all eight resources including the new nine-reading page once',()=>{
   assert.equal(window.location.hash,'#isl-jh-chi');
