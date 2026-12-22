@@ -16,8 +16,22 @@ const server=http.createServer((req,res)=>{try{let f=path.resolve(root,'.'+new U
    addEventListener('resize',()=>L('resize '+innerWidth+'x'+innerHeight));
    new ResizeObserver(()=>L('bodyH '+document.body.scrollHeight)).observe(document.documentElement);
   });
+  await ctx.exposeBinding('__L',({page:p},m)=>console.log(label,'EV',p.url().replace(origin,''),m));
+  await ctx.addInitScript(()=>{const t0=performance.now();const L=m=>window.__L&&window.__L(Math.round(performance.now()-t0)+' '+m);
+   document.addEventListener('DOMContentLoaded',()=>{L('DCL isl-on='+!!document.querySelector('.isl-on'));const ro=new ResizeObserver(()=>L('docH '+document.documentElement.scrollHeight+' sy'+Math.round(scrollY)));ro.observe(document.body)});
+   addEventListener('load',()=>L('load isl-on='+!!document.querySelector('.isl-on')+' sy'+Math.round(scrollY)));
+   let st=0;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>L('scrolled-to '+Math.round(scrollY)),50)},{passive:true});
+   ['mousedown','mouseup','click'].forEach(ev=>document.addEventListener(ev,e=>L(ev+' '+e.target.tagName+' @'+e.clientY+' sy'+Math.round(scrollY)),true));
+  });
   const page=await ctx.newPage();
-  await page.goto(origin+'/ziyuan.html#res-science');
+  if(process.env.FULLSEQ){
+   await page.goto(origin+'/tools/science/');await page.locator('#search').fill('比熱');
+   await Promise.all([page.waitForURL(origin+'/tools/lab/heat/'),page.locator('.resource:not([hidden]) a.open[href="../lab/heat/"]').first().click()]);
+   await page.locator('h1').waitFor({state:'visible'});await page.screenshot({path:'/tmp/y.png',fullPage:true});
+   await ctx.request.get(origin+'/tools/science/specific-heat.html');
+   await page.goBack();await page.goForward();console.log(label,'seq at',page.url());
+  }
+  await page.goto(origin+'/ziyuan.html#res-science');console.log(label,'goto done');
   await page.locator('#resource-search').fill('比熱');
   const link=page.locator('#res-science a[href="tools/lab/heat/"]');
   await link.waitFor({state:'visible'});
