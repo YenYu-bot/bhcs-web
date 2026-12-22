@@ -5742,6 +5742,13 @@
       "approved_blob": "ffafa23162237f2ff2c7c69cedfd2b0678583a68",
       "reason": "Mobile contact dock waits 0.4 s before reappearing after a field loses focus, so a tap on a nearby button is not taken by the dock (accidental call); no layout or tools change.",
       "pull_request": 374
+    },
+    {
+      "path": "assets/site.js",
+      "baseline_blob": "1c2c8f3355f15a0d3c531ed61cded809ab812a47",
+      "approved_blob": "c410577999bde0b1868eebc7778ee0f631f18264",
+      "reason": "GA4 island_open, island_pick and resource_search for the resource-page island map, with fixed codes only (island, area, has_result); no search words or form data.",
+      "pull_request": 381
     }
   ]
 }
