@@ -64,7 +64,7 @@
  .isl-stage{aspect-ratio:2/3;width:100%}
  .isl-stage.isl-sq{aspect-ratio:1/1;width:100%}
  .isl-pin{gap:6px;padding:3px 9px 3px 3px;border-radius:11px}.isl-pin i{min-width:24px;height:24px;font-size:12px;border-radius:7px}
- .isl-pin b{font-size:14px}.isl-pin em{font-size:12px}.isl-pin small{display:none}
+ .isl-pin b{font-size:14px}.isl-pin em{font-size:12px}.isl-pin small{font-size:12px}
  .isl-pin::after{width:9px;height:9px;bottom:-7px}.isl-pin.up::after{top:-7px;bottom:auto}
 }
 @media(prefers-reduced-motion:reduce){.isl,.isl-pin,.isl-stage .isl-n,.isl-panel{transition:none}}
