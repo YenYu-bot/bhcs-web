@@ -452,7 +452,7 @@
   }catch{}
  }
  function reset(){stage='全部';type='all';grade='all';subject='all';gradeSel.value='all';subjectSel.value='all';input.value='';manual.clear();}
- function fromHash(){const sec=sections.find(x=>'#'+x.id===location.hash);if(!sec)return;reset();manual.set(sec.id,true);apply();requestAnimationFrame(()=>sec.scrollIntoView());}
+ function fromHash(){const sec=sections.find(x=>'#'+x.id===location.hash);if(!sec)return;reset();manual.set(sec.id,true);apply();requestAnimationFrame(()=>sec.scrollIntoView({behavior:'instant'}));}
  clear.addEventListener('click',()=>{reset();apply();openFilters(false);saveState();input.focus();});
  input.addEventListener('input',()=>{manual.clear();apply();});
  addEventListener('hashchange',fromHash);

@@ -15,4 +15,4 @@ jobs:
           /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
       - env:
           NODE_PATH: /tmp/pw/node_modules
-        run: node scripts/debug_isl.cjs && FULLSEQ=1 node scripts/debug_isl.cjs
+        run: node scripts/debug_isl.cjs && FULLSEQ=1 node scripts/debug_isl.cjs && for i in 1 2 3; do node scripts/check_science_desk_entries_browser.cjs; done
