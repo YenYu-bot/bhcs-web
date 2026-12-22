@@ -163,6 +163,8 @@ function refresh(){if(cur)islandPins(cur);else mapPins()}
 
 // 搜尋列在地圖上方（頁面順序）；篩選程式把「第一次來？」精選區插在搜尋列下方，移到地圖下方，讓首屏先看到搜尋框和地圖。
 var picksSec=document.querySelector('.res-picks');if(picksSec&&picksSec.compareDocumentPosition(root)&Node.DOCUMENT_POSITION_FOLLOWING)root.after(picksSec);
+// 總數說明：跨學段教材（例如 VocabMaster、雙人 PK）會出現在多座島，所以各島項數加總會多於總數。
+var countNote=$('#isl-count',root);if(countNote)countNote.textContent='共 '+document.querySelectorAll('.res-sec .tpills > a, .res-sec .science-category li > a').length+' 項；跨學段教材會出現在多座島，各島項數加總會多於總數。';
 root.classList.add('isl-on');setNight(night);
 stage.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
  if(t.getAttribute('data-i'))openIsland(t.getAttribute('data-i'),null,true);

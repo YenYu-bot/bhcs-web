@@ -108,5 +108,11 @@ test('every link in the resource list can be reached from the islands',()=>{
 test('VocabMaster is on 國小島, 國中島 and 高中島',()=>{
   assert.deepEqual(reached.get('https://yenyu-bot.github.io/vocabmaster/'),['elem-eng','jh-eng','hs-eng']);
 });
+test('the map explains that cross-level items make the island totals add up to more than the total',()=>{
+  const total=document.querySelectorAll('.res-sec .tpills > a, .res-sec .science-category li > a').length;
+  assert.equal(document.getElementById('isl-count').textContent,`共 ${total} 項；跨學段教材會出現在多座島，各島項數加總會多於總數。`);
+  const sum=pins().slice(0,4).reduce((n,p)=>n+Number(p.querySelector('em').textContent.match(/(\d+) 項/)[1]),0);
+  assert.ok(sum>total,'island totals add up to more than the total because of shared items');
+});
 test('no runtime errors',()=>assert.deepEqual(errors,[]));
 console.log(`islands: ${checks} checks passed`);
