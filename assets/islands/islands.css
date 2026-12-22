@@ -2,7 +2,8 @@
    地圖高度：桌機用 8:3 寬版全景圖，鋪滿整條色帶（最多到畫面高度減 240px），左右和上下邊緣淡進色帶；手機最多 62vh。搜尋列在地圖上方，首屏一定看得到。
    */
 .isl{padding:18px 0 8px;background:linear-gradient(#cde5ec,#86cac3 240px);transition:background .4s;container-type:inline-size}
-.isl.isl-night,.isl.isl-night:not(.isl-in){background:linear-gradient(#062452,#0a3e74 240px)}
+.isl.isl-night{background:linear-gradient(#062452,#0a3e74 240px)}
+.isl.isl-night:not(.isl-in){background:linear-gradient(#0b2a5c,#02365a 260px)}
 .isl-wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 .isl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 auto 10px}
 .isl-bar h2{margin:0;font-size:20px;color:#16233A;background:#FFFDF8;border:1.5px solid #16233A;border-radius:14px;padding:6px 14px}
@@ -73,6 +74,7 @@ html.isl-lock{overflow:hidden}
  .isl-bar h2{font-size:17px;padding:5px 10px}.isl-bar .isl-tip{display:none}
  .isl-stage{aspect-ratio:2/3;width:min(100%,calc(62vh * 2 / 3));margin:0 auto;border-radius:18px;box-shadow:0 6px 24px #0003}
  .isl:not(.isl-in){background:linear-gradient(#cde5ec,#86cac3 240px)}
+ .isl.isl-night:not(.isl-in){background:linear-gradient(#062452,#0a3e74 240px)}
  .isl:not(.isl-in) .isl-stage picture{-webkit-mask-image:none;mask-image:none}
  .isl-stage.isl-sq{aspect-ratio:1/1;width:min(100%,62vh)}
  .isl-pin{gap:6px;padding:3px 9px 3px 3px;border-radius:11px}.isl-pin i{min-width:24px;height:24px;font-size:12px;border-radius:7px}
