@@ -31,8 +31,9 @@ test('public launch: SEO, canonical, science index, resource directory and sitem
   assert.match(read('scripts/science/catalog.mjs'),/file:'science\/circuit-guided\.html'/);
   assert.match(index, /52 項教材/);
   assert.match(resources, /全部 52 項自然教材/);
-  assert.match(resources, /國中自然 · 互動教材<span class="count">51 項/);
-  assert.match(resources, /理化 <small>35 項/);
+  // 2026-12-22: 51 catalog desks plus one 國二理化 entry (小小科學實驗室進階教室) shown only on the resource page.
+  assert.match(resources, /國中自然 · 互動教材<span class="count">52 項/);
+  assert.match(resources, /理化 <small>36 項/);
   assertResourceDirectoryTotal(resources);
 });
 

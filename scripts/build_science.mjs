@@ -28,14 +28,16 @@ for(const p of ['guoxiao.html','guozhong.html','guozhong-lihua.html']) replaceBl
 export {root,read,write,esc,meta,header,footer,all,replaceBlock};
 // Render subject cards while retaining all legacy direct URLs.
 const junior=all.filter(t=>t.subject!=='國小自然');
+// 不在自然實驗總覽、但屬於國中某一年級的教材入口（例如小小科學實驗室裡的進階教室），只列在學習資源頁的對應科目，並標上年級供篩選。
+const gradeExtras={理化:[{href:'tools/mini-lab/lab-safety.html',title:'實驗室安全與器材（國二理化・小小科學實驗室進階教室）',grades:'g8'}]};
 const groups=['生物','理化','地科'].map(subject=>{
- const items=junior.filter(t=>t.subject===subject);
- return `<article class="science-category"><h4>${subject} <small>${items.length} 項</small></h4><p><a href="tools/science/?subject=${subject}">依單元查看${subject}教材 →</a></p><ul>${items.map(t=>{
+ const items=junior.filter(t=>t.subject===subject),extras=gradeExtras[subject]||[];
+ return `<article class="science-category"><h4>${subject} <small>${items.length+extras.length} 項</small></h4><p><a href="tools/science/?subject=${subject}">依單元查看${subject}教材 →</a></p><ul>${extras.map(x=>`<li><a href="${x.href}" data-grades="${x.grades}">${esc(x.title)}</a></li>`).join('')}${items.map(t=>{
   const previousId=t.previousFile?'previous-'+t.file.split('/')[1]:'';
   return `<li><a href="tools/${t.file}"${previousId?` aria-describedby="${previousId}"`:''}>${esc(t.title)}</a>${t.kind==='引導實驗桌'?' <span class="science-new">引導實驗桌</span>':t.batch===3?' <span class="science-new">引導實驗</span>':''}${oldVersion(t,'tools/',previousId)}</li>`}).join('')}</ul></article>`;
 }).join('');
 let resourceSection=read('ziyuan.html');
-resourceSection=resourceSection.replace(/<section class="res-sec" id="res-science">[\s\S]*?<\/section>/,`<section class="res-sec" id="res-science"><h3>國中自然 · 互動教材<span class="count">${junior.length} 項</span></h3><p class="lead">依生物、理化與地科分類。新一批探究教材採任務、操作、紀錄與檢核流程；原有演示工具持續保留。</p><div class="science-categories">${groups}</div></section>`);
+resourceSection=resourceSection.replace(/<section class="res-sec" id="res-science">[\s\S]*?<\/section>/,`<section class="res-sec" id="res-science"><h3>國中自然 · 互動教材<span class="count">${junior.length+Object.values(gradeExtras).flat().length} 項</span></h3><p class="lead">依生物、理化與地科分類。新一批探究教材採任務、操作、紀錄與檢核流程；原有演示工具持續保留。</p><div class="science-categories">${groups}</div></section>`);
 write('ziyuan.html',resourceSection);
 replaceBlock('ziyuan.html','science-card-style','<style>.science-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.science-category{border:1px solid #cbdde4;border-radius:14px;background:#fff;padding:20px;min-width:0}.science-category h4{margin:0;font-size:1.25rem}.science-category small{font-size:.85rem;color:#496379}.science-category ul{padding-left:1.2em}.science-category li{margin:.55em 0;overflow-wrap:anywhere}.science-new{font-size:.7rem;color:#075f65;border:1px solid #b8d1d6;border-radius:6px;padding:2px 5px;white-space:nowrap}@media(max-width:800px){.science-categories{grid-template-columns:1fr}}</style>','</head>');
 // G11 r3 entries are generated here so both directories keep the same topic order.

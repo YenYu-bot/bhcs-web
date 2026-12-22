@@ -62,7 +62,7 @@ await flush();
 test('the map shows four islands and the dock without errors',()=>{
   assert.deepEqual(errors,[]);
   assert.equal(pins().length,5);
-  assert.match(pins()[1].textContent,/國中島170 項/);
+  assert.match(pins()[1].textContent,/國中島171 項/);
 });
 pins()[1].click();await flush();
 test('entering 國中島 shows its five subject areas',()=>{
@@ -113,7 +113,7 @@ const field=document.getElementById('resource-search');field.value='透鏡';fiel
 test('search results show on the map: only 國中島 keeps matches',()=>{
   const dims=pins().slice(0,4).map(p=>p.classList.contains('dim'));
   assert.deepEqual(dims,[true,false,true,true]);
-  assert.match(pins()[1].textContent,/ \/ 170 項/);
+  assert.match(pins()[1].textContent,/ \/ 171 項/);
 });
 test('while searching, the 第一次來？ dock and the featured picks are both hidden',()=>{
   assert.equal(pins().length,4,'dock pin hidden');
