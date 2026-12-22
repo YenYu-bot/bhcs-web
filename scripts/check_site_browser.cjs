@@ -104,6 +104,13 @@ async function overflowingElements(p){
       {const{st,bs}=await boxes();for(const b of bs)assert.ok(b.x>=st.x-1&&b.x+b.width<=st.x+st.width+1&&b.y>=st.y-1&&b.y+b.height<=st.y+st.height+1,'island label stays inside the map');
        for(let i=0;i<bs.length;i++)for(let j=0;j<i;j++){const a=bs[i],b=bs[j];assert.ok(a.x+a.width<=b.x+1||b.x+b.width<=a.x+1||a.y+a.height<=b.y+1||b.y+b.height<=a.y+1,'island labels do not overlap')}}
       await p.locator('#islands').screenshot({path:path.join(out,width+'-ziyuan-islands.png')});
+      // 手機名牌保留 12px 科目副標；375px 寬也不互相重疊、不超出地圖。
+      if(width===390){assert.equal(await p.locator('#islands .isl-pin small').first().evaluate(s=>getComputedStyle(s).display!=='none'&&parseFloat(getComputedStyle(s).fontSize)),12,'phone labels keep a 12px subject line');
+       await p.setViewportSize({width:375,height:812});await p.waitForTimeout(150);await settle(p);
+       const{st,bs}=await boxes();for(const b of bs)assert.ok(b.x>=st.x-1&&b.x+b.width<=st.x+st.width+1&&b.y>=st.y-1&&b.y+b.height<=st.y+st.height+1,'375px: island label stays inside the map');
+       for(let i=0;i<bs.length;i++)for(let j=0;j<i;j++){const a=bs[i],b=bs[j];assert.ok(a.x+a.width<=b.x+1||b.x+b.width<=a.x+1||a.y+a.height<=b.y+1||b.y+b.height<=a.y+1,'375px: island labels do not overlap')}
+       await p.locator('#islands').screenshot({path:path.join(out,'375-ziyuan-islands.png')});
+       await p.setViewportSize({width:390,height:844});await p.waitForTimeout(150);await settle(p);}
       await p.locator('#islands .isl-pin[data-i="jh"]').click();await settle(p);
       assert.deepEqual((await eventsOf(p)).filter(e=>e[0]==='island_open'),[['island_open',{page_group:'resources',island:'jh'}]],'GA4 island_open sends only fixed codes');
       assert.equal(await islPins.count(),5,'five subject areas on 國中島');

@@ -116,11 +116,16 @@ function drawIsland(I){
  $('.isl-back',bar).hidden=false;var w=$('.isl-where',bar);w.textContent=I.no+' '+I.name;w.style.setProperty('--c',I.c);
 }
 function unclash(){
+ // 名牌不出地圖、不互相重疊：先把超出邊界的拉回來，再把重疊的上下錯開，最後再確認一次沒有超出上下邊界。
  var ps=[].slice.call(stage.querySelectorAll('.isl-pin')),sr=stage.getBoundingClientRect();
- ps.forEach(function(p){p.style.marginTop='';p.style.marginLeft=''});
+ function add(p,prop,v){p.style[prop]=((parseFloat(p.style[prop])||0)+v)+'px'}
+ function clampX(p){var r=p.getBoundingClientRect();if(r.left<sr.left+2)add(p,'marginLeft',sr.left+2-r.left);else if(r.right>sr.right-2)add(p,'marginLeft',sr.right-2-r.right)}
+ function clampY(p){var r=p.getBoundingClientRect();if(r.top<sr.top+2)add(p,'marginTop',sr.top+2-r.top);else if(r.bottom>sr.bottom-2)add(p,'marginTop',sr.bottom-2-r.bottom)}
+ ps.forEach(function(p){p.style.marginTop='';p.style.marginLeft='';clampX(p);clampY(p)});
  for(var k=0;k<3;k++)for(var i=0;i<ps.length;i++)for(var j=0;j<i;j++){var a=ps[j].getBoundingClientRect(),b=ps[i].getBoundingClientRect();
-  if(a.right>b.left+2&&b.right>a.left+2&&a.bottom>b.top+2&&b.bottom>a.top+2){var up=b.top<a.top,dd=up?(b.bottom-a.top+6):(a.bottom-b.top+6);ps[i].style.marginTop=((parseFloat(ps[i].style.marginTop)||0)+(up?-dd:dd))+'px'}}
- ps.forEach(function(p){var r=p.getBoundingClientRect();if(r.left<sr.left+2)p.style.marginLeft=(sr.left+2-r.left)+'px';else if(r.right>sr.right-2)p.style.marginLeft=(sr.right-2-r.right)+'px'});
+  if(a.right>b.left+2&&b.right>a.left+2&&a.bottom>b.top+2&&b.bottom>a.top+2){var up=b.top<a.top,dd=up?(b.bottom-a.top+6):(a.bottom-b.top+6);
+   var fits=up?b.top-dd>=sr.top+2:b.bottom+dd<=sr.bottom-2;if(!fits){up=!up;dd=up?(b.bottom-a.top+6):(a.bottom-b.top+6)}add(ps[i],'marginTop',up?-dd:dd)}}
+ ps.forEach(clampY);
 }
 function openPanel(title,sub,c,groups,mark,more){
  closePanel(true);lastFocus=document.activeElement;
