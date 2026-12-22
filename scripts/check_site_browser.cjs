@@ -206,6 +206,13 @@ async function overflowingElements(p){
    catch(e){row.pass=false;row.error=e.message}
    results.push(row);await ctx.close();
   }
+  // 關掉 JavaScript：島嶼地圖不出現，改顯示逐科的文字入口，每一個都連到頁面上的科目區。
+  {const ctx=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());const p=await ctx.newPage(),row={flow:'resources without JavaScript'};
+   try{await p.goto(base+'/ziyuan.html',{waitUntil:'load'});assert.equal(await p.locator('#islands .isl-stage').isVisible(),false,'no map without JavaScript');
+    const hrefs=await p.locator('#islands .isl-links a').evaluateAll(as=>as.map(a=>a.getAttribute('href')));const ids=await p.locator('.res-sec').evaluateAll(ss=>ss.map(s=>'#'+s.id));
+    for(const id of ids)assert.ok(hrefs.includes(id),'text entrance to '+id);for(const h of hrefs)assert.ok(ids.includes(h),h+' points at a subject section');
+    assert.ok(await p.locator('#islands .isl-links').isVisible());for(const h of hrefs)assert.equal(await p.locator(h).count(),1,h+' exists on the page');row.pass=true}catch(e){row.pass=false;row.error=e.message}
+   results.push(row);await ctx.close();}
   {const ctx=await browser.newContext({viewport:{width:1280,height:800}});await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());const p=await ctx.newPage(),row={flow:'analytics loader'};
    try{await p.goto(base+'/index.html',{waitUntil:'networkidle'});assert.equal(await p.locator('script[src*="googletagmanager.com/gtag/js?id=G-GHN2GDS2RQ"]').count(),1,'single GA loader');assert.ok(await p.evaluate(()=>window.dataLayer.some(a=>a[0]==='config'&&a[1]==='G-GHN2GDS2RQ')),'config pushed');row.pass=true}catch(e){row.pass=false;row.error=e.message}
    results.push(row);await ctx.close();}

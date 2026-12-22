@@ -40,7 +40,9 @@ test('the first-screen map pictures stay within 220 KB',()=>{
 });
 test('the page keeps crawlable text entrances and loads the map as separate files',()=>{
   assert.match(page,/<section class="isl" id="islands" aria-labelledby="isl-title">/);
-  for(const id of ['res-math','res-jh-math','res-hs-math','res-exam'])assert.ok(page.includes(`<li><a href="#${id}">`),'text entrance to '+id);
+  const noJs=page.match(/<ul class="isl-links"[\s\S]*?<\/ul>/)[0];
+  for(const id of sections)assert.ok(noJs.includes(`<a href="#${id}">`),'subject text entrance to '+id+' without JavaScript');
+  for(const name of ['01 國小島','02 國中島','03 高中島','04 升學燈塔'])assert.ok(noJs.includes(`<b>${name}</b>`),name);
   assert.ok(page.includes('<script src="assets/islands/islands.js?v=')&&page.includes('<link rel="stylesheet" href="assets/islands/islands.css?v='));
   const map=page.slice(page.indexOf('<section class="isl"'),page.indexOf('<section class="resource-finder"'));
   assert.ok(!/href="(?!#)/.test(map),'the map section adds no counted tool links');
