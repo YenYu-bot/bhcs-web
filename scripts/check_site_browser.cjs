@@ -211,7 +211,7 @@ async function overflowingElements(p){
    try{await p.goto(base+'/ziyuan.html',{waitUntil:'load'});assert.equal(await p.locator('#islands .isl-stage').isVisible(),false,'no map without JavaScript');
     const hrefs=await p.locator('#islands .isl-links a').evaluateAll(as=>as.map(a=>a.getAttribute('href')));const ids=await p.locator('.res-sec').evaluateAll(ss=>ss.map(s=>'#'+s.id));
     for(const id of ids)assert.ok(hrefs.includes(id),'text entrance to '+id);for(const h of hrefs)assert.ok(ids.includes(h),h+' points at a subject section');
-    assert.ok(await p.locator('#islands .isl-links').isVisible());await p.locator('#islands .isl-links a[href="#res-science"]').first().click();assert.equal(new URL(p.url()).hash,'#res-science');row.pass=true}catch(e){row.pass=false;row.error=e.message}
+    assert.ok(await p.locator('#islands .isl-links').isVisible());{const sci=p.locator('#islands .isl-links a[href="#res-science"]').first();await sci.evaluate(a=>a.scrollIntoView({block:'center'}));await sci.click();}assert.equal(new URL(p.url()).hash,'#res-science');row.pass=true}catch(e){row.pass=false;row.error=e.message}
    results.push(row);await ctx.close();}
   {const ctx=await browser.newContext({viewport:{width:1280,height:800}});await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());const p=await ctx.newPage(),row={flow:'analytics loader'};
    try{await p.goto(base+'/index.html',{waitUntil:'networkidle'});assert.equal(await p.locator('script[src*="googletagmanager.com/gtag/js?id=G-GHN2GDS2RQ"]').count(),1,'single GA loader');assert.ok(await p.evaluate(()=>window.dataLayer.some(a=>a[0]==='config'&&a[1]==='G-GHN2GDS2RQ')),'config pushed');row.pass=true}catch(e){row.pass=false;row.error=e.message}
