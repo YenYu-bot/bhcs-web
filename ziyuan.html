@@ -114,6 +114,7 @@
 @media(max-width:640px){.res-bar{padding:6px 0}.res-quick .resource-search{grid-template-columns:minmax(0,1fr)}.res-quick .resource-search label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.res-pick-grid{grid-template-columns:1fr 1fr}.res-js .hero,.res-js section:first-of-type{--res-tight:1}.res-toggle{font-size:17px;flex-wrap:wrap}.res-selects select{max-width:100%}.res-stages button,.res-types button{min-height:44px}}
 @media print{.res-bar,.res-panel,.res-picks{display:none}.res-body[hidden]{display:block!important}}
 </style>
+<link rel="stylesheet" href="assets/islands/islands.css?v=20261222">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -148,6 +149,27 @@
       <p class="loc">學習資源 · 免費使用</p>
       <h1>我們自己做的教材，<br><span class="mark mark-circle">開放給大家用<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M100 4C52 3 8 14 6 30c-2 17 44 27 94 26 46-1 92-11 94-26 2-15-42-25-88-26"/></svg></span></h1>
       <p class="lede">這些練習單與工具原本是給班上學生用的，也歡迎家長與老師選用。外部系統可能需要登入、填寫姓名或提交作答紀錄，請先閱讀各入口說明。</p>
+    </div>
+  </section>
+
+  <section class="isl" id="islands" aria-labelledby="isl-title">
+    <div class="isl-wrap">
+      <div class="isl-bar">
+        <button type="button" class="isl-back" hidden>← 全部島嶼</button>
+        <h2 id="isl-title">教材島嶼地圖</h2>
+        <span class="isl-where"></span>
+        <p class="isl-tip">點一座島，進去依科目找教材</p>
+        <span class="isl-sp"></span>
+        <button type="button" class="isl-dn" aria-pressed="false">☾ 夜晚</button>
+        <a href="#resource-finder-title">完整清單</a>
+      </div>
+      <div class="isl-stage" role="group" aria-label="教材島嶼地圖，點島或名牌進入"></div>
+      <ul class="isl-links" aria-label="依學段找教材">
+        <li><a href="#res-math">01 國小島：國小數學、自然、英文</a></li>
+        <li><a href="#res-jh-math">02 國中島：國中數學、自然、英文、國文</a></li>
+        <li><a href="#res-hs-math">03 高中島：高中數學、英文</a></li>
+        <li><a href="#res-exam">04 升學燈塔：會考、學測歷屆</a></li>
+      </ul>
     </div>
   </section>
 
@@ -445,5 +467,6 @@
 })();
 </script>
 <script src="assets/site.js?v=20261005-site-analytics-1" defer></script>
+<script src="assets/islands/islands.js?v=20261222" defer></script>
 </body>
 </html>

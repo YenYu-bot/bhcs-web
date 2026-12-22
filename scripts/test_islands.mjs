@@ -1,0 +1,89 @@
+// 學習資源頁島嶼地圖：設定與頁面分區一致、插畫齊全，互動在 jsdom 中能進島、開清單、關閉。
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import {fileURLToPath} from 'node:url';
+import {JSDOM,VirtualConsole} from 'jsdom';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const script=read('assets/islands/islands.js');
+const page=read('ziyuan.html');
+let checks=0;const test=(name,fn)=>{fn();checks++;console.log('PASS '+name)};
+
+// 只取設定：在沒有 #islands 的假環境執行，腳本設好 window.BHCS_ISLANDS 就結束。
+const sandbox={window:{},document:{getElementById:()=>null,querySelector:()=>null,currentScript:null}};
+vm.runInNewContext(script,sandbox);
+const {islands,dock}=sandbox.window.BHCS_ISLANDS;
+const sections=[...page.matchAll(/<section class="res-sec" id="([^"]+)">/g)].map(m=>m[1]);
+
+test('every resource section belongs to an island, and every island points at real sections',()=>{
+  const full=new Set();const any=new Set();
+  for(const I of islands){
+    for(const d of I.direct?[{secs:I.direct}]:I.ds){for(const s of d.secs){any.add(s);if(!d.stage)full.add(s);assert.ok(sections.includes(s),`${I.name} → ${s} exists`)}}
+  }
+  for(const s of sections)assert.ok(full.has(s),`${s} is shown in full on some island (add its id to assets/islands/islands.js)`);
+  assert.equal(any.size,sections.length);
+});
+test('pins, hot areas and district labels stay inside their pictures',()=>{
+  const inside=v=>v>=0&&v<=100;
+  for(const o of [...islands,dock]){for(const k of ['d','p']){assert.ok(o.pin[k].every(inside),o.name+' pin '+k);assert.ok(o.hot[k].slice(0,2).every(inside),o.name+' hot '+k)}
+    for(const d of o.ds||[])assert.ok(d.at.every(inside),o.name+' '+d.name);}
+});
+test('every illustration exists as WebP, day and night',()=>{
+  const files=['map-desktop','map-phone',...islands.filter(I=>I.img).map(I=>I.img)].flatMap(n=>[n+'-day.webp',n+'-night.webp']);
+  for(const f of files){const p=path.join(root,'assets/islands/art',f);assert.ok(fs.existsSync(p),f);const b=fs.readFileSync(p);assert.equal(b.subarray(8,12).toString(),'WEBP',f+' is WebP');assert.ok(b.length<400_000,f+' stays under 400 KB')}
+});
+test('the page keeps crawlable text entrances and loads the map as separate files',()=>{
+  assert.match(page,/<section class="isl" id="islands" aria-labelledby="isl-title">/);
+  for(const id of ['res-math','res-jh-math','res-hs-math','res-exam'])assert.ok(page.includes(`<li><a href="#${id}">`),'text entrance to '+id);
+  assert.ok(page.includes('<script src="assets/islands/islands.js?v=')&&page.includes('<link rel="stylesheet" href="assets/islands/islands.css?v='));
+  const map=page.slice(page.indexOf('<section class="isl"'),page.indexOf('<section class="resource-finder"'));
+  assert.ok(!/href="(?!#)/.test(map),'the map section adds no counted tool links');
+});
+
+// 互動：跑頁面原本的篩選程式，再跑島嶼程式。
+const errors=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));
+const dom=new JSDOM(page,{url:'https://www.bhcs.com.tw/ziyuan.html',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,
+  beforeParse(w){w.matchMedia=q=>({matches:false,media:q,addEventListener(){},addListener(){}});w.HTMLElement.prototype.scrollIntoView=()=>{};}});
+const {window}=dom,{document}=window;
+window.eval(script);
+const flush=()=>new Promise(r=>setTimeout(r,120));
+const pins=()=>[...document.querySelectorAll('#islands .isl-pin')];
+const panelLinks=()=>document.querySelectorAll('.isl-panel .isl-pb li a').length;
+await flush();
+test('the map shows four islands and the dock without errors',()=>{
+  assert.deepEqual(errors,[]);
+  assert.equal(pins().length,5);
+  assert.match(pins()[1].textContent,/國中島169 項/);
+});
+pins()[1].click();await flush();
+test('entering 國中島 shows its five subject areas',()=>{
+  assert.equal(window.location.hash,'#isl-jh');
+  assert.deepEqual(pins().map(p=>p.querySelector('b').textContent),['數學村','遊戲廣場','英文港','自然森林','國文書院']);
+});
+pins()[0].click();await flush();
+test('數學村 lists the 59 junior-high math generators by grade',()=>{
+  assert.equal(window.location.hash,'#isl-jh-math');
+  assert.deepEqual([...document.querySelectorAll('.isl-tabs button')].map(b=>b.textContent),['國一 17','國二 18','國三 24']);
+  assert.equal(document.querySelectorAll('.isl-pb [data-g]:not([hidden]) li a').length,17);
+  assert.equal(panelLinks(),59);
+});
+document.dispatchEvent(new window.KeyboardEvent('keydown',{key:'Escape'}));await flush();
+test('Escape closes the list',()=>assert.equal(document.querySelector('.isl-panel'),null));
+document.querySelector('.isl-back').click();await flush();
+pins()[3].click();await flush();
+test('the lighthouse opens 會考 and 學測 with their sign-in notes',()=>{
+  assert.equal(panelLinks(),2);
+  assert.equal(document.querySelectorAll('.isl-panel .isl-note').length,2);
+});
+document.querySelector('.isl-panel .isl-x').click();
+const field=document.getElementById('resource-search');field.value='透鏡';field.dispatchEvent(new window.Event('input',{bubbles:true}));await flush();await flush();
+test('search results show on the map: only 國中島 keeps matches',()=>{
+  const dims=pins().slice(0,4).map(p=>p.classList.contains('dim'));
+  assert.deepEqual(dims,[true,false,true,true]);
+  assert.match(pins()[1].textContent,/ \/ 169 項/);
+});
+test('no runtime errors',()=>assert.deepEqual(errors,[]));
+console.log(`islands: ${checks} checks passed`);
