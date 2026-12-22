@@ -916,9 +916,10 @@ td .num{font-weight:600}
   text-decoration:none;
 }
 @media(max-width:760px){
-  .dock{display:flex}
+  /* 打字時藏起來；離開輸入框後稍等一下再出現，免得按下按鈕的同時底部列冒出來接走這一下（誤撥電話）。 */
+  .dock{display:flex;transition:visibility 0s linear .4s}
   .foot{padding-bottom:calc(2rem + 74px + env(safe-area-inset-bottom))}
-  body:has(input:focus,textarea:focus,select:focus,#trial-form:focus-within) .dock{display:none}
+  body:has(input:focus,textarea:focus,select:focus,#trial-form:focus-within) .dock{visibility:hidden;transition:none}
 }
 .card-more{display:block;margin-top:1rem;color:var(--red);font-weight:700}
 .form-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
