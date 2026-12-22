@@ -152,26 +152,6 @@
     </div>
   </section>
 
-  <section class="isl" id="islands" aria-labelledby="isl-title">
-    <div class="isl-wrap">
-      <div class="isl-bar">
-        <button type="button" class="isl-back" hidden>← 全部島嶼</button>
-        <h2 id="isl-title">教材島嶼地圖</h2>
-        <span class="isl-where"></span>
-        <p class="isl-tip">點一座島，進去依科目找教材</p>
-        <span class="isl-sp"></span>
-        <button type="button" class="isl-dn" aria-pressed="false">☾ 夜晚</button>
-        <a href="#resource-finder-title">完整清單</a>
-      </div>
-      <div class="isl-stage" role="group" aria-label="教材島嶼地圖，點島或名牌進入"></div>
-      <ul class="isl-links" aria-label="依學段找教材">
-        <li><a href="#res-math">01 國小島：國小數學、自然、英文</a></li>
-        <li><a href="#res-jh-math">02 國中島：國中數學、自然、英文、國文</a></li>
-        <li><a href="#res-hs-math">03 高中島：高中數學、英文</a></li>
-        <li><a href="#res-exam">04 升學燈塔：會考、學測歷屆</a></li>
-      </ul>
-    </div>
-  </section>
 
   <section class="resource-finder" aria-labelledby="resource-finder-title">
     <div class="res-wrap prose">
@@ -194,10 +174,31 @@
       <p id="resource-filter-status" class="resource-filter-status" role="status" aria-live="polite">顯示全部 275 項資源</p>
     </div>
   </section>
+  <section class="isl" id="islands" aria-labelledby="isl-title">
+    <div class="isl-wrap">
+      <div class="isl-bar">
+        <button type="button" class="isl-back" hidden>← 全部島嶼</button>
+        <h2 id="isl-title">教材島嶼地圖</h2>
+        <span class="isl-where"></span>
+        <p class="isl-tip">點一座島，進去依科目找教材</p>
+        <span class="isl-sp"></span>
+        <button type="button" class="isl-dn" aria-pressed="false">☾ 夜晚</button>
+        <a href="#resource-list-title">完整清單</a>
+      </div>
+      <div class="isl-stage" role="group" aria-label="教材島嶼地圖，點島或名牌進入"></div>
+      <p class="isl-count" id="isl-count">跨學段教材會出現在多座島，各島項數加總會多於總數。</p>
+      <ul class="isl-links" aria-label="依學段找教材">
+        <li><a href="#res-math">01 國小島：國小數學、自然、英文</a></li>
+        <li><a href="#res-jh-math">02 國中島：國中數學、自然、英文、國文</a></li>
+        <li><a href="#res-hs-math">03 高中島：高中數學、英文</a></li>
+        <li><a href="#res-exam">04 升學燈塔：會考、學測歷屆</a></li>
+      </ul>
+    </div>
+  </section>
 
   <section>
     <div class="res-wrap prose">
-      <h2>可用的資源</h2>
+      <h2 id="resource-list-title">可用的資源</h2>
       <p class="lead">依科目分類；也可以用上方搜尋即時篩選。</p>
 
 <!-- science-entry:start -->

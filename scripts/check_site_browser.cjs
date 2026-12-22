@@ -92,12 +92,20 @@ async function overflowingElements(p){
        await p.locator('#islands .isl-dn').click();await p.waitForFunction(()=>{const i=document.querySelector('#islands .isl-n img,#islands img.isl-n');return i&&i.complete&&i.naturalWidth>0});
        assert.ok(requested.some(u=>u.includes('/assets/islands/art/map-')&&u.includes('-night.webp')),'switching to night loads the night map');
        await p.locator('#islands .isl-dn').click();await settle(p);}
+      // 首屏：搜尋框在地圖上方、一打開就看得到；地圖高度不超過桌機 min(55vh,560px)、手機 62vh；捲過地圖時搜尋列仍固定在上方。
+      {const vh=p.viewportSize().height;const sb=await p.locator('#resource-search').boundingBox(),st=await p.locator('#islands .isl-stage').boundingBox();
+       assert.ok(sb&&sb.y>=0&&sb.y+sb.height<=vh,'search box is visible on the first screen');assert.ok(sb.y<st.y,'search box sits above the map');
+       assert.ok(st.height<=(width<=600?0.62*vh:Math.min(0.55*vh,560))+1,'map height stays within the first-screen limit');
+       await p.evaluate(()=>{const s=document.querySelector('#islands .isl-stage');scrollTo(0,s.getBoundingClientRect().bottom+scrollY-200)});await settle(p);
+       const bar=await p.locator('.res-bar').boundingBox();assert.ok(bar&&bar.y>=-1&&bar.y<120,'search bar stays pinned while scrolling past the map');
+       await p.evaluate(()=>scrollTo(0,0));await settle(p);}
       const islPins=p.locator('#islands .isl-pin');assert.equal(await islPins.count(),5,'four islands and the dock');
       const boxes=async()=>{const st=await p.locator('#islands .isl-stage').boundingBox();const bs=[];for(let i=0;i<await islPins.count();i++)bs.push(await islPins.nth(i).boundingBox());return{st,bs}};
       {const{st,bs}=await boxes();for(const b of bs)assert.ok(b.x>=st.x-1&&b.x+b.width<=st.x+st.width+1&&b.y>=st.y-1&&b.y+b.height<=st.y+st.height+1,'island label stays inside the map');
        for(let i=0;i<bs.length;i++)for(let j=0;j<i;j++){const a=bs[i],b=bs[j];assert.ok(a.x+a.width<=b.x+1||b.x+b.width<=a.x+1||a.y+a.height<=b.y+1||b.y+b.height<=a.y+1,'island labels do not overlap')}}
       await p.locator('#islands').screenshot({path:path.join(out,width+'-ziyuan-islands.png')});
       await p.locator('#islands .isl-pin[data-i="jh"]').click();await settle(p);
+      assert.deepEqual((await eventsOf(p)).filter(e=>e[0]==='island_open'),[['island_open',{page_group:'resources',island:'jh'}]],'GA4 island_open sends only fixed codes');
       assert.equal(await islPins.count(),5,'five subject areas on 國中島');
       await p.waitForFunction(()=>[...document.querySelectorAll('#islands img')].every(i=>i.complete));await settle(p);
       await p.locator('#islands').screenshot({path:path.join(out,width+'-ziyuan-island-jh.png')});
