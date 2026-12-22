@@ -105,7 +105,7 @@ async function overflowingElements(p){
        for(let i=0;i<bs.length;i++)for(let j=0;j<i;j++){const a=bs[i],b=bs[j];assert.ok(a.x+a.width<=b.x+1||b.x+b.width<=a.x+1||a.y+a.height<=b.y+1||b.y+b.height<=a.y+1,'island labels do not overlap')}}
       await p.locator('#islands').screenshot({path:path.join(out,width+'-ziyuan-islands.png')});
       // 手機名牌保留 12px 科目副標；375px 寬也不互相重疊、不超出地圖。
-      if(width===390){assert.equal(await p.locator('#islands .isl-pin small').first().evaluate(s=>getComputedStyle(s).display!=='none'&&parseFloat(getComputedStyle(s).fontSize)),12,'phone labels keep a 12px subject line');
+      if(width===390){assert.deepEqual(await islPins.evaluateAll(ps=>ps.map(b=>{const s=b.querySelector('small');return s&&getComputedStyle(s).display!=='none'?parseFloat(getComputedStyle(s).fontSize):0})),[12,12,12,12,12],'every phone label keeps a 12px subject line, the bottom 國小島 label too');
        await p.setViewportSize({width:375,height:812});await p.waitForTimeout(150);await settle(p);
        const{st,bs}=await boxes();for(const b of bs)assert.ok(b.x>=st.x-1&&b.x+b.width<=st.x+st.width+1&&b.y>=st.y-1&&b.y+b.height<=st.y+st.height+1,'375px: island label stays inside the map');
        for(let i=0;i<bs.length;i++)for(let j=0;j<i;j++){const a=bs[i],b=bs[j];assert.ok(a.x+a.width<=b.x+1||b.x+b.width<=a.x+1||a.y+a.height<=b.y+1||b.y+b.height<=a.y+1,'375px: island labels do not overlap')}
