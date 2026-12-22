@@ -87,6 +87,13 @@ async function overflowingElements(p){
      if(await p.locator('script[src*="assets/site.js"]').count())assert.equal(await p.locator('script[src*="googletagmanager"]').count(),0,'page must not insert a second GA loader when gtag exists');
      if(file==='ziyuan.html'){
       // 島嶼地圖：五個名牌不互相重疊、不超出地圖；進國中島、開數學村清單、Escape 關閉、回到全島。
+      // 首屏：搜尋框在地圖上方、一打開就看得到；地圖高度不超過桌機 min(55vh,560px)、手機 62vh；捲過地圖時搜尋列仍固定在上方。
+      {const vh=p.viewportSize().height;const sb=await p.locator('#resource-search').boundingBox(),st=await p.locator('#islands .isl-stage').boundingBox();
+       assert.ok(sb&&sb.y>=0&&sb.y+sb.height<=vh,'search box is visible on the first screen');assert.ok(sb.y<st.y,'search box sits above the map');
+       assert.ok(st.height<=(width<=600?0.62*vh:Math.min(0.55*vh,560))+1,'map height stays within the first-screen limit');
+       await p.evaluate(()=>{const s=document.querySelector('#islands .isl-stage');scrollTo(0,s.getBoundingClientRect().bottom+scrollY-200)});await settle(p);
+       const bar=await p.locator('.res-bar').boundingBox();assert.ok(bar&&bar.y>=-1&&bar.y<120,'search bar stays pinned while scrolling past the map');
+       await p.evaluate(()=>scrollTo(0,0));await settle(p);}
       const islPins=p.locator('#islands .isl-pin');assert.equal(await islPins.count(),5,'four islands and the dock');
       const boxes=async()=>{const st=await p.locator('#islands .isl-stage').boundingBox();const bs=[];for(let i=0;i<await islPins.count();i++)bs.push(await islPins.nth(i).boundingBox());return{st,bs}};
       {const{st,bs}=await boxes();for(const b of bs)assert.ok(b.x>=st.x-1&&b.x+b.width<=st.x+st.width+1&&b.y>=st.y-1&&b.y+b.height<=st.y+st.height+1,'island label stays inside the map');

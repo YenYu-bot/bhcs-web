@@ -94,7 +94,15 @@ test('search results show on the map: only 國中島 keeps matches',()=>{
   assert.deepEqual(dims,[true,false,true,true]);
   assert.match(pins()[1].textContent,/ \/ 170 項/);
 });
-field.value='';field.dispatchEvent(new window.Event('input',{bubbles:true}));await flush();
+test('while searching, the 第一次來？ dock and the featured picks are both hidden',()=>{
+  assert.equal(pins().length,4,'dock pin hidden');
+  assert.equal(document.querySelector('.res-picks').hidden,true,'featured picks hidden');
+});
+field.value='';field.dispatchEvent(new window.Event('input',{bubbles:true}));await flush();await flush();
+test('clearing the search brings the dock and the featured picks back',()=>{
+  assert.equal(pins().length,5);assert.equal(pins()[4].getAttribute('data-i'),'picks');
+  assert.equal(document.querySelector('.res-picks').hidden,false);
+});
 // Every link in the list below must be reachable from some island (as a listed item or under 其他入口).
 const reached=new Map();const grab=where=>{const p=document.querySelector('.isl-panel');if(p)for(const a of p.querySelectorAll('.isl-pb li a,.isl-more a')){const h=a.getAttribute('href');reached.set(h,[...(reached.get(h)||[]),where])}};
 for(const id of pins().map(p=>p.getAttribute('data-i'))){
@@ -108,6 +116,12 @@ test('every link in the resource list can be reached from the islands',()=>{
 });
 test('VocabMaster is on 國小島, 國中島 and 高中島',()=>{
   assert.deepEqual(reached.get('https://yenyu-bot.github.io/vocabmaster/'),['elem-eng','jh-eng','hs-eng']);
+});
+test('the map explains that cross-level items make the island totals add up to more than the total',()=>{
+  const total=document.querySelectorAll('.res-sec .tpills > a, .res-sec .science-category li > a').length;
+  assert.equal(document.getElementById('isl-count').textContent,`共 ${total} 項；跨學段教材會出現在多座島，各島項數加總會多於總數。`);
+  const sum=pins().slice(0,4).reduce((n,p)=>n+Number(p.querySelector('em').textContent.match(/(\d+) 項/)[1]),0);
+  assert.ok(sum>total,'island totals add up to more than the total because of shared items');
 });
 test('GA4: opening an island sends island_open with the island code only',()=>{
   assert.deepEqual(tracked.find(e=>e[0]==='island_open'),['island_open',{island:'jh'}]);

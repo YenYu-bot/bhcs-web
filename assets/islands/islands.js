@@ -98,10 +98,12 @@ function clearStage(){stage.querySelectorAll('picture,img,.isl-pin,.isl-hot').fo
 function mapPins(){
  stage.querySelectorAll('.isl-pin,.isl-hot').forEach(function(n){n.remove()});
  var k=mq.matches?'p':'d';
- ISLANDS.concat([DOCK]).forEach(function(o){
+ // 篩選或搜尋時，「第一次來？」碼頭和頁面上的精選區一起隱藏（精選區由篩選程式隱藏），清除後恢復。
+ var all=filtering()?ISLANDS:ISLANDS.concat([DOCK]);
+ all.forEach(function(o){
   var h=o.hot[k];stage.appendChild(el('button',{type:'button','class':'isl-hot',tabindex:'-1','aria-hidden':'true','data-i':o.id,style:'left:'+h[0]+'%;top:'+h[1]+'%;width:'+h[2]+'%;height:'+h[3]+'%'}));
  });
- ISLANDS.concat([DOCK]).forEach(function(o){var p=o.pin[k],b=pin(o,o.no,o.up&&o.up[k]?' up':'',p[0],p[1],o.c);b.setAttribute('data-i',o.id);stage.appendChild(b)});
+ all.forEach(function(o){var p=o.pin[k],b=pin(o,o.no,o.up&&o.up[k]?' up':'',p[0],p[1],o.c);b.setAttribute('data-i',o.id);stage.appendChild(b)});
  requestAnimationFrame(unclash);
 }
 function islandPins(I){
@@ -142,7 +144,7 @@ function openPanel(title,sub,c,groups,mark,more){
    var src=noteOf(a)||a.querySelector('.res-pick-note');if(src)li.appendChild(el('p',{'class':'isl-note',text:src.textContent.trim()}));ul.appendChild(li)});
   box.appendChild(ul);body.appendChild(box)});
  if(more&&more.length){var mp=el('div',{'class':'isl-more'},[el('h4',{text:'其他入口'})]);more.forEach(function(a){var na=el('a',{href:a.getAttribute('href'),text:a.textContent.replace(/\s+/g,' ').trim()});if(a.target)na.target=a.target;if(a.rel)na.rel=a.rel;mp.appendChild(na)});body.appendChild(mp)}
- body.appendChild(el('a',{'class':'isl-full',href:'#resource-finder-title',text:'看完整清單與篩選 ↓'}));
+ body.appendChild(el('a',{'class':'isl-full',href:'#resource-list-title',text:'看完整清單 ↓'}));
  panel.appendChild(body);document.body.appendChild(panel);
  requestAnimationFrame(function(){panel.classList.add('open');$('.isl-x',panel).focus()});
 }
@@ -166,6 +168,10 @@ function route(){var m=/^#isl-([a-z]+)(?:-([a-z]+))?$/.exec(location.hash);close
 function setNight(v){night=v;root.classList.toggle('isl-night',v);var b=$('.isl-dn',bar);b.setAttribute('aria-pressed',String(v));b.textContent=v?'☀ 白天':'☾ 夜晚';try{localStorage.setItem('bhcs-isl-night',v?'1':'0')}catch(e){}}
 function refresh(){if(cur)islandPins(cur);else mapPins()}
 
+// 搜尋列在地圖上方（頁面順序）；篩選程式把「第一次來？」精選區插在搜尋列下方，移到地圖下方，讓首屏先看到搜尋框和地圖。
+var picksSec=document.querySelector('.res-picks');if(picksSec&&picksSec.compareDocumentPosition(root)&Node.DOCUMENT_POSITION_FOLLOWING)root.after(picksSec);
+// 總數說明：跨學段教材（例如 VocabMaster、雙人 PK）會出現在多座島，所以各島項數加總會多於總數。
+var countNote=$('#isl-count',root);if(countNote)countNote.textContent='共 '+document.querySelectorAll('.res-sec .tpills > a, .res-sec .science-category li > a').length+' 項；跨學段教材會出現在多座島，各島項數加總會多於總數。';
 root.classList.add('isl-on');setNight(night);
 stage.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
  if(t.getAttribute('data-i'))openIsland(t.getAttribute('data-i'),null,true);
