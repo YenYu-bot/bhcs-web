@@ -3,8 +3,8 @@
   // ---------- 網站分析（GA4）：全站唯一 loader ----------
   // 事件只送固定分類的匿名參數；任何表單欄位、自由文字或 LINE 訊息內容都不會進入分析。
   var GA_ID = 'G-GHN2GDS2RQ';
-  var EVENT_NAMES = { cta_trial: 1, cta_line: 1, cta_phone: 1, cta_map: 1, trial_form_start: 1, trial_line_open: 1, trial_copy: 1 };
-  var PARAM_NAMES = { page_group: 1, cta_location: 1 };
+  var EVENT_NAMES = { cta_trial: 1, cta_line: 1, cta_phone: 1, cta_map: 1, trial_form_start: 1, trial_line_open: 1, trial_copy: 1, island_open: 1, island_pick: 1, resource_search: 1 };
+  var PARAM_NAMES = { page_group: 1, cta_location: 1, island: 1, area: 1, has_result: 1 };
   var PAGE_GROUPS = {
     '': 'home', 'index.html': 'home',
     'guoxiao.html': 'elementary', 'guozhong.html': 'junior_high', 'gaozhong.html': 'senior_high',
@@ -58,6 +58,12 @@
     });
     window.gtag('event', name, safe);
   }
+  // 學習資源頁的島嶼地圖用：只收固定代號（島、區、有無結果），不收搜尋字串或任何輸入內容。
+  window.bhcsTrack = function (name, params) {
+    var p = { page_group: pageGroup() };
+    Object.keys(params || {}).forEach(function (key) { p[key] = params[key]; });
+    track(name, p);
+  };
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href]');
     if (!a) return;

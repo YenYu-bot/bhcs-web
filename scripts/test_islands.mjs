@@ -48,6 +48,7 @@ const errors=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(
 const dom=new JSDOM(page,{url:'https://www.bhcs.com.tw/ziyuan.html',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,
   beforeParse(w){w.matchMedia=q=>({matches:false,media:q,addEventListener(){},addListener(){}});w.HTMLElement.prototype.scrollIntoView=()=>{};}});
 const {window}=dom,{document}=window;
+const tracked=[];window.bhcsTrack=(name,params)=>tracked.push([name,JSON.parse(JSON.stringify(params))]);
 window.eval(script);
 const flush=()=>new Promise(r=>setTimeout(r,120));
 const pins=()=>[...document.querySelectorAll('#islands .isl-pin')];
@@ -122,5 +123,23 @@ test('the map explains that cross-level items make the island totals add up to m
   const sum=pins().slice(0,4).reduce((n,p)=>n+Number(p.querySelector('em').textContent.match(/(\d+) 項/)[1]),0);
   assert.ok(sum>total,'island totals add up to more than the total because of shared items');
 });
+test('GA4: opening an island sends island_open with the island code only',()=>{
+  assert.deepEqual(tracked.find(e=>e[0]==='island_open'),['island_open',{island:'jh'}]);
+});
+{window.addEventListener('click',e=>e.preventDefault(),true);
+ const back=document.querySelector('.isl-back');if(!back.hidden){back.click();await flush()}
+ pins().find(p=>p.getAttribute('data-i')==='jh').click();await flush();pins()[0].click();await flush();
+ tracked.length=0;document.querySelector('.isl-panel .isl-pb li a').click();
+ test('GA4: picking an item sends island_pick with the island and area codes only',()=>assert.deepEqual(tracked,[['island_pick',{island:'jh',area:'math'}]]));
+ document.querySelector('.isl-panel .isl-x').click();}
+tracked.length=0;
+for(const [term,want] of [['透鏡','yes'],['不存在的教材測試','no'],['不存在的教材測試','skip']]){
+  field.value=term;field.dispatchEvent(new window.Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,1700));
+}
+test('GA4: a search sends resource_search with has_result only, never the words, and not twice for the same words',()=>{
+  assert.deepEqual(tracked,[['resource_search',{has_result:'yes'}],['resource_search',{has_result:'no'}]]);
+  assert.ok(!JSON.stringify(tracked).includes('透鏡'));
+});
+field.value='';field.dispatchEvent(new window.Event('input',{bubbles:true}));await flush();
 test('no runtime errors',()=>assert.deepEqual(errors,[]));
 console.log(`islands: ${checks} checks passed`);

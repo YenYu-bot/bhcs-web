@@ -149,8 +149,13 @@ function openPanel(title,sub,c,groups,mark,more){
  requestAnimationFrame(function(){panel.classList.add('open');$('.isl-x',panel).focus()});
 }
 function closePanel(silent){if(!panel)return;var p=panel;panel=null;p.remove();if(!silent&&lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+// GA4：只送固定代號（島、區、有無結果）。site.js 的 bhcsTrack 會依統計開關與 noga 排除決定送不送。
+function track(name,params){if(typeof window.bhcsTrack==='function')window.bhcsTrack(name,params)}
+var openedIsland='',openedArea='';
 function openIsland(id,did,push){
  var I=ISLANDS.filter(function(x){return x.id===id})[0];
+ openedIsland=id;openedArea=did||'all';
+ if(push&&!did)track('island_open',{island:id});
  if(id==='picks'){openPanel('第一次來？從這裡開始','精選入口',DOCK.c,[{g:'精選入口',links:picksLinks()}],'★');if(push)go('#isl-picks');return}
  if(!I)return;
  if(I.direct){drawMap();openPanel(I.name,I.sub,I.c,groupsOf(I.direct),'燈',moreOf(I.direct));if(push)go('#isl-'+id);return}
@@ -179,6 +184,10 @@ $('.isl-back',bar).addEventListener('click',function(){closePanel(true);history.
 $('.isl-dn',bar).addEventListener('click',function(){setNight(!night)});
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(panel){closePanel();if(/^#isl-/.test(location.hash))history.replaceState(null,'',cur?'#isl-'+cur.id:location.pathname+location.search)}else if(cur&&root.contains(document.activeElement)){history.pushState(null,'',location.pathname+location.search);drawMap();var f=stage.querySelector('.isl-pin');if(f)f.focus()}});
 window.addEventListener('popstate',route);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.isl-panel .isl-pb li a,.isl-panel .isl-more a');if(a)track('island_pick',{island:openedIsland||'none',area:openedArea||'all'})});
+// 搜尋：停止輸入 1.5 秒後送一次「有沒有結果」，不送搜尋字串；同一個字串不重送。
+var searchBox=document.getElementById('resource-search'),searchTick=0,lastSearch='';
+if(searchBox)searchBox.addEventListener('input',function(){clearTimeout(searchTick);searchTick=setTimeout(function(){var v=searchBox.value.trim();if(!v||v===lastSearch)return;lastSearch=v;var s=document.getElementById('resource-filter-status');track('resource_search',{has_result:s&&/^符合/.test(s.textContent.trim())?'yes':'no'})},1500)});
 var tick=0;
 ['input','change','click'].forEach(function(ev){document.addEventListener(ev,function(e){if(e.target.closest&&e.target.closest('#islands,.isl-panel'))return;clearTimeout(tick);tick=setTimeout(refresh,60)},true)});
 (mq.addEventListener?mq.addEventListener('change',function(){if(!cur)mapPins()}):mq.addListener(function(){if(!cur)mapPins()}));
