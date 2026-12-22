@@ -53,6 +53,9 @@
 .isl-pb li a:hover{border-color:var(--c)}
 .isl-note{margin:4px 4px 2px;font-size:12px;line-height:1.45;color:#5A6474}
 .isl-full{display:block;margin-top:14px;text-align:center;font-size:14px;color:#3F7FB3}
+.isl-more{margin-top:14px;padding-top:10px;border-top:1px dashed #C9D2DE}
+.isl-more h4{margin:0 0 4px;font-size:13px;color:#5A6474}
+.isl-more a{display:block;padding:7px 0;font-size:14px;color:#16233A}
 @media(min-width:760px){.isl-panel{top:0;right:0;bottom:0;width:420px;border-radius:20px 0 0 20px}}
 @media(max-width:759px){.isl-panel{left:0;right:0;bottom:0;max-height:70vh;border-radius:20px 20px 0 0}}
 @media(max-width:600px),(max-aspect-ratio:4/5){

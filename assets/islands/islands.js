@@ -1,6 +1,8 @@
 // 學習資源頁的島嶼地圖。島上的教材清單一律從頁面下方現有的資源連結讀取（.res-sec），
 // 這裡只寫「哪個分區放在哪座島、哪個科目區」與名牌位置，所以新增教材不必改這個檔。
 // 新增一個 .res-sec 分區時，把它的 id 加進某座島的 ds[].secs（scripts/test_islands.mjs 會檢查漏掉的分區）。
+// 跨學段的教材（例如 VocabMaster）在連結上標 data-stages，再用 ds[].also:[[分區 id, 學段, 分頁名稱]] 帶到其他島。
+// 分區裡不在清單列中的連結（總覽頁、依單元查看、舊版入口）會放在清單最下方的「其他入口」，不計入項數。
 // 座標是百分比：pin.d / hot.d 對應電腦版全景圖（3:2），pin.p / hot.p 對應手機版（2:3），ds[].at 對應島嶼近景（1:1）。
 (function(){
 'use strict';
@@ -9,7 +11,7 @@ var ISLANDS=[
   pin:{d:[13,49],p:[26,92.5]},up:{p:1},hot:{d:[13,66,24,30],p:[25,83,45,17]},
   ds:[{id:'math',name:'數學樂園',secs:['res-math'],at:[31,22]},
       {id:'sci',name:'自然小營地',secs:['res-elem-science'],at:[71,20]},
-      {id:'eng',name:'拼讀小屋',secs:['res-elem-english'],at:[24,51]},
+      {id:'eng',name:'英文小屋',secs:['res-elem-english'],also:[['res-english','國小','單字']],at:[24,51]},
       {id:'game',name:'遊戲廣場',secs:['res-pk','res-chinese'],stage:'國小',at:[72,51]}]},
  {id:'jh',no:'02',name:'國中島',c:'#3F7FB3',sub:'數學・自然・英文・國文・遊戲',img:'island-jh',
   pin:{d:[44,28],p:[60,41]},hot:{d:[45,52,38,40],p:[52,55,75,28]},
@@ -21,7 +23,7 @@ var ISLANDS=[
  {id:'hs',no:'03',name:'高中島',c:'#7B5EA7',sub:'數學・英文',img:'island-hs',
   pin:{d:[84,45],p:[26,19]},hot:{d:[84,66,26,32],p:[29,30,42,18]},
   ds:[{id:'math',name:'數學塔',secs:['res-hs-math'],at:[34,28]},
-      {id:'eng',name:'單字站',secs:['res-hs-english'],at:[71,36]}]},
+      {id:'eng',name:'單字站',secs:['res-hs-english'],also:[['res-english','高中','單字']],at:[71,36]}]},
  {id:'exam',no:'04',name:'升學燈塔',c:'#C8352B',sub:'會考・學測歷屆',direct:['res-exam'],
   pin:{d:[70,21],p:[74,15]},hot:{d:[70,30,9,13],p:[74,23,22,12]}}
 ];
@@ -54,11 +56,21 @@ function groupsOf(secs,stageName){
  });
  return out;
 }
+function groupsOfD(d){
+ var out=groupsOf(d.secs,d.stage);
+ (d.also||[]).forEach(function(x){var links=groupsOf([x[0]],x[1]).reduce(function(a,g){return a.concat(g.links)},[]);if(links.length)out.push({g:x[2],links:links})});
+ return out;
+}
+function moreOf(secs){
+ var out=[];secs.forEach(function(id){var sec=document.getElementById(id);if(!sec)return;
+  [].slice.call(sec.querySelectorAll('a[href]')).forEach(function(a){if(!a.matches('.tpills > a, .science-category li > a'))out.push(a)})});
+ return out;
+}
 function picksLinks(){return [].slice.call(document.querySelectorAll('.res-pick')).length?[].slice.call(document.querySelectorAll('.res-pick')):[]}
 function linksOf(o){
  if(o.id==='picks')return picksLinks();
  if(o.direct)return groupsOf(o.direct).reduce(function(a,g){return a.concat(g.links)},[]);
- var seen=[];(o.ds||[o]).forEach(function(d){groupsOf(d.secs,d.stage).forEach(function(g){g.links.forEach(function(a){if(seen.indexOf(a)<0)seen.push(a)})})});return seen;
+ var seen=[];(o.ds||[o]).forEach(function(d){groupsOfD(d).forEach(function(g){g.links.forEach(function(a){if(seen.indexOf(a)<0)seen.push(a)})})});return seen;
 }
 function count(o){var ls=linksOf(o);return o.id==='picks'?ls.length:ls.filter(shown).length}
 function filtering(){var s=$('#resource-filter-status');return !!s&&!/^(顯示全部|共 )/.test(s.textContent.trim())}
@@ -112,7 +124,7 @@ function unclash(){
   if(a.right>b.left+2&&b.right>a.left+2&&a.bottom>b.top+2&&b.bottom>a.top+2){var up=b.top<a.top,dd=up?(b.bottom-a.top+6):(a.bottom-b.top+6);ps[i].style.marginTop=((parseFloat(ps[i].style.marginTop)||0)+(up?-dd:dd))+'px'}}
  ps.forEach(function(p){var r=p.getBoundingClientRect();if(r.left<sr.left+2)p.style.marginLeft=(sr.left+2-r.left)+'px';else if(r.right>sr.right-2)p.style.marginLeft=(sr.right-2-r.right)+'px'});
 }
-function openPanel(title,sub,c,groups,mark){
+function openPanel(title,sub,c,groups,mark,more){
  closePanel(true);lastFocus=document.activeElement;
  var filt=filtering();
  groups=groups.map(function(g){return {g:g.g,links:g.links.filter(function(a){return !filt||shown(a)})}}).filter(function(g){return g.links.length});
@@ -129,6 +141,7 @@ function openPanel(title,sub,c,groups,mark){
    if(a.target)na.target=a.target;if(a.rel)na.rel=a.rel;if(a.title)na.title=a.title;li.appendChild(na);
    var src=noteOf(a)||a.querySelector('.res-pick-note');if(src)li.appendChild(el('p',{'class':'isl-note',text:src.textContent.trim()}));ul.appendChild(li)});
   box.appendChild(ul);body.appendChild(box)});
+ if(more&&more.length){var mp=el('div',{'class':'isl-more'},[el('h4',{text:'其他入口'})]);more.forEach(function(a){var na=el('a',{href:a.getAttribute('href'),text:a.textContent.replace(/\s+/g,' ').trim()});if(a.target)na.target=a.target;if(a.rel)na.rel=a.rel;mp.appendChild(na)});body.appendChild(mp)}
  body.appendChild(el('a',{'class':'isl-full',href:'#resource-finder-title',text:'看完整清單與篩選 ↓'}));
  panel.appendChild(body);document.body.appendChild(panel);
  requestAnimationFrame(function(){panel.classList.add('open');$('.isl-x',panel).focus()});
@@ -138,10 +151,10 @@ function openIsland(id,did,push){
  var I=ISLANDS.filter(function(x){return x.id===id})[0];
  if(id==='picks'){openPanel('第一次來？從這裡開始','精選入口',DOCK.c,[{g:'精選入口',links:picksLinks()}],'★');if(push)go('#isl-picks');return}
  if(!I)return;
- if(I.direct){drawMap();openPanel(I.name,I.sub,I.c,groupsOf(I.direct),'燈');if(push)go('#isl-'+id);return}
+ if(I.direct){drawMap();openPanel(I.name,I.sub,I.c,groupsOf(I.direct),'燈',moreOf(I.direct));if(push)go('#isl-'+id);return}
  drawIsland(I);if(push)go('#isl-'+id+(did?'-'+did:''));
  var d=I.ds.filter(function(x){return x.id===did})[0];
- if(d)openPanel(d.name,I.name,I.c,groupsOf(d.secs,d.stage),d.name.charAt(0));
+ if(d)openPanel(d.name,I.name,I.c,groupsOfD(d),d.name.charAt(0),d.stage?[]:moreOf(d.secs));
 }
 function go(h){if(location.hash!==h)history.pushState({isl:1},'',h)}
 function route(){var m=/^#isl-([a-z]+)(?:-([a-z]+))?$/.exec(location.hash);closePanel(true);if(!m){if(cur||root.classList.contains('isl-in'))drawMap();return}openIsland(m[1],m[2],false)}

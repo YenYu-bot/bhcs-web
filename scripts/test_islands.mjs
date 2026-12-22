@@ -93,5 +93,20 @@ test('search results show on the map: only 國中島 keeps matches',()=>{
   assert.deepEqual(dims,[true,false,true,true]);
   assert.match(pins()[1].textContent,/ \/ 170 項/);
 });
+field.value='';field.dispatchEvent(new window.Event('input',{bubbles:true}));await flush();
+// Every link in the list below must be reachable from some island (as a listed item or under 其他入口).
+const reached=new Map();const grab=where=>{const p=document.querySelector('.isl-panel');if(p)for(const a of p.querySelectorAll('.isl-pb li a,.isl-more a')){const h=a.getAttribute('href');reached.set(h,[...(reached.get(h)||[]),where])}};
+for(const id of pins().map(p=>p.getAttribute('data-i'))){
+  pins().find(p=>p.getAttribute('data-i')===id).click();await flush();grab(id);
+  for(const d of pins().map(p=>p.getAttribute('data-d')).filter(Boolean)){pins().find(p=>p.getAttribute('data-d')===d).click();await flush();grab(id+'-'+d);document.querySelector('.isl-panel .isl-x')?.click();await flush()}
+  document.querySelector('.isl-panel .isl-x')?.click();const back=document.querySelector('.isl-back');if(!back.hidden){back.click();await flush()}
+}
+test('every link in the resource list can be reached from the islands',()=>{
+  const missing=[...document.querySelectorAll('.res-sec a[href]')].map(a=>a.getAttribute('href')).filter(h=>!reached.has(h));
+  assert.deepEqual(missing,[]);
+});
+test('VocabMaster is on 國小島, 國中島 and 高中島',()=>{
+  assert.deepEqual(reached.get('https://yenyu-bot.github.io/vocabmaster/'),['elem-eng','jh-eng','hs-eng']);
+});
 test('no runtime errors',()=>assert.deepEqual(errors,[]));
 console.log(`islands: ${checks} checks passed`);
