@@ -79,7 +79,7 @@ function pin(o,num,cls,x,y,c){
  var n=count(o),total=linksOf(o).length;
  var b=el('button',{type:'button','class':'isl-pin'+(cls||'')+(filtering()&&!n&&o.id!=='picks'?' dim':''),style:'--c:'+c+';left:'+x+'%;top:'+y+'%',
   'aria-label':num+' '+o.name+'，'+(filtering()&&o.id!=='picks'?'符合 '+n+' 項，共 '+total:total)+' 項'+(o.sub?'，'+o.sub:'')},
-  [el('i',{text:num}),el('span',{},[el('b',{text:o.name},[]),el('em',{text:(filtering()&&o.id!=='picks'?n+' / '+total:total)+' 項'}),o.sub&&!cls?el('small',{text:o.sub}):null])]);
+  [el('i',{text:num}),el('span',{},[el('b',{text:o.name},[]),el('em',{text:(filtering()&&o.id!=='picks'?n+' / '+total:total)+' 項'}),o.sub?el('small',{text:o.sub}):null])]);
  return b;
 }
 // 夜晚圖只在切到夜晚時才載入（記住夜晚模式的人一開頁就載），首屏只載白天圖。
