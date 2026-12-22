@@ -93,7 +93,15 @@ test('search results show on the map: only 國中島 keeps matches',()=>{
   assert.deepEqual(dims,[true,false,true,true]);
   assert.match(pins()[1].textContent,/ \/ 170 項/);
 });
-field.value='';field.dispatchEvent(new window.Event('input',{bubbles:true}));await flush();
+test('while searching, the 第一次來？ dock and the featured picks are both hidden',()=>{
+  assert.equal(pins().length,4,'dock pin hidden');
+  assert.equal(document.querySelector('.res-picks').hidden,true,'featured picks hidden');
+});
+field.value='';field.dispatchEvent(new window.Event('input',{bubbles:true}));await flush();await flush();
+test('clearing the search brings the dock and the featured picks back',()=>{
+  assert.equal(pins().length,5);assert.equal(pins()[4].getAttribute('data-i'),'picks');
+  assert.equal(document.querySelector('.res-picks').hidden,false);
+});
 // Every link in the list below must be reachable from some island (as a listed item or under 其他入口).
 const reached=new Map();const grab=where=>{const p=document.querySelector('.isl-panel');if(p)for(const a of p.querySelectorAll('.isl-pb li a,.isl-more a')){const h=a.getAttribute('href');reached.set(h,[...(reached.get(h)||[]),where])}};
 for(const id of pins().map(p=>p.getAttribute('data-i'))){

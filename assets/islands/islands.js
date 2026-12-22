@@ -98,10 +98,12 @@ function clearStage(){stage.querySelectorAll('picture,img,.isl-pin,.isl-hot').fo
 function mapPins(){
  stage.querySelectorAll('.isl-pin,.isl-hot').forEach(function(n){n.remove()});
  var k=mq.matches?'p':'d';
- ISLANDS.concat([DOCK]).forEach(function(o){
+ // 篩選或搜尋時，「第一次來？」碼頭和頁面上的精選區一起隱藏（精選區由篩選程式隱藏），清除後恢復。
+ var all=filtering()?ISLANDS:ISLANDS.concat([DOCK]);
+ all.forEach(function(o){
   var h=o.hot[k];stage.appendChild(el('button',{type:'button','class':'isl-hot',tabindex:'-1','aria-hidden':'true','data-i':o.id,style:'left:'+h[0]+'%;top:'+h[1]+'%;width:'+h[2]+'%;height:'+h[3]+'%'}));
  });
- ISLANDS.concat([DOCK]).forEach(function(o){var p=o.pin[k],b=pin(o,o.no,o.up&&o.up[k]?' up':'',p[0],p[1],o.c);b.setAttribute('data-i',o.id);stage.appendChild(b)});
+ all.forEach(function(o){var p=o.pin[k],b=pin(o,o.no,o.up&&o.up[k]?' up':'',p[0],p[1],o.c);b.setAttribute('data-i',o.id);stage.appendChild(b)});
  requestAnimationFrame(unclash);
 }
 function islandPins(I){
