@@ -26,7 +26,10 @@ const legacy={"res-math":"07a9d53914885f568348e851dc5a3974a105e1ef75d6ed80807b28
  const countTitle='<h3>國中英文<span class="count">51 項</span></h3>';
  assert.equal(match[0].split(capRow).length-1,1,'exact CAP links appear once');
  assert.equal(match[0].split(countTitle).length-1,1,'derived English count appears once');
- assert.equal(hash(match[0].replace(capRow,'').replace(countTitle,countTitle.replace('51 項','49 項'))),expected,'exact junior-high English with approved privacy notices and workbook scope guidance, excluding the separately checked CAP links and count');
+ // 2026-12-22: VocabMaster also serves 國小 and 高中 students, so its link carries those stages for the filter and the island map.
+ const vocabMasterStages=' data-stages="國小 國中 高中" data-grades="g2 g3 g4 g6 elem g7 g8 g9 jh g10 g11 hs"';
+ assert.equal(match[0].split('<a href="https://yenyu-bot.github.io/vocabmaster/"'+vocabMasterStages+' title=').length-1,1,'VocabMaster stage tags appear once, on its own link');
+ assert.equal(hash(match[0].replace(vocabMasterStages,'').replace(capRow,'').replace(countTitle,countTitle.replace('51 項','49 項'))),expected,'exact junior-high English with approved privacy notices and workbook scope guidance, excluding the separately checked CAP links and count');
  }else assert.equal(hash(match[0]),expected,id+' unchanged');}
 assert.equal((resources.match(/href="tools\/english-vocabulary-109-115.html"/g)||[]).length,1);assert.match(resources,/'res-hs-english':\['高中','quiz'\]/);assertResourceDirectoryTotal(resources);assert.match(resources,/id="vocabulary-practice-note"/);
 assert.match(html,/<link rel="canonical" href="https:\/\/www.bhcs.com.tw\/tools\/english-vocabulary-109-115.html">/);assert.ok(!html.includes('noindex'));assert.ok(!html.includes('隔離驗收版'));assert.ok(!html.includes('libfile_'));assert.ok(!html.includes('appgprj_'));assert.ok(!html.includes('several74727'));assert.ok(!html.includes('localStorage'));assert.ok(!html.includes('fetch('));assert.ok(!/\b(?:src|href)=["']https?:/.test(html.replace(/<a\b[^>]*>/g,'').replace(/<link rel="canonical"[^>]*>/,'')),'No external resource dependencies');
