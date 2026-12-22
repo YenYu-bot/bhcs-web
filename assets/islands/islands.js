@@ -82,26 +82,24 @@ function pin(o,num,cls,x,y,c){
   [el('i',{text:num}),el('span',{},[el('b',{text:o.name},[]),el('em',{text:(filtering()&&o.id!=='picks'?n+' / '+total:total)+' 項'}),o.sub&&!cls?el('small',{text:o.sub}):null])]);
  return b;
 }
-function mapImages(){
- var frag=document.createDocumentFragment();
- ['day','night'].forEach(function(t){var p=el('picture',{'class':t==='night'?'isl-n':''});
-  p.appendChild(el('source',{media:'(max-width: 600px), (max-aspect-ratio: 4/5)',srcset:BASE+'map-phone-'+t+'.webp',width:'1024',height:'1536'}));
-  p.appendChild(el('img',{src:BASE+'map-desktop-'+t+'.webp',alt:'',width:'1536',height:'1024',decoding:'async'}));frag.appendChild(p)});
- return frag;
-}
-function islandImages(I){
- var frag=document.createDocumentFragment();
- ['day','night'].forEach(function(t){frag.appendChild(el('img',{'class':t==='night'?'isl-n':'',src:BASE+I.img+'-'+t+'.webp',alt:'',width:'1024',height:'1024',decoding:'async'}))});
- return frag;
-}
+// 夜晚圖只在切到夜晚時才載入（記住夜晚模式的人一開頁就載），首屏只載白天圖。
+function mapPicture(t){var p=el('picture',{'class':t==='night'?'isl-n':''});
+ p.appendChild(el('source',{media:'(max-width: 600px), (max-aspect-ratio: 4/5)',srcset:BASE+'map-phone-'+t+'.webp',width:'1024',height:'1536'}));
+ p.appendChild(el('img',{src:BASE+'map-desktop-'+t+'.webp',alt:'',width:'1536',height:'1024',decoding:'async'}));return p}
+function islandImg(I,t){return el('img',{'class':t==='night'?'isl-n':'',src:BASE+I.img+'-'+t+'.webp',alt:'',width:'1024',height:'1024',decoding:'async'})}
+function mapImages(){var frag=document.createDocumentFragment();frag.appendChild(mapPicture('day'));if(night)frag.appendChild(mapPicture('night'));return frag}
+function islandImages(I){var frag=document.createDocumentFragment();frag.appendChild(islandImg(I,'day'));if(night)frag.appendChild(islandImg(I,'night'));return frag}
+function loadNight(){var day=stage.querySelector('picture,img');if(!day||stage.querySelector('.isl-n'))return;day.parentNode.insertBefore(cur?islandImg(cur,'night'):mapPicture('night'),day.nextSibling)}
 function clearStage(){stage.querySelectorAll('picture,img,.isl-pin,.isl-hot').forEach(function(n){n.remove()})}
 function mapPins(){
  stage.querySelectorAll('.isl-pin,.isl-hot').forEach(function(n){n.remove()});
  var k=mq.matches?'p':'d';
- ISLANDS.concat([DOCK]).forEach(function(o){
+ // 篩選或搜尋時，「第一次來？」碼頭和頁面上的精選區一起隱藏（精選區由篩選程式隱藏），清除後恢復。
+ var all=filtering()?ISLANDS:ISLANDS.concat([DOCK]);
+ all.forEach(function(o){
   var h=o.hot[k];stage.appendChild(el('button',{type:'button','class':'isl-hot',tabindex:'-1','aria-hidden':'true','data-i':o.id,style:'left:'+h[0]+'%;top:'+h[1]+'%;width:'+h[2]+'%;height:'+h[3]+'%'}));
  });
- ISLANDS.concat([DOCK]).forEach(function(o){var p=o.pin[k],b=pin(o,o.no,o.up&&o.up[k]?' up':'',p[0],p[1],o.c);b.setAttribute('data-i',o.id);stage.appendChild(b)});
+ all.forEach(function(o){var p=o.pin[k],b=pin(o,o.no,o.up&&o.up[k]?' up':'',p[0],p[1],o.c);b.setAttribute('data-i',o.id);stage.appendChild(b)});
  requestAnimationFrame(unclash);
 }
 function islandPins(I){
@@ -147,13 +145,18 @@ function openPanel(title,sub,c,groups,mark,more){
    var src=noteOf(a)||a.querySelector('.res-pick-note');if(src)li.appendChild(el('p',{'class':'isl-note',text:src.textContent.trim()}));ul.appendChild(li)});
   box.appendChild(ul);body.appendChild(box)});
  if(more&&more.length){var mp=el('div',{'class':'isl-more'},[el('h4',{text:'其他入口'})]);more.forEach(function(a){var na=el('a',{href:a.getAttribute('href'),text:a.textContent.replace(/\s+/g,' ').trim()});if(a.target)na.target=a.target;if(a.rel)na.rel=a.rel;mp.appendChild(na)});body.appendChild(mp)}
- body.appendChild(el('a',{'class':'isl-full',href:'#resource-finder-title',text:'看完整清單與篩選 ↓'}));
+ body.appendChild(el('a',{'class':'isl-full',href:'#resource-list-title',text:'看完整清單 ↓'}));
  panel.appendChild(body);document.body.appendChild(panel);
  requestAnimationFrame(function(){panel.classList.add('open');$('.isl-x',panel).focus()});
 }
 function closePanel(silent){if(!panel)return;var p=panel;panel=null;p.remove();if(!silent&&lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+// GA4：只送固定代號（島、區、有無結果）。site.js 的 bhcsTrack 會依統計開關與 noga 排除決定送不送。
+function track(name,params){if(typeof window.bhcsTrack==='function')window.bhcsTrack(name,params)}
+var openedIsland='',openedArea='';
 function openIsland(id,did,push){
  var I=ISLANDS.filter(function(x){return x.id===id})[0];
+ openedIsland=id;openedArea=did||'all';
+ if(push&&!did)track('island_open',{island:id});
  if(id==='picks'){openPanel('第一次來？從這裡開始','精選入口',DOCK.c,[{g:'精選入口',links:picksLinks()}],'★');if(push)go('#isl-picks');return}
  if(!I)return;
  if(I.direct){drawMap();openPanel(I.name,I.sub,I.c,groupsOf(I.direct),'燈',moreOf(I.direct));if(push)go('#isl-'+id);return}
@@ -163,9 +166,13 @@ function openIsland(id,did,push){
 }
 function go(h){if(location.hash!==h)history.pushState({isl:1},'',h)}
 function route(){var m=/^#isl-([a-z]+)(?:-([a-z]+))?$/.exec(location.hash);closePanel(true);if(!m){if(cur||root.classList.contains('isl-in'))drawMap();return}openIsland(m[1],m[2],false)}
-function setNight(v){night=v;root.classList.toggle('isl-night',v);var b=$('.isl-dn',bar);b.setAttribute('aria-pressed',String(v));b.textContent=v?'☀ 白天':'☾ 夜晚';try{localStorage.setItem('bhcs-isl-night',v?'1':'0')}catch(e){}}
+function setNight(v){night=v;if(v)loadNight();root.classList.toggle('isl-night',v);var b=$('.isl-dn',bar);b.setAttribute('aria-pressed',String(v));b.textContent=v?'☀ 白天':'☾ 夜晚';try{localStorage.setItem('bhcs-isl-night',v?'1':'0')}catch(e){}}
 function refresh(){if(cur)islandPins(cur);else mapPins()}
 
+// 搜尋列在地圖上方（頁面順序）；篩選程式把「第一次來？」精選區插在搜尋列下方，移到地圖下方，讓首屏先看到搜尋框和地圖。
+var picksSec=document.querySelector('.res-picks');if(picksSec&&picksSec.compareDocumentPosition(root)&Node.DOCUMENT_POSITION_FOLLOWING)root.after(picksSec);
+// 總數說明：跨學段教材（例如 VocabMaster、雙人 PK）會出現在多座島，所以各島項數加總會多於總數。
+var countNote=$('#isl-count',root);if(countNote)countNote.textContent='共 '+document.querySelectorAll('.res-sec .tpills > a, .res-sec .science-category li > a').length+' 項；跨學段教材會出現在多座島，各島項數加總會多於總數。';
 root.classList.add('isl-on');setNight(night);
 stage.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
  if(t.getAttribute('data-i'))openIsland(t.getAttribute('data-i'),null,true);
@@ -178,6 +185,10 @@ $('.isl-back',bar).addEventListener('click',function(){closePanel(true);history.
 $('.isl-dn',bar).addEventListener('click',function(){setNight(!night)});
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(panel){closePanel();if(/^#isl-/.test(location.hash))history.replaceState(null,'',cur?'#isl-'+cur.id:location.pathname+location.search)}else if(cur&&root.contains(document.activeElement)){history.pushState(null,'',location.pathname+location.search);drawMap();var f=stage.querySelector('.isl-pin');if(f)f.focus()}});
 window.addEventListener('popstate',route);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.isl-panel .isl-pb li a,.isl-panel .isl-more a');if(a)track('island_pick',{island:openedIsland||'none',area:openedArea||'all'})});
+// 搜尋：停止輸入 1.5 秒後送一次「有沒有結果」，不送搜尋字串；同一個字串不重送。
+var searchBox=document.getElementById('resource-search'),searchTick=0,lastSearch='';
+if(searchBox)searchBox.addEventListener('input',function(){clearTimeout(searchTick);searchTick=setTimeout(function(){var v=searchBox.value.trim();if(!v||v===lastSearch)return;lastSearch=v;var s=document.getElementById('resource-filter-status');track('resource_search',{has_result:s&&/^符合/.test(s.textContent.trim())?'yes':'no'})},1500)});
 var tick=0;
 ['input','change','click'].forEach(function(ev){document.addEventListener(ev,function(e){if(e.target.closest&&e.target.closest('#islands,.isl-panel'))return;clearTimeout(tick);tick=setTimeout(refresh,60)},true)});
 (mq.addEventListener?mq.addEventListener('change',function(){if(!cur)mapPins()}):mq.addListener(function(){if(!cur)mapPins()}));

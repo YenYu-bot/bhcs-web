@@ -66,7 +66,7 @@ async function overflowingElements(p){
    const ctx=await browser.newContext({viewport:{width,height:width===390?844:800},reducedMotion:'reduce'});
    await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());await ctx.addInitScript(gtagStub);
    for(const file of pages){
-    const p=await ctx.newPage(),errors=[],httpErrors=[];p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)httpErrors.push(r.status()+' '+r.url())});
+    const p=await ctx.newPage(),errors=[],httpErrors=[];p.on('pageerror',e=>errors.push(e.message));const requested=[];p.on('request',r=>requested.push(r.url()));p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)httpErrors.push(r.status()+' '+r.url())});
     const row={file,width};
     try{
      await p.goto(base+'/'+file,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
@@ -87,6 +87,18 @@ async function overflowingElements(p){
      if(await p.locator('script[src*="assets/site.js"]').count())assert.equal(await p.locator('script[src*="googletagmanager"]').count(),0,'page must not insert a second GA loader when gtag exists');
      if(file==='ziyuan.html'){
       // 島嶼地圖：五個名牌不互相重疊、不超出地圖；進國中島、開數學村清單、Escape 關閉、回到全島。
+      // 首載只下載白天的地圖（≤220KB），夜晚圖要切到夜晚才下載。
+      {const art=requested.filter(u=>u.includes('/assets/islands/art/'));assert.equal(art.filter(u=>u.includes('-night')).length,0,'no night art on first load: '+art.join(' '));assert.equal(art.length,1,'exactly one map picture on first load: '+art.join(' '));
+       await p.locator('#islands .isl-dn').click();await p.waitForFunction(()=>{const i=document.querySelector('#islands .isl-n img,#islands img.isl-n');return i&&i.complete&&i.naturalWidth>0});
+       assert.ok(requested.some(u=>u.includes('/assets/islands/art/map-')&&u.includes('-night.webp')),'switching to night loads the night map');
+       await p.locator('#islands .isl-dn').click();await settle(p);}
+      // 首屏：搜尋框在地圖上方、一打開就看得到；地圖高度不超過桌機 min(55vh,560px)、手機 62vh；捲過地圖時搜尋列仍固定在上方。
+      {const vh=p.viewportSize().height;const sb=await p.locator('#resource-search').boundingBox(),st=await p.locator('#islands .isl-stage').boundingBox();
+       assert.ok(sb&&sb.y>=0&&sb.y+sb.height<=vh,'search box is visible on the first screen');assert.ok(sb.y<st.y,'search box sits above the map');
+       assert.ok(st.height<=(width<=600?0.62*vh:Math.min(0.55*vh,560))+1,'map height stays within the first-screen limit');
+       await p.evaluate(()=>{const s=document.querySelector('#islands .isl-stage');scrollTo(0,s.getBoundingClientRect().bottom+scrollY-200)});await settle(p);
+       const bar=await p.locator('.res-bar').boundingBox();assert.ok(bar&&bar.y>=-1&&bar.y<120,'search bar stays pinned while scrolling past the map');
+       await p.evaluate(()=>scrollTo(0,0));await settle(p);}
       const islPins=p.locator('#islands .isl-pin');assert.equal(await islPins.count(),5,'four islands and the dock');
       const boxes=async()=>{const st=await p.locator('#islands .isl-stage').boundingBox();const bs=[];for(let i=0;i<await islPins.count();i++)bs.push(await islPins.nth(i).boundingBox());return{st,bs}};
       {const{st,bs}=await boxes();for(const b of bs)assert.ok(b.x>=st.x-1&&b.x+b.width<=st.x+st.width+1&&b.y>=st.y-1&&b.y+b.height<=st.y+st.height+1,'island label stays inside the map');
@@ -100,6 +112,7 @@ async function overflowingElements(p){
        await p.locator('#islands').screenshot({path:path.join(out,'375-ziyuan-islands.png')});
        await p.setViewportSize({width:390,height:844});await p.waitForTimeout(150);await settle(p);}
       await p.locator('#islands .isl-pin[data-i="jh"]').click();await settle(p);
+      assert.deepEqual((await eventsOf(p)).filter(e=>e[0]==='island_open'),[['island_open',{page_group:'resources',island:'jh'}]],'GA4 island_open sends only fixed codes');
       assert.equal(await islPins.count(),5,'five subject areas on 國中島');
       await p.waitForFunction(()=>[...document.querySelectorAll('#islands img')].every(i=>i.complete));await settle(p);
       await p.locator('#islands').screenshot({path:path.join(out,width+'-ziyuan-island-jh.png')});
@@ -200,6 +213,13 @@ async function overflowingElements(p){
    catch(e){row.pass=false;row.error=e.message}
    results.push(row);await ctx.close();
   }
+  // 關掉 JavaScript：島嶼地圖不出現，改顯示逐科的文字入口，每一個都連到頁面上的科目區。
+  {const ctx=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());const p=await ctx.newPage(),row={flow:'resources without JavaScript'};
+   try{await p.goto(base+'/ziyuan.html',{waitUntil:'load'});assert.equal(await p.locator('#islands .isl-stage').isVisible(),false,'no map without JavaScript');
+    const hrefs=await p.locator('#islands .isl-links a').evaluateAll(as=>as.map(a=>a.getAttribute('href')));const ids=await p.locator('.res-sec').evaluateAll(ss=>ss.map(s=>'#'+s.id));
+    for(const id of ids)assert.ok(hrefs.includes(id),'text entrance to '+id);for(const h of hrefs)assert.ok(ids.includes(h),h+' points at a subject section');
+    assert.ok(await p.locator('#islands .isl-links').isVisible());await p.locator('#islands .isl-links a[href="#res-science"]').first().click();assert.equal(new URL(p.url()).hash,'#res-science');row.pass=true}catch(e){row.pass=false;row.error=e.message}
+   results.push(row);await ctx.close();}
   {const ctx=await browser.newContext({viewport:{width:1280,height:800}});await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());const p=await ctx.newPage(),row={flow:'analytics loader'};
    try{await p.goto(base+'/index.html',{waitUntil:'networkidle'});assert.equal(await p.locator('script[src*="googletagmanager.com/gtag/js?id=G-GHN2GDS2RQ"]').count(),1,'single GA loader');assert.ok(await p.evaluate(()=>window.dataLayer.some(a=>a[0]==='config'&&a[1]==='G-GHN2GDS2RQ')),'config pushed');row.pass=true}catch(e){row.pass=false;row.error=e.message}
    results.push(row);await ctx.close();}

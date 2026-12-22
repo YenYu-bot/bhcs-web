@@ -35,9 +35,14 @@ test('every illustration exists as WebP, day and night',()=>{
   const files=['map-desktop','map-phone',...islands.filter(I=>I.img).map(I=>I.img)].flatMap(n=>[n+'-day.webp',n+'-night.webp']);
   for(const f of files){const p=path.join(root,'assets/islands/art',f);assert.ok(fs.existsSync(p),f);const b=fs.readFileSync(p);assert.equal(b.subarray(8,12).toString(),'WEBP',f+' is WebP');assert.ok(b.length<400_000,f+' stays under 400 KB')}
 });
+test('the first-screen map pictures stay within 220 KB',()=>{
+  for(const f of ['map-desktop-day.webp','map-phone-day.webp'])assert.ok(fs.statSync(path.join(root,'assets/islands/art',f)).size<=220*1024,f+' is at most 220 KB');
+});
 test('the page keeps crawlable text entrances and loads the map as separate files',()=>{
   assert.match(page,/<section class="isl" id="islands" aria-labelledby="isl-title">/);
-  for(const id of ['res-math','res-jh-math','res-hs-math','res-exam'])assert.ok(page.includes(`<li><a href="#${id}">`),'text entrance to '+id);
+  const noJs=page.match(/<ul class="isl-links"[\s\S]*?<\/ul>/)[0];
+  for(const id of sections)assert.ok(noJs.includes(`<a href="#${id}">`),'subject text entrance to '+id+' without JavaScript');
+  for(const name of ['01 國小島','02 國中島','03 高中島','04 升學燈塔'])assert.ok(noJs.includes(`<b>${name}</b>`),name);
   assert.ok(page.includes('<script src="assets/islands/islands.js?v=')&&page.includes('<link rel="stylesheet" href="assets/islands/islands.css?v='));
   const map=page.slice(page.indexOf('<section class="isl"'),page.indexOf('<section class="resource-finder"'));
   assert.ok(!/href="(?!#)/.test(map),'the map section adds no counted tool links');
@@ -48,6 +53,7 @@ const errors=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(
 const dom=new JSDOM(page,{url:'https://www.bhcs.com.tw/ziyuan.html',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,
   beforeParse(w){w.matchMedia=q=>({matches:false,media:q,addEventListener(){},addListener(){}});w.HTMLElement.prototype.scrollIntoView=()=>{};}});
 const {window}=dom,{document}=window;
+const tracked=[];window.bhcsTrack=(name,params)=>tracked.push([name,JSON.parse(JSON.stringify(params))]);
 window.eval(script);
 const flush=()=>new Promise(r=>setTimeout(r,120));
 const pins=()=>[...document.querySelectorAll('#islands .isl-pin')];
@@ -93,7 +99,15 @@ test('search results show on the map: only 國中島 keeps matches',()=>{
   assert.deepEqual(dims,[true,false,true,true]);
   assert.match(pins()[1].textContent,/ \/ 170 項/);
 });
-field.value='';field.dispatchEvent(new window.Event('input',{bubbles:true}));await flush();
+test('while searching, the 第一次來？ dock and the featured picks are both hidden',()=>{
+  assert.equal(pins().length,4,'dock pin hidden');
+  assert.equal(document.querySelector('.res-picks').hidden,true,'featured picks hidden');
+});
+field.value='';field.dispatchEvent(new window.Event('input',{bubbles:true}));await flush();await flush();
+test('clearing the search brings the dock and the featured picks back',()=>{
+  assert.equal(pins().length,5);assert.equal(pins()[4].getAttribute('data-i'),'picks');
+  assert.equal(document.querySelector('.res-picks').hidden,false);
+});
 // Every link in the list below must be reachable from some island (as a listed item or under 其他入口).
 const reached=new Map();const grab=where=>{const p=document.querySelector('.isl-panel');if(p)for(const a of p.querySelectorAll('.isl-pb li a,.isl-more a')){const h=a.getAttribute('href');reached.set(h,[...(reached.get(h)||[]),where])}};
 for(const id of pins().map(p=>p.getAttribute('data-i'))){
@@ -108,5 +122,42 @@ test('every link in the resource list can be reached from the islands',()=>{
 test('VocabMaster is on 國小島, 國中島 and 高中島',()=>{
   assert.deepEqual(reached.get('https://yenyu-bot.github.io/vocabmaster/'),['elem-eng','jh-eng','hs-eng']);
 });
+test('the map explains that cross-level items make the island totals add up to more than the total',()=>{
+  const total=document.querySelectorAll('.res-sec .tpills > a, .res-sec .science-category li > a').length;
+  assert.equal(document.getElementById('isl-count').textContent,`共 ${total} 項；跨學段教材會出現在多座島，各島項數加總會多於總數。`);
+  const sum=pins().slice(0,4).reduce((n,p)=>n+Number(p.querySelector('em').textContent.match(/(\d+) 項/)[1]),0);
+  assert.ok(sum>total,'island totals add up to more than the total because of shared items');
+});
+test('GA4: opening an island sends island_open with the island code only',()=>{
+  assert.deepEqual(tracked.find(e=>e[0]==='island_open'),['island_open',{island:'jh'}]);
+});
+{window.addEventListener('click',e=>e.preventDefault(),true);
+ const back=document.querySelector('.isl-back');if(!back.hidden){back.click();await flush()}
+ pins().find(p=>p.getAttribute('data-i')==='jh').click();await flush();pins()[0].click();await flush();
+ tracked.length=0;document.querySelector('.isl-panel .isl-pb li a').click();
+ test('GA4: picking an item sends island_pick with the island and area codes only',()=>assert.deepEqual(tracked,[['island_pick',{island:'jh',area:'math'}]]));
+ document.querySelector('.isl-panel .isl-x').click();}
+tracked.length=0;
+for(const [term,want] of [['透鏡','yes'],['不存在的教材測試','no'],['不存在的教材測試','skip']]){
+  field.value=term;field.dispatchEvent(new window.Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,1700));
+}
+test('GA4: a search sends resource_search with has_result only, never the words, and not twice for the same words',()=>{
+  assert.deepEqual(tracked,[['resource_search',{has_result:'yes'}],['resource_search',{has_result:'no'}]]);
+  assert.ok(!JSON.stringify(tracked).includes('透鏡'));
+});
+field.value='';field.dispatchEvent(new window.Event('input',{bubbles:true}));await flush();
+{const back=document.querySelector('.isl-back');if(!back.hidden){back.click();await flush()}}
+test('night pictures are only added after switching to night',()=>{
+  const st=document.querySelector('#islands .isl-stage');
+  assert.equal(st.querySelectorAll('.isl-n').length,0,'no night picture on the day map');
+  document.querySelector('#islands .isl-dn').click();
+  assert.equal(st.querySelectorAll('picture.isl-n').length,1,'night map added');
+  assert.match(st.querySelector('picture.isl-n img').getAttribute('src'),/map-desktop-night\.webp$/);
+});
+pins().find(p=>p.getAttribute('data-i')==='hs').click();await flush();
+test('an island opened at night comes with its night picture',()=>{
+  assert.match(document.querySelector('#islands .isl-stage img.isl-n').getAttribute('src'),/island-hs-night\.webp$/);
+});
+document.querySelector('#islands .isl-dn').click();document.querySelector('.isl-back').click();await flush();
 test('no runtime errors',()=>assert.deepEqual(errors,[]));
 console.log(`islands: ${checks} checks passed`);
