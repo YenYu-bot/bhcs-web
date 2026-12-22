@@ -93,6 +93,7 @@ async function overflowingElements(p){
        for(let i=0;i<bs.length;i++)for(let j=0;j<i;j++){const a=bs[i],b=bs[j];assert.ok(a.x+a.width<=b.x+1||b.x+b.width<=a.x+1||a.y+a.height<=b.y+1||b.y+b.height<=a.y+1,'island labels do not overlap')}}
       await p.locator('#islands').screenshot({path:path.join(out,width+'-ziyuan-islands.png')});
       await p.locator('#islands .isl-pin[data-i="jh"]').click();await settle(p);
+      assert.deepEqual((await eventsOf(p)).filter(e=>e[0]==='island_open'),[['island_open',{page_group:'resources',island:'jh'}]],'GA4 island_open sends only fixed codes');
       assert.equal(await islPins.count(),5,'five subject areas on 國中島');
       await p.waitForFunction(()=>[...document.querySelectorAll('#islands img')].every(i=>i.complete));await settle(p);
       await p.locator('#islands').screenshot({path:path.join(out,width+'-ziyuan-island-jh.png')});
