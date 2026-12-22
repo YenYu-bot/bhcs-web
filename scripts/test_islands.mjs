@@ -56,7 +56,7 @@ await flush();
 test('the map shows four islands and the dock without errors',()=>{
   assert.deepEqual(errors,[]);
   assert.equal(pins().length,5);
-  assert.match(pins()[1].textContent,/國中島169 項/);
+  assert.match(pins()[1].textContent,/國中島170 項/);
 });
 pins()[1].click();await flush();
 test('entering 國中島 shows its five subject areas',()=>{
@@ -72,6 +72,14 @@ test('數學村 lists the 59 junior-high math generators by grade',()=>{
 });
 document.dispatchEvent(new window.KeyboardEvent('keydown',{key:'Escape'}));await flush();
 test('Escape closes the list',()=>assert.equal(document.querySelector('.isl-panel'),null));
+pins()[4].click();await flush();
+test('國文書院 lists all eight resources including the new nine-reading page once',()=>{
+  assert.equal(window.location.hash,'#isl-jh-chi');
+  assert.equal(panelLinks(),8);
+  assert.equal(document.querySelectorAll('.isl-pb li a[href="tools/chinese-reading.html"]').length,1);
+});
+document.dispatchEvent(new window.KeyboardEvent('keydown',{key:'Escape'}));await flush();
+
 document.querySelector('.isl-back').click();await flush();
 pins()[3].click();await flush();
 test('the lighthouse opens 會考 and 學測 with their sign-in notes',()=>{
@@ -83,7 +91,7 @@ const field=document.getElementById('resource-search');field.value='透鏡';fiel
 test('search results show on the map: only 國中島 keeps matches',()=>{
   const dims=pins().slice(0,4).map(p=>p.classList.contains('dim'));
   assert.deepEqual(dims,[true,false,true,true]);
-  assert.match(pins()[1].textContent,/ \/ 169 項/);
+  assert.match(pins()[1].textContent,/ \/ 170 項/);
 });
 test('no runtime errors',()=>assert.deepEqual(errors,[]));
 console.log(`islands: ${checks} checks passed`);

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國中閱讀理解｜百宏文教機構</title>
+<meta name="description" content="九篇百宏自編閱讀短文：敘事、說明與生活通知。練習找細節、做推論和用原文支持答案，可列印學用與教用版。">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://www.bhcs.com.tw/tools/chinese-reading.html">
+<style>
+:root{color-scheme:light;--ink:#263036;--brand:#992b25;--paper:#fff;--line:#ded6ca;--cream:#f9f6f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.66 system-ui,"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+header,main{width:min(100% - 2rem, 54rem);margin:auto}
+header{padding:1.6rem 0 1rem} h1,h2,p{margin:.45em 0} h1{line-height:1.25;font-size:clamp(1.7rem,4vw,2.5rem)}
+.brand,a{color:var(--brand)}
+.kicker{font-weight:750;color:var(--brand)}
+fieldset{margin:1rem 0;padding:.65rem 1rem;min-width:0;border:1px solid var(--line);border-radius:.55rem}
+label,button,nav a{display:inline-flex;align-items:center;min-height:44px}
+label{gap:.3rem;margin-right:1rem}
+button,nav a{padding:.45rem .8rem;border-radius:.5rem;border:1px solid var(--brand);font:inherit;font-weight:700;cursor:pointer}
+button{background:var(--brand);color:white} nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+:focus-visible{outline:3px solid #154b8a;outline-offset:3px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:.75rem;padding:clamp(1rem,4vw,2.25rem);margin:0 0 1.25rem}
+.text{padding:.65rem .95rem;background:#faf8f3;border-inline-start:3px solid var(--brand)}
+.questions{padding-inline-start:1.6rem} .questions>li,.lesson li{margin:.7em 0}
+.options{list-style:upper-alpha;margin:.4em 0;padding-inline-start:1.6rem}
+.tag{display:inline-block;font-size:.82em;color:var(--brand);margin-right:.5em}
+.lines{height:3.2rem;background:repeating-linear-gradient(to bottom,transparent 0 1.5rem,#888 1.5rem 1.55rem);margin-bottom:.5rem}
+.lesson{display:none;border-top:2px solid var(--line);margin:1rem 0 0}
+#teacher:checked~main .lesson{display:block}
+footer{padding:.5rem 0 2rem}
+@page{size:A4;margin:14mm 15mm}
+@media print{
+ body{background:white;color:black;font-size:12pt;line-height:1.55}
+ header,footer{display:none} main{width:auto}
+ .sheet{background:none;border:0;border-radius:0;padding:0;margin:0;break-after:page}
+ .sheet:last-of-type{break-after:auto}
+ .text{background:none;border-color:#444;padding:.1rem .7rem}
+ .tag,.kicker{color:#333}
+ .lesson{break-before:page;margin:0;border:0}
+ .questions>li,.lesson li{break-inside:avoid}
+ .lines{background:none;height:21mm;border-bottom:1px solid #666;position:relative}.lines::before,.lines::after{content:"";position:absolute;left:0;right:0;border-bottom:1px solid #666}.lines::before{top:33.33%}.lines::after{top:66.67%}
+}
+.contents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}.contents section{padding:.55rem;background:var(--paper);border:1px solid var(--line);border-radius:.55rem}.contents h2{font-size:1rem;margin:.2em .35em}.contents a{display:flex;align-items:flex-start;justify-content:center;flex-direction:column;padding:.25rem .4rem;border:0;color:var(--ink);font-weight:650}.contents a span{color:var(--brand);font-size:.82rem}.sheet{scroll-margin-top:.8rem}@media(max-width:620px){.contents{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<input id="teacher" type="checkbox" hidden>
+<header>
+<p><a class="brand" href="../ziyuan.html#res-chinese">← 返回百宏教學資源・國文</a></p>
+<p class="kicker">國中國文・自編練習</p>
+<h1>閱讀理解：讀完，說出你的依據</h1>
+<p>敘事、說明、生活應用各 3 篇。每種先示範、再獨做，隔週用新文章複練。每篇 4 題，末題要引原文並說明理由。</p>
+<fieldset><legend>列印版本</legend>
+<label><input type="radio" name="edition" value="student" checked>學用版</label>
+<label><input type="radio" name="edition" value="teacher">教用版（附解析）</label>
+<button id="print" type="button">列印／存 PDF</button>
+</fieldset>
+<nav class="contents" aria-label="閱讀篇目"><section><h2>敘事文</h2><a href="#story"><span>課堂示範</span>最後一張椅子</a><a href="#story-solo"><span>學生獨做</span>被擦掉的箭頭</a><a href="#story-review"><span>隔週複練</span>第三版的錄音</a></section><section><h2>說明文</h2><a href="#explain"><span>課堂示範</span>屋頂降溫，不能只看一支溫度計</a><a href="#explain-solo"><span>學生獨做</span>哪個門口等得比較久？</a><a href="#explain-review"><span>隔週複練</span>借杯變多，紙杯就會變少嗎？</a></section><section><h2>生活應用</h2><a href="#notice"><span>課堂示範</span>下雨了，導覽怎麼走？</a><a href="#notice-solo"><span>學生獨做</span>週五的修物小站</a><a href="#notice-review"><span>隔週複練</span>借展袋，借的是哪一種？</a></section></nav>
+</header>
+<main>
+<article class="sheet" id="story"><p class="kicker">第 1 篇・敘事文｜課堂示範</p><h2>最後一張椅子</h2><div class="text">
+<p>午休前，教室要為成果展排練。嘉育把椅子一張張推到牆邊，才走到門口，又被組長叫住：「你那張椅子還留在走道上。」</p>
+<p>他回頭看。靠近門邊的那張椅子特別輕，是他先挑出來的。早上送海報時，他看見腿受傷的同學小宇扶著牆等人搬東西，不敢從擠滿書包的走道穿過。嘉育想，這張椅子離門最近，小宇進來就能坐下。</p>
+<p>組長聽完，量了量椅子與桌子之間的距離，提議先把書包移走，再把椅子轉向，貼著門旁的牆放。排練開始前，小宇走進教室，沒有請人讓路，就坐到了那張椅子。</p>
+<p>嘉育原本想向小宇解釋那張椅子從哪裡搬來，卻只把寫著位置的紙貼在牆上，讓下一組布置的人也看得見。</p>
+</div><ol class="questions">
+<li><span class="tag">找細節</span>嘉育最初為什麼把椅子放在門邊？
+<ol class="options"><li>想讓小宇一進門就有地方坐。</li><li>想趕快離開排練現場。</li><li>因為組長要求椅子都靠門。</li></ol>
+</li>
+<li><span class="tag">理解因果</span>組長量過距離後，做法和嘉育最初的安排有何不同？
+<ol class="options"><li>把椅子放回座位，不再替小宇留座。</li><li>把門關上，讓排練不受干擾。</li><li>清出走道，把椅子移到門旁牆邊。</li></ol>
+</li>
+<li><span class="tag">找細節</span>最後那張寫著位置的紙，主要是留給誰用的？
+<ol class="options"><li>正要找地方坐的小宇。</li><li>接手布置教室的人。</li><li>負責量教室長寬的人。</li></ol>
+</li>
+<li><span class="tag">引用證據</span>改動不只讓小宇有椅子坐，也讓他更容易進教室。請引用一句能證明這點的原文，並說明理由。
+<div class="lines" aria-hidden="true"></div>
+</li>
+</ol><aside class="lesson" aria-label="教用解析" data-nosnippet><p class="kicker">第 1 篇・教用版</p><h2>最後一張椅子：答案與解析</h2><ol>
+<li>A。第 2 段說小宇腿受傷，嘉育才挑了靠門的椅子。B 無文本依據；C 把組長後來的建議當成事前指示。</li>
+<li>C。第 3 段先清書包，再調整位置。A 誤以為要取消座位；B 誤把問題理解為排練受干擾。</li>
+<li>B。末段目的明寫「讓下一組布置的人也看得見」。A 把照顧對象與紙條讀者混同；C 量距離已是上一段發生的事。</li>
+<li>例：「小宇走進教室，沒有請人讓路，就坐到了那張椅子。」不靠別人讓路就走到座位，表示走道確實變好通行。證據與解釋各 1 點；只寫「坐到椅子」不足以證明走道改善。</li>
+</ol></aside></article>
+<article class="sheet" id="story-solo"><p class="kicker">第 2 篇・敘事文｜學生獨做</p><h2>被擦掉的箭頭</h2><div class="text">
+<p>校慶前一天，欣禾在走廊貼上自己畫的指引海報。她把箭頭畫得特別大，還用藍色描了三次。第二節下課，她發現箭頭被擦掉，旁邊多了一張便條：「從這裡走不過去。」她認出是值班同學子安的字，想都沒想，就把便條撕了下來。</p>
+<p>午休時，一位搬道具的同學照海報走，到了轉角又折回來。欣禾跟過去，才發現那扇平常開著的側門，當天要留給搬運，觀眾不能通過。子安沒有改海報上的字，只在門口站著，一遍遍向走錯的人解釋。</p>
+<p>下午，欣禾換了一張紙，把箭頭畫向另一頭。她也重新貼回子安的便條，在下面加了一句：「明天如果路線再變，請先告訴我。」放學前，子安經過海報，停了一下，拿筆補上「沿走廊到樓梯口再左轉」。這一次，欣禾沒有擦掉。</p>
+</div><ol class="questions">
+<li><span class="tag">推論人物</span>欣禾最初為什麼把便條撕下來？<ol class="options"><li>她已經確認側門可以通行。</li><li>她還沒查證，就不接受子安留下的提醒。</li><li>她發現便條上寫錯了海報的張貼日期。</li></ol></li>
+<li><span class="tag">理解因果</span>搬道具的同學折回來後，欣禾做了什麼，才弄清楚情況？<ol class="options"><li>跟到轉角查看原本指向的側門。</li><li>站在海報旁等子安解釋。</li><li>請大家不要再走那條走廊。</li></ol></li>
+<li><span class="tag">推論人物</span>末句「這一次，欣禾沒有擦掉」最能顯示什麼？<ol class="options"><li>她不再在乎觀眾最後走到哪裡。</li><li>她願意讓子安補上對讀者有用的指引。</li><li>她覺得海報上只能留一個人的字。</li></ol></li>
+<li><span class="tag">引用證據</span>引用一處原文，證明側門不是壞掉，而是當天另有用途。再用自己的話說明，這對觀眾有什麼影響。<div class="lines" aria-hidden="true"></div></li>
+</ol><aside class="lesson" aria-label="教用解析" data-nosnippet><p class="kicker">第 2 篇・教用版</p><h2>被擦掉的箭頭：答案與解析</h2><ol>
+<li>B。第 1 段說她認出字跡後「想都沒想」就撕下便條。文中沒有說她查證側門，也沒提張貼日期。</li>
+<li>A。第 2 段寫欣禾「跟過去，才發現」側門當天的用途。光看海報或等待都不是她實際做的事。</li>
+<li>B。她先調整路線，再保留子安補上的方向。她仍希望海報指得清楚，不是放棄，也不再排斥別人的字。</li>
+<li>例：「那扇平常開著的側門，當天要留給搬運，觀眾不能通過。」側門仍有用途，但觀眾必須改走別處。能引出「留給搬運」1 點；說明觀眾須改道 1 點。</li>
+</ol></aside></article>
+<article class="sheet" id="story-review"><p class="kicker">第 3 篇・敘事文｜隔週複練</p><h2>第三版的錄音</h2><div class="text">
+<p>班上要錄一段校園導覽。孟恆被選來開場，他把稿子背熟後，對著錄音機一口氣念完，總共只花四十秒。小柔聽完問：「你說的那棵樹在哪裡？」孟恆翻出稿子，指給她看：「就寫在這行啊。」</p>
+<p>小柔沒有看稿，請他再播一次。這回孟恆也把紙翻過去。他聽見自己的聲音一連念出兩座樓的名字，中間沒有停頓；念到「穿過紅磚道」時，門外的椅子剛好被拖動，蓋住了「紅磚」兩個字。第二版，他重錄了椅子發出聲音的地方，卻沒有動前面那句。</p>
+<p>第三版，他把兩座樓的名字分成兩句，並在轉彎前加了一小段停頓。他原本擔心錄音變長，伸手想按快轉，又把手收了回來。小柔閉著眼聽完，在白紙上畫出路線，筆尖停在那棵樹旁。</p>
+</div><ol class="questions">
+<li><span class="tag">理解對比</span>第一版播完後，兩人對「路線有沒有說清楚」的判斷差在哪裡？<ol class="options"><li>小柔用稿子的字數判斷，孟恆用錄音長度判斷。</li><li>小柔覺得音量太大，孟恆希望說得再大聲些。</li><li>孟恆知道稿上有寫，小柔卻無法單靠錄音找到位置。</li></ol></li>
+<li><span class="tag">比較做法</span>第三版和第二版相比，又增加了什麼做法？<ol class="options"><li>把錄音換成只發書面導覽稿。</li><li>把錄音改成四十秒內。</li><li>在句子和轉彎指示之間安排停頓。</li></ol></li>
+<li><span class="tag">推論人物</span>孟恆最後把伸向快轉鍵的手收回，最合理的解讀是什麼？<ol class="options"><li>他願意讓小柔照原速聽完，看看新節奏能不能幫她跟上。</li><li>他發現少錄了一個樓名，準備刪除整段。</li><li>他想讓小柔先看稿，免得錄音再播一次。</li></ol></li>
+<li><span class="tag">引用證據</span>不要用「第三版比較慢」當作理由。請引用結尾一句原文，說明有什麼結果能判斷第三版的路線指引更清楚。<div class="lines" aria-hidden="true"></div></li>
+</ol><aside class="lesson" aria-label="教用解析" data-nosnippet><p class="kicker">第 3 篇・教用版</p><h2>第三版的錄音：答案與解析</h2><ol>
+<li>C。第 1 段一人可以指稿找答案，一人只靠錄音仍不知道位置。題目問的是聽眾能否理解，不是篇幅或音量。</li>
+<li>C。第二版只處理椅子聲遮住的片段；第三版還分句、加停頓。</li>
+<li>A。文中先說他擔心錄音變長，接著寫小柔閉眼聽完並畫路線。這支持他願意保留留白、看聽眾是否真的理解。</li>
+<li>例：「小柔閉著眼聽完，在白紙上畫出路線，筆尖停在那棵樹旁。」她沒看稿也能依錄音畫出路線並找到樹，這比秒數更能說明聽懂了。正確證據與解釋各 1 點。</li>
+</ol></aside></article>
+<article class="sheet" id="explain"><p class="kicker">第 4 篇・說明文｜課堂示範</p><h2>屋頂降溫，不能只看一支溫度計</h2><div class="text">
+<p>校刊小組想知道，同樣曬在陽光下，深色和淺色的屋頂哪一種升溫比較快。他們用相同材質和大小的板子，各塗深、淺兩色；兩片板放在同一處，板下各放一支溫度計，每隔五分鐘記錄一次。</p>
+<p>第一天，深色板下方的溫度上升得較快。第二天起風，兩片板下的溫度都比第一天低，但同一時刻相比，深色板下仍較暖。小組沒有把第一天的淺色板和第二天的深色板直接相比，因為兩天的風勢不同。</p>
+<p>老師提醒，板下溫度與整間教室的溫度不是同一件事。教室還有窗戶、通風與牆面等因素。這次實驗可以說明這兩片板在當時條件下的差異，但不能直接保證全校只要改屋頂顏色，教室就會降低同樣多的溫度。</p>
+</div><ol class="questions">
+<li><span class="tag">找細節</span>小組用什麼方式收集資料？
+<ol class="options"><li>每換一種風勢就更換兩塊板子的材質。</li><li>每隔五分鐘記錄兩片板下的溫度。</li><li>只記每天中午教室裡的一次溫度。</li></ol>
+</li>
+<li><span class="tag">理解因果</span>為何小組不把第一天淺色板與第二天深色板的數字直接相比？
+<ol class="options"><li>兩天風勢不同，不能把差異只歸給顏色。</li><li>兩天沒有使用同一種顏色。</li><li>兩天都找不到可使用的溫度計。</li></ol>
+</li>
+<li><span class="tag">理解主旨</span>下面哪一句可作為這篇校刊文章的摘要？
+<ol class="options"><li>天氣只影響淺色屋頂，和深色屋頂無關。</li><li>只要知道板下溫度，就能算出整間教室降溫幅度。</li><li>看出板子的差異，也要分清實驗能說明什麼、不能保證什麼。</li></ol>
+</li>
+<li><span class="tag">引用證據</span>同學說：「既然可以比較兩片板，我們就知道教室一定會降幾度。」請引用第 3 段一處原文，說明為何這個結論超出了實驗範圍。
+<div class="lines" aria-hidden="true"></div>
+</li>
+</ol><aside class="lesson" aria-label="教用解析" data-nosnippet><p class="kicker">第 4 篇・教用版</p><h2>屋頂降溫，不能只看一支溫度計：答案與解析</h2><ol>
+<li>B。第 1 段交代測量位置與間隔。A 把相同材質誤作變動條件；C 把板下溫度誤作室內溫度，頻率也不符。</li>
+<li>A。第 2 段明說風勢不同。B 把刻意比較的顏色當成不能比較的原因；C 沒有依據。</li>
+<li>C。全文從測板子到說明結果不能直接套用教室。A 與兩片板都降溫相反；B 與末段提醒相反。</li>
+<li>例：「教室還有窗戶、通風與牆面等因素。」這次量的是板下，不是教室，也沒測這三種條件的影響。證據與解釋各 1 點。</li>
+</ol></aside></article>
+<article class="sheet" id="explain-solo"><p class="kicker">第 5 篇・說明文｜學生獨做</p><h2>哪個門口等得比較久？</h2><div class="text">
+<p>午休後，自習室有兩個入口。小隊員想知道哪個入口比較容易讓人等太久。星期一，他們在同一分鐘拍下兩邊的隊伍。甲門排了十二人，乙門只排六人，大家都以為乙門比較快。</p>
+<p>星期二，他們改用秒錶。兩位隊員在同一時段分別站在甲、乙門，各記錄後來到場的十位同學。每位同學一站到隊伍末端就開始計時，通過入口才停止。結果，甲門十人中有八人在一分鐘內通過；乙門只有三人。那天甲門有兩個掃證通道，乙門只開一個。</p>
+<p>小隊後來在海報上把「這一刻排了幾人」和「每個人實際等多久」分成兩欄。他們也補寫日期和開放通道數，提醒讀者：不能把某一次量到的結果當作所有時段都適用的結論。</p>
+</div><ol class="questions">
+<li><span class="tag">比較資料</span>星期一和星期二的記錄，主要差在哪裡？<ol class="options"><li>星期一只比較隊伍當下人數，星期二比較個人實際等候時間。</li><li>星期一量每位同學的時間，星期二只拍隊伍。</li><li>星期一看進場速度，星期二看離場速度。</li></ol></li>
+<li><span class="tag">讀懂測量</span>星期二的計時，從哪個時點到哪個時點？<ol class="options"><li>從走到自習室門口，到找到座位。</li><li>從站到隊伍末端，到通過入口。</li><li>從前一位同學通過，到自己開始掃證。</li></ol></li>
+<li><span class="tag">判讀結論</span>以下哪一句符合這篇文章的測量結果？<ol class="options"><li>只要某扇門排的人少，任何時段都應該走那扇門。</li><li>星期一乙門每個人都比甲門等得短。</li><li>星期二受記錄的同學中，甲門一分鐘內通過的人較多。</li></ol></li>
+<li><span class="tag">引用證據</span>有人說：「甲門以後一定比較快。」請引用文章中寫到的當日條件，說明為什麼不能把這句話當成固定規則。<div class="lines" aria-hidden="true"></div></li>
+</ol><aside class="lesson" aria-label="教用解析" data-nosnippet><p class="kicker">第 5 篇・教用版</p><h2>哪個門口等得比較久？：答案與解析</h2><ol>
+<li>A。星期一拍照數人，第 2 段才開始追蹤同學從排隊到通過的時間。</li>
+<li>B。依第 2 段的起點和終點；坐下或單次掃證都不是這次的量法。</li>
+<li>C。第 2 段的八人與三人支持 C。星期一沒量時間，單日記錄也不能推出任何時段的結果。</li>
+<li>例：「那天甲門有兩個掃證通道，乙門只開一個。」若之後兩門通道的開放數量不同，當天的速度差可能改變。找出當日條件與說明為何不能推廣，各 1 點。</li>
+</ol></aside></article>
+<article class="sheet" id="explain-review"><p class="kicker">第 6 篇・說明文｜隔週複練</p><h2>借杯變多，紙杯就會變少嗎？</h2><div class="text">
+<p>學校福利社試辦借杯。忘記帶水杯的學生，可以借一個可清洗的杯子。第一週借杯八十次，學生會想在海報上寫：「我們少用了八十個紙杯。」</p>
+<p>值班同學提醒，借用者原本會怎麼做並不相同。有人原本打算拿紙杯，有人本來不會買飲料，也有人本來會去教室拿自己的水杯。只記一次借杯，無法判斷它代替的是哪一種行動。</p>
+<p>第二週，學生會另外記下福利社實際發出的紙杯數和飲料總杯數。星期一發出二十個紙杯、賣出一百杯飲料；星期二發出十五個紙杯、賣出五十杯飲料。星期二用掉的紙杯比較少，但每十杯飲料用掉的紙杯，反而從兩個變成三個。海報最後把借杯次數和紙杯使用情況分開呈現。</p>
+</div><ol class="questions">
+<li><span class="tag">理解推論</span>為什麼第一週不能直接宣布「少用了八十個紙杯」？<ol class="options"><li>借來的杯子不能拿來裝飲料。</li><li>每位學生都有自己的水杯。</li><li>借杯的人不一定原本會拿紙杯。</li></ol></li>
+<li><span class="tag">讀懂資料</span>星期二比星期一，紙杯使用情況有什麼變化？<ol class="options"><li>總數和每十杯飲料使用的紙杯都下降。</li><li>總數下降，但每十杯飲料使用的紙杯增加。</li><li>總數增加，但每十杯飲料使用的紙杯下降。</li></ol></li>
+<li><span class="tag">理解主旨</span>這篇說明文最想提醒讀者什麼？<ol class="options"><li>評估成效前，要先弄清楚不同數字各代表什麼。</li><li>用紙杯的人數比借杯的人數更難記下來。</li><li>只要推廣借杯，福利社立刻就能停用紙杯。</li></ol></li>
+<li><span class="tag">引用證據</span>請引用第 2 段的一個例子，說明為什麼「借杯一次」不一定等於「少用一個紙杯」。<div class="lines" aria-hidden="true"></div></li>
+</ol><aside class="lesson" aria-label="教用解析" data-nosnippet><p class="kicker">第 6 篇・教用版</p><h2>借杯變多，紙杯就會變少嗎？：答案與解析</h2><ol>
+<li>C。第 2 段列出不同原先計畫，只有一部分可能是用借杯代替紙杯。</li>
+<li>B。總數 20→15；每十杯使用量 2→3。兩個數字在回答不同的問題。</li>
+<li>A。第 1、2 段區分借杯與替代行為；第 3 段再區分紙杯總數與用量比例。主旨是解讀數字，不是替活動下結論。</li>
+<li>例：「有人本來不會買飲料。」如果原本不買，就原本不會使用紙杯，這次借杯不是替換掉一個紙杯。引用本來不會買／本來會拿自己的杯子 1 點；說明為何沒有替換紙杯 1 點。</li>
+</ol></aside></article>
+<article class="sheet" id="notice"><p class="kicker">第 7 篇・生活通知｜課堂示範</p><h2>下雨了，導覽怎麼走？</h2><div class="text">
+<p>【校園圖書館導覽｜虛構練習通知】週三 15:30 在圖書館一樓服務台旁集合，16:00 開始導覽。請帶學生證，不必自行借閱設備。</p>
+<p>遇雨照常在原地、原時間集合，只將戶外庭院路線改成館內展區，不取消導覽。</p>
+<p>已報名但不能出席，請在週二 17:00 前通知導師。若週二截止後才得知無法出席，請立即聯絡圖書館服務台，不要等到集合。</p>
+</div><ol class="questions">
+<li><span class="tag">找細節</span>已報名同學集合時該帶什麼？
+<ol class="options"><li>學生證。</li><li>自行借來的導覽設備。</li><li>雨衣與一張借書證。</li></ol>
+</li>
+<li><span class="tag">找條件</span>同學週二下午 16:40 已知不能出席，應該怎麼做？
+<ol class="options"><li>等週三集合時再請同學轉告。</li><li>一定要等過了 17:00 才能改報。</li><li>在週二 17:00 前通知導師。</li></ol>
+</li>
+<li><span class="tag">理解例外</span>同學週三早上才得知不能參加，根據通知要怎麼做？
+<ol class="options"><li>等到 16:00 導覽開始再告知。</li><li>視同已在截止前向導師請假。</li><li>直接聯絡圖書館服務台。</li></ol>
+</li>
+<li><span class="tag">引用證據</span>下雨時，小珊打算直接到館內展區等導覽。請引用通知中能說服她的一句話，並寫出她應何時到、去哪裡集合。
+<div class="lines" aria-hidden="true"></div>
+</li>
+</ol><aside class="lesson" aria-label="教用解析" data-nosnippet><p class="kicker">第 7 篇・教用版</p><h2>下雨了，導覽怎麼走？：答案與解析</h2><ol>
+<li>A。第 1 段要求帶學生證，還說不必自行借設備。B 與原文相反；C 加入未要求的物品。</li>
+<li>C。16:40 還在截止前，所以用導師管道。A 誤以為到場才處理；B 把時間上限當成開始時間。</li>
+<li>C。已過週二 17:00，要立即聯絡服務台。B 與例外條件相反；A 與「不要等到集合」相反。</li>
+<li>應在週三 15:30 到圖書館一樓服務台旁。證據：「遇雨照常在原地、原時間集合，只將戶外庭院路線改成館內展區，不取消導覽。」雨備改的是路線，不是集合安排。證據與正確時間地點各 1 點。</li>
+</ol></aside></article>
+<article class="sheet" id="notice-solo"><p class="kicker">第 8 篇・生活應用｜學生獨做</p><h2>週五的修物小站</h2><div class="text">
+<p>【校園公告｜虛構練習】本週五 16:10–17:10，志工在活動中心辦理修物小站。書包脫線、鉛筆盒扣件鬆動，可先登記，再由志工判斷能不能修。需要插電的用品不受理。</p>
+<p>報名分兩種：想留在現場學修理，請在週四 18:00 前填表，每人限帶一件。只能送件的同學不用上網報名，請在週五 16:10–16:25 到活動中心左側服務台領號碼牌；16:25 後不再收新件。</p>
+<p>週五若活動中心另有校隊練習，小站移到圖書館旁的多功能教室。送件地點也跟著移到新教室門口，時間與報名方式不變。是否換地點，週五中午會在班級公告欄更新。</p>
+</div><ol class="questions">
+<li><span class="tag">找適用範圍</span>以下哪一件物品可以先登記，等志工判斷？<ol class="options"><li>書包上鬆脫的縫線。</li><li>接上插頭才會亮的檯燈。</li><li>要插電測試的小風扇。</li></ol></li>
+<li><span class="tag">比對流程</span>小潔只能送件，沒有在週四填表。若地點沒變，該怎麼做？<ol class="options"><li>週五直接帶到志工桌旁，不必領號碼。</li><li>週五收件時間到左側服務台領號碼牌。</li><li>因為沒填表，所以週五不能送件。</li></ol></li>
+<li><span class="tag">理解例外</span>若週五中午公告改地點，下列哪一項會跟著變動？<ol class="options"><li>只送件者到哪裡領號碼牌。</li><li>送件最後收新的時間。</li><li>留在現場學修理的報名截止時間。</li></ol></li>
+<li><span class="tag">引用證據</span>小傑只想送件，星期五 16:30 才能到。即使小站還在進行，他能不能送？引用一處原文說明。<div class="lines" aria-hidden="true"></div></li>
+</ol><aside class="lesson" aria-label="教用解析" data-nosnippet><p class="kicker">第 8 篇・教用版</p><h2>週五的修物小站：答案與解析</h2><ol>
+<li>A。公告明列書包脫線；需要插電的用品不受理。</li>
+<li>B。第 2 段將留場學習與只送件分開。只送件採現場領號，但仍須符合時間。</li>
+<li>A。第 3 段說送件移到新教室門口，時間與報名方式不變。</li>
+<li>不能。例：「16:25 後不再收新件。」17:10 是活動結束時間，不是收件截止。引用明確截止 1 點；正確判斷並說清活動時間與收件時間不同 1 點。</li>
+</ol></aside></article>
+<article class="sheet" id="notice-review"><p class="kicker">第 9 篇・生活應用｜隔週複練</p><h2>借展袋，借的是哪一種？</h2><div class="text">
+<p>【社區故事展借用說明｜虛構練習】服務台提供「走讀袋」和「教室袋」。走讀袋含地圖與任務卡，只限在展場使用；當天閉館前交回服務台。教室袋有複印教案和提示卡，只開放教師登記，可帶離展場。</p>
+<p>教室袋正常借期至借出後的下一個開館日 17:00。若歸還日當天要提前離開，原本的服務台尚未開，請把袋子交給一樓警衛室並換取收件單。閉館日警衛不代收。</p>
+<p>本週館舍週六、週一開放（10:00–17:00），週日閉館。若兩種袋子都借了，應分別按各自的歸還規定辦理，不能以教室袋的期限延後歸還走讀袋。</p>
+</div><ol class="questions">
+<li><span class="tag">辨認資格</span>家長沒有教師身分，只想在館內陪孩子做任務，可以借什麼？<ol class="options"><li>教室袋，因為家長會陪孩子。</li><li>走讀袋，並在當天閉館前交回。</li><li>兩種都不能借，因為都需要教師登記。</li></ol></li>
+<li><span class="tag">整合日期</span>一位老師週六借出教室袋，依本週開館時間，正常最晚何時還？<ol class="options"><li>週六 17:00。</li><li>週日 17:00。</li><li>週一 17:00。</li></ol></li>
+<li><span class="tag">理解條件</span>那位老師週一 9:30 必須離開，服務台 10:00 才開，依說明該怎麼還教室袋？<ol class="options"><li>週日先交警衛室，隔天再領收件單。</li><li>週一交一樓警衛室，換取收件單。</li><li>把袋子放在服務台外，不必留紀錄。</li></ol></li>
+<li><span class="tag">引用證據</span>老師週六同時借了兩種袋子。他想週一一起歸還。請引用一處原文，並分別寫出兩個袋子的最晚歸還時間。<div class="lines" aria-hidden="true"></div></li>
+</ol><aside class="lesson" aria-label="教用解析" data-nosnippet><p class="kicker">第 9 篇・教用版</p><h2>借展袋，借的是哪一種？：答案與解析</h2><ol>
+<li>B。走讀袋供展場內使用，只有教室袋限定教師登記。</li>
+<li>C。「下一個開館日」不是「隔天」。週日閉館，下一個開館日是週一。</li>
+<li>B。週一是歸還日，未開台又要離開，適用警衛代收；週日閉館不適用。</li>
+<li>例：「不能以教室袋的期限延後歸還走讀袋。」走讀袋週六閉館前（17:00 前）交回，教室袋週一 17:00 前歸還。可引用同日歸還或兩種袋分開辦理的文字。合適證據 1 點；兩個時間皆正確 1 點。</li>
+</ol></aside></article>
+<footer>文本、題目與解析均為百宏自編。頁面不收集或保存學生答案。</footer>
+</main>
+<script>
+const teacher=document.querySelector('#teacher');
+function updateEdition(){teacher.checked=document.querySelector('input[name="edition"]:checked').value==='teacher'}
+document.querySelectorAll('input[name="edition"]').forEach(input=>input.addEventListener('change',updateEdition));
+updateEdition();
+document.querySelector('#print').addEventListener('click',()=>window.print());
+</script>
+</body>
+</html>

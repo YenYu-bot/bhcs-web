@@ -115,4 +115,39 @@ test('cross-grade entries, printable English and searchable natural science cata
  assert.equal(dom.window.history.state.bhcsResources.query,'自然實驗');
  assert.equal(dom.window.history.length,1,'typing does not add history entries');
 });
+test('nine-reading resource is a single printable junior high entry and preserves game links',()=>{
+ const section=document.querySelector('#res-chinese');
+ const rows=[...section.querySelectorAll('.tpills>a')];
+ const reading=rows.find(a=>a.getAttribute('href')==='tools/chinese-reading.html');
+ assert.equal(rows.length,8);
+ assert.equal(reading?.dataset.type,'print');
+ assert.equal(reading?.dataset.grades,'g7 g8 g9 jh');
+ search('閱讀理解');
+ assert.deepEqual(rows.filter(a=>!a.closest('.resource-hidden,[hidden]')),[reading]);
+ search('');
+ const page=fs.readFileSync(path.join(__dirname,'../tools/chinese-reading.html'),'utf8');
+ const trial=new JSDOM(page,{runScripts:'dangerously'});
+ const d=trial.window.document;
+ assert.match(d.querySelector('meta[name="robots"]').content,/noindex/);
+ assert.equal(d.querySelectorAll('.sheet').length,9);
+ const key=[];
+ for(const sheet of d.querySelectorAll('.sheet')){
+  assert.equal(sheet.querySelectorAll('.questions>li').length,4);
+  assert.equal(sheet.querySelectorAll('.questions .options').length,3);
+  for(const options of sheet.querySelectorAll('.options'))assert.equal(options.children.length,3);
+  assert.equal(sheet.querySelectorAll('.questions .lines').length,1);
+  assert.ok(sheet.querySelector('.lesson[data-nosnippet]'));
+  assert.equal(trial.window.getComputedStyle(sheet.querySelector('.lesson')).display,'none');
+  key.push([...sheet.querySelectorAll('.lesson ol>li')].slice(0,3).map(li=>li.textContent[0]).join(''));
+ }
+ assert.deepEqual(key,['ACB','BAB','CCA','BAC','ABC','CBA','ACC','ABA','BCB']);
+ assert.deepEqual([...d.querySelectorAll('.contents a')].map(a=>a.hash),[...d.querySelectorAll('.sheet')].map(a=>'#'+a.id));
+ const teacher=d.querySelector('input[value="teacher"]');teacher.click();
+ assert.equal(d.querySelector('#teacher').checked,true);
+ assert.equal(d.querySelectorAll('#teacher:checked~main .lesson').length,9);
+ d.querySelector('input[value="student"]').click();
+ assert.equal(d.querySelector('#teacher').checked,false);
+ assert.equal(d.querySelectorAll('#teacher:checked~main .lesson').length,0);
+ trial.window.close();
+});
 dom.window.close();console.log(`Resource disclosure checks: ${checks} passed (DOM/static, not browser layout or external backend).`);
