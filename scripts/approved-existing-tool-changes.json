@@ -5749,6 +5749,13 @@
       "approved_blob": "c410577999bde0b1868eebc7778ee0f631f18264",
       "reason": "GA4 island_open, island_pick and resource_search for the resource-page island map, with fixed codes only (island, area, has_result); no search words or form data.",
       "pull_request": 381
+    },
+    {
+      "path": "tools/gept-speaking.html",
+      "baseline_blob": "f58041cc2de28e543d87ac287370d73e2fde33cb",
+      "approved_blob": "d2a17b7d252496742f8413a40b0e4c52fe415105",
+      "reason": "Security hardening: lock ?api= and ?return= to the official GEPT Apps Script deployment and www.bhcs.com.tw allowlist, and verify postMessage e.source belongs to the created bridge iframe.",
+      "pull_request": 392
     }
   ]
 }
