@@ -69,6 +69,7 @@ async function overflowingElements(p){
    const p=await ctx.newPage();await p.goto(base+'/ziyuan.html',{waitUntil:'networkidle'});await settle(p);
    const sb=await p.locator('#resource-search').boundingBox(),st=await p.locator('#islands .isl-stage').boundingBox(),band=await p.locator('#islands').evaluate(s=>s.clientWidth);
    assert.ok(sb&&sb.y>=0&&sb.y+sb.height<=height,width+': search box is visible on the first screen');
+   assert.ok(st.y+st.height*0.6<=height,width+': most of the map shows on the first screen without scrolling (map top '+Math.round(st.y)+'px)');
    assert.ok(st.width>=Math.min(band,(height-240)*8/3)-2&&Math.abs(st.width/st.height-8/3)<0.02,width+': the 8:3 panorama spans the band ('+Math.round(st.width)+'px)');assert.ok(Math.abs(st.x+st.width/2-band/2)<=2,width+': the panorama is centred');
    assert.ok(st.height<=height-240+1,width+': the whole map fits under the header and the search bar');
    await p.addStyleTag({content:'#islands .isl-pin b,#islands .isl-pin small{letter-spacing:3px}'});

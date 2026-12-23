@@ -113,6 +113,17 @@
 .res-body{padding:0 16px 14px}
 @media(max-width:640px){.res-bar{padding:6px 0}.res-quick .resource-search{grid-template-columns:minmax(0,1fr)}.res-quick .resource-search label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.res-pick-grid{grid-template-columns:1fr 1fr}.res-js .hero,.res-js section:first-of-type{--res-tight:1}.res-toggle{font-size:17px;flex-wrap:wrap}.res-selects select{max-width:100%}.res-stages button,.res-types button{min-height:44px}}
 @media print{.res-bar,.res-panel,.res-picks{display:none}.res-body[hidden]{display:block!important}}
+/* 桌機：頁首改成左標題、右說明的一列，讓搜尋列和島嶼地圖在第一個畫面就看得到。手機維持原樣。 */
+@media (min-width:900px){
+.ziyuan-page-hero{padding-block:22px 18px}
+.ziyuan-page-hero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(28px,4vw,56px);align-items:end}
+.ziyuan-page-hero .loc{grid-column:1/-1;margin-bottom:10px}
+.ziyuan-page-hero h1{margin:0;font-size:clamp(1.9rem,2.6vw,2.4rem);line-height:1.25}
+.ziyuan-page-hero .lede{margin:0 0 4px;font-size:15px;line-height:1.7;max-width:46ch}
+.res-js .resource-finder{padding:10px 0 4px}
+.res-js .resource-finder h2{display:inline;margin-right:10px;font-size:17px}
+.res-js .resource-finder .lead{display:inline;font-size:13px}
+}
 </style>
 <link rel="stylesheet" href="assets/islands/islands.css?v=20261222">
 </head>
@@ -144,7 +155,7 @@
 <main id="main">
 
 
-  <section class="hero gridpaper">
+  <section class="hero gridpaper ziyuan-page-hero">
     <div class="wrap">
       <p class="loc">學習資源 · 免費使用</p>
       <h1>我們自己做的教材，<br><span class="mark mark-circle">開放給大家用<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M100 4C52 3 8 14 6 30c-2 17 44 27 94 26 46-1 92-11 94-26 2-15-42-25-88-26"/></svg></span></h1>
