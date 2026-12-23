@@ -32,6 +32,12 @@
 .isl-stage .isl-n{opacity:0;transition:opacity .6s}
 .isl-night .isl-stage .isl-n{opacity:1}
 .isl-night:not(.isl-in) .isl-stage.isl-nready picture:not(.isl-n){opacity:0;transition:opacity .2s .6s}
+.isl-lift{position:absolute;inset:0;pointer-events:none;background:var(--dimg) center/100% 100% no-repeat;-webkit-mask-image:radial-gradient(ellipse var(--rx) var(--ry) at var(--x) var(--y),#000 72%,transparent 100%);mask-image:radial-gradient(ellipse var(--rx) var(--ry) at var(--x) var(--y),#000 72%,transparent 100%);opacity:0;transition:opacity .25s,transform .25s,filter .25s}
+.isl-night .isl-lift{background-image:var(--nimg)}
+.isl-lift.lit{opacity:1;transform:translateY(-6px);filter:brightness(1.1) saturate(1.12)}
+.isl-night .isl-lift.lit{filter:brightness(1.3) saturate(1.1)}
+.isl-pin.lit{transform:translate(-50%,-100%) translateY(-3px);box-shadow:0 8px 18px #0004}.isl-pin.up.lit{transform:translate(-50%,0) translateY(3px)}
+.isl-night .isl-pin.lit{box-shadow:0 0 0 1px var(--c),0 0 22px var(--c)}
 .isl-hot{position:absolute;transform:translate(-50%,-50%);border:0;padding:0;background:none;cursor:pointer;border-radius:40%}
 .isl-pin{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;background:#FFFDF8;color:#16233A;border:2px solid var(--c);border-radius:14px;box-shadow:0 4px 12px #0003;font:inherit;text-align:left;white-space:nowrap;cursor:pointer;transition:transform .2s,opacity .3s}
 .isl-pin:hover{transform:translate(-50%,-100%) translateY(-3px)}
@@ -82,5 +88,5 @@ html.isl-lock{overflow:hidden}
  .isl-pin b{font-size:14px}.isl-pin em{font-size:12px}.isl-pin small{font-size:12px}
  .isl-pin::after{width:9px;height:9px;bottom:-7px}.isl-pin.up::after{top:-7px;bottom:auto}
 }
-@media(prefers-reduced-motion:reduce){.isl,.isl-pin,.isl-stage .isl-n,.isl-panel{transition:none}}
+@media(prefers-reduced-motion:reduce){.isl,.isl-pin,.isl-stage .isl-n,.isl-panel,.isl-lift{transition:none}.isl-lift.lit{transform:none}.isl-pin.lit{transform:translate(-50%,-100%)}.isl-pin.up.lit{transform:translate(-50%,0)}}
 @media print{.isl{display:none}}

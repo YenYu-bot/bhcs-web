@@ -93,12 +93,15 @@ function islandImg(I,t){return el('img',{'class':t==='night'?'isl-n':'',src:BASE
 function mapImages(){var frag=document.createDocumentFragment();frag.appendChild(mapPicture('day'));if(night)frag.appendChild(mapPicture('night'));return frag}
 function islandImages(I){var frag=document.createDocumentFragment();frag.appendChild(islandImg(I,'day'));if(night)frag.appendChild(islandImg(I,'night'));return frag}
 function loadNight(){var day=stage.querySelector('picture,img');if(!day||stage.querySelector('.isl-n'))return;day.parentNode.insertBefore(cur?islandImg(cur,'night'):mapPicture('night'),day.nextSibling)}
-function clearStage(){stage.querySelectorAll('picture,img,.isl-pin,.isl-hot').forEach(function(n){n.remove()})}
+function clearStage(){stage.querySelectorAll('picture,img,.isl-pin,.isl-hot,.isl-lift').forEach(function(n){n.remove()})}
 function mapPins(){
- stage.querySelectorAll('.isl-pin,.isl-hot').forEach(function(n){n.remove()});
+ stage.querySelectorAll('.isl-pin,.isl-hot,.isl-lift').forEach(function(n){n.remove()});
  var k=mq.matches?'p':'d';
  // 篩選或搜尋時，「第一次來？」碼頭和頁面上的精選區一起隱藏（精選區由篩選程式隱藏），清除後恢復。
  var all=filtering()?ISLANDS:ISLANDS.concat([DOCK]);
+ // 電腦版：每座島疊一層只露出那座島的地圖圖層，滑鼠移上島或名牌（或用鍵盤移到名牌）時這層微微浮起、變亮。手機版不加。
+ if(k==='d')all.forEach(function(o){var h=o.hot.d;stage.appendChild(el('i',{'class':'isl-lift','aria-hidden':'true','data-i':o.id,
+  style:'--x:'+h[0]+'%;--y:'+h[1]+'%;--rx:'+(h[2]*0.62)+'%;--ry:'+(h[3]*0.62)+'%;--dimg:url('+BASE+'map-desktop-day.webp);--nimg:url('+BASE+'map-desktop-night.webp)'}))});
  all.forEach(function(o){
   var h=o.hot[k];stage.appendChild(el('button',{type:'button','class':'isl-hot',tabindex:'-1','aria-hidden':'true','data-i':o.id,style:'left:'+h[0]+'%;top:'+h[1]+'%;width:'+h[2]+'%;height:'+h[3]+'%'}));
  });
@@ -204,6 +207,14 @@ var searchBox=document.getElementById('resource-search'),searchTick=0,lastSearch
 if(searchBox)searchBox.addEventListener('input',function(){clearTimeout(searchTick);searchTick=setTimeout(function(){var v=searchBox.value.trim();if(!v||v===lastSearch)return;lastSearch=v;var s=document.getElementById('resource-filter-status');track('resource_search',{has_result:s&&/^符合/.test(s.textContent.trim())?'yes':'no'})},1500)});
 var tick=0;
 ['input','change','click'].forEach(function(ev){document.addEventListener(ev,function(e){if(e.target.closest&&e.target.closest('#islands,.isl-panel'))return;clearTimeout(tick);tick=setTimeout(refresh,60)},true)});
+// 浮起效果只給滑鼠和鍵盤；觸控點一下就直接進島，不先浮起。
+var canHover=window.matchMedia('(hover: hover) and (pointer: fine)');
+function lift(id,on){if(cur||mq.matches)return;stage.querySelectorAll('[data-i="'+id+'"]').forEach(function(n){if(n.classList.contains('isl-lift')||n.classList.contains('isl-pin'))n.classList.toggle('lit',on)})}
+function liftFrom(e,on){var t=e.target.closest&&e.target.closest('.isl-hot,.isl-pin');if(!t||!stage.contains(t)||!t.getAttribute('data-i'))return;if(on&&e.relatedTarget&&t.contains(e.relatedTarget))return;lift(t.getAttribute('data-i'),on)}
+stage.addEventListener('mouseover',function(e){if(canHover.matches)liftFrom(e,true)});
+stage.addEventListener('mouseout',function(e){var t=e.target.closest&&e.target.closest('.isl-hot,.isl-pin');if(t&&e.relatedTarget&&t.contains(e.relatedTarget))return;liftFrom(e,false)});
+stage.addEventListener('focusin',function(e){liftFrom(e,true)});
+stage.addEventListener('focusout',function(e){liftFrom(e,false)});
 (mq.addEventListener?mq.addEventListener('change',function(){if(!cur)mapPins()}):mq.addListener(function(){if(!cur)mapPins()}));
 window.addEventListener('resize',function(){requestAnimationFrame(unclash)});
 // 網頁字型（Noto Sans TC）晚一點才載入，名牌會變寬；字型載完再避讓一次，名牌才不會互相蓋住。

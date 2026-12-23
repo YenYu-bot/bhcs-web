@@ -79,6 +79,13 @@ async function overflowingElements(p){
    await p.evaluate(()=>{const bar=document.querySelector('.res-bar'),pinned=(parseFloat(getComputedStyle(bar).top)||0)+bar.getBoundingClientRect().height,isl=document.querySelector('#islands');scrollTo(0,isl.getBoundingClientRect().top+scrollY-pinned)});await settle(p);
    {const bar=await p.locator('.res-bar').boundingBox(),st2=await p.locator('#islands .isl-stage').boundingBox();assert.ok(st2.y>=bar.y+bar.height-1&&st2.y+st2.height<=height+1,width+': the whole map shows at once under the pinned search bar ('+JSON.stringify({bar:Math.round(bar.y+bar.height),top:Math.round(st2.y),bottom:Math.round(st2.y+st2.height)})+')')}
    await p.screenshot({path:path.join(out,width+'-ziyuan-wide.png')});
+   // 滑鼠移上國中島：那座島的圖層浮起變亮、名牌一起浮起；移開就恢復。
+   {const hot=await p.locator('#islands .isl-hot[data-i="jh"]').boundingBox();await p.mouse.move(hot.x+hot.width/2,hot.y+hot.height/2);await p.waitForTimeout(400);
+    const on=await p.evaluate(()=>{const l=document.querySelector('#islands .isl-lift[data-i="jh"]');return{lit:l.classList.contains('lit'),op:getComputedStyle(l).opacity,pin:document.querySelector('#islands .isl-pin[data-i="jh"]').classList.contains('lit'),others:document.querySelectorAll('#islands .isl-lift.lit').length}});
+    assert.ok(on.lit&&Number(on.op)>0.95&&on.pin&&on.others===1,width+': hovering an island lifts that island and its label only '+JSON.stringify(on));
+    await p.screenshot({path:path.join(out,width+'-ziyuan-hover.png')});
+    await p.mouse.move(2,2);await p.waitForTimeout(400);assert.equal(await p.locator('#islands .isl-lift.lit').count(),0,width+': moving away drops the lift');
+    await p.locator('#islands .isl-pin[data-i="hs"]').focus();assert.equal(await p.locator('#islands .isl-lift.lit[data-i="hs"]').count(),1,width+': keyboard focus on a label lifts its island');await p.locator('#islands .isl-pin[data-i="hs"]').blur()}
    await ctx.close();
   }
   for(const width of [390,1280]){
@@ -119,6 +126,7 @@ async function overflowingElements(p){
        const bar=await p.locator('.res-bar').boundingBox();assert.ok(bar&&bar.y>=-1&&bar.y<120,'search bar stays pinned while scrolling past the map');
        await p.evaluate(()=>scrollTo(0,0));await settle(p);}
       const islPins=p.locator('#islands .isl-pin');assert.equal(await islPins.count(),5,'four islands and the dock');
+      if(width<=600)assert.equal(await p.locator('#islands .isl-lift').count(),0,width+': the phone map has no hover lift layers');
       const boxes=async()=>{const st=await p.locator('#islands .isl-stage').boundingBox();const bs=[];for(let i=0;i<await islPins.count();i++)bs.push(await islPins.nth(i).boundingBox());return{st,bs}};
       {const{st,bs}=await boxes();for(const b of bs)assert.ok(b.x>=st.x-1&&b.x+b.width<=st.x+st.width+1&&b.y>=st.y-1&&b.y+b.height<=st.y+st.height+1,'island label stays inside the map');
        for(let i=0;i<bs.length;i++)for(let j=0;j<i;j++){const a=bs[i],b=bs[j];assert.ok(a.x+a.width<=b.x+1||b.x+b.width<=a.x+1||a.y+a.height<=b.y+1||b.y+b.height<=a.y+1,'island labels do not overlap')}}
