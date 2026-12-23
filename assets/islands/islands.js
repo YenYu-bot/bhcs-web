@@ -8,27 +8,27 @@
 'use strict';
 var ISLANDS=[
  {id:'elem',no:'01',name:'國小島',c:'#E8620C',sub:'數學・自然・英文・遊戲',img:'island-elem',
-  pin:{d:[13,49],p:[26,92.5]},up:{p:1},hot:{d:[13,66,24,30],p:[25,83,45,17]},
+  pin:{d:[19.5,43.4],p:[26,92.5]},up:{p:1},hot:{d:[21.2,62.3,16.3,36.5],p:[25,83,45,17]},
   ds:[{id:'math',name:'數學樂園',secs:['res-math'],at:[31,22]},
       {id:'sci',name:'自然小營地',secs:['res-elem-science'],at:[71,20]},
       {id:'eng',name:'英文小屋',secs:['res-elem-english'],also:[['res-english','國小','單字']],at:[24,51]},
       {id:'game',name:'遊戲廣場',secs:['res-pk','res-chinese'],stage:'國小',at:[72,51]}]},
  {id:'jh',no:'02',name:'國中島',c:'#3F7FB3',sub:'數學・自然・英文・國文・遊戲',img:'island-jh',
-  pin:{d:[44,28],p:[60,41]},hot:{d:[45,52,38,40],p:[52,55,75,28]},
+  pin:{d:[42.3,26],p:[60,41]},hot:{d:[47.5,51.9,28.6,50],p:[52,55,75,28]},
   ds:[{id:'math',name:'數學村',secs:['res-jh-math'],at:[37,19]},
       {id:'game',name:'遊戲廣場',secs:['res-pk'],at:[69,17]},
       {id:'eng',name:'英文港',secs:['res-english'],at:[84,41]},
       {id:'sci',name:'自然森林',secs:['res-science'],at:[50,42]},
       {id:'chi',name:'國文書院',secs:['res-chinese'],at:[20,47]}]},
  {id:'hs',no:'03',name:'高中島',c:'#7B5EA7',sub:'數學・英文',img:'island-hs',
-  pin:{d:[84,45],p:[26,19]},hot:{d:[84,66,26,32],p:[29,30,42,18]},
+  pin:{d:[76.5,42.5],p:[26,19]},hot:{d:[78.9,60.6,19.2,36.5],p:[29,30,42,18]},
   ds:[{id:'math',name:'數學塔',secs:['res-hs-math'],at:[34,28]},
       {id:'eng',name:'單字站',secs:['res-hs-english'],also:[['res-english','高中','單字']],at:[71,36]}]},
  {id:'exam',no:'04',name:'升學燈塔',c:'#C8352B',sub:'會考・學測歷屆',direct:['res-exam'],
-  pin:{d:[70,21],p:[74,15]},hot:{d:[70,30,9,13],p:[74,23,22,12]}}
+  pin:{d:[65.8,18.2],p:[74,15]},hot:{d:[65.8,27.6,7.2,17.4],p:[74,23,22,12]}}
 ];
 var DOCK={id:'picks',no:'★',name:'第一次來？',c:'#06A77D',sub:'精選入口',
- pin:{d:[62,84],p:[71,82]},hot:{d:[42,88,12,10],p:[72,87,25,8]}};
+ pin:{d:[42.6,87.7],p:[71,82]},up:{d:1},hot:{d:[34.2,83.2,21.5,15.6],p:[72,87,25,8]}};
 window.BHCS_ISLANDS={islands:ISLANDS,dock:DOCK};
 
 var root=document.getElementById('islands');
@@ -85,7 +85,10 @@ function pin(o,num,cls,x,y,c){
 // 夜晚圖只在切到夜晚時才載入（記住夜晚模式的人一開頁就載），首屏只載白天圖。
 function mapPicture(t){var p=el('picture',{'class':t==='night'?'isl-n':''});
  p.appendChild(el('source',{media:'(max-width: 600px), (max-aspect-ratio: 4/5)',srcset:BASE+'map-phone-'+t+'.webp',width:'1024',height:'1536'}));
- p.appendChild(el('img',{src:BASE+'map-desktop-'+t+'.webp',alt:'',width:'1536',height:'1024',decoding:'async'}));return p}
+ var img=el('img',{src:BASE+'map-desktop-'+t+'.webp',alt:'',width:'1536',height:'576',decoding:'async'});
+ // 桌機全景圖的邊緣會淡進色帶；夜晚圖載好後把底下的白天圖藏起來，邊緣才不會透出白天的淺色。
+ if(t==='night')img.addEventListener('load',function(){if(p.parentNode)p.parentNode.classList.add('isl-nready')});
+ p.appendChild(img);return p}
 function islandImg(I,t){return el('img',{'class':t==='night'?'isl-n':'',src:BASE+I.img+'-'+t+'.webp',alt:'',width:'1024',height:'1024',decoding:'async'})}
 function mapImages(){var frag=document.createDocumentFragment();frag.appendChild(mapPicture('day'));if(night)frag.appendChild(mapPicture('night'));return frag}
 function islandImages(I){var frag=document.createDocumentFragment();frag.appendChild(islandImg(I,'day'));if(night)frag.appendChild(islandImg(I,'night'));return frag}
