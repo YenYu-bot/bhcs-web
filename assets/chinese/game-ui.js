@@ -272,8 +272,8 @@ export function startGame(root) {
         h('div', {}, h('h1', {}, '國文闖關'), h('p', {}, '先選年級，再選一座島。每關 6 回合，最後打倒文字怪；答對越多、越快，星星越多。')),
         h('div', { class: 'cg-home-side' }, h('span', { class: 'cg-total', 'aria-label': `${gradeLabel()}已得 ${total} 顆星，共 ${max} 顆` }, `⭐ ${total}／${max}`), muteBtn())),
       gradeSeg,
+      h('p', { class: 'cg-note' }, '星星、最高分和已解鎖的關卡只保存在這個瀏覽器，不會上傳或跨裝置同步。清除網站資料後，進度會重來。'),
       h('div', { class: 'cg-map' }, cards),
-      h('p', { class: 'cg-note' }, '星星和進度只存在這台裝置的瀏覽器裡，不會上傳。'),
     );
   }
 
