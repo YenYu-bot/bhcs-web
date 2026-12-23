@@ -99,6 +99,19 @@ test('both games are discoverable without duplicating links or classifying PK as
  search('');assert.match(document.querySelector('.resource-filter-status').textContent,new RegExp('共 '+links.length+' 項'));
  assert.equal(document.querySelectorAll('a[href="tools/chinese-game.html"],a[href="game/"]').length,2);
 });
+test('Chinese search aliases distinguish worksheets, reading and solo game',()=>{
+ const rows=[...document.querySelectorAll('#res-chinese .tpills>a')];
+ const worksheets=rows.filter(a=>a.getAttribute('href').startsWith('tools/chinese.html?'));
+ const solo=rows.filter(a=>a.getAttribute('href')==='tools/chinese-game.html');
+ const reading=rows.filter(a=>a.getAttribute('href')==='tools/chinese-reading.html');
+ const find=q=>{search(q);return rows.filter(a=>!a.closest('.resource-hidden,[hidden]'));};
+ assert.equal(worksheets.length,6);assert.equal(solo.length,1);assert.equal(reading.length,1);
+ for(const q of ['國小國文','小學國文','國文闖關','闖關']) assert.deepEqual(find(q),solo,q);
+ assert.deepEqual(find('國文練習卷'),worksheets);
+ assert.deepEqual(find('國文閱讀測驗'),reading);
+ assert.deepEqual(find('國中國文'),rows);
+ search('');
+});
 test('cross-grade entries, printable English and searchable natural science catalog',()=>{
  const select=(name,value)=>{const f=document.querySelector(`select[aria-label="${name}"]`);f.value=value;f.dispatchEvent(new dom.window.Event('change',{bubbles:true}));};
  const visible=a=>a&&!a.closest('.resource-hidden,[hidden]');

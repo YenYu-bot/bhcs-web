@@ -33,7 +33,10 @@ const withoutElemEnglish=s=>elemEnglishFilter.reduce((t,now)=>t.replace(now,''),
 // 2026-12-22: landing on #res-… jumps straight to the section instead of a long smooth scroll that kept moving the page after load.
 const hashJumpNow="sec.scrollIntoView({behavior:'instant'})",hashJumpBefore='sec.scrollIntoView()';
 assert.equal(inlineSources.reduce((n,s)=>n+s.split(hashJumpNow).length-1,0),1,'exactly one approved hash-landing change');
-const inline=inlineSources.map(s=>crypto.createHash('sha256').update(withoutChinese(withoutElemEnglish(s.replace(hashJumpNow,hashJumpBefore))).replace(vocabularyMeta,'').replace(picksNow,picksBefore)).digest('hex'));
+// Allow only the new, per-link Chinese search aliases; preserve the rest of the finder.
+const searchAliasNow='a.title,a.dataset.searchTerms,noteOf(a)',searchAliasBefore='a.title,noteOf(a)';
+assert.equal(inlineSources.reduce((n,s)=>n+s.split(searchAliasNow).length-1,0),1,'exactly one approved per-link search alias input');
+const inline=inlineSources.map(s=>crypto.createHash('sha256').update(withoutChinese(withoutElemEnglish(s.replace(hashJumpNow,hashJumpBefore))).replace(searchAliasNow,searchAliasBefore).replace(vocabularyMeta,'').replace(picksNow,picksBefore)).digest('hex'));
 // Approve only the exact normalized finder for per-link tags, the compact
 // filter panel and the return-state fix; other inline scripts keep their historical hashes.
 const gameFinderRevision=new Map([['ae2dee34353c359abd981da47a32005dbe5752fc4f8c744f3d1302447a5a9cdc','d65ec41c143823eb6983a88d3f4822d385233adbaf8b6560afd22bc5956245f7']]);
