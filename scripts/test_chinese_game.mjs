@@ -372,6 +372,13 @@ await test('page: loads the game module, credits the dictionary, resources page 
   assert.match(read('sitemap.xml'), /tools\/chinese-game\.html/);
 });
 
+await test('game explains local-only progress before selecting a stage', () => {
+  const src = read('assets/chinese/game-ui.js');
+  const note = src.indexOf('星星、最高分和已解鎖的關卡只保存在這個瀏覽器，不會上傳或跨裝置同步。清除網站資料後，進度會重來。');
+  const map = src.indexOf("h('div', { class: 'cg-map' }, cards)");
+  assert.ok(note > 0 && note < map);
+});
+
 const shownIn = (st) => [...st.rounds, ...st.boss.slice(0, st.bossHp)];
 await test('no word, idiom or sentence comes back inside one stage', () => {
   for (const g of GRADES) for (const u of UNITS) for (const level of [1, 2, 3]) for (let seed = 1; seed <= 25; seed++) {
