@@ -169,4 +169,23 @@ test('page wires online practice, prints only the paper and opens it from a shar
   assert.match(page, /params\.get\('mode'\) === 'online'/);
 });
 
+test('forty-question request remains stable; actual count and printed count are explicit', () => {
+  const short = new Set();
+  for (const topic of TOPICS) for (const level of [1, 2, 3]) for (let seed = 1; seed <= 300; seed++) {
+    const o = {level, count: COUNT_MAX, seed};
+    const sheet = buildSheet(topic, o);
+    const rows = sheet.sections.flatMap(x => x.items);
+    assert.equal(rows.length, sheet.total);
+    assert.equal(new Set(rows.map(x => x.key)).size, rows.length);
+    assert.equal(decodeCode(sheet.code).opts.count, COUNT_MAX);
+    assert.deepEqual(buildSheet(topic, decodeCode(sheet.code).opts), sheet);
+    if (sheet.total < COUNT_MAX) short.add(topic.id + ':' + level + ':' + sheet.total);
+  }
+  assert.deepEqual([...short].sort(), ['guoxue:1:33','wenyan:1:26','wenyan:3:33','xiuci:1:31']);
+  const page = read('tools/chinese.html');
+  assert.match(page, /aria-describedby="countHint"/);
+  assert.match(page, /這份設定[^。]+實際出/);
+  assert.ok(page.includes('共 ${sheet.total} 題　卷號'));
+  assert.doesNotMatch(page, /已全部列出/);
+});
 console.log(`chinese worksheets: ${checks} tests passed`);
