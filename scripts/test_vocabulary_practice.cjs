@@ -22,8 +22,15 @@ const legacy={"res-math":"07a9d53914885f568348e851dc5a3974a105e1ef75d6ed80807b28
  // 2026-12-27 P0-R1: restore prior lead copy and strip per-link data-search-terms added by build_science.mjs.
  const newLead='新版引導實驗桌採任務、操作、研究手冊與概念檢核流程；操作紀錄只存在本機瀏覽器，不需登入、不上傳學生資料。';
  const oldLead='新一批探究教材採任務、操作、紀錄與檢核流程；原有演示工具持續保留。';
- assert.equal(match[0].split(newLead).length-1,1,'P0-R1 res-science lead appears once');
- const withoutSearch=match[0].replace(newLead,oldLead).replace(/ data-search-terms="[^"]*"/g,'');
+ // 2026-12-27 approved pressure free-play cutover: exact revised lead and single old-notebook link.
+ const freeLead="可自由操作，也有引導實驗桌供選擇；操作紀錄只存在本機瀏覽器，不需登入、不上傳學生資料。";
+ const freePressure="<li><a href=\"tools/lab/pressure/\" data-search-terms=\"壓力與流體 自由拖動水下探頭、選擇液體、推拉密閉針筒，或調整大氣壓；比較即時數值與曲線，余老師提供可關閉的操作提示。 自然互動 自然實驗 互動實驗\" aria-describedby=\"previous-pressure\">水壓與氣壓實驗桌</a> <span class=\"science-new\">自由操作實驗</span><details class=\"subtle\" id=\"previous-pressure\"><summary>舊版（僅供查舊紀錄）</summary><a href=\"tools/lab/pressure/legacy.html\">舊版水壓與氣壓研究手冊與原紀錄</a>；各版紀錄分開保存，新練習請用上方新版。</details></li>";
+ const previousPressure="<li><a href=\"tools/lab/pressure/\" data-search-terms=\"壓力與流體 先操作托里切利水銀氣壓計，再移動水下探頭比較表壓與絕對壓力，最後推拉密閉針筒觀察氣體壓縮。 自然互動 自然實驗 互動實驗\">水壓與氣壓實驗桌</a> <span class=\"science-new\">引導實驗桌</span></li>";
+ assert.equal(match[0].split(freeLead).length-1,1,'free-play res-science lead appears once');
+ assert.equal(match[0].split(freePressure).length-1,1,'exact pressure free-play and old notebook row appears once');
+ const beforeFreePlay=match[0].replace(freeLead,newLead).replace(freePressure,previousPressure);
+ assert.equal(beforeFreePlay.split(newLead).length-1,1,'P0-R1 res-science lead appears once');
+ const withoutSearch=beforeFreePlay.replace(newLead,oldLead).replace(/ data-search-terms="[^"]*"/g,'');
  // 2026-12-22: one 國二理化 entry (the 小小科學實驗室 進階教室) joins 理化 on the resource page only; reverse exactly it and its two counts.
  const labSafety='<li><a href="tools/mini-lab/lab-safety.html" data-grades="g8">實驗室安全與器材（國二理化・小小科學實驗室進階教室）</a></li>';
  assert.equal(withoutSearch.split(labSafety).length-1,1,'exact 國二理化 lab-safety entry appears once');
