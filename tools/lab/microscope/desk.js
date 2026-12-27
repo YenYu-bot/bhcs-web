@@ -2,6 +2,7 @@
 import { scope, KIND, SPECIMEN } from './model.mjs';
 import { addDefs, compound, stereo, stageTop, fieldView, printedLetter, tissue, filmCard, stageLift, LEVER, AXIS } from './art.mjs';
 import { runDesk } from '../shared/desk.mjs';
+import { microscopeObservation } from './observations.mjs';
 
 const DIR = { center: '不移動', left: '往左移', right: '往右移', up: '往上移', down: '往下移' }, POS = (p) => p[0] === 0 && p[1] === 0 ? '視野正中央' : `視野${p[1] < 0 ? '上' : p[1] > 0 ? '下' : ''}${p[0] < 0 ? '左' : p[0] > 0 ? '右' : ''}${Math.abs(p[0]) > 1 || Math.abs(p[1]) > 1 ? '外面（看不到）' : '邊'}`;
 const f = x => String(Math.round(x * 100) / 100);
@@ -110,7 +111,7 @@ runDesk({
   key: 'bhcs.lab.microscope.v1', title: '顯微鏡實驗桌', background: 'bg-chem-bench',
   sceneLabel: '顯微鏡實驗桌：左邊是可以拖動、點選的顯微鏡和玻片，右邊的圓形是從目鏡看到的視野',
   initial: { obj: 4, ...base },
-  model: scope, scene, viewBox: { desk: '80 20 800 600', phone: '80 20 800 600' }, phoneText: 1.4,
+  model: scope, scene, observation: microscopeObservation, viewBox: { desk: '80 20 800 600', phone: '80 20 800 600' }, phoneText: 1.4,
   readouts: (s, r) => [['放大倍率', String(r.total), '倍', `${s.obj} × 10`], ['視野直徑', f(r.field), 'mm', `一排約 ${r.cells} 個細胞`], ['清晰度', String(r.clarity), '%', `光線${r.lightState}`]],
   why: { title: '複式顯微鏡', button: '顯微鏡怎麼看', html: `
     <p class="fn-tip"><b>放大倍率 ＝ 目鏡倍率 × 物鏡倍率。</b>這裡目鏡固定 10×。</p>

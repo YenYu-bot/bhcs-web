@@ -54,3 +54,10 @@
 }
 .scene-area{--chip-top:auto;--chip-bottom:24px}
 @media (max-width:860px){.scene-area{--chip-mtop:auto;--chip-mbottom:6px}}
+
+/* 先觀察、再留下證據：只有明確提供觀察題的站才顯示。 */
+.observation-choice{min-width:0;margin:10px 0 12px;padding:8px 10px;border:2px solid var(--line);border-radius:14px;background:#FFFDF2}
+.observation-choice[hidden]{display:none}
+.observation-choice legend{font-weight:800;font-size:14px;line-height:1.5;padding:0 4px}
+.observation-choice label{display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 2px;line-height:1.45;font-size:14px;cursor:pointer}
+.observation-choice input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--mint)}

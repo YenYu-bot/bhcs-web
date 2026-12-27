@@ -5903,6 +5903,27 @@
       "approved_blob": "98f54ab9d89139e80182706374dd1c4bd0435d10",
       "reason": "P0-R1: remove 9 hidden G9 filename tags, surface 5 standalone elementary arithmetic tools for 159 parity, and clarify capability note",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/shared/desk.mjs",
+      "baseline_blob": "bc6f28b86d39f60090e95c5dc36eb7a0cf694c4f",
+      "approved_blob": "a02907711e2e999837f27eee1a43aacc993c8138",
+      "reason": "P1 microscope pilot: opt-in evidence observation checks, preserving other stations and existing records",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/shared/desk.css",
+      "baseline_blob": "c28b63cdc35e33716f685500f00a3fa2c28423a1",
+      "approved_blob": "16a3bacdf3cf4ee557660095f53bddd90cdf7d57",
+      "reason": "P1 microscope pilot: accessible and touch-friendly optional observation fieldset",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/microscope/desk.js",
+      "baseline_blob": "2a6282facfdf8215dd078030db7b74f48e18a090",
+      "approved_blob": "bdf0309423378f7553921b914633b0f4a42ea4ac",
+      "reason": "P1 microscope pilot: connect seven evidence-based comparison prompts without changing scientific model",
+      "pull_request": null
     }
   ]
 }

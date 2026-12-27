@@ -40,7 +40,9 @@ const DESKS={
 };
 // 照目前步驟的每個目標設定，用畫面上的按鈕（分段按鈕或＋／−）把器材調過去，提示「收下」時才收下。
 async function press(t,loc){if(t.mobile)await loc.tap();else await loc.click();await t.wait(50);}
-async function observe(t){
+// 獨立的顯微鏡觀察答案：由實際目鏡圖、模型與讀值驗算，不取生產程式的 correct 欄位。
+const MICROSCOPE_OBSERVATIONS = [{r:1},{ok:0},{f:2},{o40:0},{l401:1},{elodea:2},{stereo:0}];
+async function observe(t, id, stepIndex){
  const p=t.p,targets=await p.evaluate(()=>__labDesk.targets()),controls=await p.evaluate(()=>__labDesk.controls());
  assert.ok(targets.length>0,'observe step has targets');
  for(const tg of targets){
@@ -53,6 +55,27 @@ async function observe(t){
    assert.equal(await p.evaluate(k=>__labDesk.value(k),key),want,`reached ${key}=${want}`);
   }
   assert.ok(await p.locator('#save.cue').count(),`save is cued for ${tg.sig}`);
+  const expected = id === 'microscope' ? MICROSCOPE_OBSERVATIONS[stepIndex]?.[tg.sig] : undefined;
+  const picker = p.locator('#observation-choice');
+  if (expected !== undefined) {
+    assert.ok(await picker.isVisible(), 'critical evidence requires a student observation');
+    const count = await t.text('#ev-count');
+    await press(t,p.locator('#save')); assert.equal(await t.text('#ev-count'),count,'no choice must not record');
+    await press(t,picker.locator('label').nth((expected+1)%3));
+    await press(t,p.locator('#save')); assert.equal(await t.text('#ev-count'),count,'wrong observation must not record');
+    await press(t,picker.locator('label').nth(expected));
+    if(stepIndex===0){
+      // 切換器材後舊答案不可偷渡到新一筆，重新整理也必須重新觀察。
+      await press(t,p.locator('#controls .ctl button').nth(0));
+      await press(t,p.locator('#controls .ctl button').nth(2));
+      assert.equal(await picker.locator('input:checked').count(),0);
+      await press(t,p.locator('#save'));assert.equal(await t.text('#ev-count'),count);
+      await p.reload();await p.waitForSelector('html[data-notebook-ready]');
+      assert.equal(await picker.locator('input:checked').count(),0);
+      assert.equal(await t.text('#ev-count'),count);
+      await press(t,picker.locator('label').nth(expected));
+    }
+  } else { assert.ok(!await picker.isVisible(),'non-gated evidence remains unchanged'); }
   await press(t,p.locator('#save'));await t.wait(80);
  }
  assert.ok(await p.locator('#task-go').isVisible(),`observe step finished ${t.width}px: ${await t.kicker()}`);
@@ -262,7 +285,14 @@ const HANDS={
    for(let i=0;i<steps;i++){
     assert.match(await t.kicker(),new RegExp(`任務 ${i+1} / ${steps}`));
     await t.noOverflow('step '+(i+1));
-    if(await p.locator('#dock-observe').isVisible())await observe(t);
+    if(id==='microscope'&&i===0){
+      await press(t,p.locator('#controls .ctl button').nth(2)); // 先移右，尚無正中央對照
+      assert.ok(!await p.locator('#observation-choice').isVisible());
+      await press(t,p.locator('#save'));assert.equal(await t.text('#ev-count'),'0');
+      assert.match(await t.text('#bubble'),/先收下對照組/);
+      await press(t,p.locator('#controls .ctl button').nth(0));
+    }
+    if(await p.locator('#dock-observe').isVisible())await observe(t,id,i);
     else if(await p.locator('#dock-calc').isVisible()){
      const stepId=Object.keys(cfg.calc||{})[0],vals=cfg.calc[stepId],ins=p.locator('#calc-rows input');
      assert.equal(await ins.count(),vals.length,id+' calc rows');
@@ -273,6 +303,14 @@ const HANDS={
     if(i<steps-1)await t.next();
    }
    assert.ok(await p.evaluate(()=>document.querySelectorAll('#finish-dialog .stars svg:not(.off)').length)===steps,id+' all stars');
+   if(id==='microscope'){
+     const notes=p.locator('#finish-list li');assert.equal(await notes.count(),16,'all 16 evidence cards');
+     assert.equal(await notes.filter({hasText:'我的觀察：'}).count(),7,'seven student observations preserved');
+     await p.reload();await p.waitForSelector('html[data-notebook-ready]');
+     await p.locator('#task-go').click();
+     assert.equal(await p.locator('#finish-list li').count(),16,'refresh preserves all evidence');
+     assert.equal(await p.locator('#finish-list li').filter({hasText:'我的觀察：'}).count(),7);
+   }
   });
  }
  for(const [id,run] of Object.entries(HANDS)){
