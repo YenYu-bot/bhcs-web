@@ -66,7 +66,7 @@ function scene({ rig, el, txt, P, s, r, narrow, step, set, drag, hint, kind }) {
   });
 }
 
-const body = (s, r) => `位能 ${r1(r.potential)}＋動能 ${r1(r.kinetic)}${r.thermal ? `＋熱 ${r1(r.thermal)}` : ''} ＝ ${r1(r.total)} J`;
+const body = (s, r) => `位能 ${r1(r.potential)}＋動能 ${r1(r.kinetic)}${r.thermal ? `＋熱 ${r1(r.thermal)}` : ''} ＝ ${r1(r.total)} J・速率 ${r2(r.speed)} m/s`;
 const tgt = (sig, label, want, aim) => ({ sig, label, aim, set: want, title: (s, r) => `${s.mass} kg・${POS[s.progress]}${s.loss ? '・有摩擦' : ''}`, body });
 
 runDesk({

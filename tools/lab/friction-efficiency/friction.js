@@ -275,6 +275,8 @@ function talk() {
   if (lastNote) return;
   if (foundShown) {
     const f = TASK[foundShown].found;
+    const allDone = STEPS.every(x => S.done.includes(x.id)), firstUndone = STEPS.find(x => !S.done.includes(x.id));
+    if (foundShown === 'quiz' && !allDone) { const miss = STEPS.filter(x => !S.done.includes(x.id)).length; teacher.say(`這一步完成了！但還有 ${miss} 個實驗任務還沒收齊證據，完成後才算全部通關。`, { pose: 'thumb', tone: 'found', tag: '先補證據', eq: f[1], action: { label: `前往「${firstUndone.label}」→`, run: () => goStep(firstUndone.id) } }); return; }
     const action = foundShown === 'quiz' ? { label: '看成果 →', run: openFinish } : { label: '下一步 →', run: () => goStep(NEXT[foundShown]) };
     let text = f[0];
     if (foundShown === 'sand' && S.guess) text = (S.guess === 'down' ? '猜對了！' : `你猜「${GUESS[S.guess]}」，證據說不是。`) + text;
@@ -295,7 +297,7 @@ function talk() {
     if (need.length) { teacher.say(`還少「${need.map(d => NAME[d]).join('」「')}」的證據，先回去收下來。`, { pose: 'think' }); return; }
     teacher.say(done ? '算對了！按任務卡的「下一步」繼續。' : task.intro, { pose: done ? 'thumb' : 'notebook' }); return;
   }
-  teacher.say(done ? '全部完成了！可以按「看成果」。' : task.intro, { pose: done ? 'thumb' : 'think' });
+  if (done) { const allDone = STEPS.every(x => S.done.includes(x.id)), firstUndone = STEPS.find(x => !S.done.includes(x.id)); if (allDone) teacher.say('全部完成了！可以按「看成果」。', { pose: 'thumb' }); else teacher.say(`測驗答對了！但還有 ${STEPS.filter(x => !S.done.includes(x.id)).length} 個實驗任務還沒完成，補齊證據才算全部完成。`, { pose: 'point', action: { label: `前往「${firstUndone.label}」→`, run: () => goStep(firstUndone.id) } }); } else { const qi = Math.max(0, Math.min(S.quiz.i, QUIZ.length - 1)); if (S.quiz.pick !== null && QUIZ[qi]?.options[S.quiz.pick]?.ok && qi < QUIZ.length - 1) teacher.say('答對了！', { pose: 'thumb', action: { label: '下一題 →', run: () => { S.quiz = { i: qi + 1, pick: null }; lastNote = null; save(); teacher.last = ''; render(); } } }); else teacher.say(task.intro, { pose: 'think' }); }
 }
 
 /* ---------- 任務卡 ---------- */
@@ -305,7 +307,7 @@ function renderTask() {
   $('#task-title').textContent = task.title;
   $('#task-goal').textContent = task.goal;
   const go = $('#task-go');
-  if (done && S.step === 'quiz') { go.hidden = false; go.textContent = '看成果 →'; go.onclick = openFinish; }
+  if (done && S.step === 'quiz') { go.hidden = false; const allDone = STEPS.every(x => S.done.includes(x.id)), firstUndone = STEPS.find(x => !S.done.includes(x.id)); if (allDone) { go.textContent = '看成果 →'; go.onclick = openFinish; } else { go.textContent = `補齊「${firstUndone.label}」→`; go.onclick = () => goStep(firstUndone.id); } }
   else if (done) { go.hidden = false; go.textContent = '下一步 →'; go.onclick = () => goStep(NEXT[S.step]); }
   else go.hidden = true;
   const pullStep = PULL.has(S.step), calcStep = !!CALC[S.step];
@@ -427,7 +429,6 @@ const isVisible = n => { const r = n.getBoundingClientRect(); return r.top < inn
 function goStep(id) {
   S.step = id; foundShown = null; lastNote = null; warnedDown = false;
   if (PULL.has(id)) { S.s = 0; S.saved = false; }
-  if (id === 'quiz' && !S.done.includes('quiz')) S.quiz = { i: 0, pick: null };
   calcBuilt = null; shownS = S.s; save(); teacher.last = ''; render();
   if (narrow.matches) scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
 }
