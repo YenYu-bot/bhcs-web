@@ -5844,14 +5844,14 @@
     {
       "path": "tools/math/g10-drills.html",
       "baseline_blob": "e40c5bdd5b10449f1133b5b48ac8095f7ba07cc9",
-      "approved_blob": "559400c012aaaa408beb37c990827bbb87a87f09",
+      "approved_blob": "6363cd396a7b1952052c353ab95f25ad9698181b",
       "reason": "P0-M2 UI/print upgrade: add stale-paper print guard, per-unit shortfall reporting, mobile/short-viewport panel unstick, aria-live status, overview back link, and accurate g7/g8 metadata.",
       "pull_request": null
     },
     {
       "path": "tools/math/g11-drills.html",
       "baseline_blob": "e228018450efd6edb0018a606d65b23808444a8b",
-      "approved_blob": "5b41d849d994738eed190759c98faa5954fe8ffb",
+      "approved_blob": "c52635ecb8ae164e2ff2d9acda49e0961870fc97",
       "reason": "P0-M2 UI/print parity: add stale-paper print guard, per-unit shortfall notice, 學用版＋解答頁, grouped 4-semester nav, syncLimits, 答： label, mobile panel unstick, aria-live, and overview back link.",
       "pull_request": null
     },
