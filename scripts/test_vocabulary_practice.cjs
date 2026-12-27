@@ -19,11 +19,34 @@ for(const c of ['BHV1-0.0','BHV1-zz','BHV2-0','BHV1-','BHV1--1','<script>'])asse
 const legacy={"res-math":"07a9d53914885f568348e851dc5a3974a105e1ef75d6ed80807b28e3c3df3c2f","res-elem-science":"6024cb5618f0d2b612e2c0f4ea662ae65e7ffbe4db4d1850fe0b8f9fcf5de167","res-jh-math":"852fd743f2d6256243365e7ef8adfd1251463e340cdeadf3801f1a7cdf1f3bd5","res-science":"61179bce668434a3d30189aae4b15994a9f5ed4540b4d0ad3f1f1947581b9284","res-english":"32ba828f0b0bfc912e7838b51f6e5f67a71f919795376ea5cd7268a3feac0c50","res-hs-math":"3a9f58b0bae1ad29d0e89625d61599da14da57de687b4ae4df36bf5e8300e52c","res-exam":"eecc45ace7ee096aa2d8ea649dcb5729eadd7f5afd013cac0203edbcbb3f8290"};for(const [id,expected] of Object.entries(legacy)){const match=[...resources.matchAll(/<section class="res-sec" id="([^"]+)">[\s\S]*?<\/section>/g)].find(m=>m[1]===id);assert.ok(match,id+' retained');if(id==='res-science'){
  // The authorized catalog cutovers change only this one legacy category.
  assert.equal(expected,'61179bce668434a3d30189aae4b15994a9f5ed4540b4d0ad3f1f1947581b9284');
+ // 2026-12-27 P0-R1: restore prior lead copy and strip per-link data-search-terms added by build_science.mjs.
+ const newLead='新版引導實驗桌採任務、操作、研究手冊與概念檢核流程；操作紀錄只存在本機瀏覽器，不需登入、不上傳學生資料。';
+ const oldLead='新一批探究教材採任務、操作、紀錄與檢核流程；原有演示工具持續保留。';
+ assert.equal(match[0].split(newLead).length-1,1,'P0-R1 res-science lead appears once');
+ const withoutSearch=match[0].replace(newLead,oldLead).replace(/ data-search-terms="[^"]*"/g,'');
  // 2026-12-22: one 國二理化 entry (the 小小科學實驗室 進階教室) joins 理化 on the resource page only; reverse exactly it and its two counts.
  const labSafety='<li><a href="tools/mini-lab/lab-safety.html" data-grades="g8">實驗室安全與器材（國二理化・小小科學實驗室進階教室）</a></li>';
- assert.equal(match[0].split(labSafety).length-1,1,'exact 國二理化 lab-safety entry appears once');
- const beforeLabSafety=match[0].replace(labSafety,'').replace('國中自然 · 互動教材<span class="count">52 項','國中自然 · 互動教材<span class="count">51 項').replace('理化 <small>36 項','理化 <small>35 項');
+ assert.equal(withoutSearch.split(labSafety).length-1,1,'exact 國二理化 lab-safety entry appears once');
+ const beforeLabSafety=withoutSearch.replace(labSafety,'').replace('國中自然 · 互動教材<span class="count">52 項','國中自然 · 互動教材<span class="count">51 項').replace('理化 <small>36 項','理化 <small>35 項');
  assert.equal(hash(beforeLabSafety),'bbff1a82a9fc5bea9f0a1aa017309fd145b20316dbba25281d70d031be55c06b','exact catalog after pressure, reflection, seven-desk, friction-desk and physics lab-desk cutovers');
+ }else if(id==='res-math'){
+ // 2026-12-27 P0-R1: approved overview link in #res-math lead.
+ const overview='<a href="tools/math/">數學出題器總覽 →</a>';
+ assert.equal(match[0].split(overview).length-1,1,'P0-R1 res-math overview link appears once');
+ assert.equal(hash(match[0].replace(overview,'')),expected,'res-math unchanged outside approved P0-R1 overview link');
+ }else if(id==='res-elem-science'){
+ // 2026-12-27 P0-R1: approved title disambiguation and search aliases on tools/mini-lab/.
+ const elemTerms=' data-search-terms="國小自然 自然互動 自然實驗 互動實驗 小小研究員虛擬實驗室 過濾 酸鹼 密度 光合作用 太陽能"';
+ const elemTitle='小小科學實驗室（國小七個動手實驗）',oldElemTitle='小小研究員虛擬實驗室（七個動手實驗）';
+ assert.equal(match[0].split(elemTerms).length-1,1,'P0-R1 elem-science search terms appear once');
+ assert.equal(match[0].split(elemTitle).length-1,1,'P0-R1 elem-science disambiguated title appears once');
+ assert.equal(hash(match[0].replace(elemTerms,'').replace(elemTitle,oldElemTitle)),expected,'res-elem-science unchanged outside approved P0-R1 search/title update');
+ }else if(id==='res-hs-math'){
+ // 2026-12-27 P0-R1: approved overview link and data-grades="g10" on the 11 高一下・第二冊 links.
+ const overview='<a href="tools/math/">總覽頁 →</a>';
+ assert.equal(match[0].split(overview).length-1,1,'P0-R1 res-hs-math overview link appears once');
+ assert.equal(match[0].split(' data-grades="g10"').length-1,11,'P0-R1 g10 tags appear on exactly 11 高一下 links');
+ assert.equal(hash(match[0].replace(overview,'').replace(/ data-grades="g10"/g,'')),expected,'res-hs-math unchanged outside approved P0-R1 overview link and g10 tags');
  }else if(id==='res-english'){
  // Allow exactly the two CAP links and their count; retain the prior hash for everything else.
  const capRow="        <div class=\"trow\"><div class=\"tlabel\">會考專練</div><div class=\"tpills\"><a href=\"tools/english-cap-grammar.html\">會考情境文法</a><a href=\"tools/english-cap-reading.html\">歷屆會考閱讀測驗</a></div></div>\n";
