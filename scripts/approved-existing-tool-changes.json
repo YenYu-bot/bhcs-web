@@ -6057,6 +6057,27 @@
       "approved_blob": "8916fbc242565086f3f758405d9ff6528792b336",
       "reason": "Preserve intended bright lab colors against Android/Chromium automatic dark mode; no experiment changes.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/buoyancy/index.html",
+      "baseline_blob": "0195ea872d846516525aa04fbf4352f84c5ff944",
+      "approved_blob": "68c123fc6ac36065e660307e770d43f8a519986c",
+      "reason": "Free buoyancy manipulation and same-source legacy notebook navigation, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "065c5f04040117b49727ee96a7d68028897e5abd",
+      "approved_blob": "bee1de250e104f46af4923db3e3729cf7554a06a",
+      "reason": "Free buoyancy manipulation and same-source legacy notebook navigation, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "e5daf14058fb93e026c884082276b1f3f84b968e",
+      "approved_blob": "debb6b546c5f6bacdf2ae7d5a9af2b4083bccb9b",
+      "reason": "Free buoyancy manipulation and same-source legacy notebook navigation, catalogue and documentation only.",
+      "pull_request": null
     }
   ]
 }

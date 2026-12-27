@@ -1,6 +1,6 @@
 'use strict';
 const { runDesk, assert } = require('./lab_desk_browser_harness.cjs');
-const route = '/tools/lab/buoyancy/';
+const route = '/tools/lab/buoyancy/legacy.html';
 const legacyKey = 'bhcs.lab.buoyancy.v1';
 const legacyObservations = [
   {device:'float', slots:2, mass:80, fluid:'water', outcome:'float', frac:.8},

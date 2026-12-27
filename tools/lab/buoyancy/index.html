@@ -6,140 +6,54 @@
 <link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/buoyancy/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="浮力實驗桌｜百宏文教">
-<meta property="og:description" content="把鋁塊慢慢放進清水和濃鹽水，量出浮力和排開液體的重量；再調整密封盒的質量，找出浮與沉的規律。">
+<meta property="og:description" content="自由拖動鋁塊進入清水或濃鹽水，比較浮力、排液重量與深度；加減砝碼觀察密封盒浮沉。">
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/buoyancy/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"浮力實驗桌","description":"把鋁塊慢慢放進清水和濃鹽水，量出浮力和排開液體的重量；再調整密封盒的質量，找出浮與沉的規律。","url":"https://www.bhcs.com.tw/tools/lab/buoyancy/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"浮力實驗桌","description":"自由拖動鋁塊進入清水或濃鹽水，比較浮力、排液重量與深度；加減砝碼觀察密封盒浮沉。","url":"https://www.bhcs.com.tw/tools/lab/buoyancy/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
+<meta name="theme-color" content="#F0F7FC">
+<meta name="color-scheme" content="only light">
 <title>浮力實驗桌｜百宏文教</title>
-<meta name="description" content="把鋁塊慢慢放進清水和濃鹽水，量出浮力和排開液體的重量；再調整密封盒的質量，找出浮與沉的規律。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="./buoyancy.css">
+<meta name="description" content="自由拖動鋁塊進入清水或濃鹽水，比較浮力、排液重量與深度；加減砝碼觀察密封盒浮沉。">
+<link rel="icon" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<header class="lab-bar">
-  <a class="lab-brand" href="../../science/">百宏 · 小小研究員</a>
-  <h1 class="lab-title">浮力實驗桌</h1>
-  <ol class="lab-steps" id="steps" aria-label="任務進度"></ol>
-  <div class="lab-bar-actions">
-    <button type="button" class="btn-ghost" id="why">浮力是什麼？</button>
-    <button type="button" class="btn-dark" id="open-notes">研究手冊 <span class="badge" id="note-count">0</span></button>
-  </div>
-</header>
-
-<main class="stage" id="stage">
-  <div class="scene-area">
-    <div class="readouts p-readouts" aria-label="讀值">
-      <div class="reading"><span class="reading-label" id="l-1"></span><span class="reading-num num" id="r-1">0</span><span class="reading-unit" id="u-1"></span><span class="reading-formula" id="n-1"></span></div>
-      <div class="reading"><span class="reading-label" id="l-2"></span><span class="reading-num num" id="r-2">0</span><span class="reading-unit" id="u-2"></span><span class="reading-formula" id="n-2"></span></div>
-      <div class="reading"><span class="reading-label" id="l-3"></span><span class="reading-num num" id="r-3">0</span><span class="reading-unit" id="u-3"></span><span class="reading-formula" id="n-3"></span></div>
-    </div>
-    <div class="scene-wrap">
-      <p class="unit-chip" aria-label="單位換算：1 公斤重等於 10 牛頓"><span>換算</span><b>1 公斤重 ＝ 10 N</b><span>100 公克重 ＝ 1 N</span></p>
-      <svg id="scene" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="group" aria-label="浮力實驗桌：彈簧秤吊著鋁塊，下方是裝滿液體的溢流杯，溢出的液體流進收集杯">
-        <image href="../../../assets/science/props/bg-physics-bench.webp" x="-877" y="-768" width="2755" height="1668" preserveAspectRatio="none" aria-hidden="true"/>
-        <g id="rig"></g>
-      </svg>
-    </div>
-  </div>
-
-  <aside class="panel" aria-label="任務、余老師與操作">
-    <section class="task" id="task" aria-live="polite">
-      <span class="task-kicker" id="task-kicker"></span>
-      <h2 class="task-title" id="task-title"></h2>
-      <p class="task-goal" id="task-goal"></p>
-      <div class="task-row"><button type="button" id="task-reset">重來這一步</button><button type="button" class="go" id="task-go" hidden></button><button type="button" class="clear" id="clear-records">清空紀錄</button></div>
-    </section>
-
-    <div class="teacher" id="teacher">
-      <div class="teacher-pic" id="teacher-pic" data-pose="point" role="img" aria-label="余老師"></div>
-      <div class="bubble" id="bubble"></div>
-    </div>
-
-    <section class="dock" id="dock-pull" aria-label="操作">
-      <div class="combo-pick" id="fluid-pick" hidden>
-        <span class="dock-label">選一種液體</span>
-        <div class="picker-btns two">
-          <button type="button" class="btn-soft" id="pick-water" aria-pressed="false">清水</button>
-          <button type="button" class="btn-soft" id="pick-brine" aria-pressed="false">濃鹽水</button>
-        </div>
-      </div>
-      <div id="lower-box">
-        <span class="dock-label">把鋁塊放進液體 <small>往下拖曳黃色把手，或按下面的按鈕</small></span>
-        <div class="picker-btns two">
-          <button type="button" class="btn-soft" id="lower-1">往下放 1 格</button>
-          <button type="button" class="btn-soft" id="lower-5">往下放 5 格</button>
-        </div>
-      </div>
-      <div id="float-box" hidden>
-        <span class="dock-label">密封盒裡的砝碼 <small>每個 20 g，盒子本身 40 g、體積 100 cm³</small></span>
-        <div class="ballast">
-          <button type="button" class="btn-soft" id="ballast-minus" aria-label="拿掉一個砝碼">−</button>
-          <span class="ballast-n num" id="ballast-n">0</span>
-          <button type="button" class="btn-soft" id="ballast-plus" aria-label="加一個砝碼">＋</button>
-          <button type="button" class="btn-soft drop" id="drop">放進液體</button>
-        </div>
-      </div>
-      <button type="button" class="btn-main" id="save">收下這次觀察</button>
-    </section>
-
-    <section class="dock" id="dock-calc" aria-label="算一算" hidden>
-      <span class="dock-label" id="calc-head"></span>
-      <div id="calc-rows"></div>
-      <button type="button" class="btn-main" id="check">核對我的答案</button>
-    </section>
-
-    <section class="dock" id="dock-quiz" aria-label="說說看" hidden>
-      <span class="dock-label" id="quiz-q"></span>
-      <div class="quiz" id="quiz"></div>
-    </section>
-
-    <section class="evidence" id="evidence" aria-labelledby="evidence-title">
-      <div class="evidence-head"><h2 id="evidence-title">我的證據</h2><span><span id="ev-count">0</span> 張</span></div>
-      <p class="evidence-empty" id="ev-empty">做出結果後按「收下這次觀察」，卡片會飛到這裡。</p>
-      <ol class="chips" id="chips"></ol>
-    </section>
-  </aside>
-</main>
-
-<p class="sr-only" id="live" role="status" aria-live="polite"></p>
-
-<dialog id="why-dialog" aria-labelledby="why-title">
-  <h2 id="why-title">浮力是什麼？</h2>
-  <p><b>浮力</b>是液體把物體往上推的力。物體在液體中，彈簧秤讀數會變小，少掉的就是浮力：<b>浮力 ＝ 空氣中重 − 液體中讀數</b>。</p>
-  <p><b>阿基米德原理：</b>浮力等於物體排開的液體重量。物體浸得越多、液體密度越大，排開的液體越重，浮力越大。</p>
-  <p><b>浮或沉看密度：</b>物體密度小於液體密度會浮起來；等於時懸浮在液體中；大於時下沉。浮著的物體，浸入的比例 ＝ 物體密度 ÷ 液體密度。</p>
-  <ul>
-    <li>鋁塊體積 50 cm³、重 1.35 N；清水密度 1 g/cm³，濃鹽水 1.2 g/cm³；本實驗取 <b>1 公斤重 ＝ 10 N</b>（g＝10 N/kg），所以 100 公克重 ＝ 1 N、50 公克重 ＝ 0.5 N。</li>
-    <li>天平已先扣掉空杯的重量（去皮），讀到的就是流進杯子的液體質量。</li>
-    <li>生活例子：船用鋼鐵造卻浮在水上（船身裡有空氣，整體密度小）；在死海很容易浮起來（鹽水密度大）。</li>
-  </ul>
-  <div class="dialog-actions"><button type="button" class="btn-main" data-close>知道了</button></div>
-</dialog>
-
-<dialog id="notes-dialog" aria-labelledby="notes-title">
-  <h2 id="notes-title">研究手冊</h2>
-  <p class="notes-tip">把讀數、排開液體和浮沉結果放在一起比較。</p>
-  <div class="notes-scroll"><table class="notes-table"><thead><tr><th>#</th><th>實驗</th><th>液體</th><th>讀數／結果</th><th>排開液體</th></tr></thead><tbody id="notes-body"></tbody></table></div>
-  <div class="dialog-actions">
-    <button type="button" class="btn-soft" id="reset-all">清除紀錄重新開始</button>
-    <button type="button" class="btn-main" data-close>關閉</button>
-  </div>
-</dialog>
-
-<dialog id="finish-dialog" aria-labelledby="finish-title">
-  <p class="finish-kicker">浮力實驗桌 · 全部完成</p>
-  <h2 id="finish-title">你找到浮力的規律了！</h2>
-  <div class="stars" id="stars" aria-label="完成 6 個任務"></div>
-  <div class="finish-rule">浮力 ＝ 排開液體的重量。物體密度小於液體密度就會浮起來。</div>
-  <ul class="finish-list" id="finish-list"></ul>
-  <div class="dialog-actions">
-    <button type="button" class="btn-soft" data-close>再玩一次</button>
-    <a class="btn-main" href="../incline/">去斜面實驗桌</a>
-  </div>
-</dialog>
-
-<script type="module" src="./buoyancy.js"></script>
-</body>
-</html>
+<body>
+<main class="lab">
+<header class="head"><div class="brand"><div class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M12 4h8M14 4v10L6 26a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2l-8-12V4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21h12l4 6H6z" fill="#c6f9ff"/><circle cx="15" cy="18" r="1.8" fill="white"/></svg></div><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button type="button" id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="utility-links" aria-label="實驗室導覽"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<div class="title"><div><h1>浮力實驗室</h1><p class="sub">把物體放入水中，看看向上的力和浮沉。</p></div></div>
+<nav class="tabs" aria-label="實驗選擇"><button data-mode="measure" aria-pressed="true">⚖️ 量測浮力</button><button data-mode="float" aria-pressed="false">🧊 比較浮沉</button></nav>
+<div class="board">
+<section class="card stage">
+<div class="stage-top"><div class="stage-title"><span class="dot"></span><span id="stage-title">鋁塊與彈簧秤</span></div><span class="hint" id="stage-hint">拖動鋁塊</span></div>
+<div class="purpose"><div><b>實驗目的</b><span id="purpose-text"></span></div><div><b>觀察重點</b><span id="observe-text"></span></div></div>
+<div class="visual-sticky">
+<div id="coach" class="coach"><img class="coach-avatar" src="../../mini-lab/img/doc-point.png" alt="余老師"><div><div class="coach-title">余老師・操作提示</div><p id="coach-message" class="coach-message" aria-live="polite"></p></div></div>
+<svg id="scene" class="scene" viewBox="0 0 640 330" role="group" aria-label="浮力實驗器材"></svg>
+<div class="instant-values" id="instant-values"></div>
+</div>
+<div class="control" id="measure-control">
+<div class="control-top"><label for="depth" class="control-label">鋁塊浸入位置</label><output id="depth-value" class="value">0%</output></div>
+<div class="range-row"><button class="iconbtn" id="raise" aria-label="向上提一格">−</button><input id="depth" type="range" min="0" max="14" value="0" step="1"><button class="iconbtn" id="lower" aria-label="往下放一格">＋</button></div>
+<div class="range-labels"><span>水面</span><span>完全浸沒</span><span>更深</span></div>
+<div class="choice-row presets"><button class="fluid" data-depth="0">提出水面</button><button class="fluid" data-depth="5">浸入一半</button><button class="fluid" data-depth="10">完全浸沒</button><button class="fluid" data-depth="14">更深</button></div>
+<div class="control-top"><span class="control-label">選擇液體</span></div>
+<div class="choice-row"><button class="fluid" data-fluid="water">清水 1.0 g/cm³</button><button class="fluid" data-fluid="brine">濃鹽水 1.2 g/cm³</button></div>
+<p class="micro-note">排開液體量為每個當下位置的理想量測，不是同一杯累積的溢流。比較不同位置時自動重新量測。</p>
+</div>
+<div class="control" id="float-control" hidden>
+<div class="control-top"><label for="ballast" class="control-label">盒內砝碼</label><output id="mass-value" class="value">40 g</output></div>
+<div class="range-row"><button class="iconbtn" id="minus" aria-label="拿掉一個砝碼">−</button><input type="range" id="ballast" min="0" max="6" step="1" value="0"><button class="iconbtn" id="plus" aria-label="加一個砝碼">＋</button></div>
+<div class="weights" id="weights" aria-label="砝碼格"></div><p class="micro-note">盒子體積固定 100 cm³，空盒 40 g，每個砝碼 20 g。兩個槽始終是同一種盒子、同樣質量。</p>
+</div>
+<div class="reset-row"><button id="reset" class="reset">重設實驗</button></div>
+</section>
+<div class="side"><section class="card metrics" id="measurement">
+<h2>即時浮力 <span class="live">LIVE</span></h2>
+<div class="hero"><div class="name">向上的浮力</div><div class="reading"><span id="buoyancy">0.00</span> <small>N</small></div><div id="equation" class="equation"></div></div>
+<div class="secondary"><div class="metric"><div class="metric-label">彈簧秤讀數</div><span id="scale">1.35 N</span></div><div class="metric"><div class="metric-label">排開液體的重量</div><span id="displaced">0.00 N</span></div><div class="metric"><div class="metric-label">排開體積</div><span id="volume">0 cm³</span></div><div class="metric"><div class="metric-label">排開液體的質量</div><span id="liquid-mass">0 g</span></div></div>
+</section><section class="card graph" id="measure-compare"><h2>同一浸入位置・兩種液體</h2><div id="comparison"></div><p class="graph-caption">共同比例尺 0–0.60 N，直接比較浮力。</p></section>
+<section class="card metrics" id="float-results" hidden><h2>浮沉對照 <span class="live">LIVE</span></h2><div class="hero"><div class="name">密封盒密度</div><div class="reading"><span id="density">0.40</span> <small>g/cm³</small></div></div><div id="float-comparison"></div><p class="micro-note">液面漂浮時浮力等於重量；懸浮時兩力平衡；沉到底另有槽底支撐力。</p></section></div>
+</div>
+<p class="footer">百宏文教機構・自由操作、不計分。g＝10 N/kg；理想液體，忽略液面張力與空氣浮力。</p>
+</main><script type="module" src="free-play.mjs?v=2"></script></body></html>
