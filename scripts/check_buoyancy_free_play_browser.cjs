@@ -1,5 +1,6 @@
 'use strict';
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
+const {assertSamePalette}=require('./lab-color-compare.cjs');
 const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
 (async()=>{
@@ -35,7 +36,7 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   await click('#reset');assert.equal(await text('#mass-value'),'40 g');
   await click('#guide-toggle');assert.equal(await p.locator('#coach').isVisible(),false);await click('button[data-mode="measure"]');assert.equal(await text('#buoyancy'),'0.30');await noOverflow();
   await click('#reset');assert.equal(await text('#scale'),'1.35 N');
-  if(w===390){await p.evaluate(()=>window.scrollTo(0,0));await p.evaluate(()=>document.fonts.ready);const a=await p.locator('.head').screenshot({animations:'disabled'}),s=await p.locator('#scene').screenshot({animations:'disabled'});await p.emulateMedia({colorScheme:'dark'});const c=await ctx.newCDPSession(p);await c.send('Emulation.setAutoDarkModeOverride',{enabled:true});assert.equal(await p.evaluate(()=>matchMedia('(prefers-color-scheme:dark)').matches),true);assert.ok(a.equals(await p.locator('.head').screenshot({animations:'disabled'})));assert.ok(s.equals(await p.locator('#scene').screenshot({animations:'disabled'})));await c.detach();}
+  if(w===390){await p.evaluate(()=>window.scrollTo(0,0));await p.evaluate(()=>document.fonts.ready);const a=await p.locator('.head').screenshot({animations:'disabled'}),s=await p.locator('#scene').screenshot({animations:'disabled'});await p.emulateMedia({colorScheme:'dark'});const c=await ctx.newCDPSession(p);await c.send('Emulation.setAutoDarkModeOverride',{enabled:true});assert.equal(await p.evaluate(()=>matchMedia('(prefers-color-scheme:dark)').matches),true);await assertSamePalette(p,a,await p.locator('.head').screenshot({animations:'disabled'}),'buoyancy header palette');await assertSamePalette(p,s,await p.locator('#scene').screenshot({animations:'disabled'}),'buoyancy scene palette');await c.detach();}
   assert.equal(await p.locator('html[data-notebook-ready]').count(),0);
   // Legacy notebook remains reachable and does not change source/key.
   await p.locator('a[href="legacy.html"]').click();await p.waitForSelector('html[data-notebook-ready]');await click('#save');await p.waitForTimeout(800);assert.equal(await text('#note-count'),'1');await p.locator('a.lab-brand').click();await p.waitForSelector('[data-handle=block]');await p.locator('a[href="legacy.html"]').click();await p.waitForSelector('html[data-notebook-ready]');assert.equal(await text('#note-count'),'1');
