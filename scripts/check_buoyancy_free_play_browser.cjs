@@ -41,5 +41,33 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   await p.locator('a[href="legacy.html"]').click();await p.waitForSelector('html[data-notebook-ready]');await click('#save');await p.waitForTimeout(800);assert.equal(await text('#note-count'),'1');await p.locator('a.lab-brand').click();await p.waitForSelector('[data-handle=block]');await p.locator('a[href="legacy.html"]').click();await p.waitForSelector('html[data-notebook-ready]');assert.equal(await text('#note-count'),'1');
   assert.deepEqual(errors,[]);assert.deepEqual(fail,[]);await ctx.close();console.log('PASS buoyancy '+w+'px relative drag, depth, density, float/sink, legacy and light mode');
  }
+ // Normal motion, separately from reduced-motion determinism above. Freeze
+ // each in-flight animation at 60 ms, then change the controls before it
+ // settles. Both objects must continue from their actual on-screen position.
+ for(const w of [390,1280]){
+  const ctx=await b.newContext({viewport:{width:w,height:844},isMobile:w<600,hasTouch:w<600,reducedMotion:'no-preference'}),p=await ctx.newPage();
+  await p.goto(origin+'/tools/lab/buoyancy/');
+  await p.locator('button[data-mode="float"]').click();
+  const result=await p.evaluate(async()=>{
+   const boxes=()=>[...document.querySelectorAll('[data-float-box]')];
+   const drawn=()=>{const inv=document.querySelector('#scene').getCTM().inverse();return boxes().map(g=>inv.multiply(g.getCTM()).f);};
+   const deltas=[];
+   const first=drawn();
+   document.querySelector('[data-slot="3"]').click();
+   for(const selector of ['#plus','#minus','[data-slot="1"]']){
+    for(const g of boxes())for(const a of g.getAnimations()){a.pause();a.currentTime=60;}
+    const before=drawn();
+    document.querySelector(selector).click();
+    const after=drawn();
+    deltas.push(before.map((y,i)=>Math.abs(y-after[i])));
+   }
+   await Promise.all(boxes().flatMap(g=>g.getAnimations().map(a=>a.finished)));
+   return {first,deltas,final:drawn(),targets:boxes().map(g=>+g.dataset.y)};
+  });
+  assert.ok(result.deltas.flat().every(d=>d<.1),JSON.stringify(result));
+  assert.ok(result.final.every((y,i)=>Math.abs(y-result.targets[i])<.1));
+  assert.deepEqual(result.targets,[91.8,86]);
+  await ctx.close();console.log('PASS buoyancy '+w+'px uninterrupted normal-motion weight changes');
+ }
  }finally{await b.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exit(1);});

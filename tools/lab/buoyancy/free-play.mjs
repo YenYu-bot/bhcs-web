@@ -37,7 +37,6 @@ function floatScene(){
  const outcomes=['water','brine'].map(id=>blockOutcome({slots,liquidId:id}));
  function tank(id,x,r){
   const surface=115, height=58, y=r.outcome==='float'?surface-height*(1-r.immersionFraction):r.outcome==='stay'?174:260-height;
-  const old=priorFloat?.[id];
   return `<g><rect x="${x}" y="115" width="244" height="145" rx="7" fill="${liquidColor[id]}" opacity=".38"/><path d="M${x} 95V252Q${x} 261 ${x+9} 261H${x+235}Q${x+244} 261 ${x+244} 252V95" stroke="#679ab2" stroke-width="4" fill="none"/><path d="M${x} 115H${x+244}" stroke="${liquidColor[id]}" stroke-width="3"/>
   <g data-float-box="${id}" data-y="${y}" transform="translate(${x+79} ${y})"><rect width="86" height="58" rx="7" fill="url(#box)" stroke="#ba8c3d" stroke-width="2"/>${Array.from({length:slots},(_,i)=>`<rect x="${9+(i%3)*24}" y="${31-(Math.floor(i/3))*19}" width="20" height="16" rx="3" fill="#546f89" stroke="#304f69"/>`).join('')} </g>
   ${label(x+122,57,liquidName[id],22)}${label(x+122,82,LIQUIDS[id].density.toFixed(1)+' g/cm³',17,'#587087')}
@@ -72,10 +71,19 @@ function render(){
   all('[data-depth]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.depth===depth)));
   $('#comparison').innerHTML=['water','brine'].map(id=>{const m=measure(id,depth);return `<div class="liquid-row"><span>${liquidName[id]}</span><div class="bar-track"><div class="bar-fill ${id}" style="width:${m.buoy/.6*100}%"></div></div><strong>${n2(m.buoy)} N</strong></div>`}).join('');
  }else{
-  // Move the same box smoothly from the preceding equilibrium to the new one.
+  // Read the current rendered position before replacing the SVG. Rapid
+  // changes must continue from the moving box, not jump to its old target.
+  const from={};
+  if(priorFloat){
+   const inverse=scene.getCTM()?.inverse();
+   if(inverse)all('[data-float-box]').forEach(g=>{
+    const matrix=g.getCTM();
+    if(matrix)from[g.dataset.floatBox]=inverse.multiply(matrix).f;
+   });
+  }
   scene.innerHTML=floatScene();
   const positions={};
-  all('[data-float-box]').forEach(g=>{const id=g.dataset.floatBox,y=+g.dataset.y;positions[id]=y;const old=priorFloat?.[id];if(old!==undefined&&old!==y&&!matchMedia('(prefers-reduced-motion: reduce)').matches)g.animate([{translate:'0 '+(old-y)+'px'},{translate:'0 0px'}],{duration:450,easing:'ease-out'});});
+  all('[data-float-box]').forEach(g=>{const id=g.dataset.floatBox,y=+g.dataset.y;positions[id]=y;const old=from[id];if(old!==undefined&&Math.abs(old-y)>.001&&!matchMedia('(prefers-reduced-motion: reduce)').matches)g.animate([{translate:'0 '+(old-y)+'px'},{translate:'0 0px'}],{duration:450,easing:'ease-out'});});
   priorFloat=positions;
   const mass=BLOCK.shellMassG+BLOCK.ballastStepG*slots;
   $('#ballast').value=slots;$('#mass-value').textContent=mass+' g';$('#density').textContent=n2(mass/BLOCK.volumeCm3);

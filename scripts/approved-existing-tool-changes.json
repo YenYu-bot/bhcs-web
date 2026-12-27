@@ -6019,7 +6019,7 @@
     {
       "path": "tools/lab/buoyancy/index.html",
       "baseline_blob": "0195ea872d846516525aa04fbf4352f84c5ff944",
-      "approved_blob": "208bb5942efaef1e5eca1376fb815e3cd0ffb6be",
+      "approved_blob": "68c123fc6ac36065e660307e770d43f8a519986c",
       "reason": "Free buoyancy manipulation and same-source legacy notebook navigation, catalogue and documentation only.",
       "pull_request": null
     },
