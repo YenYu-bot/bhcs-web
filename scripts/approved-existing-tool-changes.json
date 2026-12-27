@@ -5973,6 +5973,27 @@
       "approved_blob": "df9bc14df900628805f54d93317a2f5157367cd6",
       "reason": "Document accepted free-play model, optional guidance and legacy notebook access.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/microscope/index.html",
+      "baseline_blob": "01cda77cb914c71a98d24de02e4d4be9a9d88035",
+      "approved_blob": "8023f10f79cb508976f6042afa6f7c925a364e77",
+      "reason": "Free manipulation microscope with optional teacher coach, existing model/art and accessible legacy notebook.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "a40de323201abeaec0629db12fafc1dc0928ab06",
+      "approved_blob": "11eecaf00fc2af291420506f64d7259b1d13cbee",
+      "reason": "Generated microscope free-play catalogue and single old notebook entry; keep other stations unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "df9bc14df900628805f54d93317a2f5157367cd6",
+      "approved_blob": "e79ec84fa08c7b3c4a2c48687fc33913fd66ec03",
+      "reason": "Document microscope free manipulation and unchanged local legacy record key.",
+      "pull_request": null
     }
   ]
 }

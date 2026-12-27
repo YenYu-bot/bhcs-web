@@ -256,7 +256,9 @@ jobs:
       - name: Check shared-engine lab desks full flow on desktop and phone
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules
-        run: node scripts/check_lab_desks_browser.cjs
+        run: |
+          node scripts/check_lab_desks_browser.cjs
+          node scripts/check_microscope_free_play_browser.cjs
 
 
   # 引導式教材：電路接線（真實 Chromium）
