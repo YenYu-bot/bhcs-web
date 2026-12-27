@@ -5756,6 +5756,34 @@
       "approved_blob": "d2a17b7d252496742f8413a40b0e4c52fe415105",
       "reason": "Security hardening: lock ?api= and ?return= to the official GEPT Apps Script deployment and www.bhcs.com.tw allowlist, and verify postMessage e.source belongs to the created bridge iframe.",
       "pull_request": 392
+    },
+    {
+      "path": "tools/math/g6x-drills.html",
+      "baseline_blob": "a2c115dda4ad55d55b867020d7eef8424da1fa16",
+      "approved_blob": "04b1af35a9ad9fba1893db782cb49257db7dc58f",
+      "reason": "P0-M1 correctness fix: constrain twoGlued prism dimensions so width x height (b x c) is strictly the smallest face.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g8-drills.html",
+      "baseline_blob": "47f25caae34dc5f063afb4d4fa1d59ff3f9dbfcc",
+      "approved_blob": "929df82c8fafa5697d9d93e0d19608c92a9e192a",
+      "reason": "P0-M1 correctness fix: require contestants > judges in quadapps/count(judges) so the people difference is strictly positive.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g10-drills.html",
+      "baseline_blob": "72f2fbdbfe19677d7b1a403ba5668b0a95b13043",
+      "approved_blob": "e40c5bdd5b10449f1133b5b48ac8095f7ba07cc9",
+      "reason": "P0-M1 correctness fix: prevent coincident lines in line/parallel(par) and line/intersect(concur), and document a=0 horizontal line canonical form.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9b-2-2-tree-diagram.html",
+      "baseline_blob": "e09ae0d29bb7efbf4dc06b01ca115a12e93b920a",
+      "approved_blob": "d09f82474357545262cf9697a3aa704a54a1e78e",
+      "reason": "P0-M1 correctness fix: render accurate 3x3 (9-outcome) red x blue bag tree SVG for bags_numbered instead of 3x2 two-digit tree.",
+      "pull_request": null
     }
   ]
 }

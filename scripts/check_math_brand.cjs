@@ -58,6 +58,12 @@ const trigRatioFix=[
   '      const qText = `如下圖，在直角 △ABC 中，已知 ∠${vRight} ＝ 90°，<span class="overline">AB</span> ＝ ${isRightC ? hypSide : adjSide}，<span class="overline">BC</span> ＝ ${isRightC ? (targetAngle === "A" ? oppSide : adjSide) : hypSide}，<span class="overline">AC</span> ＝ ${isRightC ? (targetAngle === "A" ? adjSide : oppSide) : oppSide}。'],
  ['        isRightC ? sideAC : sideAB, \n        isRightC ? sideBC : sideAC, \n','        oppSide, \n        adjSide, \n']
 ];
+// Approved correctness fix (2026-12-27): g9b-2-2-tree-diagram bags_numbered uses 3x3 red×blue tree instead of 3x2 digits tree.
+const treeDiagramFile='tools/math/g9b-2-2-tree-diagram.html';
+const treeDiagramFix=[
+ ['          svg: (() => {\n            const reds = ["紅1", "紅2", "紅3"], blues = ["藍1", "藍2", "藍3"];\n            const rows = reds.map((r, i) => {\n              const yc = 42 + i * 40;\n              return `<text x="45" y="${yc}" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">${r}</text>` +\n                blues.map((b, j) => {\n                  const yb = yc - 10 + j * 10, same = i === j;\n                  return `<line x1="62" y1="${yc - 4}" x2="108" y2="${yb - 4}" stroke="#334155" stroke-width="1.2" /><text x="125" y="${yb}" font-size="9" fill="#0f172a" text-anchor="middle">${b}</text><text x="205" y="${yb}" font-size="9" font-weight="${same ? \'bold\' : \'normal\'}" fill="${same ? \'#047857\' : \'#64748b\'}" text-anchor="middle">(${i + 1},${j + 1})</text>`;\n                }).join("");\n            }).join("");\n            return `<svg viewBox="0 0 250 145" class="w-full max-h-36 mx-auto select-none overflow-visible font-sans"><text x="45" y="14" font-size="10" font-weight="bold" fill="#475569" text-anchor="middle">甲袋</text><text x="125" y="14" font-size="10" font-weight="bold" fill="#475569" text-anchor="middle">乙袋</text><text x="205" y="14" font-size="10" font-weight="bold" fill="#475569" text-anchor="middle">編號結果</text>${rows}</svg>`;\n          })(),',
+  '          svg: renderSvgTreeDigits("紅1", "紅2", "紅3"),']
+];
 // Compare worksheet source byte-for-byte after reversing only the reviewed SEO wrappers.
 function stripAnswerSnippetMarkup(file, s) {
   if (file === 'tools/estimation.html') {
@@ -71,9 +77,10 @@ function stripAnswerSnippetMarkup(file, s) {
   }
   return s;
 }
-const comparable=(file,s)=>{if(file==='tools/math/g7-linear-equation.html')s=s.replace(g7ScreenStyle,'');if(file===trigRatioFile)for(const [fixed,original] of trigRatioFix)s=s.replace(fixed,original);s=strip(stripAnswerSnippetMarkup(file,s));return p2EngineFiles.has(file)?s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,block=>block.includes('globalThis.__BHCS_TEST__')?'<script data-p2-engine></script>':block):s};
+const comparable=(file,s)=>{if(file==='tools/math/g7-linear-equation.html')s=s.replace(g7ScreenStyle,'');if(file===trigRatioFile)for(const [fixed,original] of trigRatioFix)s=s.replace(fixed,original);if(file===treeDiagramFile)for(const [fixed,original] of treeDiagramFix)s=s.replace(fixed,original);s=strip(stripAnswerSnippetMarkup(file,s));return p2EngineFiles.has(file)?s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,block=>block.includes('globalThis.__BHCS_TEST__')?'<script data-p2-engine></script>':block):s};
 for(const [name,[topic,label,prefix='本頁內容已併入']] of Object.entries(g9bLegacyLinks)){
  const file='tools/math/'+name,s=fs.readFileSync(path.join(root,file),'utf8');
+ if(file===treeDiagramFile)for(const [fixed] of treeDiagramFix)assert.equal(s.split(fixed).length,2,file+' approved 3x3 tree diagram fix missing or duplicated');
  assert.equal((s.match(/<!-- g9b-legacy-link-start -->/g)||[]).length,1,file+' link missing/duplicated');
  assert.equal((s.match(/<!-- g9b-legacy-link-end -->/g)||[]).length,1,file+' link end missing/duplicated');
  assert.ok(s.includes(`href="g9-drills.html?topic=${topic}" style="text-decoration:underline;color:inherit">${prefix} → ${label}</a>`),file+' incorrect link');
