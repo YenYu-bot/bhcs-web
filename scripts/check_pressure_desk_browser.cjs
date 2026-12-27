@@ -1,7 +1,7 @@
 'use strict';
 // 水壓與氣壓實驗桌：實際讀值、對照守門、自由探究、答題、舊紀錄與刷新。
 const {runDesk,assert}=require('./lab_desk_browser_harness.cjs');
-runDesk('/tools/lab/pressure/',async t=>{
+runDesk('/tools/lab/pressure/legacy.html',async t=>{
   const p=t.p, count=()=>t.text('#note-count');
   const select=async i=>{const l=p.locator('#observation-options label').nth(i);if(t.mobile)await l.tap();else await l.click();};
   const visible=()=>p.locator('#observation-choice').isVisible();

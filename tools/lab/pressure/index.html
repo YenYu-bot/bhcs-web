@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/pressure/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="水壓與氣壓實驗桌｜百宏文教">
@@ -10,119 +11,35 @@
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/pressure/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"水壓與氣壓實驗桌","description":"用托里切利氣壓計看見大氣壓；把探頭放進水裡比較不同深度的水壓；再推針筒壓縮空氣，看體積和氣壓的關係。","url":"https://www.bhcs.com.tw/tools/lab/pressure/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
 <title>水壓與氣壓實驗桌｜百宏文教</title>
-<meta name="description" content="用托里切利氣壓計看見大氣壓；把探頭放進水裡比較不同深度的水壓；再推針筒壓縮空氣，看體積和氣壓的關係。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="./pressure.css">
+<meta name="description" content="自由操作水壓、密閉氣體與大氣壓三種器材，觀察即時讀值與圖表，余老師提供可關閉的操作提示。">
+<link rel="icon" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<header class="lab-bar">
-  <a class="lab-brand" href="../../science/">百宏 · 小小研究員</a>
-  <h1 class="lab-title">水壓與氣壓實驗桌</h1>
-  <ol class="lab-steps" id="steps" aria-label="任務進度"></ol>
-  <div class="lab-bar-actions">
-    <button type="button" class="btn-ghost" id="why">壓力是什麼？</button>
-    <button type="button" class="btn-dark" id="open-notes">研究手冊 <span class="badge" id="note-count">0</span></button>
-  </div>
-</header>
-
-<main class="stage" id="stage">
-  <div class="scene-area">
-    <div class="readouts p-readouts" aria-label="讀值">
-      <div class="reading"><span class="reading-label" id="l-1"></span><span class="reading-num num" id="r-1">0</span><span class="reading-unit" id="u-1"></span><span class="reading-formula" id="n-1"></span></div>
-      <div class="reading"><span class="reading-label" id="l-2"></span><span class="reading-num num" id="r-2">0</span><span class="reading-unit" id="u-2"></span><span class="reading-formula" id="n-2"></span></div>
-      <div class="reading"><span class="reading-label" id="l-3"></span><span class="reading-num num" id="r-3">0</span><span class="reading-unit" id="u-3"></span><span class="reading-formula" id="n-3"></span></div>
-    </div>
-    <section class="graph-board" id="graph-board" aria-labelledby="graph-title">
-      <h2 id="graph-title">壓力紀錄<small>收下的結果</small></h2>
-      <div id="table" class="img-table"></div>
-    </section>
-    <div class="scene-wrap">
-      
-      <p class="unit-chip" id="unit-chip"><span>換算</span><b>1 公斤重 ＝ 10 N</b><span>1 大氣壓 ＝ 76 cm 水銀柱 ≈ 101.3 kPa</span></p>
-      <svg id="scene" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="group" aria-label="水壓與氣壓實驗桌：托里切利氣壓計、水槽裡的壓力探頭和密閉針筒">
-        <image href="../../../assets/science/props/bg-physics-bench.webp" x="-877" y="-768" width="2755" height="1668" preserveAspectRatio="none" aria-hidden="true"/>
-        <g id="rig"></g>
-      </svg>
-    </div>
-  </div>
-
-  <aside class="panel" aria-label="任務、余老師與操作">
-    <section class="task" id="task" aria-live="polite">
-      <span class="task-kicker" id="task-kicker"></span>
-      <h2 class="task-title" id="task-title"></h2>
-      <p class="task-goal" id="task-goal"></p>
-      <div class="task-row"><button type="button" id="task-reset">重來這一步</button><button type="button" class="go" id="task-go" hidden></button><button type="button" class="clear" id="clear-records">清空紀錄</button></div>
-    </section>
-
-    <div class="teacher" id="teacher">
-      <div class="teacher-pic" id="teacher-pic" data-pose="point" role="img" aria-label="余老師"></div>
-      <div class="bubble" id="bubble"></div>
-    </div>
-
-    <section class="dock" id="dock-pull" aria-label="操作">
-      <div id="ctl-box">
-        <span class="dock-label" id="ctl-label"></span>
-        <div class="picker-btns" id="ctl-btns"></div>
-      </div>
-      <fieldset class="observation-choice" id="observation-choice" hidden>
-        <legend id="observation-question"></legend><p id="observation-comparison" class="observation-comparison"></p><div id="observation-options"></div>
-      </fieldset>
-      <button type="button" class="btn-main" id="save">收下這次觀察</button>
-    </section>
-
-    <section class="dock" id="dock-quiz" aria-label="說說看" hidden>
-      <span class="dock-label" id="quiz-q"></span>
-      <div class="quiz" id="quiz"></div>
-    </section>
-
-    <section class="evidence" id="evidence" aria-labelledby="evidence-title">
-      <div class="evidence-head"><h2 id="evidence-title">我的證據</h2><span><span id="ev-count">0</span> 張</span></div>
-      <p class="evidence-empty" id="ev-empty">做出結果後按「收下這次觀察」，卡片會飛到這裡。</p>
-      <ol class="chips" id="chips"></ol>
-    </section>
-  </aside>
+<body>
+<main class="lab">
+<header class="head"><div class="brand"><div class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M12 4h8M14 4v10L6 26a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2l-8-12V4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21h12l4 6H6z" fill="#c6f9ff"/><circle cx="15" cy="18" r="1.8" fill="white"/></svg></div><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button type="button" id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="utility-links" aria-label="實驗室導覽"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<div class="title"><div><h1>水壓與氣壓實驗室</h1><p class="sub">拖動器材，看看壓力如何變化。</p></div></div>
+<nav class="tabs" aria-label="實驗選擇"><button data-mode="water" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/><path d="M8 15c0 2 1 3 3 4"/></svg>水壓</button><button data-mode="gas" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h9M8 4v5M5 9h7v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM6 13h5M19 4v16m-3-3 3 3 3-3"/></svg>壓縮空氣</button><button data-mode="air" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20h14M8 20V5a2 2 0 0 1 4 0v15M12 7h4m-4 4h3m-3 4h4"/></svg>大氣壓</button></nav>
+<div class="board">
+<section class="card stage">
+<div class="stage-top"><div class="stage-title"><span class="dot"></span><span id="stage-title">水槽壓力計</span></div><span class="hint" id="hint">上下拖動探頭</span></div>
+<div id="purpose" class="purpose"><div><b>實驗目的</b><span id="purpose-text"></span></div><div><b>觀察重點</b><span id="observe-text"></span></div></div>
+<div id="coach" class="coach"><img class="coach-avatar" id="coach-avatar" src="../../mini-lab/img/doc-point.png" alt="余老師"><div><div class="coach-title">余老師・操作提示 <span id="coach-steps" class="coach-steps" aria-label="引導進度"></span></div><p id="coach-message" class="coach-message" aria-live="polite"></p></div></div>
+<svg id="scene" class="scene" viewBox="0 0 600 350" role="group" aria-label="可互動的實驗器材"></svg>
+<div class="control">
+<div class="control-top"><label class="control-label" for="slider" id="slider-label">探頭深度</label><output id="value" class="value" for="slider">0.8 m</output></div>
+<div class="range-row"><button class="iconbtn" id="minus" aria-label="減少數值">−</button><input id="slider" type="range" min="0" max="2" step=".1" value=".8"><button class="iconbtn" id="plus" aria-label="增加數值">+</button></div>
+<div class="range-labels"><span id="minimum">0 m</span><span id="maximum">2 m</span></div>
+<div class="extras"><span id="fluid-label">液體（密度）</span><div id="fluids" role="group" aria-label="選擇液體"><button class="fluid" data-liquid="water" aria-pressed="true">清水</button> <button class="fluid" data-liquid="salt" aria-pressed="false">鹽水</button> <button class="fluid" data-liquid="oil" aria-pressed="false">油</button></div><div id="air-presets" role="group" aria-label="氣壓快捷值" hidden><button type="button" class="fluid" data-air="80">80 kPa</button> <button type="button" class="fluid" data-air="101.3">1 大氣壓</button></div><button id="reset" class="reset">重設</button></div>
+</div></section>
+<div class="side">
+<section class="card metrics" aria-label="即時讀值"><h2>即時讀值 <span class="live">LIVE</span></h2><div class="hero"><div class="name" id="primary-label">水壓（相對）</div><div class="reading"><span id="primary">8.0</span> <small id="primary-unit">kPa</small></div></div><div class="secondary"><div class="metric"><div class="metric-label" id="second-label">總壓力</div><span><b id="second">109.3</b> <small id="second-unit">kPa</small></span></div><div class="metric"><div class="metric-label" id="third-label">液體密度</div><span><b id="third">1000</b> <small id="third-unit">kg/m³</small></span></div></div></section>
+<section class="card graph"><div class="graph-head"><h2 id="graph-title">深度與水壓</h2><small>即時位置</small></div><svg class="plot" id="plot" viewBox="0 0 320 184" role="img" aria-label="實驗數值關係圖"></svg><p class="graph-caption" id="graph-caption">相對壓力 · 隨深度變化</p></section>
+</div></div>
+<p class="footer">百宏文教機構 · 互動實驗 · g＝10 N/kg · 不記名、不計分；數值為理想模型，水銀氣壓計僅供模擬。</p>
 </main>
-
-<p class="sr-only" id="live" role="status" aria-live="polite"></p>
-
-<dialog id="why-dialog" aria-labelledby="why-title">
-  <h2 id="why-title">壓力是什麼？</h2>
-  <p><b>壓力</b>：單位面積上受到的力。單位是帕（Pa）＝ N/m²；1 kPa ＝ 1000 Pa。</p>
-  <p><b>大氣壓</b>：空氣的重量壓在地面上。<b>1 大氣壓 ＝ 76 cm 水銀柱 ≈ 101.3 kPa</b>。托里切利用一支裝滿水銀的玻璃管倒插在水銀槽裡，管頂近乎真空，外面的空氣壓著槽面，把水銀柱撐在 76 cm 高。</p>
-  <p><b>水壓</b>：水越深，上面壓著的水越多，水壓越大。本實驗取 1 公斤重 ＝ 10 N，所以每深 1 m，水壓增加 10 kPa（因水造成的部分）。水面上還有大氣壓，所以「總壓力 ＝ 大氣壓 ＋ 水壓」。</p>
-  <p><b>密閉氣體</b>：氣體的量和溫度不變時，體積變成一半，粒子擠在一半的空間，撞擊器壁更頻繁，壓力變成兩倍（壓力 × 體積 ＝ 定值）。</p>
-  <ul>
-    <li>「相對壓力」以大氣壓當作 0；「絕對壓力」才是真正受到的總壓力。</li>
-    <li>粒子數量和位置是示意圖。數值是理想模型。</li>
-  </ul>
-  <div class="dialog-actions"><button type="button" class="btn-main" data-close>知道了</button></div>
-</dialog>
-
-<dialog id="notes-dialog" aria-labelledby="notes-title">
-  <h2 id="notes-title">研究手冊</h2>
-  <p class="notes-tip">比一比：只改一個條件時，壓力怎麼變。</p>
-  <div class="notes-scroll"><table class="notes-table"><thead><tr><th>#</th><th>實驗</th><th>條件</th><th>壓力</th><th>說明</th></tr></thead><tbody id="notes-body"></tbody></table></div>
-  <div class="dialog-actions">
-    <button type="button" class="btn-soft" id="reset-all">清除紀錄重新開始</button>
-    <button type="button" class="btn-main" data-close>關閉</button>
-  </div>
-</dialog>
-
-<dialog id="finish-dialog" aria-labelledby="finish-title">
-  <p class="finish-kicker">水壓與氣壓實驗桌 · 全部完成</p>
-  <h2 id="finish-title">你看見壓力了！</h2>
-  <div class="stars" id="stars" aria-label="完成 4 個任務"></div>
-  <div class="finish-rule">1 大氣壓撐住 76 cm 水銀柱；水越深水壓越大（每 1 m 增加 10 kPa）；密閉氣體體積減半，壓力加倍。</div>
-  <ul class="finish-list" id="finish-list"></ul>
-  <div class="dialog-actions">
-    <button type="button" class="btn-soft" data-close>再玩一次</button>
-    <a class="btn-main" href="../buoyancy/">去浮力實驗桌</a>
-  </div>
-</dialog>
-
-<script type="module" src="./pressure.js"></script>
-</body>
-</html>
+<script src="guide.js?v=1"></script>
+<script type="module" src="free-play.mjs?v=1"></script>
+</body></html>

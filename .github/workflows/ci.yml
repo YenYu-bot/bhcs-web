@@ -234,7 +234,9 @@ jobs:
       - name: Check pressure desk mobile touch, scrolling, and gauge readings
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules
-        run: node scripts/check_pressure_desk_browser.cjs
+        run: |
+          node scripts/check_pressure_desk_browser.cjs
+          node scripts/check_pressure_free_play_browser.cjs
       - name: Check reflection and refraction mobile touch and optical boundaries
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules

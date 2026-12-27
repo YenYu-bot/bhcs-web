@@ -26,7 +26,7 @@
 
 - `lens/`：透鏡成像實驗桌（2026-11-18 改為新版實驗桌設計）。六步：光屏找像（30 cm）、物體靠近（15 cm）、焦點上、焦點內（5 cm，用眼睛看）、凹透鏡、說說看。像距與倍率用 `scripts/science/models.mjs` 的 `calculate('optics')`。紀錄用 `shared/notebook.mjs` 的 `bhcs.lab.lens.v1`。
 
-- `pressure/`：水壓與氣壓實驗桌。三個任務：托里切利氣壓計（平地 101.3 kPa／高山 80 kPa）、拖動水下探頭比較 0／1／2 m 水壓、推針筒把密閉空氣壓縮到 0.75／0.50 L。g ＝ 10，1 大氣壓 ＝ 76 cm 水銀柱 ≈ 101.3 kPa；數字在 `model.mjs`，由 `scripts/lab_pressure_model.test.mjs` 驗證。
+- `pressure/`：水壓與氣壓自由操作實驗。三種模式可任意切換：水下探頭（0–2 m、清水／鹽水／油）、密閉針筒（0.50–1.00 L）、大氣壓（60–105 kPa）。保留實驗目的、觀察重點及可關閉的余老師提示；操作即時更新讀值和曲線，沒有必答或強制關卡。原引導實驗與研究手冊在 `pressure/legacy.html`，既有本機資料鍵不變。
 
 - `reflection-refraction/`：光的反射與折射實驗桌。點雷射筆開燈並拖動入射角，從法線量角，依序完成平面鏡反射、空氣→玻璃／水折射、玻璃→空氣與全反射（臨界角 ≈ 41.8°）；角度由 `scripts/science/models.mjs` 計算。
 
