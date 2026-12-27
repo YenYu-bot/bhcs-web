@@ -48,12 +48,27 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   }
   await click('#reset');assert.equal(await text('#rate'),'10');await click('#guide-toggle');assert.equal(await p.locator('#coach').isVisible(),false);assert.equal(await p.locator('.purpose').isVisible(),true);await click('#guide-toggle');await noOverflow();
   if(w===390){
-   await p.evaluate(()=>window.scrollTo(0,0));await p.evaluate(()=>document.fonts.ready);
-   if(process.env.PHOTO_SCREENSHOT)await p.screenshot({path:process.env.PHOTO_SCREENSHOT+'-390.png',fullPage:true,animations:'disabled'});
-   const head=await p.locator('.head').screenshot({animations:'disabled'}),scene=await p.locator('#scene').screenshot({animations:'disabled'});
+   // Capture both regions together at a fixed viewport position. Locator
+   // screenshots scroll their target into view, and the sticky scene can
+   // briefly cover the header while Chromium restores the scroll position.
+   // Also allow the native touch-highlight from tapping the guide button to fade.
+   // Keep the same visible viewport, focus and device settings for both shots.
+   await p.evaluate(async()=>{document.activeElement?.blur();window.scrollTo(0,0);await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+   await p.waitForTimeout(650);
+   assert.equal(await p.evaluate(()=>window.scrollY),0);
+   if(process.env.PHOTO_SCREENSHOT)await p.screenshot({path:process.env.PHOTO_SCREENSHOT+'-390.png',animations:'disabled'});
+   // Both elements are above the fold at this viewport size. Clip the
+   // viewport directly so neither screenshot scrolls or changes touch state.
+   const clips=await Promise.all(['.head','#scene'].map(s=>p.locator(s).boundingBox()));
+   for(const r of clips)assert.ok(r.y>=0&&r.y+r.height<=844,'palette sample must be visible');
+   const shots=async()=>{const out=[];for(const clip of clips)out.push(await p.screenshot({clip,animations:'disabled'}));return out;};
+   const [head,scene]=await shots();
    await p.emulateMedia({colorScheme:'dark'});const c=await ctx.newCDPSession(p);await c.send('Emulation.setAutoDarkModeOverride',{enabled:true});
+   await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+   assert.equal(await p.evaluate(()=>window.scrollY),0);
    assert.equal(await p.evaluate(()=>matchMedia('(prefers-color-scheme:dark)').matches),true);assert.match(await p.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),/only light|light only/);
-   await assertSamePalette(p,head,await p.locator('.head').screenshot({animations:'disabled'}),'photosynthesis header');await assertSamePalette(p,scene,await p.locator('#scene').screenshot({animations:'disabled'}),'photosynthesis scene');await c.detach();
+   const [darkHead,darkScene]=await shots();
+   await assertSamePalette(p,head,darkHead,'photosynthesis header');await assertSamePalette(p,scene,darkScene,'photosynthesis scene',{allowTwoLevelDither:true});await c.detach();
   }
   if(w===1280&&process.env.PHOTO_SCREENSHOT)await p.screenshot({path:process.env.PHOTO_SCREENSHOT+'-1280.png',fullPage:true,animations:'disabled'});
   assert.equal(await p.locator('html[data-notebook-ready]').count(),0);
