@@ -60,6 +60,9 @@ function shell(c) {
       <div id="controls"></div>
       <span class="dock-label">要收的證據</span>
       <ul class="todo" id="todo"></ul>
+      <fieldset class="observation-choice" id="observation-choice" hidden>
+        <legend id="observation-question"></legend><div id="observation-options"></div>
+      </fieldset>
       <button type="button" class="btn-main" id="save">收下這次觀察</button>
     </section>
     <section class="dock" id="dock-calc" aria-label="算一算" hidden>
@@ -118,7 +121,7 @@ export async function runDesk(c) {
       return s;
     } catch { return fresh(); }
   }
-  let S = loadState(), foundShown = null, lastNote = null;
+  let S = loadState(), foundShown = null, lastNote = null, observationKey = null, observationPick = null;
   const save = () => db.save(S);
   const svg = $('#scene'), rig = $('#rig');
   const teacher = new Teacher($('#teacher-pic'), $('#bubble'), $('#live'));
@@ -128,13 +131,32 @@ export async function runDesk(c) {
   const result = () => c.model(S.s);
   const matchTarget = (st, s, r) => (st.targets || []).find(t => t.when(s, r));
   const nextTarget = st => (st.targets || []).find(t => !got(st.id, t.sig));
+  // 僅有提供觀察題的實驗桌會啟用；舊紀錄仍然有效，不回填或覆寫。
+  const observation = (st, t) => t && !got(st.id, t.sig) ? c.observation?.(st.id, t.sig) : null;
+  const missingEvidence = (st, q) => (q?.requires || []).map(sig => st.targets.find(t => t.sig === sig)).filter(t => t && !got(st.id, t.sig));
+  function resetObservation() { observationKey = null; observationPick = null; }
+  function renderObservation(st, t) {
+    const box = $('#observation-choice'), q = observation(st, t), missing = missingEvidence(st, q);
+    box.hidden = !q || missing.length > 0;
+    if (box.hidden) { resetObservation(); return; }
+    const key = st.id + ':' + t.sig;
+    if (observationKey === key) return;
+    observationKey = key; observationPick = null;
+    $('#observation-question').textContent = q.question;
+    $('#observation-options').replaceChildren(...q.options.map((text, i) => {
+      const label = document.createElement('label'), input = document.createElement('input');
+      input.type = 'radio'; input.name = 'observation-answer'; input.value = String(i);
+      input.addEventListener('change', () => { observationPick = i; });
+      label.append(input, document.createTextNode(text)); return label;
+    }));
+  }
 
   /* ---------- 設定與控制 ---------- */
   function set(patch, { quiet = false } = {}) {
     if (!step().kind || step().kind === 'observe') {
       const next = { ...S.s, ...patch };
       try { c.model(next); } catch { return; }
-      S.s = next; lastNote = null; save(); render();
+      S.s = next; lastNote = null; resetObservation(); save(); render();
     } else if (!quiet) oops('這一步不用操作器材，看任務卡要做的事。');
   }
   function renderControls() {
@@ -272,7 +294,13 @@ export async function runDesk(c) {
     if (kind === 'observe') {
       const r = result(), t = matchTarget(st, S.s, r), next = nextTarget(st);
       if (done) { teacher.say('這一步完成了，按任務卡的「下一步」繼續。也可以再多試幾種。', { pose: 'thumb' }); return; }
-      if (t && !got(st.id, t.sig)) { teacher.say(t.ready ? t.ready(S.s, r) : `${t.title(S.s, r)}：${t.body(S.s, r)}。收下這次觀察！`, { pose: 'wow' }); return; }
+      if (t && !got(st.id, t.sig)) {
+        const q = observation(st, t), missing = missingEvidence(st, q);
+        if (missing.length) teacher.say('先收下對照組：' + missing.map(x => x.label).join('、') + '，再回來比較。', { pose: 'point' });
+        else if (q) teacher.say('看視野、讀值與已收下的證據，選出你觀察到的現象，再收下。', { pose: 'wow' });
+        else teacher.say(t.ready ? t.ready(S.s, r) : `${t.title(S.s, r)}：${t.body(S.s, r)}。收下這次觀察！`, { pose: 'wow' });
+        return;
+      }
       const react = st.react ? st.react(S.s, r) : '';
       if (t && got(st.id, t.sig)) { teacher.say(`這個已經收過了。${next ? next.aim : ''}`, { pose: 'point' }); return; }
       teacher.say([react, next ? next.aim : ''].filter(Boolean).join(' ') || st.intro, { pose: 'point' });
@@ -309,7 +337,8 @@ export async function runDesk(c) {
       renderControls();
       const r = result(), t = matchTarget(st, S.s, r);
       $('#todo').replaceChildren(...(st.targets || []).map(x => { const li = document.createElement('li'); li.textContent = x.label; if (got(st.id, x.sig)) li.className = 'got'; else if (t === x) li.className = 'now'; return li; }));
-      $('#save').classList.toggle('cue', !!t && !got(st.id, t.sig));
+      renderObservation(st, t);
+      $('#save').classList.toggle('cue', !!t && !got(st.id, t.sig) && !missingEvidence(st, observation(st, t)).length);
     }
     if (kind === 'calc') renderCalc();
     if (kind === 'quiz') renderQuiz();
@@ -381,8 +410,16 @@ export async function runDesk(c) {
     if (!t) { oops(`現在的狀態不是這一步要找的證據。${next ? next.aim : '這一步的證據都收齊了。'}`); return; }
     if (got(st.id, t.sig)) { oops(`這張已經收過了。${next ? next.aim : ''}`); return; }
     if (S.records.length >= 80) { oops('手冊滿了，清空紀錄才能再收。'); return; }
+    const q = observation(st, t), missing = missingEvidence(st, q);
+    if (missing.length) { oops('先收下對照組：' + missing.map(x => x.label).join('、') + '，再回來比較。'); return; }
+    if (q && (observationKey !== st.id + ':' + t.sig || observationPick !== q.correct)) {
+      oops(observationPick === null ? '先選出你觀察到的現象，再收下。' : q.feedback);
+      if (observationPick === null) $('#observation-options input')?.focus();
+      return;
+    }
     const rec = { n: S.records.length + 1, step: st.id, sig: t.sig, title: t.title(S.s, r), body: t.body(S.s, r), at: new Date().toISOString() };
-    S.records.push(rec); lastNote = null;
+    if (q) { rec.observation = q.options[observationPick]; rec.body += '｜我的觀察：' + rec.observation; }
+    S.records.push(rec); lastNote = null; resetObservation();
     if (st.targets.every(x => got(st.id, x.sig))) markDone(st.id); else save();
     const target = isVisible($('#evidence')) ? $('#evidence') : $('#note-count');
     fly($('#save'), target, rec.title).then(() => { renderEvidence(); bump($('#note-count')); });
@@ -393,7 +430,7 @@ export async function runDesk(c) {
   /* ---------- 步驟 ---------- */
   function goStep(id) {
     const st = byId(id);
-    S.step = id; foundShown = null; lastNote = null;
+    S.step = id; foundShown = null; lastNote = null; resetObservation();
     if (st.enter) S.s = { ...S.s, ...st.enter };
     calcBuilt = null; save(); teacher.last = ''; render();
     if (narrow.matches) scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
@@ -438,7 +475,7 @@ export async function runDesk(c) {
     clearing = true;
     let ok; try { ok = await db.clear(); } finally { clearing = false; }
     if (!ok) return;
-    S = fresh(); foundShown = null; lastNote = null; teacher.last = ''; calcBuilt = null; $('#chips').dataset.key = '';
+    S = fresh(); foundShown = null; lastNote = null; resetObservation(); teacher.last = ''; calcBuilt = null; $('#chips').dataset.key = '';
     document.querySelectorAll('dialog[open]').forEach(d => d.close());
     render(); if (narrow.matches) scrollTo({ top: 0 });
   }
