@@ -259,6 +259,7 @@ jobs:
         run: |
           node scripts/check_lab_desks_browser.cjs
           node scripts/check_microscope_free_play_browser.cjs
+          node scripts/check_energy_free_play_browser.cjs
 
 
   # 引導式教材：電路接線（真實 Chromium）

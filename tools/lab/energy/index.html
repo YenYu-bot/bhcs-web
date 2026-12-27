@@ -10,15 +10,54 @@
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/energy/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"能量轉換實驗桌","description":"推車從斜坡滑下，看位能、動能和摩擦生熱怎麼交換；有摩擦時能量沒有消失，總和不變。","url":"https://www.bhcs.com.tw/tools/lab/energy/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<meta name="theme-color" content="#F0F7FC">
+<meta name="color-scheme" content="light">
 <title>能量轉換實驗桌｜百宏文教</title>
 <meta name="description" content="推車從斜坡滑下，看位能、動能和摩擦生熱怎麼交換；有摩擦時能量沒有消失，總和不變。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
+<link rel="icon" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<body>
+<main class="lab">
+<header class="head"><div class="brand"><div class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M12 4h8M14 4v10L6 26a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2l-8-12V4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21h12l4 6H6z" fill="#c6f9ff"/><circle cx="15" cy="18" r="1.8" fill="white"/></svg></div><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button type="button" id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="utility-links" aria-label="實驗室導覽"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<div class="title"><div><h1>能量轉換實驗室</h1><p class="sub">讓小車從斜坡滑下，親眼看見能量在哪裡。</p></div></div>
+<div class="board energy-board">
+<section class="card stage">
+<div class="stage-top"><div class="stage-title"><span class="dot"></span>斜坡與小車</div><span class="hint">拖動小車或播放</span></div>
+<div class="purpose"><div><b>實驗目的</b><span>探究重力位能、動能與熱能的轉換。</span></div><div><b>觀察重點</b><span>小車位置、速率、三種能量及其總和。</span></div></div>
+<div class="visual-sticky">
+<div id="coach" class="coach"><img class="coach-avatar" id="coach-avatar" src="../../mini-lab/img/doc-point.png" alt="余老師"><div><div class="coach-title">余老師・操作提示</div><p id="coach-message" class="coach-message" aria-live="polite"></p></div></div>
+<svg id="scene" class="scene" viewBox="0 0 680 335" role="group" aria-label="能量轉換斜坡，可拖動小車"></svg>
+<div class="instant-values" aria-label="坡道即時讀值"><div><span>高度</span><b id="instant-height">2.00 m</b></div><div><span>速率</span><b id="instant-speed">0.00 m/s</b></div><div class="pe"><span>位能</span><b id="instant-pe">20 J</b></div><div class="ke"><span>動能</span><b id="instant-ke">0 J</b></div><div class="heat"><span>熱</span><b id="instant-heat">0 J</b></div></div><div class="stacked-live" aria-label="共同尺度的即時能量圖"><span id="stack-total">總能量 20 J</span><div class="stack-track"><i class="pe" id="stack-pe"></i><i class="ke" id="stack-ke"></i><i class="heat" id="stack-heat"></i></div><small>0–90 J</small></div>
+</div>
+<div class="control">
+<div class="transport"><button type="button" class="play" id="play">▶ 播放下滑</button><button class="fluid" id="top">回坡頂</button><button class="fluid" id="bottom">到坡底</button></div>
+<div class="control-top"><label class="control-label" for="position">小車位置</label><output id="position-value" class="value" for="position">0%</output></div>
+<div class="range-row energy-range"><button class="iconbtn" id="back" aria-label="位置往前一小段">−</button><input id="position" type="range" min="0" max="100" step="1" value="0"><button class="iconbtn" id="forward" aria-label="位置往後一小段">+</button></div>
+<div class="range-labels"><span>坡頂</span><span>半途</span><span>坡底</span></div>
+<div class="parameter-grid">
+<div><b>質量</b><div class="choice-row" aria-label="質量"><button class="fluid" data-mass="1">1 kg</button><button class="fluid" data-mass="2">2 kg</button><button class="fluid" data-mass="3">3 kg</button></div></div>
+<div><b>起始高度</b><div class="choice-row" aria-label="起始高度"><button class="fluid" data-height="1">1 m</button><button class="fluid" data-height="2">2 m</button><button class="fluid" data-height="3">3 m</button></div></div>
+</div>
+<div class="control-top surface-heading"><label for="loss" class="control-label">坡面與摩擦生熱</label><output id="loss-value" class="value" for="loss">0%</output></div>
+<div class="choice-row surfaces"><button class="fluid" data-loss="0">光滑 0%</button><button class="fluid" data-loss="30">粗糙 30%</button><button class="fluid" data-loss="50">更粗糙 50%</button></div>
+<input type="range" id="loss" min="0" max="60" step="5" value="0" aria-label="下降位能轉成熱的比例">
+<p class="micro-note">百分比代表下降位能轉成熱的比例（教學模型），不是摩擦係數。</p>
+<div class="extras"><button id="reset" class="reset">重設所有條件</button></div>
+</div>
+</section>
+<div class="side">
+<section class="card metrics" aria-label="即時能量">
+<h2>即時能量帳 <span class="live">LIVE</span></h2>
+<div class="hero"><div class="name">總能量（位能＋動能＋熱）</div><div class="reading"><span id="total">20.0</span> <small>J</small></div><div id="equation" class="equation">20.0 + 0.0 + 0.0 = 20.0 J</div></div>
+<div class="energy-bars" id="energy-bars"><div class="energy-row pe"><span>重力位能</span><div class="bar-track"><div id="bar-pe" class="bar-fill"></div></div><strong id="value-pe">20.0 J</strong></div><div class="energy-row ke"><span>動能</span><div class="bar-track"><div id="bar-ke" class="bar-fill"></div></div><strong id="value-ke">0.0 J</strong></div><div class="energy-row heat"><span>熱能</span><div class="bar-track"><div id="bar-heat" class="bar-fill"></div></div><strong id="value-heat">0.0 J</strong></div></div>
+<div class="energy-axis"><span>0</span><span>30</span><span>60</span><span>90 J</span></div>
+<p class="micro-note">統一 0–90 J 刻度；質量或高度改變時長條可以直接比較。</p>
+</section>
+<section class="card graph" id="compare-card"><div class="graph-head"><h2>相同下滑比例對照</h2><small>即時模型比較</small></div><div id="compare" class="comparison"></div><p class="graph-caption" id="compare-caption">調整一個條件，這裡就會比較變化前後。</p></section>
+</div></div>
+<p class="footer">百宏文教機構 · 自由操作，不記名、不計分。手動拖曳用來選擇觀察位置；動畫慢速示意。g＝10 N/kg，不計空氣阻力與輪子轉動。</p>
+</main>
+<script type="module" src="free-play.mjs?v=1"></script>
+</body></html>

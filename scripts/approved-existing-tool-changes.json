@@ -5994,6 +5994,27 @@
       "approved_blob": "e79ec84fa08c7b3c4a2c48687fc33913fd66ec03",
       "reason": "Document microscope free manipulation and unchanged local legacy record key.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/energy/index.html",
+      "baseline_blob": "e73695da34acea66b7efdfc0836fb94bbabf41b3",
+      "approved_blob": "23fcffe02639b4542e67b1aa0e81f3efab0bdbd9",
+      "reason": "Free manipulation energy lab with animated cart, live conserved energy and optional coach, legacy notebook preserved.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "11eecaf00fc2af291420506f64d7259b1d13cbee",
+      "approved_blob": "065c5f04040117b49727ee96a7d68028897e5abd",
+      "reason": "Generated energy free-play catalogue and single old notebook link; other previous entries untouched.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "e79ec84fa08c7b3c4a2c48687fc33913fd66ec03",
+      "approved_blob": "e5daf14058fb93e026c884082276b1f3f84b968e",
+      "reason": "Record energy free play and original local key preservation for legacy notebook.",
+      "pull_request": null
     }
   ]
 }

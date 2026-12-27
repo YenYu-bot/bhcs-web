@@ -31,7 +31,10 @@ const legacy={"res-math":"07a9d53914885f568348e851dc5a3974a105e1ef75d6ed80807b28
  const freeMicro="<li><a href=\"tools/lab/microscope/\" data-search-terms=\"細胞與觀察 自由拖動玻片、操作粗細輪和光圈、切換物鏡與兩種細胞標本；比較成像方向、視野及複式與解剖顯微鏡。 自然互動 自然實驗 互動實驗\" aria-describedby=\"previous-microscope\">顯微鏡實驗桌</a> <span class=\"science-new\">自由操作實驗</span><details class=\"subtle\" id=\"previous-microscope\"><summary>舊版（僅供查舊紀錄）</summary><a href=\"tools/lab/microscope/legacy.html\">舊版顯微鏡研究手冊與原紀錄</a>；各版紀錄分開保存，新練習請用上方新版。</details></li>";
  const previousMicro="<li><a href=\"tools/lab/microscope/\" data-search-terms=\"細胞與觀察 比較玻片和視野裡的像，用粗、細調節輪對焦，轉換物鏡看倍率與視野，調整光圈，觀察洋蔥表皮和水蘊草，再比較複式與解剖顯微鏡。 自然互動 自然實驗 互動實驗\">顯微鏡實驗桌</a> <span class=\"science-new\">引導實驗桌</span></li>";
  assert.equal(match[0].split(freeMicro).length-1,1,'exact microscope free-play and old notebook row appears once');
- const beforeFreePlay=match[0].replace(freeLead,newLead).replace(freePressure,previousPressure).replace(freeMicro,previousMicro);
+ const freeEnergy="<li><a href=\"tools/lab/energy/\" data-search-terms=\"力學與能量 直接拖動或播放小車下滑，自訂質量、起始高度和摩擦生熱比例，讓位能、動能、熱能、速率即時連動並比較同位置的不同設定。 自然互動 自然實驗 互動實驗\" aria-describedby=\"previous-energy\">能量轉換實驗桌</a> <span class=\"science-new\">自由操作實驗</span><details class=\"subtle\" id=\"previous-energy\"><summary>舊版（僅供查舊紀錄）</summary><a href=\"tools/lab/energy/legacy.html\">舊版能量轉換研究手冊與原紀錄</a>；各版紀錄分開保存，新練習請用上方新版。</details></li>";
+ const previousEnergy="<li><a href=\"tools/lab/energy/\" data-search-terms=\"力學與能量 推車從斜坡滑下，看位能、動能和摩擦生熱怎麼交換；有摩擦時能量沒有消失，位能＋動能＋熱一直不變。 自然互動 自然實驗 互動實驗\">能量轉換實驗桌</a> <span class=\"science-new\">引導實驗桌</span></li>";
+ assert.equal(match[0].split(freeEnergy).length-1,1,'exact energy free-play and old notebook row appears once');
+ const beforeFreePlay=match[0].replace(freeLead,newLead).replace(freePressure,previousPressure).replace(freeMicro,previousMicro).replace(freeEnergy,previousEnergy);
  assert.equal(beforeFreePlay.split(newLead).length-1,1,'P0-R1 res-science lead appears once');
  const withoutSearch=beforeFreePlay.replace(newLead,oldLead).replace(/ data-search-terms="[^"]*"/g,'');
  // 2026-12-22: one 國二理化 entry (the 小小科學實驗室 進階教室) joins 理化 on the resource page only; reverse exactly it and its two counts.
