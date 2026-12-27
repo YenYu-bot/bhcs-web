@@ -95,3 +95,12 @@
 @media (max-width:860px){.p-readouts .reading-num{font-size:18px}}
 .picker-btns.one{grid-template-columns:1fr}
 .scene-area{--chip-top:auto;--chip-bottom:20px;--chip-mtop:6px;--chip-mbottom:auto;--chip-mright:auto;--chip-mleft:6px}
+
+/* Observation question: 44px minimum touch target. */
+.observation-choice{min-width:0;margin:10px 0 12px;padding:8px 10px;border:2px solid var(--line);border-radius:14px;background:#FFFDF2}
+.observation-choice[hidden]{display:none}
+.observation-choice legend{font-weight:800;font-size:14px;line-height:1.5;padding:0 4px}
+.observation-choice label{display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 2px;line-height:1.45;font-size:14px;cursor:pointer}
+.observation-choice input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--mint)}
+
+.observation-comparison{margin:2px 0 8px;color:var(--ink-2);font-size:13px;line-height:1.6;overflow-wrap:anywhere}

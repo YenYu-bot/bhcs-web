@@ -5924,6 +5924,34 @@
       "approved_blob": "bdf0309423378f7553921b914633b0f4a42ea4ac",
       "reason": "P1 microscope pilot: connect seven evidence-based comparison prompts without changing scientific model",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/pressure/index.html",
+      "baseline_blob": "3e1657b70c093d0b1205d79efbcc3ac2a372b5d9",
+      "approved_blob": "c9d1a01b30e8701e8630266934b42bb48ea944b4",
+      "reason": "P1 pressure pilot: optional evidence question fieldset with full keyboard and touch operation; retain original entry.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/pressure/pressure.css",
+      "baseline_blob": "822da3b9d25e752a4638ea00f6882a599de0846c",
+      "approved_blob": "9da03fe519119313f625f3c55620562da38e0d15",
+      "reason": "P1 pressure pilot: scope touch-sized radio choices and comparison text to the existing pressure desk.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/pressure/pressure.js",
+      "baseline_blob": "b5c55935da93b8c1fbfebdca38fbe6cd8aab8c16",
+      "approved_blob": "d52e029b1e21c74ae0db215b1dfb06543f85e65e",
+      "reason": "P1 pressure pilot: require real comparison evidence and correct observations, gate new quiz on lab evidence, retain the existing model and notebook.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/shared/desk.mjs",
+      "baseline_blob": "a02907711e2e999837f27eee1a43aacc993c8138",
+      "approved_blob": "73f707665dc4c850b58f29a6555f5b4409060fef",
+      "reason": "P1 observation safety: fail closed on missing, self-referential or cyclic evidence prerequisites; unaffected desks do not opt in.",
+      "pull_request": null
     }
   ]
 }

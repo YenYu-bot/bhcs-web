@@ -12,6 +12,7 @@
 // }
 import { $, Teacher, renderSteps, fly, bump, reduceMotion } from './lab.js';
 import { openNotebook } from './notebook.mjs';
+import { validateObservationDependencies } from './observation-dependencies.mjs';
 
 const NS = 'http://www.w3.org/2000/svg';
 export const PROPS = '../../../assets/science/props/';
@@ -104,6 +105,7 @@ function shell(c) {
 }
 
 export async function runDesk(c) {
+  if (c.observation) for (const st of c.steps) validateObservationDependencies(st.id, (st.targets || []).map(t => t.sig), c.observation);
   shell(c);
   const db = await openNotebook(c.key);
   const STEPS = c.steps, byId = id => STEPS.find(x => x.id === id), idx = id => STEPS.findIndex(x => x.id === id);
@@ -133,7 +135,7 @@ export async function runDesk(c) {
   const nextTarget = st => (st.targets || []).find(t => !got(st.id, t.sig));
   // 僅有提供觀察題的實驗桌會啟用；舊紀錄仍然有效，不回填或覆寫。
   const observation = (st, t) => t && !got(st.id, t.sig) ? c.observation?.(st.id, t.sig) : null;
-  const missingEvidence = (st, q) => (q?.requires || []).map(sig => st.targets.find(t => t.sig === sig)).filter(t => t && !got(st.id, t.sig));
+  const missingEvidence = (st, q) => (q?.requires || []).filter(sig => !got(st.id, sig)).map(sig => st.targets.find(t => t.sig === sig) || { label: '未設定的對照組' });
   function resetObservation() { observationKey = null; observationPick = null; }
   function renderObservation(st, t) {
     const box = $('#observation-choice'), q = observation(st, t), missing = missingEvidence(st, q);
