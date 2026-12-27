@@ -304,11 +304,19 @@ function renderReadouts(t) {
 function oops(text) { teacher.last = ''; teacher.say(text, { pose: 'think', tone: 'oops' }); lastNote = text; }
 const isGoal = () => S.step !== 'explore' && qualifies(S.layout) === S.step;
 const atStartNow = () => !!START[S.step] && signature(S.layout) === signature(START[S.step]());
+const GOALS = ['A', 'B', 'C', 'challenge'];
+const allGoalsDone = () => GOALS.every(g => S.done.includes(g));
+const firstUndoneGoal = () => STEPS.find(x => GOALS.includes(x.id) && !S.done.includes(x.id));
 function talk(t) {
   if (lastNote) return;
   const step = S.step, task = TASK[step], done = S.done.includes(step);
   if (foundShown) {
     const f = TASK[foundShown].found;
+    if (foundShown === 'challenge' && !allGoalsDone()) {
+      const miss = GOALS.filter(g => !S.done.includes(g)).length, nextStep = firstUndoneGoal();
+      teacher.say(`挑戰完成了！但還有 ${miss} 個實驗任務還沒收齊證據，完成後才算全部通關。`, { pose: 'thumb', tone: 'found', tag: '先補證據', eq: f[1], action: { label: `前往「${nextStep.label}」→`, run: () => goStep(nextStep.id) } });
+      return;
+    }
     const action = foundShown === 'challenge' ? { label: '看成果 →', run: openFinish } : { label: '下一步 →', run: () => goStep(NEXT[foundShown]) };
     teacher.say(f[0], { pose: 'cheer', tone: 'found', tag: '發現時刻', eq: f[1], action });
     return;
@@ -319,7 +327,15 @@ function talk(t) {
     return;
   }
   if (isGoal() && !done) { teacher.say(step === 'A' ? task.intro : task.reach, { pose: t.net === 0 ? 'cheer' : 'wow' }); return; }
-  if (isGoal() && done) { teacher.say('這一步已經完成了，按任務卡的「下一步」繼續。', { pose: 'thumb' }); return; }
+  if (isGoal() && done) {
+    if (step === 'challenge' && !allGoalsDone()) {
+      const miss = GOALS.filter(g => !S.done.includes(g)).length, nextStep = firstUndoneGoal();
+      teacher.say(`挑戰完成了！但還有 ${miss} 個實驗任務還沒完成，補齊證據才算全部完成。`, { pose: 'point', action: { label: `前往「${nextStep.label}」→`, run: () => goStep(nextStep.id) } });
+      return;
+    }
+    teacher.say(step === 'challenge' ? '全部完成了！可以按「看成果」。' : '這一步已經完成了，按任務卡的「下一步」繼續。', { pose: 'thumb' });
+    return;
+  }
   if (atStartNow()) { teacher.say(task.intro, { pose: 'point' }); return; }
   teacher.say((step === 'A' ? '' : turnText(t.net)) + task.hint(S.layout), { pose: 'think' });
 }
@@ -332,7 +348,11 @@ function renderTask() {
   $('#task-reset').hidden = !START[S.step];
   const go = $('#task-go');
   if (S.step === 'explore') { go.hidden = false; go.textContent = '開始挑戰 →'; go.onclick = () => goStep('challenge'); }
-  else if (done && S.step === 'challenge') { go.hidden = false; go.textContent = '看成果 →'; go.onclick = openFinish; }
+  else if (done && S.step === 'challenge') {
+    go.hidden = false;
+    if (allGoalsDone()) { go.textContent = '看成果 →'; go.onclick = openFinish; }
+    else { const nextStep = firstUndoneGoal(); go.textContent = `補齊「${nextStep.label}」→`; go.onclick = () => goStep(nextStep.id); }
+  }
   else if (done) { go.hidden = false; go.textContent = '下一步 →'; go.onclick = () => goStep(NEXT[S.step]); }
   else go.hidden = true;
   // 提示：目標掛點、該動的砝碼、盤子、收下按鈕
@@ -402,8 +422,10 @@ function openNotes() {
 }
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#F4C04E" stroke="#23304A" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 function openFinish() {
-  const goals = ['A', 'B', 'C', 'challenge'];
-  const got = goals.filter(g => S.done.includes(g)).length;
+  const goals = GOALS;
+  const got = goals.filter(g => S.done.includes(g)).length, complete = got === goals.length;
+  $('#finish-dialog .finish-kicker').textContent = complete ? '槓桿實驗桌 · 全部完成' : `槓桿實驗桌 · 尚有未完成任務（${got} / ${goals.length}）`;
+  $('#finish-title').textContent = complete ? '你找到槓桿平衡的規律了！' : '還差幾步就能全部完成';
   $('#stars').innerHTML = goals.map(g => S.done.includes(g) ? STAR : STAR.replace('<svg', '<svg class="off"')).join('');
   $('#stars').setAttribute('aria-label', `完成 4 個任務中的 ${got} 個`);
   const pick = q => S.records.find(r => r.qual === q);

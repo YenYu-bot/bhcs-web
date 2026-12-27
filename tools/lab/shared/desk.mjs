@@ -252,12 +252,19 @@ export async function runDesk(c) {
   }
 
   /* ---------- 余老師 ---------- */
+  const allDone = () => STEPS.every(x => S.done.includes(x.id));
+  const firstUndone = () => STEPS.find(x => !S.done.includes(x.id));
   function oops(t) { teacher.last = ''; teacher.say(t, { pose: 'think', tone: 'oops' }); lastNote = t; }
   function talk() {
     if (lastNote) return;
     const st = step(), done = S.done.includes(st.id);
     if (foundShown) {
       const f = byId(foundShown).found, last = idx(foundShown) === STEPS.length - 1;
+      if (last && !allDone()) {
+        const miss = STEPS.filter(x => !S.done.includes(x.id)).length, nextStep = firstUndone();
+        teacher.say(`這一步完成了！但還有 ${miss} 個實驗任務還沒收齊證據，完成後才算全部通關。`, { pose: 'thumb', tone: 'found', tag: '先補證據', eq: f[1], action: { label: `前往「${nextStep.label}」→`, run: () => goStep(nextStep.id) } });
+        return;
+      }
       teacher.say(f[0], { pose: 'cheer', tone: 'found', tag: '發現時刻', eq: f[1], action: last ? { label: '看成果 →', run: openFinish } : { label: '下一步 →', run: () => goStep(STEPS[idx(foundShown) + 1].id) } });
       return;
     }
@@ -272,7 +279,18 @@ export async function runDesk(c) {
       return;
     }
     if (kind === 'calc') { teacher.say(done ? '算對了！按任務卡的「下一步」繼續。' : st.intro, { pose: done ? 'thumb' : 'notebook' }); return; }
-    teacher.say(done ? '全部完成了！可以按「看成果」。' : st.intro, { pose: done ? 'thumb' : 'think' });
+    if (done) {
+      if (allDone()) { teacher.say('全部完成了！可以按「看成果」。', { pose: 'thumb' }); return; }
+      const miss = STEPS.filter(x => !S.done.includes(x.id)).length, nextStep = firstUndone();
+      teacher.say(`測驗答對了！但還有 ${miss} 個實驗任務還沒完成，補齊證據才算全部完成。`, { pose: 'point', action: { label: `前往「${nextStep.label}」→`, run: () => goStep(nextStep.id) } });
+      return;
+    }
+    const qi = Math.max(0, Math.min(S.quiz.i, c.quiz.length - 1)), item = c.quiz[qi];
+    if (S.quiz.pick !== null && item?.options[S.quiz.pick]?.ok && qi < c.quiz.length - 1) {
+      teacher.say('答對了！', { pose: 'thumb', action: { label: '下一題 →', run: () => { S.quiz = { i: qi + 1, pick: null }; lastNote = null; save(); teacher.last = ''; render(); } } });
+      return;
+    }
+    teacher.say(st.intro, { pose: 'think' });
   }
 
   /* ---------- 任務卡與面板 ---------- */
@@ -281,7 +299,11 @@ export async function runDesk(c) {
     $('#task-kicker').textContent = `任務 ${i + 1} / ${STEPS.length}${done ? '　✓ 已完成' : ''}`;
     $('#task-title').textContent = st.title; $('#task-goal').textContent = st.goal;
     const go = $('#task-go'), last = i === STEPS.length - 1;
-    go.hidden = !done; go.textContent = last ? '看成果 →' : '下一步 →'; go.onclick = last ? openFinish : () => goStep(STEPS[i + 1].id);
+    go.hidden = !done;
+    if (last) {
+      if (allDone()) { go.textContent = '看成果 →'; go.onclick = openFinish; }
+      else { const nextStep = firstUndone(); go.textContent = `補齊「${nextStep.label}」→`; go.onclick = () => goStep(nextStep.id); }
+    } else { go.textContent = '下一步 →'; go.onclick = () => goStep(STEPS[i + 1].id); }
     $('#dock-observe').hidden = kind !== 'observe'; $('#dock-calc').hidden = kind !== 'calc'; $('#dock-quiz').hidden = kind !== 'quiz';
     if (kind === 'observe') {
       renderControls();
@@ -325,7 +347,7 @@ export async function runDesk(c) {
 
   /* ---------- 說說看 ---------- */
   function renderQuiz() {
-    const qi = Math.min(S.quiz.i, c.quiz.length - 1), item = c.quiz[qi];
+    const qi = Math.max(0, Math.min(S.quiz.i, c.quiz.length - 1)), item = c.quiz[qi];
     $('#quiz-q').textContent = `第 ${qi + 1} / ${c.quiz.length} 題　${item.q}`;
     $('#quiz').replaceChildren(...item.options.map((o, k) => {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = o.text;
@@ -373,7 +395,6 @@ export async function runDesk(c) {
     const st = byId(id);
     S.step = id; foundShown = null; lastNote = null;
     if (st.enter) S.s = { ...S.s, ...st.enter };
-    if ((st.kind) === 'quiz' && !S.done.includes(id)) S.quiz = { i: 0, pick: null };
     calcBuilt = null; save(); teacher.last = ''; render();
     if (narrow.matches) scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
   }
@@ -395,10 +416,18 @@ export async function runDesk(c) {
     $('#notes-dialog').showModal();
   }
   function openFinish() {
-    const gotN = STEPS.filter(s => S.done.includes(s.id)).length;
+    const gotN = STEPS.filter(s => S.done.includes(s.id)).length, complete = gotN === STEPS.length;
+    $('#finish-dialog .finish-kicker').textContent = complete ? `${c.title} · 全部完成` : `${c.title} · 尚有未完成任務（${gotN} / ${STEPS.length}）`;
+    $('#finish-title').textContent = complete ? (c.finish.title || '全部完成了！') : '還差幾步就能全部完成';
     $('#stars').innerHTML = STEPS.map(s => S.done.includes(s.id) ? STAR : STAR.replace('<svg', '<svg class="off"')).join('');
     $('#stars').setAttribute('aria-label', `完成 ${STEPS.length} 個任務中的 ${gotN} 個`);
-    const items = c.finish.items ? c.finish.items(S.records) : S.records.slice(0, 8).map(r => `${r.title}：${r.body}`);
+    const stepIds = new Set(STEPS.map(s => s.id));
+    const items = c.finish.items
+      ? c.finish.items(S.records)
+      : [
+          ...STEPS.flatMap(st => S.records.filter(r => r.step === st.id).map(r => `[${st.label}] ${r.title}：${r.body}`)),
+          ...S.records.filter(r => !stepIds.has(r.step)).map(r => `${r.title}：${r.body}`)
+        ];
     $('#finish-list').innerHTML = items.map(t => `<li>${esc(t)}</li>`).join('');
     $('#finish-dialog').showModal();
   }
