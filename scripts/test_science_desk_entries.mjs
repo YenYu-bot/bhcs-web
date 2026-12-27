@@ -36,7 +36,17 @@ assert.equal(inlineSources.reduce((n,s)=>n+s.split(hashJumpNow).length-1,0),1,'e
 // Allow only the new, per-link Chinese search aliases; preserve the rest of the finder.
 const searchAliasNow='a.title,a.dataset.searchTerms,noteOf(a)',searchAliasBefore='a.title,noteOf(a)';
 assert.equal(inlineSources.reduce((n,s)=>n+s.split(searchAliasNow).length-1,0),1,'exactly one approved per-link search alias input');
-const inline=inlineSources.map(s=>crypto.createHash('sha256').update(withoutChinese(withoutElemEnglish(s.replace(hashJumpNow,hashJumpBefore))).replace(searchAliasNow,searchAliasBefore).replace(vocabularyMeta,'').replace(picksNow,picksBefore)).digest('hex'));
+// 2026-12-27 P0-R1: math search aliases, g9b grade regex fix, multi-value data-type, and elem grade label.
+const p0r1Finder=[
+ [" const MATH_ALIASES={'res-math':'數學出題器 出題器 練習卷 計算練習 國小數學 小學數學 小一 小二 小三 小四 小五 小六','res-jh-math':'數學出題器 出題器 練習卷 計算練習 國中數學 國一 國二 國三','res-hs-math':'數學出題器 出題器 練習卷 計算練習 高中數學 高一 高二'};\n",''],
+ [",MATH_ALIASES[a.closest('.res-sec')?.id]",''],
+ ['href.match(/\\/g(\\d+)(?:x|b)?-/)','href.match(/\\/g(\\d+)(?:x)?-/)'],
+ ['a.dataset.type?a.dataset.type.split(/\\s+/):','a.dataset.type?[a.dataset.type]:'],
+ ["['elem','國小（不分年級）']","['elem','國小自然']"]
+];
+for(const[now]of p0r1Finder)assert.equal(inlineSources.reduce((n,s)=>n+s.split(now).length-1,0),1,'exactly one approved P0-R1 finder change: '+now);
+const withoutP0R1=s=>p0r1Finder.reduce((t,[now,before])=>t.replace(now,before),s);
+const inline=inlineSources.map(s=>crypto.createHash('sha256').update(withoutP0R1(withoutChinese(withoutElemEnglish(s.replace(hashJumpNow,hashJumpBefore))).replace(searchAliasNow,searchAliasBefore).replace(vocabularyMeta,'').replace(picksNow,picksBefore))).digest('hex'));
 // Approve only the exact normalized finder for per-link tags, the compact
 // filter panel and the return-state fix; other inline scripts keep their historical hashes.
 const gameFinderRevision=new Map([['ae2dee34353c359abd981da47a32005dbe5752fc4f8c744f3d1302447a5a9cdc','d65ec41c143823eb6983a88d3f4822d385233adbaf8b6560afd22bc5956245f7']]);
