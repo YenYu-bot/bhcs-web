@@ -5896,6 +5896,13 @@
       "approved_blob": "2f35c6eb609f69bd343ca6732a03d79a200c72e7",
       "reason": "P0-S2: add direct navigation link back to tools/science/ directory in frog dissection menu",
       "pull_request": null
+    },
+    {
+      "path": "tools/math/index.html",
+      "baseline_blob": "4649a5214558ea67598a8ff78d590d1e546e7326",
+      "approved_blob": "98f54ab9d89139e80182706374dd1c4bd0435d10",
+      "reason": "P0-R1: remove 9 hidden G9 filename tags, surface 5 standalone elementary arithmetic tools for 159 parity, and clarify capability note",
+      "pull_request": null
     }
   ]
 }

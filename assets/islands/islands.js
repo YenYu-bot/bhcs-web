@@ -150,7 +150,13 @@ function openPanel(title,sub,c,groups,mark,more){
    if(a.target)na.target=a.target;if(a.rel)na.rel=a.rel;if(a.title)na.title=a.title;li.appendChild(na);
    var src=noteOf(a)||a.querySelector('.res-pick-note');if(src)li.appendChild(el('p',{'class':'isl-note',text:src.textContent.trim()}));ul.appendChild(li)});
   box.appendChild(ul);body.appendChild(box)});
- if(more&&more.length){var mp=el('div',{'class':'isl-more'},[el('h4',{text:'其他入口'})]);more.forEach(function(a){var na=el('a',{href:a.getAttribute('href'),text:a.textContent.replace(/\s+/g,' ').trim()});if(a.target)na.target=a.target;if(a.rel)na.rel=a.rel;mp.appendChild(na)});body.appendChild(mp)}
+ if(more&&more.length){var mp=el('div',{'class':'isl-more'},[el('h4',{text:'其他入口'})]);
+  var reg=more.filter(function(a){return !a.closest('details')}),leg=more.filter(function(a){return !!a.closest('details')});
+  reg.forEach(function(a){var na=el('a',{href:a.getAttribute('href'),text:a.textContent.replace(/\s+/g,' ').trim()});if(a.target)na.target=a.target;if(a.rel)na.rel=a.rel;mp.appendChild(na)});
+  if(leg.length){var det=el('details',{'class':'isl-legacy'},[el('summary',{text:'舊版（僅供查舊紀錄）'}),el('p',{'class':'isl-note',text:'各版紀錄分開保存，新練習請用上方新版。'})]);
+   leg.forEach(function(a){var na=el('a',{href:a.getAttribute('href'),text:a.textContent.replace(/\s+/g,' ').trim()});if(a.target)na.target=a.target;if(a.rel)na.rel=a.rel;det.appendChild(na)});
+   mp.appendChild(det)}
+  body.appendChild(mp)}
  body.appendChild(el('a',{'class':'isl-full',href:'#resource-list-title',text:'看完整清單 ↓'}));
  panel.appendChild(body);document.body.appendChild(panel);
  document.documentElement.classList.add('isl-lock');
