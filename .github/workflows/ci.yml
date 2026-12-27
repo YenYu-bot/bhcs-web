@@ -252,7 +252,9 @@ jobs:
       - name: Check buoyancy evidence and legacy notebook on desktop and phone
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules
-        run: node scripts/check_buoyancy_evidence_browser.cjs
+        run: |
+          node scripts/check_buoyancy_evidence_browser.cjs
+          node scripts/check_buoyancy_free_play_browser.cjs
       - name: Check shared-engine lab desks full flow on desktop and phone
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules

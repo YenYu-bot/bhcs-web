@@ -14,9 +14,9 @@ export const guidedPublic = Object.freeze([Object.freeze({
 // Standalone applications are discoverable, but never receive the legacy research shell.
 export const standalonePublic = Object.freeze([Object.freeze({
  file:'lab/buoyancy/',title:'浮力實驗桌',subject:'理化',grade:'國中',unit:'浮力與排液量測',
- description:'把鋁塊慢慢放進清水和濃鹽水，用彈簧秤量出浮力和排開液體的重量；再調整密封盒的質量，找出浮與沉的規律。',
- prior:'重量、質量與單位換算',goals:'量測順序、浮力與排液重比較、浮沉與密度',
- minutes:'20–30',kind:'引導實驗桌'
+ description:'拖動鋁塊比較浸入程度、深度、液體密度與排液重；增減砝碼，即時比較同一密封盒在清水和濃鹽水的浮沉。',
+ prior:'重量、質量與單位換算',goals:'浮力與排液重、完全浸沒的深度比較、浮沉與密度',
+ minutes:'5–15',kind:'自由操作實驗',previousFile:'lab/buoyancy/legacy.html',previousLabel:'舊版浮力研究手冊與原紀錄'
 }),Object.freeze({
  file:'lab/lever/',title:'槓桿實驗桌',subject:'理化',grade:'國中',unit:'力矩與槓桿平衡',
  description:'移動、加掛砝碼，看槓桿往哪邊倒，比較兩邊力矩，找出讓兩邊平衡的規律。',

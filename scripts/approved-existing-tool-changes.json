@@ -6015,6 +6015,27 @@
       "approved_blob": "e5daf14058fb93e026c884082276b1f3f84b968e",
       "reason": "Record energy free play and original local key preservation for legacy notebook.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/buoyancy/index.html",
+      "baseline_blob": "0195ea872d846516525aa04fbf4352f84c5ff944",
+      "approved_blob": "208bb5942efaef1e5eca1376fb815e3cd0ffb6be",
+      "reason": "Free buoyancy manipulation and same-source legacy notebook navigation, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "065c5f04040117b49727ee96a7d68028897e5abd",
+      "approved_blob": "bee1de250e104f46af4923db3e3729cf7554a06a",
+      "reason": "Free buoyancy manipulation and same-source legacy notebook navigation, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "e5daf14058fb93e026c884082276b1f3f84b968e",
+      "approved_blob": "debb6b546c5f6bacdf2ae7d5a9af2b4083bccb9b",
+      "reason": "Free buoyancy manipulation and same-source legacy notebook navigation, catalogue and documentation only.",
+      "pull_request": null
     }
   ]
 }
