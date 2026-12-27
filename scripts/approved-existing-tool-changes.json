@@ -5952,6 +5952,27 @@
       "approved_blob": "73f707665dc4c850b58f29a6555f5b4409060fef",
       "reason": "P1 observation safety: fail closed on missing, self-referential or cyclic evidence prerequisites; unaffected desks do not opt in.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/pressure/index.html",
+      "baseline_blob": "c9d1a01b30e8701e8630266934b42bb48ea944b4",
+      "approved_blob": "d9918bac7981c6879680a1cab5f6e05b01251c9c",
+      "reason": "User-accepted free manipulation design with purpose and optional teacher guidance; retains original notebook via legacy.html without migration.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "c5065743f5f47442ef0300395a04cc2b86a910e3",
+      "approved_blob": "a40de323201abeaec0629db12fafc1dc0928ab06",
+      "reason": "Generated catalogue labels the approved pressure free-play entry and retains the same old notebook link without duplicating the station.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "4f652bac7b22ae90b6a6364a4a6500259d4b5fe1",
+      "approved_blob": "df9bc14df900628805f54d93317a2f5157367cd6",
+      "reason": "Document accepted free-play model, optional guidance and legacy notebook access.",
+      "pull_request": null
     }
   ]
 }
