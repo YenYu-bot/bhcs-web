@@ -5861,6 +5861,41 @@
       "approved_blob": "39a964bc5a7f4fe7e7d6bd4a54b1c6574280e047",
       "reason": "P0-M2 fix: redirect legacy signed-numbers.html directly to math/g7-drills.html?topic=signed instead of deprecated g7-signed-numbers.html.",
       "pull_request": null
+    },
+    {
+      "path": "assets/researcher-marble-directory.js",
+      "baseline_blob": "10f13d51440ae43b61b2f2eeb1c12bbdfc64f320",
+      "approved_blob": "7404918a7cd537b32971e3341f5507632bde1ca4",
+      "reason": "P0-S2: extend derived science directory runtime with complete icon and mission mappings for all 52 cards",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "8c69581e81c74f5121a82a201203b3a0d37890b2",
+      "approved_blob": "c5065743f5f47442ef0300395a04cc2b86a910e3",
+      "reason": "P0-S2: regenerate science directory with clean data-lab attributes and updated directory runtime hash",
+      "pull_request": null
+    },
+    {
+      "path": "tools/mini-lab/index.html",
+      "baseline_blob": "fd224211de9a7c4b66cd60d78767fe40661b494b",
+      "approved_blob": "db78352921aec457dc495eeabcc64bb8ca99bb46",
+      "reason": "P0-S2: add back-to-science-directory navigation link and flex-wrap badgebar",
+      "pull_request": null
+    },
+    {
+      "path": "tools/mini-lab/lab-safety.html",
+      "baseline_blob": "64ec32daf3d3f6b3f0ca656e77fe73c8c75c9d37",
+      "approved_blob": "9dbbbb0f29e90fd7b6ec934587d2e2bf5f611e6e",
+      "reason": "P0-S2: add direct navigation link back to tools/science/ directory in lab-safety header",
+      "pull_request": null
+    },
+    {
+      "path": "tools/frog-dissection/index.html",
+      "baseline_blob": "32acb0dd2ded57a1e53cf7afa7c7985cf13e2826",
+      "approved_blob": "2f35c6eb609f69bd343ca6732a03d79a200c72e7",
+      "reason": "P0-S2: add direct navigation link back to tools/science/ directory in frog dissection menu",
+      "pull_request": null
     }
   ]
 }
