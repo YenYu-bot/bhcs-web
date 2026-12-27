@@ -5784,6 +5784,83 @@
       "approved_blob": "d09f82474357545262cf9697a3aa704a54a1e78e",
       "reason": "P0-M1 correctness fix: render accurate 3x3 (9-outcome) red x blue bag tree SVG for bags_numbered instead of 3x2 two-digit tree.",
       "pull_request": null
+    },
+    {
+      "path": "tools/math/g2-drills.html",
+      "baseline_blob": "050ddba8615f70bc1244ef5556513a6c2837c64d",
+      "approved_blob": "7a9a621fd107abb0e944a37175a76eda86af90bb",
+      "reason": "P0-M2 UI/print upgrade: add stale-paper print guard, per-unit shortfall reporting, mobile/short-viewport panel unstick, aria-live status, overview back link, and accurate g7/g8 metadata.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g3-drills.html",
+      "baseline_blob": "d14c765ec26454e620339c37317a410139279d22",
+      "approved_blob": "00e23878cbc340f757957c5f751777c16bc8fcd3",
+      "reason": "P0-M2 UI/print upgrade: add stale-paper print guard, per-unit shortfall reporting, mobile/short-viewport panel unstick, aria-live status, overview back link, and accurate g7/g8 metadata.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g4-drills.html",
+      "baseline_blob": "d66a6ac68ee026fc05570783c03d0c44f628b75d",
+      "approved_blob": "a491db2cd617755feb078b83ea158e1741f44345",
+      "reason": "P0-M2 UI/print upgrade: add stale-paper print guard, per-unit shortfall reporting, mobile/short-viewport panel unstick, aria-live status, overview back link, and accurate g7/g8 metadata.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g6-drills.html",
+      "baseline_blob": "5c01a60cdd6e8ac01985184e234419a29971f0dd",
+      "approved_blob": "b2143b45f8de10a2a5ad044e384dcb54902c2c15",
+      "reason": "P0-M2 UI/print upgrade: add stale-paper print guard, per-unit shortfall reporting, mobile/short-viewport panel unstick, aria-live status, overview back link, and accurate g7/g8 metadata.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g6x-drills.html",
+      "baseline_blob": "04b1af35a9ad9fba1893db782cb49257db7dc58f",
+      "approved_blob": "29c0bf9fedf737ae2755892f1b2d7eed4cf6839b",
+      "reason": "P0-M2 UI/print upgrade: add stale-paper print guard, per-unit shortfall reporting, mobile/short-viewport panel unstick, aria-live status, overview back link, and accurate g7/g8 metadata.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g7-drills.html",
+      "baseline_blob": "393b8f9974c3a6243358449a43d601b24825e418",
+      "approved_blob": "9f301cfb71ed3593fdbd63ef1af5a5b541ba8a2d",
+      "reason": "P0-M2 UI/print upgrade: add stale-paper print guard, per-unit shortfall reporting, mobile/short-viewport panel unstick, aria-live status, overview back link, and accurate g7/g8 metadata.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g8-drills.html",
+      "baseline_blob": "929df82c8fafa5697d9d93e0d19608c92a9e192a",
+      "approved_blob": "07c17390c2f17e1eca9e6ecc5792b75c6848ff56",
+      "reason": "P0-M2 UI/print upgrade: add stale-paper print guard, per-unit shortfall reporting, mobile/short-viewport panel unstick, aria-live status, overview back link, and accurate g7/g8 metadata.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-drills.html",
+      "baseline_blob": "ed3edcd3c2e7946d94ffbc1c27a179ef76026ecd",
+      "approved_blob": "2b55f6239b314c1014bc0d67e0efa902eec4126b",
+      "reason": "P0-M2 UI/print upgrade: add stale-paper print guard, per-unit shortfall reporting, mobile/short-viewport panel unstick, aria-live status, overview back link, and accurate g7/g8 metadata.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g10-drills.html",
+      "baseline_blob": "e40c5bdd5b10449f1133b5b48ac8095f7ba07cc9",
+      "approved_blob": "559400c012aaaa408beb37c990827bbb87a87f09",
+      "reason": "P0-M2 UI/print upgrade: add stale-paper print guard, per-unit shortfall reporting, mobile/short-viewport panel unstick, aria-live status, overview back link, and accurate g7/g8 metadata.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g11-drills.html",
+      "baseline_blob": "e228018450efd6edb0018a606d65b23808444a8b",
+      "approved_blob": "5b41d849d994738eed190759c98faa5954fe8ffb",
+      "reason": "P0-M2 UI/print parity: add stale-paper print guard, per-unit shortfall notice, 學用版＋解答頁, grouped 4-semester nav, syncLimits, 答： label, mobile panel unstick, aria-live, and overview back link.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/signed-numbers.html",
+      "baseline_blob": "97744596e163c6beeb01df14bc7b4b9d12a6998f",
+      "approved_blob": "39a964bc5a7f4fe7e7d6bd4a54b1c6574280e047",
+      "reason": "P0-M2 fix: redirect legacy signed-numbers.html directly to math/g7-drills.html?topic=signed instead of deprecated g7-signed-numbers.html.",
+      "pull_request": null
     }
   ]
 }
