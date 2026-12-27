@@ -10,15 +10,49 @@
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/microscope/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"顯微鏡實驗桌","description":"比較玻片和視野裡的像，用粗、細調節輪對焦，轉換物鏡看倍率與視野，調整光圈，觀察洋蔥表皮和水蘊草，再比較複式與解剖顯微鏡。","url":"https://www.bhcs.com.tw/tools/lab/microscope/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<meta name="theme-color" content="#F0F7FC">
+<meta name="color-scheme" content="light">
 <title>顯微鏡實驗桌｜百宏文教</title>
 <meta name="description" content="比較玻片和視野裡的像，用粗、細調節輪對焦，轉換物鏡看倍率與視野，調整光圈，觀察洋蔥表皮和水蘊草，再比較複式與解剖顯微鏡。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
+<link rel="icon" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<body>
+<main class="lab">
+<header class="head"><div class="brand"><div class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M12 4h8M14 4v10L6 26a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2l-8-12V4" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21h12l4 6H6z" fill="#c6f9ff"/><circle cx="15" cy="18" r="1.8" fill="white"/></svg></div><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button type="button" id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="utility-links" aria-label="實驗室導覽"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<div class="title"><div><h1>顯微鏡實驗室</h1><p class="sub">親手移動玻片、調焦、換物鏡，看看眼前的微觀世界。</p></div></div>
+<nav class="tabs" aria-label="實驗選擇"><button data-mode="direction" aria-pressed="true"><span aria-hidden="true">↔</span>成像方向</button><button data-mode="optics" aria-pressed="false"><span aria-hidden="true">◎</span>對焦與倍率</button><button data-mode="kind" aria-pressed="false"><span aria-hidden="true">🔬</span>鏡種比較</button></nav>
+<div class="board">
+<section class="card stage">
+<div class="stage-top"><div class="stage-title"><span class="dot"></span><span id="stage-title">玻片與目鏡視野</span></div><span id="hint" class="hint">拖動玻片</span></div>
+<div id="purpose" class="purpose"><div><b>實驗目的</b><span id="purpose-text"></span></div><div><b>觀察重點</b><span id="observe-text"></span></div></div>
+<div class="visual-sticky"><div id="coach" class="coach"><img class="coach-avatar" id="coach-avatar" src="../../mini-lab/img/doc-point.png" alt="余老師"><div><div class="coach-title">余老師・操作提示</div><p id="coach-message" class="coach-message" aria-live="polite"></p></div></div>
+<div class="view-labels"><span id="left-label">載物台（俯視）</span><span>目鏡中的視野</span></div>
+<svg id="scene" class="scene" viewBox="0 0 680 400" role="group" aria-label="顯微鏡操作示意"></svg>
+<div class="scene-status" id="scene-status"></div></div>
+<div class="control">
+<div id="direction-controls">
+<div class="control-top"><b>移動玻片</b><span id="slide-label" class="value">中央</span></div>
+<div class="direction-pad" role="group" aria-label="移動玻片"><button data-slide="up" aria-label="往上移">↑</button><button data-slide="left" aria-label="往左移">←</button><button data-slide="center">中央</button><button data-slide="right" aria-label="往右移">→</button><button data-slide="down" aria-label="往下移">↓</button></div>
+<div class="extras"><button id="target" class="fluid">試試目標置中</button><button id="direction-reset" class="reset">重設</button></div>
+</div>
+<div id="optics-controls" hidden>
+<div class="control-top"><b>物鏡倍率</b><span class="value" id="obj-value">4×</span></div>
+<div class="choice-row" role="group" aria-label="物鏡倍率"><button class="fluid" data-obj="4">4×</button><button class="fluid" data-obj="10">10×</button><button class="fluid" data-obj="40">40×</button></div>
+<div class="focus-row"><label for="coarse">粗調節輪 <output id="coarse-value">0</output></label><input type="range" id="coarse" min="0" max="4" step="1" value="0"></div>
+<div class="focus-row"><label for="fine">細調節輪 <output id="fine-value">0</output></label><input type="range" id="fine" min="0" max="2" step="1" value="0"></div>
+<p class="micro-note" id="focus-safety"></p>
+<div class="paired-controls"><div><b>光圈</b><div class="choice-row"><button class="fluid" data-aperture="1">大</button><button class="fluid" data-aperture="3">中</button><button class="fluid" data-aperture="5">小</button></div></div><div><b>標本</b><div class="choice-row"><button class="fluid" data-spec="onion">洋蔥</button><button class="fluid" data-spec="elodea">水蘊草</button></div></div></div>
+<div class="extras"><button id="optics-reset" class="reset">重設</button></div>
+</div>
+<div id="kind-controls" hidden><div class="control-top"><b>用同一片透明 F 比較</b></div><div class="choice-row"><button class="fluid" data-kind="compound">複式顯微鏡</button><button class="fluid" data-kind="stereo">解剖顯微鏡</button></div></div>
+</div></section>
+<div class="side">
+<section class="card metrics" aria-label="即時觀察"><h2>即時觀察 <span class="live">LIVE</span></h2><div class="hero"><div class="name" id="primary-label"></div><div class="reading"><span id="primary"></span> <small id="primary-unit"></small></div></div><div class="secondary"><div class="metric"><div class="metric-label" id="second-label"></div><span><b id="second"></b> <small id="second-unit"></small></span></div><div class="metric"><div class="metric-label" id="third-label"></div><span><b id="third"></b> <small id="third-unit"></small></span></div></div></section>
+<section class="card graph"><h2 id="compare-title"></h2><div id="compare" class="micro-compare"></div></section>
+</div></div>
+<p class="footer">百宏文教機構 · 自由操作，不記名、不計分。顯微鏡與細胞為示意模型，非真實顯微照片。</p>
+</main>
+<script type="module" src="free-play.mjs?v=1"></script>
+</body></html>
