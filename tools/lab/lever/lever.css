@@ -65,7 +65,7 @@
 body.dragging,body.dragging *{cursor:grabbing!important}
 
 @media (max-width:1180px){
-  .lab-brand{display:none}
+  .lab-brand{font-size:12px;padding:4px 9px;border-radius:999px;border:1.5px solid var(--line);background:#fff}
   .lab-steps li{padding:0 9px;font-size:13px}
   .stage{grid-template-columns:minmax(0,1fr) 320px}
   .reading{width:190px}
@@ -73,8 +73,9 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 }
 /* 直立平板與手機：由上而下排列，實驗桌仍在第一屏 */
 @media (max-width:860px){
-  .lab-bar{height:auto;min-height:56px;flex-wrap:wrap;padding:8px 12px;gap:8px}
-  .lab-title{font-size:19px}
+  .lab-bar{height:auto;min-height:56px;flex-wrap:wrap;padding:8px 12px;gap:6px 8px}
+  .lab-brand{min-height:32px;display:inline-flex;align-items:center}
+  .lab-title{font-size:18px;white-space:normal;line-height:1.25}
   .lab-steps{order:3;width:100%;overflow-x:auto;margin:0;padding-bottom:2px}
   .lab-bar-actions{margin-left:auto}
   .stage{display:block;height:auto;min-height:0}
