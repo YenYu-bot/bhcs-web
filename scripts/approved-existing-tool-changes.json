@@ -6017,6 +6017,48 @@
       "pull_request": null
     },
     {
+      "path": "tools/lab/pressure/index.html",
+      "baseline_blob": "d9918bac7981c6879680a1cab5f6e05b01251c9c",
+      "approved_blob": "7b0aa3605fcd3c1586288d84357d2e07176951b6",
+      "reason": "Preserve intended bright lab colors against Android/Chromium automatic dark mode; no experiment changes.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/pressure/free-play.css",
+      "baseline_blob": "9582e07a6d2f63c7bb1bdc8e79b2305e73915643",
+      "approved_blob": "9b03617eaed4585b497460916d9c638d23b26573",
+      "reason": "Preserve intended bright lab colors against Android/Chromium automatic dark mode; no experiment changes.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/microscope/index.html",
+      "baseline_blob": "8023f10f79cb508976f6042afa6f7c925a364e77",
+      "approved_blob": "68d6567ea605669872b56277ebcb7dece36f9d30",
+      "reason": "Preserve intended bright lab colors against Android/Chromium automatic dark mode; no experiment changes.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/microscope/free-play.css",
+      "baseline_blob": "63cb7ac441691500a96d97737c81fe45e11c5ecf",
+      "approved_blob": "4070bd91a9053413bd1155dff0b752e0b40affa8",
+      "reason": "Preserve intended bright lab colors against Android/Chromium automatic dark mode; no experiment changes.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/energy/index.html",
+      "baseline_blob": "23fcffe02639b4542e67b1aa0e81f3efab0bdbd9",
+      "approved_blob": "55de5b8fd0e2c35d7d5cb0d90c59c371d07cb157",
+      "reason": "Preserve intended bright lab colors against Android/Chromium automatic dark mode; no experiment changes.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/energy/free-play.css",
+      "baseline_blob": "c271f923093d72c98ef2dcb581e0b4333c7d3813",
+      "approved_blob": "8916fbc242565086f3f758405d9ff6528792b336",
+      "reason": "Preserve intended bright lab colors against Android/Chromium automatic dark mode; no experiment changes.",
+      "pull_request": null
+    },
+    {
       "path": "tools/lab/buoyancy/index.html",
       "baseline_blob": "0195ea872d846516525aa04fbf4352f84c5ff944",
       "approved_blob": "68c123fc6ac36065e660307e770d43f8a519986c",
