@@ -1537,7 +1537,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#C83
           (1) 將所有出現的情形，畫出對應的樹狀圖。<br>
           (2) 所有可能出現的結果共有幾種？<br>
           (3) 兩袋中所取出的球「編號相同」的機率是多少？`,
-          svg: renderSvgTreeDigits("紅1", "紅2", "紅3"),
+          svg: (() => {
+            const reds = ["紅1", "紅2", "紅3"], blues = ["藍1", "藍2", "藍3"];
+            const rows = reds.map((r, i) => {
+              const yc = 42 + i * 40;
+              return `<text x="45" y="${yc}" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">${r}</text>` +
+                blues.map((b, j) => {
+                  const yb = yc - 10 + j * 10, same = i === j;
+                  return `<line x1="62" y1="${yc - 4}" x2="108" y2="${yb - 4}" stroke="#334155" stroke-width="1.2" /><text x="125" y="${yb}" font-size="9" fill="#0f172a" text-anchor="middle">${b}</text><text x="205" y="${yb}" font-size="9" font-weight="${same ? 'bold' : 'normal'}" fill="${same ? '#047857' : '#64748b'}" text-anchor="middle">(${i + 1},${j + 1})</text>`;
+                }).join("");
+            }).join("");
+            return `<svg viewBox="0 0 250 145" class="w-full max-h-36 mx-auto select-none overflow-visible font-sans"><text x="45" y="14" font-size="10" font-weight="bold" fill="#475569" text-anchor="middle">甲袋</text><text x="125" y="14" font-size="10" font-weight="bold" fill="#475569" text-anchor="middle">乙袋</text><text x="205" y="14" font-size="10" font-weight="bold" fill="#475569" text-anchor="middle">編號結果</text>${rows}</svg>`;
+          })(),
           ansCount: 9,
           ansFrac: "1/3",
           ansDetail: "(1) 詳見樹狀圖；(2) 9 種；(3) 1/3",

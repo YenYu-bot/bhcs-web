@@ -1043,9 +1043,9 @@ function quadappsConfig(){
   if(kind==="cards"){const n=rand(15,40),C=n*(n-1);/* 全班至少 15 人 */return build({expr:`畢業時全班每位同學都寫一張卡片給其他每一位同學，共寫了 ${C} 張，全班有幾人？`,def:"全班 x 人",a:1,b:-1,c:-C,valid:posInt,story:x=>eq(mul(x,sub(x,R(1))),R(C)),reason:()=>"人數必須是正整數",final:x=>`${S(x)} 人`,sig:`cd:${n}`})}
   if(kind==="piles"){for(let t=0;t<40;t++){const x0=rand(4,15),a=rand(1,5),b=rand(1,Math.min(4,x0-1)),M=(x0-b)*(x0+a);
     const q=build({expr:`林老闆把蘋果分成 x 堆，每堆 (x＋${a}) 個，留 ${b} 堆自己吃，其餘全部賣掉。已知賣掉 ${M} 個，自己留下的蘋果有幾個？`,def:"共有 x 堆",a:1,b:a-b,c:-a*b-M,valid:x=>posInt(x)&&cmp(x,R(b))>0,story:x=>eq(mul(sub(x,R(b)),add(x,R(a))),R(M)),reason:()=>`堆數必須是大於 ${b} 的正整數`,final:x=>`${S(mul(R(b),add(x,R(a))))} 個（共 ${S(x)} 堆，每堆 ${S(add(x,R(a)))} 個）`,sig:`pl:${x0}:${a}:${b}`});if(q)return q}return null}
-  // judges：參賽者＝評審 k 倍少 m，每位參賽者給每位評審一盤
-  for(let t=0;t<40;t++){const x0=rand(4,15),k=rand(2,4),m=rand(1,8);if(k*x0-m<=0)continue;const T=x0*(k*x0-m);
-   const q=build({expr:`廚藝大賽的參賽人數是評審人數的 ${k} 倍少 ${m} 人，每位參賽者都要給每位評審一盤試吃，共用了 ${T} 個小盤子。參賽者與評審相差多少人？`,def:"評審有 x 人",a:k,b:-m,c:-T,valid:x=>posInt(x)&&cmp(sub(mul(R(k),x),R(m)),R(0))>0,story:x=>eq(mul(x,sub(mul(R(k),x),R(m))),R(T)),reason:()=>"人數必須是正整數",final:x=>`${S(sub(sub(mul(R(k),x),R(m)),x))} 人（評審 ${S(x)} 人、參賽 ${S(sub(mul(R(k),x),R(m)))} 人）`,sig:`jd:${x0}:${k}:${m}`});if(q)return q}return null;
+  // judges：參賽者＝評審 k 倍少 m，每位參賽者給每位評審一盤（確保參賽人數＞評審人數，相差為正整數）
+  for(let t=0;t<40;t++){const x0=rand(4,15),k=rand(2,4),m=rand(1,8);if((k-1)*x0<=m)continue;const T=x0*(k*x0-m);
+   const q=build({expr:`廚藝大賽的參賽人數是評審人數的 ${k} 倍少 ${m} 人，每位參賽者都要給每位評審一盤試吃，共用了 ${T} 個小盤子。參賽者與評審相差多少人？`,def:"評審有 x 人",a:k,b:-m,c:-T,valid:x=>posInt(x)&&cmp(sub(mul(R(k),x),R(m)),x)>0,story:x=>eq(mul(x,sub(mul(R(k),x),R(m))),R(T)),reason:()=>"人數必須是正整數且參賽人數多於評審人數",final:x=>`${S(sub(sub(mul(R(k),x),R(m)),x))} 人（評審 ${S(x)} 人、參賽 ${S(sub(mul(R(k),x),R(m)))} 人）`,sig:`jd:${x0}:${k}:${m}`});if(q)return q}return null;
  });
 
  // ⑤ 買賣問題
