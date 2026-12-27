@@ -209,7 +209,13 @@ async function overflowingElements(p){
       const entry=p.locator('#res-jh-math a[href$="?topic=views"]');
       await entry.evaluate(a=>a.scrollIntoView({block:'center',behavior:'instant'}));await settle(p);
       const beforeBack=await p.evaluate(()=>scrollY);
-      await entry.click();assert.match(new URL(p.url()).search,/topic=views/);
+      // Register navigation before clicking: the URL can still be the directory
+      // when Chromium resolves a pointer click before committing the new document.
+      const expectedViews=new URL(await entry.getAttribute('href'),p.url());
+      assert.equal(expectedViews.searchParams.get('topic'),'views');
+      await Promise.all([p.waitForURL(expectedViews.href,{waitUntil:'domcontentloaded'}),entry.click()]);
+      assert.equal(new URL(p.url()).pathname,expectedViews.pathname);
+      assert.equal(new URL(p.url()).searchParams.get('topic'),'views');
       await p.goBack();await settle(p);assert.equal(await field.inputValue(),'三視圖');assert.ok(await entry.isVisible());
       const afterBack=await p.evaluate(()=>scrollY);
       assert.ok(Math.abs(afterBack-beforeBack)<90,'return restores the result position: '+beforeBack+' → '+afterBack);
