@@ -6183,6 +6183,27 @@
       "approved_blob": "48e0cb9801b30a81f0de5092a9077d285b5d9f32",
       "reason": "Circulation free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/nerve-reflex/index.html",
+      "baseline_blob": "c83e7fcb8638ecc0ee64410a81bd4aa8b59a0f9a",
+      "approved_blob": "a02dd4da429825f2aba1002022cd3e2da101d729",
+      "reason": "Nerve reflex free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "b1635517a633c06b1e056affc9c56474214858c3",
+      "approved_blob": "d542397f7cbb12d1d61e3ae358a0da2730e0ddd5",
+      "reason": "Nerve reflex free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "48e0cb9801b30a81f0de5092a9077d285b5d9f32",
+      "approved_blob": "44f6059d8a24605f27e55e6702b9dad6b80bb233",
+      "reason": "Nerve reflex free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
     }
   ]
 }
