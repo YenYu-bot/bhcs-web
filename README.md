@@ -56,4 +56,4 @@ Conversion events (`cta_trial`, `cta_line`, `cta_phone`, `cta_map`, `trial_form_
 
 ## 已完成自然實驗桌入口
 
-比熱、溶解度與金屬置換實驗桌和舊版自由探究在自然總覽及資源頁依主題並列；新舊頁面互相連結。自然總覽為 52 項，資源頁共 276 個有效入口。舊版功能與紀錄不會轉移或刪除。移植來源、驗證範圍與限制見 `docs/science-desk-entry-integration.md`。
+比熱、溶解度與金屬置換實驗桌和舊版自由探究在自然總覽及資源頁依主題並列；新舊頁面互相連結。自然總覽為 52 項，資源頁共 277 個有效入口。舊版功能與紀錄不會轉移或刪除。移植來源、驗證範圍與限制見 `docs/science-desk-entry-integration.md`。
