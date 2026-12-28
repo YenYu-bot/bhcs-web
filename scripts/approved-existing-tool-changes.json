@@ -6519,6 +6519,27 @@
       "approved_blob": "50a8a248530d54636aa0495ee0dbc24fcab49879",
       "reason": "面鏡成像自由觀察與鏡前光屏對焦、反射主光線模型，保留舊研究手冊與原紀錄；更新入口和目錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/color/index.html",
+      "baseline_blob": "6d717f8a1814fe604a9c64c1bac6df0c177800e9",
+      "approved_blob": "c6d1091edf7e88e581f39b3c33b7c09ca0f2906b",
+      "reason": "色光與顏料自由觀察與精確的三原色重疊及物體實際反射顏色，原模型、舊研究手冊和紀錄保留。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "f73294d0684e97c8b471e75b6d525f274ccbba84",
+      "approved_blob": "5cff86a4be2490b6b381d725e80d259bcc36317b",
+      "reason": "色光與顏料自由觀察與精確的三原色重疊及物體實際反射顏色，原模型、舊研究手冊和紀錄保留。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "50a8a248530d54636aa0495ee0dbc24fcab49879",
+      "approved_blob": "c0204e9ba5641c7342edd278817ebd24815d1224",
+      "reason": "色光與顏料自由觀察與精確的三原色重疊及物體實際反射顏色，原模型、舊研究手冊和紀錄保留。",
+      "pull_request": null
     }
   ]
 }

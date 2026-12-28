@@ -84,7 +84,7 @@ export const primaryLabDesks=Object.freeze([
  {id:'balance-desk',file:'lab/balance/',title:'化學反應式平衡實驗桌',unit:'物質與化學',minutes:'15–20',description:'調整係數，數一數兩邊每種原子的個數，把氫氣燃燒、合成氨與甲烷燃燒的反應式平衡。'},
  {id:'indicator-desk',file:'lab/indicator/',title:'酸鹼指示劑實驗桌',unit:'物質與化學',minutes:'5–15',kind:'自由操作實驗',description:'拖動滴管或點五支試管，比較石蕊、酚酞與廣用指示劑的顏色；各組新溶液分開觀察。',previousFile:'lab/indicator/legacy.html',previousLabel:'舊版酸鹼指示劑研究手冊與原紀錄'},
  {id:'newton-desk',file:'lab/newton/',title:'力與運動實驗桌',unit:'力學',minutes:'15–20',description:'改變拉力、質量與摩擦力，看小車每秒的位置，找出合力、質量與加速度的關係。'},
- {id:'color-desk',file:'lab/color/',title:'色光與顏料實驗桌',unit:'光學',minutes:'10–15',description:'疊合紅綠藍三種色光和青、洋紅、黃三種顏料，再用不同色光照物體，比較相加與相減混色。'},
+ {id:'color-desk',file:'lab/color/',title:'色光與顏料實驗桌',unit:'光學',minutes:'5–15',kind:'自由操作實驗',description:'自由開關紅綠藍燈、拖或點青洋紅黃顏料疊色，比較三原色相加與相減，並用四種光色同步照射三種物體。',previousFile:'lab/color/legacy.html',previousLabel:'舊版色光與顏料研究手冊與原紀錄'},
  {id:'eye-desk',file:'lab/eye/',title:'眼睛與視力矯正實驗桌',unit:'光學',minutes:'10–15',description:'看光線在眼球裡成像的位置，比較正常眼、近視與遠視，再選對鏡片把像移回視網膜。'},
  {id:'microscope-desk',file:'lab/microscope/',title:'顯微鏡實驗桌',subject:'生物',unit:'細胞與觀察',minutes:'5–15',kind:'自由操作實驗',description:'自由拖動玻片、操作粗細輪和光圈、切換物鏡與兩種細胞標本；比較成像方向、視野及複式與解剖顯微鏡。',previousFile:'lab/microscope/legacy.html',previousLabel:'舊版顯微鏡研究手冊與原紀錄'},
  {id:'photosynthesis-desk',file:'lab/photosynthesis/',title:'光合作用實驗桌',subject:'生物',unit:'養分與光合作用',minutes:'5–15',kind:'自由操作實驗',description:'自由移動檯燈、調整二氧化碳與水溫，即時比較水蘊草的氣泡速率，觀察光合作用的限制因素。',previousFile:'lab/photosynthesis/legacy.html',previousLabel:'舊版光合作用研究手冊與原紀錄'},

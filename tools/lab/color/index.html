@@ -10,15 +10,45 @@
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/color/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"色光與顏料實驗桌","description":"光的三原色是紅、綠、藍，顏料三原色是青、洋紅、黃。動手疊合色光和顏料，看紅光加綠光會變成什麼顏色，再用不同色光照物體，比較相加與相減混色。","url":"https://www.bhcs.com.tw/tools/lab/color/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<meta name="theme-color" content="#F5F6FF">
 <title>光的三原色與顏料三原色｜色光與顏料實驗桌｜百宏文教</title>
 <meta name="description" content="光的三原色是紅、綠、藍，顏料三原色是青、洋紅、黃。動手疊合色光和顏料，看紅光加綠光會變成什麼顏色，再用不同色光照物體，比較相加與相減混色。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<body><main class="lab">
+<header class="head"><div class="brand"><span class="mark">🌈</span><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="links"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>色光與顏料實驗室</h1><p class="sub">打開彩色燈、疊上顏料，或換一種光照物體，親眼比較顏色的變化。</p>
+<nav class="modes" aria-label="選擇實驗"><button data-mode="light" aria-pressed="true">💡 色光相加</button><button data-mode="pigment" aria-pressed="false">🎨 顏料相減</button><button data-mode="object" aria-pressed="false">🍎 物體的顏色</button></nav>
+<div class="board">
+<section class="card workbench"><div class="stage-head"><h2><span></span><b id="stage-title"></b></h2><span class="hint" id="stage-hint"></span></div>
+<div class="purpose"><div><b>實驗目的</b><span id="purpose"></span></div><div><b>觀察重點</b><span id="focus"></span></div></div>
+<div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+<div id="mix-panel" class="visual">
+<div class="scene-head"><strong id="scene-name"></strong><span id="scene-cue"></span></div>
+<svg id="mix-scene" viewBox="0 0 380 300" role="img" aria-label="三個可以重疊的色光或顏料"><defs>
+<clipPath id="screen-clip"><rect x="10" y="8" width="360" height="284" rx="16"/></clipPath>
+<clipPath id="disc-0"><circle cx="132" cy="113" r="90"/></clipPath><clipPath id="disc-1"><circle cx="248" cy="113" r="90"/></clipPath><clipPath id="disc-2"><circle cx="190" cy="203" r="90"/></clipPath>
+</defs><rect id="screen-bg" x="10" y="8" width="360" height="284" rx="16" fill="#16181D"/>
+<g id="mix-content" clip-path="url(#screen-clip)"></g><g id="mix-guides" aria-hidden="true"></g></svg>
+<div id="palette-controls" class="palette-controls" aria-label="色光或顏料控制"></div>
+<div class="mix-footer"><button id="select-all" type="button">全部開啟</button><button id="clear-all" type="button">全部關閉</button></div>
+<p class="micro-note">此為理想三原色模型；實際燈光、顏料和不同螢幕可能有色差。混色區使用共同的三原色規則。</p>
+</div>
+<div id="object-panel" class="visual" hidden><div class="scene-head"><strong>同樣的色光照三種物體</strong><span>同時比較</span></div>
+<svg id="object-scene" viewBox="0 0 380 276" role="img" aria-label="三種物體照在同一色光下，觀察實際反射顏色">
+<defs><linearGradient id="object-bg" x2="0" y2="1"><stop stop-color="#172c46"/><stop offset="1" stop-color="#0e1826"/></linearGradient><linearGradient id="lamp-metal" x2="1" y2="1"><stop stop-color="#8298b5"/><stop offset=".6" stop-color="#344b6a"/><stop offset="1" stop-color="#1d2e47"/></linearGradient>
+<path id="apple-shape" d="M0 -32C-12 -43 -43 -41 -45 -4C-47 28 -24 45 -9 42C-3 40 3 40 9 42C24 45 47 28 45 -4C43 -41 12 -43 0 -32Z"/>
+<path id="leaf-shape" d="M-51 10Q-12 -53 51 -18Q24 49 -51 10Z"/>
+<path id="paper-shape" d="M-38 -40H26L39 -26V40H-38Z"/>
+</defs><rect x="10" y="8" width="360" height="260" rx="16" fill="url(#object-bg)"/>
+<g transform="translate(72 0)"><path d="M-18 35V21H18V35L28 53H-28Z" fill="url(#lamp-metal)" stroke="#b3bed2" stroke-width="1.4"/><ellipse data-lamp-color cx="0" cy="53" rx="29" ry="7" fill="#fff"/><path data-beam d="M-27 57H27L57 120V220H-57V120Z" fill="#fff" opacity=".16"/></g><g transform="translate(190 0)"><path d="M-18 35V21H18V35L28 53H-28Z" fill="url(#lamp-metal)" stroke="#b3bed2" stroke-width="1.4"/><ellipse data-lamp-color cx="0" cy="53" rx="29" ry="7" fill="#fff"/><path data-beam d="M-27 57H27L57 120V220H-57V120Z" fill="#fff" opacity=".16"/></g><g transform="translate(308 0)"><path d="M-18 35V21H18V35L28 53H-28Z" fill="url(#lamp-metal)" stroke="#b3bed2" stroke-width="1.4"/><ellipse data-lamp-color cx="0" cy="53" rx="29" ry="7" fill="#fff"/><path data-beam d="M-27 57H27L57 120V220H-57V120Z" fill="#fff" opacity=".16"/></g><g id="object-art">
+<g transform="translate(72 161)"><use data-object="apple" href="#apple-shape" fill="#E8352B"/><path d="M0 -31q2 -15 9 -21" fill="none" stroke="#38414d" stroke-width="4" stroke-linecap="round"/><path d="M-27 -16Q-33 4 -25 12" fill="none" stroke="#fff" opacity=".16" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(190 161)"><use data-object="leaf" href="#leaf-shape" fill="#2EB24A"/><path d="M-49 10Q0 -3 50 -18M-19 2L-21 -15M3 -4L4 -24M20 -9L27 -25M-14 0L-2 13M10 -6L23 8" stroke="#111" opacity=".23" stroke-width="1.6" fill="none"/></g>
+<g transform="translate(308 161)"><use data-object="paper" href="#paper-shape" fill="#fff"/><path d="M26 -40V-26H39Z" fill="#000" opacity=".15"/></g>
+</g><g fill="#f3f8ff" font-size="13" text-anchor="middle" font-weight="750"><text x="72" y="243">紅蘋果</text><text x="190" y="243">綠葉</text><text x="308" y="243">白紙</text></g></svg>
+<div id="light-controls" class="light-controls" aria-label="照射光色"></div><p class="micro-note">用同樣的光照三個物體；沒有相對應的可反射色光時，模型顯示近黑。反光、環境光和材質細節已簡化。</p></div>
+</section>
+<aside class="card observation"><h2>即時觀察 <span>LIVE</span></h2><div id="summary" class="summary"></div><h3 id="results-title"></h3><div id="results" class="results"></div><div class="meaning"><b>👀 觀察結果代表什麼？</b><p id="meaning-text"></p></div></aside>
+</div><footer>百宏文教機構・自由操作，不記名、不計分。</footer></main><script type="module" src="free-play.mjs?v=1"></script></body></html>
