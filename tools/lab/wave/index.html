@@ -10,15 +10,28 @@
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/wave/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"波的疊加與駐波實驗桌","description":"看繩波前進時質點怎麼動，比較固定端與自由端的反射，讓兩個脈波相遇疊加，再數駐波的節點、算波長。","url":"https://www.bhcs.com.tw/tools/lab/wave/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<meta name="theme-color" content="#F2FBFF">
 <title>波的疊加與駐波實驗桌｜百宏文教</title>
 <meta name="description" content="看繩波前進時質點怎麼動，比較固定端與自由端的反射，讓兩個脈波相遇疊加，再數駐波的節點、算波長。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<body><main class="lab">
+<header class="head"><div class="brand"><span class="mark">〰</span><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="links"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>波的疊加與駐波實驗室</h1><p class="sub">移動時間、改變繩端與脈波方向，親眼看見波前進、反射、相遇和駐波。</p>
+<nav class="modes" aria-label="選擇實驗"><button data-mode="travel" aria-pressed="true">行進波</button><button data-mode="reflect" aria-pressed="false">反射</button><button data-mode="super" aria-pressed="false">疊加</button><button data-mode="standing" aria-pressed="false">駐波</button></nav>
+<div class="board"><section class="card workbench"><div class="stage-head"><h2><span></span><b id="stage-title"></b></h2><span class="hint">自由操作</span></div>
+<div class="purpose"><div><b>實驗目的</b><span id="purpose"></span></div><div><b>觀察重點</b><span id="focus"></span></div></div>
+<div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+<div class="controls"><div class="control-title"><strong>調整實驗條件</strong><button id="reset">重設</button></div><div id="settings"></div>
+<div class="control-title"><strong>觀察時間</strong><span id="phase-label">相位</span></div><div class="play-controls"><button id="play" aria-pressed="false">▶ 播放</button><input id="phase" type="range" min="0" max="100" step="1" value="0" aria-label="慢動作相位"></div>
+
+</div><div class="visual"><div class="scene-head"><strong>繩子的模擬位移</strong><span>慢速示意・固定尺度</span></div>
+<div class="waves" id="waves"></div>
+<div class="legend"><i class="particle-key"></i>橘色為追蹤質點 <i class="node-key"></i>紅色為固定波節</div>
+<p class="micro-note">繩上的質點只上下振動；藍色繩形顯示合成位移，疊加頁的橙／紫色代表甲／乙波。所有圖共用同一振幅尺度，慢動作不是實際播放時間。</p>
+</div>
+</section><aside class="card observation"><h2>即時觀察<span>LIVE</span></h2><div id="comparison"></div><div class="meaning"><strong id="meaning-title"></strong><p id="meaning"></p></div></aside></div>
+<footer>百宏文教機構・自由操作，不記名、不計分・理想繩波模型；不記錄新操作，舊筆記仍保留</footer></main>
+<noscript>此實驗需要 JavaScript。</noscript><script type="module" src="free-play.mjs?v=1"></script></body></html>

@@ -6582,6 +6582,27 @@
       "approved_blob": "29f1f7f7f4ed008caa824b4b7a228d54f53496dc",
       "reason": "波動與聲音自由操作，實際疏密波、共振管與共同尺度同步對照；原模型及舊研究手冊紀錄保留。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/wave/index.html",
+      "baseline_blob": "465ae48c56a4fc9f87bab62c1effbc76e857fabe",
+      "approved_blob": "c78937d9980effd31e0934e58fb048605dad6b91",
+      "reason": "波的疊加與駐波自由操作：可見質點運動、兩端反射、連續疊加與固定尺度駐波；保留原模型和舊筆記。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "30add970eb513268aae9567df56f48431b07b768",
+      "approved_blob": "bba7e9240ebcd193c17ca43484b713f65aadc30e",
+      "reason": "波的疊加與駐波自由操作：可見質點運動、兩端反射、連續疊加與固定尺度駐波；保留原模型和舊筆記。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "29f1f7f7f4ed008caa824b4b7a228d54f53496dc",
+      "approved_blob": "899276baed9c69667dd8d9b35f194bf8c8e38245",
+      "reason": "波的疊加與駐波自由操作：可見質點運動、兩端反射、連續疊加與固定尺度駐波；保留原模型和舊筆記。",
+      "pull_request": null
     }
   ]
 }

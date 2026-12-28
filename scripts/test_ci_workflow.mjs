@@ -231,7 +231,7 @@ test('indicator free-play gate is additional and both original desk flows target
   assert.ok(jobs['science-stations'].text.includes('node '+script));
   assert.equal(count(wf,legacy),1);
   assert.ok(jobs['science-stations'].text.includes('node '+legacy));
-  assert.equal(count(fs.readFileSync(path.join(root,legacy),'utf8'),"'reaction-rate','indicator','color','eye','wave-sound'].includes(id)?'legacy.html':''"),2);
+  assert.equal(count(fs.readFileSync(path.join(root,legacy),'utf8'),"'reaction-rate','indicator','color','eye','wave-sound','wave'].includes(id)?'legacy.html':''"),2);
   assert.ok(fs.existsSync(path.join(root,script)));
   assert.ok(wf.includes('node scripts/check_science_notebook_browser.cjs'));
   assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
@@ -260,7 +260,7 @@ test('color free-play gate retains both original shared desk and notebook paths'
   assert.equal(count(wf,script),1);
   assert.ok(jobs['science-stations'].text.includes('node '+script));
   assert.equal(count(wf,legacy),1);
-  assert.equal(count(fs.readFileSync(path.join(root,legacy),'utf8'),"'reaction-rate','indicator','color','eye','wave-sound'].includes(id)?'legacy.html':''"),2);
+  assert.equal(count(fs.readFileSync(path.join(root,legacy),'utf8'),"'reaction-rate','indicator','color','eye','wave-sound','wave'].includes(id)?'legacy.html':''"),2);
   assert.ok(fs.existsSync(path.join(root,script)));
   assert.ok(wf.includes('node scripts/check_science_notebook_browser.cjs'));
   assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
@@ -271,7 +271,7 @@ test('eye free-play gate retains both original shared desk and notebook paths', 
   assert.equal(count(wf,script),1);
   assert.ok(jobs['science-stations'].text.includes('node '+script));
   assert.equal(count(wf,legacy),1);
-  assert.equal(count(fs.readFileSync(path.join(root,legacy),'utf8'),"'reaction-rate','indicator','color','eye','wave-sound'].includes(id)?'legacy.html':''"),2);
+  assert.equal(count(fs.readFileSync(path.join(root,legacy),'utf8'),"'reaction-rate','indicator','color','eye','wave-sound','wave'].includes(id)?'legacy.html':''"),2);
   assert.ok(fs.existsSync(path.join(root,script)));
   assert.ok(wf.includes('node scripts/check_science_notebook_browser.cjs'));
   assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
@@ -282,7 +282,18 @@ test('wave-sound free-play gate retains both original shared desk and notebook p
   assert.equal(count(wf,script),1);
   assert.ok(jobs['science-stations'].text.includes('node '+script));
   assert.equal(count(wf,legacy),1);
-  assert.equal(count(fs.readFileSync(path.join(root,legacy),'utf8'),"'reaction-rate','indicator','color','eye','wave-sound'].includes(id)?'legacy.html':''"),2);
+  assert.equal(count(fs.readFileSync(path.join(root,legacy),'utf8'),"'reaction-rate','indicator','color','eye','wave-sound','wave'].includes(id)?'legacy.html':''"),2);
+  assert.ok(fs.existsSync(path.join(root,script)));
+  assert.ok(wf.includes('node scripts/check_science_notebook_browser.cjs'));
+  assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
+});
+
+test('wave free-play gate retains both original shared desk and notebook paths', () => {
+  const script='scripts/check_wave_free_play_browser.cjs',legacy='scripts/check_lab_desks_browser.cjs';
+  assert.equal(count(wf,script),1);
+  assert.ok(jobs['science-stations'].text.includes('node '+script));
+  assert.equal(count(wf,legacy),1);
+  assert.equal(count(fs.readFileSync(path.join(root,legacy),'utf8'),"'reaction-rate','indicator','color','eye','wave-sound','wave'].includes(id)?'legacy.html':''"),2);
   assert.ok(fs.existsSync(path.join(root,script)));
   assert.ok(wf.includes('node scripts/check_science_notebook_browser.cjs'));
   assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
