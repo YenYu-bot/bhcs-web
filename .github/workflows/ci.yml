@@ -283,6 +283,7 @@ jobs:
           node scripts/check_color_free_play_browser.cjs
           node scripts/check_eye_free_play_browser.cjs
           node scripts/check_wave_sound_free_play_browser.cjs
+          node scripts/check_wave_free_play_browser.cjs
           node scripts/check_lab_free_play_color_browser.cjs
 
 
