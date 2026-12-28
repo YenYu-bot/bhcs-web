@@ -10,15 +10,47 @@
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/eye/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"眼睛與視力矯正實驗桌","description":"看光線在眼球裡成像的位置，比較正常眼、近視與遠視，再選對鏡片把像移回視網膜。","url":"https://www.bhcs.com.tw/tools/lab/eye/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<meta name="theme-color" content="#F3F8FF">
 <title>眼睛與視力矯正實驗桌｜百宏文教</title>
 <meta name="description" content="看光線在眼球裡成像的位置，比較正常眼、近視與遠視，再選對鏡片把像移回視網膜。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<body><main class="lab">
+<header class="head"><div class="brand"><span class="mark">👁</span><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="links"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>眼睛與視力矯正實驗室</h1><p class="sub">切換正常眼、近視眼與遠視眼，換鏡片，觀察焦點與視網膜的關係。</p>
+<nav class="modes" aria-label="選擇眼睛類型"><button data-type="normal" aria-pressed="true">正常眼</button><button data-type="myopia" aria-pressed="false">近視眼</button><button data-type="hyperopia" aria-pressed="false">遠視眼</button></nav>
+<div class="board"><section class="card workbench">
+<div class="stage-head"><h2><span></span>眼球剖面</h2><span class="hint">拖鏡片／點選</span></div>
+<div class="purpose"><div><b>實驗目的</b><span>理解眼球成像與鏡片矯正的原理。</span></div><div><b>觀察重點</b><span>水晶體厚薄、焦點在視網膜前／上／後，以及清晰度。</span></div></div>
+<div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+<div class="visual">
+<div class="scene-head"><strong id="eye-title">正常眼・不戴眼鏡</strong><span id="eye-length-note">正常眼球長度・示意</span></div>
+<svg id="scene" viewBox="0 0 420 260" role="img" aria-label="眼球剖面、視網膜、焦點與眼前鏡片">
+<defs><radialGradient id="eye-body" cx=".45" cy=".43" r=".7"><stop stop-color="#fffdf7"/><stop offset=".7" stop-color="#e8f5fc"/><stop offset="1" stop-color="#f0cbd0"/></radialGradient><linearGradient id="eye-glass"><stop stop-color="#97d3f0"/><stop offset=".48" stop-color="#ecfcff"/><stop offset="1" stop-color="#80bce4"/></linearGradient><linearGradient id="retina-gradient"><stop stop-color="#b85245"/><stop offset=".5" stop-color="#e87d68"/><stop offset="1" stop-color="#bc5d51"/></linearGradient></defs>
+<rect x="5" y="5" width="410" height="250" rx="17" fill="#fbfdff" stroke="#d9e7f4"/>
+<path id="nerve" fill="#e8c59b" stroke="#b28e69" stroke-width="2"/><ellipse id="eye-bulb" cy="130" ry="88" fill="url(#eye-body)" stroke="#a78f9d" stroke-width="2.3"/>
+<path id="retina" fill="none" stroke="url(#retina-gradient)" stroke-width="7" stroke-linecap="round"/><path id="retina-highlight" fill="none" stroke="#ffd2c1" stroke-width="2" stroke-linecap="round"/>
+<path d="M120 80Q88 130 120 180" fill="#c5eaf7" fill-opacity=".6" stroke="#769eb8" stroke-width="2.3"/>
+<path d="M124 87V106M124 154V173" stroke="#927452" stroke-width="6" stroke-linecap="round"/>
+<ellipse id="crystal" cx="143" cy="130" rx="9" ry="42" fill="url(#eye-glass)" stroke="#689abf" stroke-width="1.8"/>
+<path id="axis" d="M13 130H404" stroke="#9fb6ce" stroke-dasharray="4 5" stroke-width="1.2"/>
+<g id="eye-rays"><path data-ray="top"/><path data-ray="bottom"/><path data-extension="top"/><path data-extension="bottom"/></g>
+<g id="glass-slot" aria-hidden="true"><rect x="42" y="77" width="44" height="106" rx="10" fill="#d7edff" fill-opacity=".16" stroke="#9ec9e7" stroke-dasharray="5 4"/><path id="eyeglass" fill="url(#eye-glass)" stroke="#4d8fc2" stroke-width="1.7"/></g>
+<circle id="focus-dot" cx="326" cy="130" r="5.5" fill="#237d66" stroke="#fff" stroke-width="1.6"/><path id="focus-guide" fill="none" stroke="#e09b37" stroke-width="1.6" stroke-dasharray="4 3"/>
+<g class="labels" text-anchor="middle" fill="#456687" font-size="13" font-weight="800"><text x="64" y="65">鏡片</text><text x="108" y="221">角膜</text><path d="M110 207L115 175" stroke="#789db9" fill="none"/><text x="151" y="34">水晶體</text><path d="M151 39L144 85" stroke="#789db9" fill="none"/><text id="retina-label" x="326" y="34" fill="#bc5847">視網膜</text><path id="retina-label-line" fill="none" stroke="#c57e70"/><text id="focus-label" x="326" y="231" fill="#187e66">焦點在視網膜上</text><text x="26" y="35" font-size="11" fill="#617c94">入射光</text></g>
+</svg>
+<div class="legend"><span><i class="ray"></i>實際光路</span><span><i class="dash"></i>光線延長方向</span><span><i class="ret"></i>視網膜</span><span><i class="dot"></i>焦點</span></div>
+<div class="previews"><div class="preview"><h3>不戴眼鏡</h3><svg viewBox="0 0 170 118" role="img" aria-label="未矯正視野"><defs>
+<filter id="blur-old" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur id="blur-old-amount" stdDeviation="0"/></filter>
+<g id="far-art"><path d="M0 76L54 22L83 49L109 18L170 76Z" fill="#b2d1cf"/><rect x="0" y="77" width="170" height="41" fill="#a3d78f"/><path d="M84 43H93V98H84Z" fill="#795537"/><circle cx="67" cy="50" r="20" fill="#43894c"/><circle cx="93" cy="45" r="25" fill="#3c9852"/><circle cx="109" cy="63" r="19" fill="#65b65b"/><circle cx="79" cy="64" r="23" fill="#72bb5f"/><path d="M87 93L80 117M91 95L100 117" stroke="#d9dbb9" stroke-width="4" opacity=".7"/><circle cx="145" cy="21" r="12" fill="#ffdc76"/></g>
+<g id="near-art"><rect x="32" y="19" width="104" height="83" rx="7" fill="#f1ca74" stroke="#a87c39" stroke-width="2"/><path d="M39 20H81Q86 22 86 26V96Q80 93 39 94Z" fill="#fffdf1"/><path d="M86 26Q91 20 131 20V94H92Q88 94 86 96Z" fill="#fffdf1"/><path d="M86 26V96" stroke="#b5a282" stroke-width="1.5"/><path d="M48 37H72M48 45H74M48 53H70M48 61H73M99 37H122M99 45H121M99 53H119M99 61H123" stroke="#738296" stroke-width="2.2" stroke-linecap="round"/><path d="M48 71H72V84H48Z" fill="#93c9df"/><path d="M99 71H123V84H99Z" fill="#9fcca4"/></g>
+</defs><rect width="170" height="118" rx="12" fill="#d9ebf4"/><use id="old-picture" href="#far-art" filter="url(#blur-old)"/></svg><strong id="old-status"></strong></div>
+<div class="preview"><h3 id="current-title">目前視野</h3><svg viewBox="0 0 170 118" role="img" aria-label="目前鏡片下的視野"><defs><filter id="blur-now" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur id="blur-now-amount" stdDeviation="0"/></filter></defs><rect width="170" height="118" rx="12" fill="#d9ebf4"/><use id="now-picture" href="#far-art" filter="url(#blur-now)"/></svg><strong id="now-status"></strong></div></div>
+<div class="controls"><h3>看遠或看近</h3><div class="dist-controls"><button data-dist="far" aria-pressed="true">🌳 遠方的樹</button><button data-dist="near" aria-pressed="false">📖 近處的書</button></div>
+<h3>選擇眼鏡</h3><div class="lens-controls" aria-label="鏡片控制"><button data-lens="none" aria-pressed="true"><span>↺</span>不戴眼鏡</button><button data-lens="concave" aria-pressed="false"><svg viewBox="0 0 60 52" aria-hidden="true"><path d="M17 5H43Q31 26 43 47H17Q29 26 17 5Z" fill="#c8e9ff" stroke="#528ab8" stroke-width="2"/></svg>凹透鏡</button><button data-lens="convex" aria-pressed="false"><svg viewBox="0 0 60 52" aria-hidden="true"><path d="M30 5Q55 26 30 47Q5 26 30 5Z" fill="#c8e9ff" stroke="#528ab8" stroke-width="2"/></svg>凸透鏡</button></div>
+<button id="reset">↺ 重設實驗</button></div>
+<p class="micro-note">理想化近軸與清晰度示意，只比較成像位置；並非實際視力測試或鏡片度數建議。像在視網膜後方時，虛線只表示光路若繼續延伸的方向。</p>
+</div></section><aside class="card observation"><h2>即時觀察 <span>LIVE</span></h2><div class="summary"><small>目前成像</small><strong id="where"></strong></div><div class="metrics"><div>水晶體<strong id="lens-shape"></strong></div><div>看起來<strong id="clarity"></strong></div></div><div class="meaning"><b>👀 觀察結果代表什麼？</b><p id="meaning-text"></p></div></aside>
+</div><footer>百宏文教機構・自由操作，不記名、不計分。</footer></main><script type="module" src="free-play.mjs?v=1"></script></body></html>

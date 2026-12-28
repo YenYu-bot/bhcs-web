@@ -6540,6 +6540,27 @@
       "approved_blob": "c0204e9ba5641c7342edd278817ebd24815d1224",
       "reason": "色光與顏料自由觀察與精確的三原色重疊及物體實際反射顏色，原模型、舊研究手冊和紀錄保留。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/eye/index.html",
+      "baseline_blob": "1d0139d34ce5ed8f67332e2d7c99546b5bbbcf70",
+      "approved_blob": "6386bfcf6b760a9e72c2b0cb644267df295a923e",
+      "reason": "眼睛自由觀察與焦點視網膜精確對應、實際清晰模糊對照，保留原模型、舊研究手冊和紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "5cff86a4be2490b6b381d725e80d259bcc36317b",
+      "approved_blob": "0b08ed32a3ad7921186640a24784309993141356",
+      "reason": "眼睛自由觀察與焦點視網膜精確對應、實際清晰模糊對照，保留原模型、舊研究手冊和紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "c0204e9ba5641c7342edd278817ebd24815d1224",
+      "approved_blob": "ff0536026031683b3913543c822261582ab2c4da",
+      "reason": "眼睛自由觀察與焦點視網膜精確對應、實際清晰模糊對照，保留原模型、舊研究手冊和紀錄。",
+      "pull_request": null
     }
   ]
 }
