@@ -6477,6 +6477,27 @@
       "approved_blob": "ba558ba5fab87633e57d53a60f6b1904cdf43526",
       "reason": "酸鹼指示劑自由拖曳、獨立試管與顏色比較，原模型、舊研究手冊／紀錄完整保留。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/lens/index.html",
+      "baseline_blob": "08a9c1e4de99843cbbd80fbc1d2dd0616d4837c2",
+      "approved_blob": "0b6480619a30373989bfebabc7f1363f59913fc3",
+      "reason": "透鏡成像自由觀察與光屏對焦、真主光線模型，保留舊研究手冊與原紀錄；更新入口和目錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "8014161e53ed3fdae47f9b80cadc21ece0fb465d",
+      "approved_blob": "c2571a0692aa3e5f928b38fa050b69688dc59cea",
+      "reason": "透鏡成像自由觀察與光屏對焦、真主光線模型，保留舊研究手冊與原紀錄；更新入口和目錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "ba558ba5fab87633e57d53a60f6b1904cdf43526",
+      "approved_blob": "055b6070e8c8fa6bc1d3445ef7cf0d052ae54148",
+      "reason": "透鏡成像自由觀察與光屏對焦、真主光線模型，保留舊研究手冊與原紀錄；更新入口和目錄。",
+      "pull_request": null
     }
   ]
 }
