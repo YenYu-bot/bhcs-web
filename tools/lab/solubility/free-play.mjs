@@ -1,5 +1,5 @@
 import {calculate,INITIAL} from '../../solubility-desk/model.mjs';
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],fmt=v=>String(Math.round(v*10)/10);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],fmt=v=>v>1e-8&&Math.round(v*10)===0?'＜0.1':String(Math.round(v*10)/10);
 let current={...INITIAL},reference={...INITIAL},guide=true,drag=null,skipClickUntil=0;
 const limits={solute:[0,150],water:[50,300],temperature:[0,80]},clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const phase=r=>r.solid>1e-8?'飽和・有結晶':r.saturated?'剛好飽和・無結晶':'未飽和';

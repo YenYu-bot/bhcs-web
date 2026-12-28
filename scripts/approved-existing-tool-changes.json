@@ -6376,7 +6376,7 @@
     {
       "path": "tools/lab/solubility/index.html",
       "baseline_blob": "5185aad4a3fb7ae7c3e29a98da52c1cdc2a6374a",
-      "approved_blob": "aaa39d7b921109395536a0ce035f1a678fdadf88",
+      "approved_blob": "a48a36793e89a31edb179c53c9870465166723fd",
       "reason": "溶解度自由操作雙杯比較：原模型、舊研究手冊與紀錄保留，更新正式入口與目錄。",
       "pull_request": null
     },

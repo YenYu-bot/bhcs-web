@@ -12,6 +12,18 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   const cup=async key=>p.locator('[data-cup='+key+']').evaluate(e=>({solid:+e.dataset.solid,dissolved:+e.dataset.dissolved,water:+e.dataset.water,solute:+e.dataset.solute,temp:+e.dataset.temp,conc:+e.dataset.concentration,crystalMass:[...e.querySelectorAll('[data-crystal]')].reduce((a,n)=>a+ +n.dataset.mass,0),crystals:e.querySelectorAll('[data-crystal]').length,fill:e.querySelector('[data-liquid]').getAttribute('fill'),height:+e.querySelector('[data-liquid]').getAttribute('height'),thermo:+e.querySelector('[data-temp-column]').getAttribute('height')}));
   const check=async(key,temp,water,solute)=>{const a=await cup(key),capacity=(20+.5*temp)*water/100,d=Math.min(solute,capacity),s=solute-d;assert.deepEqual([a.temp,a.water,a.solute],[temp,water,solute]);assert.ok(Math.abs(a.solid-s)<1e-8);assert.ok(Math.abs(a.dissolved-d)<1e-8);assert.ok(Math.abs(a.conc-100*d/(d+water))<1e-8);assert.ok(Math.abs(a.crystalMass-s)<1e-8);assert.equal(a.crystals,Math.max(0,Math.ceil(s/5-1e-10)));assert.ok(Math.abs(a.height-water/300*118)<1e-8);return a;};
   const preset=(k,v)=>click('[data-set="'+k+'"][data-value="'+v+'"]');
+  // A real, nonzero trace of solid must not be displayed as zero.
+  const slider=async(k,v)=>{const input=p.locator('#'+k);await input.focus();const current=Number(await input.inputValue()),delta=v-current;for(let i=0;i<Math.abs(delta);i++)await p.keyboard.press(delta<0?'ArrowLeft':'ArrowRight');};
+  const solidLabel=key=>txt('[data-cup='+key+'] .cup-masses span:nth-child(2) b');
+  const solidRow=()=>p.locator('#comparison .compare-row').filter({hasText:'未溶固體'});
+  await slider('temperature',33);await slider('water',63);await slider('solute',23);
+  const trace=await check('active',33,63,23);assert.ok(trace.solid>0&&trace.solid<0.05);assert.equal(trace.crystals,1);assert.match(await txt('[data-cup=active] .cup-state'),/飽和・有結晶/);
+  assert.equal(await solidLabel('active'),'＜0.1 g');assert.match(await solidRow().locator('b').textContent(),/＜0.1 g/);
+  await click('#reference');assert.equal(await solidLabel('ref'),'＜0.1 g');assert.match(await solidRow().locator('span').nth(1).textContent(),/＜0.1 g/);
+  await slider('temperature',34);await check('active',34,63,23);assert.match(await txt('#meaning-text'),/＜0.1 g 變為 0 g/);
+  await slider('temperature',20);await slider('water',100);await slider('solute',30);
+  const exact=await check('active',20,100,30);assert.equal(exact.solid,0);assert.equal(exact.crystals,0);assert.equal(await solidLabel('active'),'0 g');assert.match(await txt('[data-cup=active] .cup-state'),/剛好飽和・無結晶/);assert.equal((await solidRow().locator('b').textContent()).trim(),'0 g');
+  await click('#reset');
   const init=await check('active',20,100,50);await check('ref',20,100,50);assert.equal(init.crystals,4);
   await preset('temperature',60);const warm=await check('active',60,100,50);assert.equal(warm.crystals,0);assert.match(await txt('[data-cup=active] .cup-state'),/剛好飽和/);assert.ok(warm.thermo>init.thermo);assert.match(await txt('#meaning-text'),/總量完全不變/);await check('ref',20,100,50);
   if(process.env.SOL_SCREENSHOT){await p.evaluate(()=>{document.activeElement?.blur();scrollTo(0,0)});await p.waitForTimeout(500);await p.screenshot({path:process.env.SOL_SCREENSHOT+'-warm-'+w+'.png',fullPage:true,animations:'disabled'});const mask=await p.addStyleTag({content:'#beakers h3,#beakers .cup-label,#beakers .cup-state,#beakers .cup-masses,#beakers svg text{visibility:hidden!important}'});await p.locator('#beakers').screenshot({path:process.env.SOL_SCREENSHOT+'-no-numbers-'+w+'.png',animations:'disabled'});await mask.evaluate(e=>e.remove());}
