@@ -6498,6 +6498,27 @@
       "approved_blob": "055b6070e8c8fa6bc1d3445ef7cf0d052ae54148",
       "reason": "透鏡成像自由觀察與光屏對焦、真主光線模型，保留舊研究手冊與原紀錄；更新入口和目錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/mirror/index.html",
+      "baseline_blob": "7034fa9746bf3b5f8c169d27729132819fa1c1b3",
+      "approved_blob": "c57b130e4f3607ca2375052f16f533f80c6a7e5d",
+      "reason": "面鏡成像自由觀察與鏡前光屏對焦、反射主光線模型，保留舊研究手冊與原紀錄；更新入口和目錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "c2571a0692aa3e5f928b38fa050b69688dc59cea",
+      "approved_blob": "f73294d0684e97c8b471e75b6d525f274ccbba84",
+      "reason": "面鏡成像自由觀察與鏡前光屏對焦、反射主光線模型，保留舊研究手冊與原紀錄；更新入口和目錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "055b6070e8c8fa6bc1d3445ef7cf0d052ae54148",
+      "approved_blob": "50a8a248530d54636aa0495ee0dbc24fcab49879",
+      "reason": "面鏡成像自由觀察與鏡前光屏對焦、反射主光線模型，保留舊研究手冊與原紀錄；更新入口和目錄。",
+      "pull_request": null
     }
   ]
 }
