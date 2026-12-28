@@ -56,12 +56,17 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   await select('temp',25);await select('co2','high');await click('[data-compare=light]');await click('[data-pair-value="3"]');await check([0,0]);await scrub.focus();await p.keyboard.press('End');let high=await check([20,30]);assert.ok(high[1].bubbles.length>high[0].bubbles.length);assert.match(await text('#pair-interpretation'),/B 水槽冒泡較多/);
   if(process.env.PHOTO_SCREENSHOT){await p.locator('#photo-pair').screenshot({path:process.env.PHOTO_SCREENSHOT+'-paired-high-'+w+'.png',animations:'disabled'});const mask=await p.addStyleTag({content:'#pair-tanks h4,#pair-tanks .pair-count{visibility:hidden!important}'});await p.locator('#pair-tanks').screenshot({path:process.env.PHOTO_SCREENSHOT+'-no-numbers-high-'+w+'.png',animations:'disabled'});await mask.evaluate(e=>e.remove());}
   if(w===390){
-   await p.evaluate(()=>document.activeElement?.blur());await p.locator('#pair-tanks').scrollIntoViewIfNeeded();await p.waitForTimeout(650);
-   const palette=()=>p.locator('#pair-tanks, #pair-tanks *').evaluateAll(es=>es.map(e=>{const c=getComputedStyle(e);return [c.color,c.backgroundColor,c.borderColor,c.fill,c.stroke,c.opacity]}));
-   const first=await palette(),tanks=p.locator('.pair-tank svg');
-   const bright=[];for(let i=0;i<2;i++)bright.push(await tanks.nth(i).screenshot({animations:'disabled'}));await p.emulateMedia({colorScheme:'dark'});const d=await ctx.newCDPSession(p);await d.send('Emulation.setAutoDarkModeOverride',{enabled:true});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await p.waitForTimeout(300);
-   assert.deepEqual(await palette(),first);for(let i=0;i<2;i++)await assertSamePalette(p,bright[i],await tanks.nth(i).screenshot({animations:'disabled'}),'photosynthesis paired tank '+i,{allowTwoLevelDither:true});
-   await d.detach();await p.emulateMedia({colorScheme:'light'});
+   // At native 390 CSS pixels, check the complete DOM and computed palette
+   // through forced dark mode. Exact image comparison also runs at a
+   // realistic mobile device-pixel ratio below, separately from this layout.
+   await p.evaluate(async()=>{document.activeElement?.blur();document.querySelector('#pair-tanks').scrollIntoView({block:'center',behavior:'instant'});await document.fonts.ready;});
+   await p.waitForTimeout(650);
+   const palette=()=>p.locator('#pair-tanks, #pair-tanks *').evaluateAll(es=>es.map(e=>{const c=getComputedStyle(e);return [c.color,c.backgroundColor,c.borderColor,c.fill,c.stroke,c.opacity,c.filter]}));
+   const first=await palette(),sceneBefore=await p.locator('#pair-tanks').innerHTML();
+   await p.emulateMedia({colorScheme:'dark'});const d=await ctx.newCDPSession(p);await d.send('Emulation.setAutoDarkModeOverride',{enabled:true});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+   assert.equal(await p.evaluate(()=>matchMedia('(prefers-color-scheme:dark)').matches),true);assert.match(await p.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),/only light|light only/);
+   assert.deepEqual(await palette(),first);assert.equal(await p.locator('#pair-tanks').innerHTML(),sceneBefore);
+   await d.send('Emulation.setAutoDarkModeOverride',{enabled:false});await d.detach();await p.emulateMedia({colorScheme:'light'});
   }
   await p.locator('[data-pair-fixed=co2]').selectOption('low');assert.equal(await p.locator('[data-compare=light]').getAttribute('aria-pressed'),'true');assert.equal(await text('#co2-value'),'低');await scrub.focus();await p.keyboard.press('End');const low=await check([20,20]);assert.deepEqual(low[0].bubbles,low[1].bubbles);assert.match(await text('#pair-interpretation'),/同時間冒泡數相同/);
   if(process.env.PHOTO_SCREENSHOT){await p.locator('#photo-pair').screenshot({path:process.env.PHOTO_SCREENSHOT+'-paired-low-'+w+'.png',animations:'disabled'});const mask=await p.addStyleTag({content:'#pair-tanks h4,#pair-tanks .pair-count{visibility:hidden!important}'});await p.locator('#pair-tanks').screenshot({path:process.env.PHOTO_SCREENSHOT+'-no-numbers-low-'+w+'.png',animations:'disabled'});await mask.evaluate(e=>e.remove());}
@@ -103,6 +108,34 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   await p.locator('a[href="legacy.html"]').click();await p.waitForSelector('html[data-notebook-ready]');assert.equal(await text('#note-count'),'1');
   assert.deepEqual(errors,[]);assert.deepEqual(fail,[]);await ctx.close();console.log('PASS photosynthesis '+w+'px drag, all 18 settings, paired bubble observations and plateau, comparison axes, legacy and palette');
  }
+ // At DPR 1 Chromium changes nine antialiased boundary pixels in the
+ // first tank after forced-dark repaint (max 20 channel levels, while computed
+ // palette and all SVG attributes are identical). Capture the actual
+ // phone-sized 390 CSS-pixel tanks at DPR 2, not a resized CSS layout. Keep
+ // the same strict comparator, fixed clips, and the separate DPR 1 header and
+ // experiment scene screenshot checks. This also exercises another realistic
+ // device pixel density rather than accepting arbitrary pixel differences.
+ const paletteCtx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2,reducedMotion:'reduce'}),palettePage=await paletteCtx.newPage();
+ try{
+  await palettePage.goto(origin+'/tools/lab/photosynthesis/');await palettePage.waitForSelector('[data-tank=left] svg');
+  await palettePage.locator('[data-compare=light]').tap();await palettePage.locator('[data-pair-fixed=co2]').selectOption('high');await palettePage.locator('[data-pair-value="3"]').tap();
+  await palettePage.locator('#pair-scrub').focus();await palettePage.keyboard.press('End');
+  assert.deepEqual(await palettePage.locator('[data-tank]').evaluateAll(es=>es.map(e=>+e.dataset.count)),[20,30]);
+  await palettePage.evaluate(async()=>{document.activeElement?.blur();document.querySelector('#pair-tanks').scrollIntoView({block:'center',behavior:'instant'});await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});await palettePage.waitForTimeout(650);
+  assert.equal(await palettePage.evaluate(()=>devicePixelRatio),2);
+  const palette=()=>palettePage.locator('#pair-tanks, #pair-tanks *').evaluateAll(es=>es.map(e=>{const c=getComputedStyle(e);return [c.color,c.backgroundColor,c.borderColor,c.fill,c.stroke,c.opacity,c.filter]}));
+  const first=await palette(),sceneBefore=await palettePage.locator('#pair-tanks').innerHTML(),tanks=palettePage.locator('.pair-tank svg'),scroll=await palettePage.evaluate(()=>scrollY);
+  const clips=await Promise.all([0,1].map(i=>tanks.nth(i).boundingBox()));for(const clip of clips)assert.ok(clip.x>=0&&clip.y>=0&&clip.x+clip.width<=390&&clip.y+clip.height<=844);
+  const shots=async()=>{const out=[];for(const clip of clips)out.push(await palettePage.screenshot({clip,animations:'disabled'}));return out;};
+  const bright=await shots();await palettePage.emulateMedia({colorScheme:'dark'});const d=await paletteCtx.newCDPSession(palettePage);await d.send('Emulation.setAutoDarkModeOverride',{enabled:true});await palettePage.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await palettePage.waitForTimeout(300);
+  assert.equal(await palettePage.evaluate(()=>scrollY),scroll);assert.deepEqual(await Promise.all([0,1].map(i=>tanks.nth(i).boundingBox())),clips);
+  assert.equal(await palettePage.evaluate(()=>matchMedia('(prefers-color-scheme:dark)').matches),true);assert.match(await palettePage.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),/only light|light only/);
+  assert.deepEqual(await palette(),first);assert.equal(await palettePage.locator('#pair-tanks').innerHTML(),sceneBefore);const dark=await shots();
+  for(let i=0;i<2;i++)await assertSamePalette(palettePage,bright[i],dark[i],'photosynthesis DPR 2 paired tank '+i,{allowTwoLevelDither:true});
+  const negative=await palettePage.addStyleTag({content:'.pair-tank svg{filter:brightness(.75)!important}'});
+  await assert.rejects(async()=>assertSamePalette(palettePage,bright[0],(await shots())[0],'photosynthesis intentionally darkened tank',{allowTwoLevelDither:true}),/photosynthesis intentionally darkened tank/);
+  await negative.evaluate(e=>e.remove());await d.detach();console.log('PASS both paired tanks at mobile DPR 2; real palette mutation rejected');
+ }finally{await paletteCtx.close();}
  // Animation remains live at normal motion; increased rate changes actual
  // bubble emission count, not just the static number or graphic.
  const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'no-preference'}),p=await ctx.newPage();
