@@ -6099,6 +6099,27 @@
       "approved_blob": "08cd99931625ed11f89067116c5b2f8ae30552ba",
       "reason": "Photosynthesis free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/earthquake/index.html",
+      "baseline_blob": "5298f37e8646b66de191e97705d58228f205eaa5",
+      "approved_blob": "61e04b70764290a7f374e83565a40a237886edb7",
+      "reason": "Earthquake free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "831fcb882958b12bfd29f168f87f8aa63a79415c",
+      "approved_blob": "9e54b0721299fd981a349fa6b5d396de5617cd76",
+      "reason": "Earthquake free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "08cd99931625ed11f89067116c5b2f8ae30552ba",
+      "approved_blob": "4d0deebfca8db594cc71df6d33bac9580fc2f56c",
+      "reason": "Earthquake free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
     }
   ]
 }
