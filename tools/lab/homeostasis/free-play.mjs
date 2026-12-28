@@ -33,6 +33,71 @@ function skinScene(r){
  txt(svg,596,354,'上下拖動',{'font-size':16});
  txt(svg,248,347,r.kind==='cold'?'血管收縮・顫抖':r.kind==='hot'?'血管舒張・汗液蒸發':'調節較不明顯',{'font-size':19,fill:'#a83e39'});
 }
+function glucosePoints(state,r){
+ const points=[[0,90]];
+ if(state.carb)points.push([.5,r.peak],[r.recovery,90]);
+ if(state.exercise){const start=Math.max(1,r.recovery);points.push([start,90],[start+.5,r.min],[start+1.5,90])}
+ points.push([8,90]);return points;
+}
+function glucoseAt(state,r,t){
+ const points=glucosePoints(state,r);
+ for(let i=1;i<points.length;i++){const [a,u]=points[i-1],[b,v]=points[i];if(b>a&&t<=b)return u+(v-u)*(t-a)/(b-a)}
+ return 90;
+}
+let glucoseTime=0,gPlaying=false,gLast=0,gRaf=0;
+const scenario=key=>({...S,insulin:key==='normal'?'normal':S.insulin});
+const getPhase=(state,r,t)=>{
+ const start=Math.max(1,r.recovery);
+ if(state.carb&&t>0&&t<=.5)return {kind:'meal',label:'葡萄糖由腸道進入血液',signal:false};
+ if(state.carb&&t>.5&&t<r.recovery)return {kind:'uptake',label:state.insulin==='low'?'胰島素作用不足，血糖下降較慢':'胰島素促進組織攝取葡萄糖',signal:true};
+ if(state.exercise&&t>start&&t<=start+.5)return {kind:'exercise',label:'運動時肌肉使用葡萄糖',signal:false};
+ if(state.exercise&&t>start+.5&&t<start+1.5)return {kind:'liver',label:'升糖素訊號促使肝臟釋放葡萄糖',signal:true};
+ return {kind:'steady',label:'模型血糖維持基準',signal:false};
+};
+function buildGlucose(){
+ $('#glucose-pairs').innerHTML=['normal','selected'].map(key=>{
+ const title=key==='normal'?'正常分泌參考組':S.insulin==='low'?'胰島素不足':'目前：正常分泌';
+ return `<article class="glucose-panel" data-group="${key}"><h3>${title}</h3><svg class="glucose-drawing" viewBox="0 0 158 170" role="img" aria-label="${title}，腸道、血液、肝臟與組織細胞">
+ <defs><marker id="gold-arrow-${key}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ba881c"/></marker><marker id="signal-arrow-${key}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8d6bc3"/></marker></defs>
+ <rect x="8" y="3" width="62" height="35" rx="9" fill="#fff0d6" stroke="#e5bf7e"/><path d="M17 19q5-12 10 0t10 0t10 0t10 0" fill="none" stroke="#d7a355" stroke-width="4" stroke-linecap="round"/><text x="39" y="34">腸道</text>
+ <path d="M109 9q28-13 38 5l-5 18-34 1-10-12z" fill="#d88b72" stroke="#b16b58"/><text x="123" y="32" style="fill:#713e39">肝臟</text>
+ <rect x="5" y="55" width="148" height="45" rx="15" fill="#ffe5e1" stroke="#de938a" stroke-width="1.5"/>
+ <text x="79" y="51">血液</text>
+ ${Array.from({length:20},(_,i)=>`<circle class="blood-sugar" cx="${14+i%10*14.4}" cy="${68+Math.floor(i/10)*18}" r="4.5" fill="#e9b540" stroke="#b28416" stroke-width=".9" visibility="hidden"/>`).join('')}
+ <g fill="#d3ebd9" stroke="#78b38c"><rect x="9" y="127" width="44" height="30" rx="12"/><rect x="57" y="127" width="44" height="30" rx="12"/><rect x="105" y="127" width="44" height="30" rx="12"/></g><g fill="#77ae88"><circle cx="31" cy="142" r="5"/><circle cx="79" cy="142" r="5"/><circle cx="127" cy="142" r="5"/></g>
+ <text x="79" y="168">肌肉等組織細胞</text>
+ <g class="move-meal" visibility="hidden"><path d="M39 39V57" stroke="#ba881c" stroke-width="2.4" fill="none" marker-end="url(#gold-arrow-${key})"/><circle class="travel-dot" r="4.5" fill="#e9b540" stroke="#b28416"/></g>
+ <g class="move-uptake" visibility="hidden"><path d="M79 101V127" stroke="#ba881c" stroke-width="2.4" fill="none" marker-end="url(#gold-arrow-${key})"/><circle class="travel-dot" r="4.5" fill="#e9b540" stroke="#b28416"/></g>
+ <g class="move-liver" visibility="hidden"><path d="M123 37V58" stroke="#ba881c" stroke-width="2.4" fill="none" marker-end="url(#gold-arrow-${key})"/><circle class="travel-dot" r="4.5" fill="#e9b540" stroke="#b28416"/></g>
+ <g class="signal-insulin" visibility="hidden"><rect x="3" y="105" width="58" height="18" rx="6" fill="#eee4fa"/><text x="32" y="117" style="fill:#624295;font-size:10px">胰島素訊號</text><path d="M62 114H75" stroke="#8d6bc3" stroke-width="2.5" stroke-dasharray="3 2" marker-end="url(#signal-arrow-${key})"/></g>
+ <g class="signal-glucagon" visibility="hidden"><rect x="71" y="38" width="63" height="14" rx="5" fill="#eee4fa"/><text x="102" y="48" style="fill:#624295;font-size:9px">升糖素訊號</text></g>
+ </svg><div class="glucose-result"><b data-blood></b><span class="glucose-phase"></span></div></article>`;
+ }).join('');
+ updateGlucose();
+}
+function updateGlucose(){
+ set('#glucose-time',glucoseTime.toFixed(1)+' h');$('#glucose-scrub').value=glucoseTime;
+ for(const key of ['normal','selected']){
+  const panel=$('[data-group="'+key+'"]');if(!panel)continue;
+  const state=scenario(key),r=calculate('homeostasis',state),v=glucoseAt(state,r,glucoseTime),p=getPhase(state,r,glucoseTime),count=Math.round(v/10),rel=glucoseTime%0.5/.5;
+  panel.dataset.blood=String(v);panel.dataset.count=count;panel.dataset.phase=p.kind;panel.dataset.time=glucoseTime.toFixed(3);
+  panel.querySelector('[data-blood]').textContent=fmt(v)+' mg/dL';panel.querySelector('.glucose-phase').textContent=p.label;
+  [...panel.querySelectorAll('.blood-sugar')].forEach((o,i)=>o.setAttribute('visibility',i<count?'visible':'hidden'));
+  for(const [kind,x,y,h,show] of [['meal',39,39,17,p.kind==='meal'],['uptake',79,101,25,['uptake','exercise'].includes(p.kind)],['liver',123,37,20,p.kind==='liver']]){
+   const g=panel.querySelector('.move-'+kind);g.setAttribute('visibility',show?'visible':'hidden');
+   const dot=g.querySelector('.travel-dot');dot.setAttribute('cx',x);dot.setAttribute('cy',y+h*(kind==='uptake'&&p.kind==='uptake'&&state.insulin==='low'?glucoseTime%1/1:rel));
+  }
+  const ins=panel.querySelector('.signal-insulin');ins.setAttribute('visibility',p.kind==='uptake'?'visible':'hidden');const signalArrow=ins.querySelector('path');signalArrow.setAttribute('stroke-dasharray',state.insulin==='low'?'2 5':'3 2');signalArrow.setAttribute('stroke-width',state.insulin==='low'?'1.5':'2.5');
+  panel.querySelector('.signal-glucagon').setAttribute('visibility',p.kind==='liver'?'visible':'hidden');
+ }
+ const now=$('#curve-now');
+ if(now&&S.mode==='glucose'){const val=glucoseAt(S,model(),glucoseTime);now.setAttribute('cx',66+glucoseTime/8*(638-66));now.setAttribute('cy',304-(val-40)/160*(304-44));}
+}
+function playGlucose(on){
+ cancelAnimationFrame(gRaf);gPlaying=on;gLast=0;$('#glucose-play').textContent=on?'Ⅱ 暫停':glucoseTime>=8?'▶ 再比較':'▶ 同步播放';$('#glucose-play').setAttribute('aria-pressed',String(on));if(on)gRaf=requestAnimationFrame(glucoseTick);
+}
+function glucoseTick(t){if(!gPlaying)return;const dt=gLast?Math.min(.1,(t-gLast)/1000):0;gLast=t;glucoseTime=Math.min(8,glucoseTime+dt);updateGlucose();if(glucoseTime>=8)playGlucose(false);else gRaf=requestAnimationFrame(glucoseTick);}
+function resetGlucose(){glucoseTime=0;playGlucose(false);updateGlucose();}
 function glucoseScene(r){
  svg.setAttribute('viewBox','0 0 670 380');
  el('rect',{x:8,y:8,width:654,height:364,rx:18,fill:'#f5fcfa',stroke:'#d0e7df'});
@@ -42,21 +107,20 @@ function glucoseScene(r){
  for(let h=0;h<=8;h+=2){txt(svg,x(h),B+26,h+'h',{'font-size':22})}
  txt(svg,L,25,'血糖（mg/dL，示意）',{'text-anchor':'start','font-size':22});
  txt(svg,R-5,y(110)+16,'模型參考帶',{'text-anchor':'end','font-size':21,fill:'#247a61'});
- const points=[[0,90]];
- if(S.carb)points.push([.5,r.peak],[r.recovery,90]);
- if(S.exercise){const start=Math.max(1,r.recovery);points.push([start,90],[start+.5,r.min],[start+1.5,90])}
- points.push([8,90]);
+ const points=glucosePoints(S,r);
  const d=points.map(([h,v],i)=>(i?'L':'M')+x(h)+' '+y(v)).join(' ');
  el('path',{d:d+'L'+R+' '+B+'H'+L+'Z',fill:'#e38a76',opacity:.13});
  el('path',{d,fill:'none',stroke:'#c6503c','stroke-width':4,'stroke-linejoin':'round','stroke-linecap':'round','data-curve':'true'});
  function point(h,v,caption,color,offset){el('circle',{cx:x(h),cy:y(v),r:7,fill:color,stroke:'white','stroke-width':2,'data-value':v});txt(svg,Math.max(85,x(h)+8),y(v)+offset,caption,{'text-anchor':'start','font-size':24,fill:color})}
  if(S.carb)point(.5,r.peak,fmt(r.peak),'#b54232',-13);
  if(S.exercise)point(Math.max(1,r.recovery)+.5,r.min,fmt(r.min),'#237fbc',27);
+ el('circle',{id:'curve-now',cx:x(glucoseTime),cy:y(glucoseAt(S,r,glucoseTime)),r:6,fill:'#087f86',stroke:'white','stroke-width':2});
  txt(svg,350,356,S.carb&&S.exercise?'示意：餐後回穩，再運動':S.carb?'示意：餐後血糖變化':S.exercise?'示意：未進食的運動情境':'示意：沒有進食或運動',{'font-size':21});
 }
 function render(){
  const r=model(),temp=S.mode==='temp';svg.replaceChildren();svg.dataset.mode=S.mode;
- $('#temp-controls').hidden=!temp;$('#glucose-controls').hidden=temp;$('#coach').hidden=!S.guide;
+ $('#temp-controls').hidden=!temp;$('#glucose-controls').hidden=temp;$('#glucose-visual').hidden=temp;
+ const slot=temp?$('#glucose-control-home'):$('#glucose-control-slot');if($('#glucose-controls').parentElement!==slot)slot.append($('#glucose-controls'));$('#coach').hidden=!S.guide;
  $('#guide-toggle').setAttribute('aria-pressed',String(S.guide));set('#guide-toggle',S.guide?'余老師引導 ✓':'余老師引導');
  for(const key of ['mode','env','carb','exercise','insulin'])$$('[data-'+key+']').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset[key]===String(S[key])))});
  if(temp){
@@ -67,8 +131,8 @@ function render(){
   set('#temp-label',S.env+'°C');
   $('#observation').innerHTML='<div class="status"><span>體溫恆定</span><strong>'+r.method+'</strong><p>核心體溫在此模型中維持約 37°C。</p></div>'+row('皮膚血管',r.vessel)+row('汗液',r.kind==='hot'?'增加':'較少')+row('肌肉顫抖',r.kind==='cold'?'增加':'不明顯')+'<p class="micro-note">實際人體的核心體溫會隨環境與生理狀態變動。</p>';
  }else{
-  glucoseScene(r);set('#stage-title','血糖與激素');set('#hint','自由切換情境');set('#purpose','比較進食、運動和激素調節的影響。');set('#focus','峰值、低點與回穩時間。');
-  set('#coach-message',!S.carb&&!S.exercise?'先點 60g 醣類看看曲線，再試胰島素不足。':S.carb&&S.insulin==='low'?'改回正常分泌，比較峰值和回穩時間。':S.exercise?'關掉運動，比較血糖最低值。':'切換胰島素分泌，觀察曲線高低；也能試運動。');
+  glucoseScene(r);buildGlucose();set('#stage-title','血糖與激素');set('#hint','自由切換情境');set('#purpose','比較進食、運動和激素調節的影響。');set('#focus','血液中葡萄糖增加、進入組織與回穩情形。');
+  set('#coach-message',!S.carb&&!S.exercise?'先點 60g 醣類，再選胰島素不足，同步播放比較兩組。':S.carb&&S.insulin==='low'?'同步播放，看看哪組血液留下較多葡萄糖、回穩較慢。':S.exercise?'同步播放，看看運動時葡萄糖進入肌肉、血糖下降。':'切換胰島素不足，同步播放比較血液中的黃點與回穩。');
   set('#legend','同一座標尺度｜折線為概念示意，非人體實測曲線');
   $('#readouts').innerHTML=metric('峰值',fmt(r.peak)+' mg/dL')+metric('低點',fmt(r.min)+' mg/dL')+metric('餐後回穩',r.recovery?'約 '+r.recovery+'h':'不適用');
   set('#meal-label',S.carb?'60g':'不進食');set('#insulin-label',S.insulin==='low'?'不足':'正常');set('#exercise-label',S.exercise?'30 分':'0 分');
@@ -78,9 +142,12 @@ function render(){
  }
  set('#model-note',modeNote);placeTouch();
 }
-for(const key of ['mode','env','carb','exercise','insulin'])$$('button[data-'+key+']').forEach(b=>b.addEventListener('click',()=>{S[key]=['env','carb','exercise'].includes(key)?Number(b.dataset[key]):b.dataset[key];drag=null;render()}));
+for(const key of ['mode','env','carb','exercise','insulin'])$$('button[data-'+key+']').forEach(b=>b.addEventListener('click',()=>{const v=['env','carb','exercise'].includes(key)?Number(b.dataset[key]):b.dataset[key];if(S[key]!==v&&key!=='env')resetGlucose();S[key]=v;drag=null;render()}));
 $('#guide-toggle').addEventListener('click',()=>{S.guide=!S.guide;render()});
-$('#reset').addEventListener('click',()=>{if(S.mode==='temp')S.env=25;else Object.assign(S,{carb:0,exercise:0,insulin:'normal'});render()});
+$('#reset').addEventListener('click',()=>{if(S.mode==='temp')S.env=25;else {Object.assign(S,{carb:0,exercise:0,insulin:'normal'});resetGlucose();}render()});
+$('#glucose-play').onclick=()=>{if(gPlaying){playGlucose(false);return;}if(glucoseTime>=8)resetGlucose();playGlucose(true)};
+$('#glucose-scrub').oninput=e=>{glucoseTime=+e.target.value;playGlucose(false);updateGlucose()};
+$('#glucose-restart').onclick=resetGlucose;
 wrap.addEventListener('pointerdown',e=>{if(!(e.target===touch||e.target.closest('[data-handle]'))||!e.isPrimary||e.button!==0)return;drag={id:e.pointerId,start:e.clientY,env:S.env};wrap.setPointerCapture(e.pointerId);e.preventDefault()});
 wrap.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const scale=svg.getScreenCTM().a,delta=(drag.start-e.clientY)/scale;let n=envs.indexOf(drag.env)+Math.round(delta/60);S.env=envs[Math.max(0,Math.min(2,n))];render()});
 wrap.addEventListener('pointerup',()=>{drag=null});

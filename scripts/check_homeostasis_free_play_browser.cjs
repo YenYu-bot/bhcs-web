@@ -26,11 +26,36 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
    assert.deepEqual(points,[...(carb?[r.peak]:[]),...(exercise?[r.min]:[])]);
    const path=await p.locator('[data-curve]').getAttribute('d');const coords=path.match(/[ML]/g);assert.ok(coords.length>=2);await overflow();
   }
+  // Same time, input and exercise; independent normal reference and selected insulin condition.
+  await click('button[data-carb="60"]');await click('button[data-insulin="low"]');await click('button[data-exercise="0"]');
+  const state=()=>p.locator('[data-group]').evaluateAll(es=>es.map(e=>({blood:+e.dataset.blood,count:+e.dataset.count,visible:e.querySelectorAll('.blood-sugar[visibility=visible]').length,phase:e.dataset.phase,time:+e.dataset.time,ins:e.querySelector('.signal-insulin').getAttribute('visibility'),dot:e.querySelector('.move-uptake .travel-dot').getAttribute('cy')})));
+  const time=p.locator('#glucose-scrub');
+  async function scrub(t){await time.focus();await p.keyboard.press('Home');for(let i=0;i<Math.round(t*10);i++)await p.keyboard.press('ArrowRight');}
+  assert.deepEqual((await state()).map(v=>v.blood),[90,90]);
+  await scrub(.5);let peak=await state();assert.deepEqual(peak.map(v=>v.blood),[138,186]);assert.deepEqual(peak.map(v=>v.visible),[14,19]);assert.deepEqual(peak.map(v=>v.phase),['meal','meal']);
+  await scrub(1);let uptake=await state();assert.deepEqual(uptake.map(v=>v.phase),['uptake','uptake']);assert.deepEqual(uptake.map(v=>v.ins),['visible','visible']);assert.ok(uptake[1].blood>uptake[0].blood);
+  await scrub(2);const mid=await state();assert.equal(mid[0].blood,90);assert.equal(mid[0].phase,'steady');assert.equal(mid[1].phase,'uptake');assert.ok(mid[1].visible>mid[0].visible);for(const q of mid)assert.equal(q.count,q.visible);
+  if(process.env.HOMEO_SCREENSHOT){await p.evaluate(()=>{document.activeElement?.blur();scrollTo(0,0)});await p.waitForTimeout(500);await p.screenshot({path:process.env.HOMEO_SCREENSHOT+'-glucose-paired-'+w+'.png',fullPage:true,animations:'disabled'});const mask=await p.addStyleTag({content:'#glucose-pairs h3,#glucose-pairs .glucose-result,#glucose-pairs svg text{visibility:hidden!important}'});await p.locator('#glucose-pairs').screenshot({path:process.env.HOMEO_SCREENSHOT+'-no-numbers-'+w+'.png',animations:'disabled'});await mask.evaluate(e=>e.remove());}
+  if(w===390){
+   await p.evaluate(()=>document.activeElement?.blur());await p.locator('#glucose-pairs').scrollIntoViewIfNeeded();await p.waitForTimeout(650);
+   // The rounded vessel edges can be re-rasterized when the compositor switches mode.
+   // Compare all computed colors exactly, plus both actual blood-particle interiors
+   // and background pixels with the original strict screenshot comparator.
+   const palette=()=>p.locator('#glucose-pairs, #glucose-pairs *').evaluateAll(es=>es.map(e=>{const c=getComputedStyle(e);return [c.color,c.backgroundColor,c.borderColor,c.fill,c.stroke,c.opacity]}));
+   const colors=await palette(),boxes=await p.locator('.glucose-drawing').evaluateAll(es=>es.map(e=>{const m=e.getScreenCTM(),a=new DOMPoint(11,61).matrixTransform(m),b=new DOMPoint(147,94).matrixTransform(m);return {x:a.x+scrollX,y:a.y+scrollY,width:b.x-a.x,height:b.y-a.y};}));
+   const bright=await Promise.all(boxes.map(clip=>p.screenshot({clip,animations:'disabled'})));
+   await p.emulateMedia({colorScheme:'dark'});const d=await ctx.newCDPSession(p);await d.send('Emulation.setAutoDarkModeOverride',{enabled:true});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await p.waitForTimeout(300);
+   assert.deepEqual(await palette(),colors);for(let i=0;i<boxes.length;i++)await assertSamePalette(p,bright[i],await p.screenshot({clip:boxes[i],animations:'disabled'}),'homeostasis blood particles '+i,{allowTwoLevelDither:true});
+   await d.detach();await p.emulateMedia({colorScheme:'light'});
+  }
+  await click('#glucose-restart');await click('#glucose-play');await p.waitForFunction(()=>+document.querySelector('[data-group=selected]').dataset.time>1.1);await click('#glucose-play');const paused=await state();await p.waitForTimeout(160);assert.deepEqual(await state(),paused);
+  await time.focus();await p.keyboard.press('End');assert.deepEqual((await state()).map(v=>v.blood),[90,90]);
+  await click('button[data-exercise="30"]');await scrub(5.5);let exerciseState=await state();assert.equal(exerciseState[1].blood,75);assert.equal(exerciseState[1].phase,'exercise');await p.keyboard.press('ArrowRight');exerciseState=await state();assert.equal(exerciseState[1].phase,'liver');assert.equal(await p.locator('[data-group=selected] .signal-glucagon').getAttribute('visibility'),'visible');assert.equal(await p.locator('[data-group=selected] .signal-insulin').getAttribute('visibility'),'hidden');
   assert.match(await txt('#legend'),/非人體實測曲線/);assert.match(await txt('#model-note'),/不是人體量測/);assert.match(await txt('#observation'),/回穩之後/);
   if(process.env.HOMEO_SCREENSHOT){await p.evaluate(()=>{document.activeElement?.blur();scrollTo(0,0)});await p.waitForTimeout(650);await p.screenshot({path:process.env.HOMEO_SCREENSHOT+'-glucose-'+w+'.png',fullPage:true,animations:'disabled'})}
   await click('#guide-toggle');assert.equal(await p.locator('#coach').isVisible(),false);assert.equal(await p.locator('.purpose').isVisible(),true);await click('#guide-toggle');
   await click('#reset');assert.deepEqual(await p.locator('#readouts b').allTextContents(),['90 mg/dL','90 mg/dL','不適用']);
   const key='bhcs.lab.homeostasis.v1';assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),null);await p.locator('a[href="legacy.html"]').click();await p.waitForSelector('html[data-notebook-ready]');await click('#save');await p.waitForTimeout(800);assert.equal(await txt('#note-count'),'1');const readNotebook=()=>p.evaluate(k=>new Promise((resolve,reject)=>{const req=indexedDB.open('bhcs.lab.notebooks.v1',1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,q=db.transaction('notebooks').objectStore('notebooks').get(k);q.onerror=()=>reject(q.error);q.onsuccess=()=>{resolve(q.result);db.close()}}}),key);const old=await readNotebook();assert.ok(old?.value?.records?.length===1);await p.locator('a.lab-brand').click();await p.waitForSelector('[data-handle]');await click('[data-env="10"]');assert.deepEqual(await readNotebook(),old);
-  assert.deepEqual(errors,[]);assert.deepEqual(fails,[]);await ctx.close();console.log('PASS homeostasis '+w+'px three temperatures, drag/cancel, all eight glucose combinations, palette, legacy');
+  assert.deepEqual(errors,[]);assert.deepEqual(fails,[]);await ctx.close();console.log('PASS homeostasis '+w+'px three temperatures, drag/cancel, all eight glucose combinations, paired glucose visual and time, palette, legacy');
  }}finally{await b.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exit(1)});
