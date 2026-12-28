@@ -6418,7 +6418,7 @@
     {
       "path": "tools/lab/reflection-refraction/index.html",
       "baseline_blob": "136d2e590e954b2511d495bc316fd5adec19f33e",
-      "approved_blob": "437f8548da7b5b58eebd9d579e023e5fd9ddb2b7",
+      "approved_blob": "a459e440f8cfc26d820798ed651a5138a5503044",
       "reason": "光的反射與折射自由操作：保留原模型、舊研究手冊與紀錄，更新正式入口和目錄。",
       "pull_request": null
     },

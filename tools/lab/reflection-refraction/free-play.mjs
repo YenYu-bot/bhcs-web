@@ -69,8 +69,13 @@ function build(){
  for(const svg of $$('[data-scene]')){
   const laser=svg.querySelector('.laser-handle');
   // Keep capture on the stable SVG; drawing replaces only ray geometry.
-  laser.addEventListener('pointerdown',e=>{if(drag||e.button!==0)return;e.preventDefault();svg.setPointerCapture(e.pointerId);drag={svg,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};});
-  const move=e=>{if(drag?.svg!==svg||drag.id!==e.pointerId)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<3)return;drag.moved=true;const mat=svg.getScreenCTM();if(!mat)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(mat.inverse());on=true;setAngle(Math.round(Math.atan2(Math.max(0,O.x-pt.x),Math.max(.001,O.y-pt.y))/rad*10)/10);};svg.addEventListener('pointermove',move);
+  // Measure angular movement relative to where the student grabbed the
+  // laser, not its ideal beam origin. Grabbing the edge must never snap
+  // the beam to the absolute pointer angle. Accumulate short angular
+  // deltas to avoid discontinuities at the polar-angle wrap.
+  const polar=e=>{const mat=svg.getScreenCTM();if(!mat)return null;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(mat.inverse()),dx=O.x-pt.x,dy=O.y-pt.y;if(Math.hypot(dx,dy)<8)return null;return Math.atan2(dx,dy)/rad;};
+  laser.addEventListener('pointerdown',e=>{if(drag||e.button!==0)return;const start=polar(e);if(start===null)return;e.preventDefault();svg.setPointerCapture(e.pointerId);drag={svg,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,startAngle:angle,previous:start,delta:0};});
+  const move=e=>{if(drag?.svg!==svg||drag.id!==e.pointerId)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<3)return;drag.moved=true;const current=polar(e);if(current===null)return;drag.delta+=(current-drag.previous+540)%360-180;drag.previous=current;on=true;setAngle(Math.round((drag.startAngle+drag.delta)*10)/10);};svg.addEventListener('pointermove',move);
   const end=e=>{if(drag?.svg!==svg||drag.id!==e.pointerId)return;if(e.type==='pointerup'){move(e);if(!drag.moved){on=!on;render();}}drag=null;if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);};
   for(const type of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(type,end);
   laser.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowDown','ArrowRight','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();on=true;setAngle(e.key==='Home'?0:e.key==='End'?80:angle+(['ArrowLeft','ArrowDown'].includes(e.key)?-1:1));}else if(e.key==='Enter'||e.key===' '){e.preventDefault();on=!on;render();}});
