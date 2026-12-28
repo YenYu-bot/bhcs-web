@@ -1,0 +1,59 @@
+import { spring,friction,LIMIT_CM,G,K,BLOCK_KG,EXTRA_KG,FACES } from './model.mjs';
+const $=id=>document.getElementById(id);
+const state={mode:'spring',mass:1,pull:9,time:0,playing:false,guide:true};
+const labels={
+ spring:['掛砝碼看伸長','找出在彈性限度內，拉力與伸長的關係。','比較 A、B 的砝碼重量、彈簧末端和尺上伸長。','點選或拖一個砝碼到 B 掛鉤，看彈簧伸長多少。'],
+ friction:['木塊何時開始滑動？','觀察靜摩擦如何隨拉力改變，以及最大靜摩擦。','同一木塊逐漸加大拉力，先不動，再開始滑動。','把拉力調到 5、6、7 N，播放比較木塊是否滑動。'],
+ mass:['重量不同，摩擦一樣嗎？','固定接觸面積與拉力，比較不同正向力的摩擦。','A、B 都是同種木塊，B 多放 2 kg 重物。','同樣拉 9 N，看哪個木塊移動，再加大到 13 N。'],
+ area:['接觸面積比較','在理想乾摩擦模型中，比較同重量、不同接觸面積。','寬面與窄面朝下，觀察是否同時開始滑動。','設定相同拉力，觀察木塊寬面、窄面朝下的位移。']
+};
+function fmt(x){return Number(x.toFixed(2)).toString()}
+function coil(x,y,len){const turns=14;let d='M'+x+' '+y;for(let k=1;k<=turns*2;k++){d+=' L'+(x+(k%2?15:-15))+' '+(y+len*k/(turns*2)).toFixed(2)}return d+' L'+x+' '+(y+len)}
+const t=(x,y,s,c='#45677d',size=12)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" fill="${c}">${s}</text>`;
+const massBody=(x,y,m)=>m===0?`<circle cx="${x}" cy="${y+4}" r="6" fill="none" stroke="#587385" stroke-width="2"/>`:`<rect x="${x-24}" y="${y}" width="48" height="39" rx="5" fill="#ba9058" stroke="#795a36" stroke-width="2"/><rect x="${x-11}" y="${y-5}" width="22" height="6" rx="2" fill="#92724c"/>${t(x,y+25,fmt(m)+' kg','#fff',12)}`;
+function springCard(side,m){
+ const r=spring(m),x=Math.min(r.x,LIMIT_CM),y=64+92+4*x,limitY=156+4*LIMIT_CM;
+ const ruler=Array.from({length:7},(_,i)=>`<path d="M164 ${156+i*20}h${i%2?6:10}" stroke="#5c8396" stroke-width="1.4"/>${i%2?'':t(186,160+i*20,String(i*5),'#527b90',10)}`).join('');
+ const plot=`<svg viewBox="0 0 210 342" role="img" aria-label="${side} 彈簧，${r.over?'超過彈性限度':fmt(r.x)+'公分'}"><rect x="25" y="20" width="160" height="13" rx="4" fill="#93a9b6"/><path d="M106 33v31" stroke="#576d7e" stroke-width="4"/><rect x="159" y="145" width="36" height="143" rx="5" fill="#fffdf0" stroke="#d8d1b3"/>${ruler}${t(176,139,'cm','#536e80',10)}<path d="M45 156h120" stroke="#8bb6c2" stroke-dasharray="4 3"/><path d="M45 ${limitY}h120" stroke="#df8a54" stroke-dasharray="4 3"/>${t(48,151,'原長','#557a88',10)}${t(48,limitY+13,'限度','#b45a30',10)}<path data-coil d="${coil(106,64,92+4*x)}" fill="none" stroke="#184c71" stroke-width="4.5" stroke-linejoin="round"/><path d="${coil(106,64,92+4*x)}" fill="none" stroke="#86c1db" stroke-width="1.3"/><path d="M106 ${y}v8" stroke="#537587" stroke-width="3"/>${massBody(106,y+8,m)}<circle cx="161" cy="${y}" r="5" fill="#168bae" data-scale-y="${y}"/>${r.over?t(105,338,'超限：實際伸長未知','#a74525',10):''}</svg>`;
+ return `<section class="sim-card" data-side="${side}" data-spring="true" data-over="${r.over}" data-mass="${m}"><header>${side}：${side==='A'?'0.5 kg 基準':'自選砝碼'}</header>${plot}<div class="sim-read">${fmt(r.F)} N ・ ${r.over?'超過彈性限度':fmt(r.x)+' cm'}</div></section>`;
+}
+function arrow(x1,x2,y,color){let d=Math.sign(x2-x1);return Math.abs(x2-x1)<1?'':`<path d="M${x1} ${y}H${x2}l${-d*8} -5m${d*8} 5l${-d*8} 5" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>`}
+function frictionCard(side,m,face,pull,time){
+ const r=friction({massKg:m,pull}),dist=.5*r.a*time*time,offset=dist*145,x=80+offset,w=face==='wide'?71:40,h=face==='wide'?40:71,y=138-h,extra=m>BLOCK_KG;
+ const legend=r.kind==='moving'?(time===0?'即將啟動':'滑動'):r.kind==='edge'?'即將滑動':'靜止';
+ const svg=`<svg viewBox="0 0 450 180" role="img" aria-label="${side} 木塊${legend}"><defs><linearGradient id="wood${side}" x2="0" y2="1"><stop stop-color="#f2ca87"/><stop offset="1" stop-color="#b78343"/></linearGradient></defs><rect x="14" y="138" width="422" height="21" rx="4" fill="#d2b58c"/><path d="M14 139H436" stroke="#725b3e" stroke-width="2"/>${Array.from({length:6},(_,i)=>`<path d="M${32+68*i} 146l22 0" stroke="#977a54" opacity=".6"/>`).join('')}<path d="M80 137V159" stroke="#6e9aaf" stroke-width="1.5" stroke-dasharray="4 4"/><rect data-block x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="url(#wood${side})" stroke="#74522d" stroke-width="2"/><path d="M${x+7} ${y+10}l${w-14} 3m${-(w-14)} 8l${w-14} -2" stroke="#9e7949" stroke-width="1.5"/>${t(x+w/2,y+h/2+4,'2 kg','#684820',12)}${extra?`<rect x="${x+10}" y="${y-27}" width="${w-20}" height="25" rx="5" fill="#9cb8c9" stroke="#597c92"/>${t(x+w/2,y-10,'+2 kg','#184a6e',11)}`:''}<path d="M${x+w} ${y+13}h20" stroke="#42627b" stroke-width="2"/><rect x="${x+w+20}" y="${y+3}" width="62" height="20" rx="6" fill="#f7fbff" stroke="#53758b"/><path d="M${x+w+28} ${y+13}h${Math.min(46,8+pull*2.3)}" stroke="#216798" stroke-width="3"/><path d="M${x+w+82} ${y+13}h15" stroke="#42627b" stroke-width="2"/>${arrow(x+w+100,x+w+100+pull*3.0,y+13,'#1688bc')}${arrow(x+w/2,x+w/2-r.friction*3.0,128-h,'#de8746')}${t(x+w+115,Math.max(10,y-5),fmt(pull)+' N','#1688bc')}${t(Math.max(32,x+w/2-15),Math.max(12,107-h),fmt(r.friction)+' N','#b26333')}${t(55,174,'起點','#678095',11)}<path d="M80 167h${Math.max(0,offset)}" stroke="#188a9a" stroke-width="3"/>${t(Math.min(496,80+offset+35),173,fmt(dist)+' m','#39737f',11)}</svg>`;
+ return `<section class="sim-card" data-side="${side}" data-friction="${r.kind}" data-distance="${dist}" data-fs="${r.fs}" data-fk="${r.fk}"><header>${side}：${m} kg・${FACES[face].name}・${legend}</header>${svg}<div class="sim-read">摩擦力 ${fmt(r.friction)} N　・　最大靜摩擦 ${fmt(r.fs)} N　・　位移 ${fmt(dist)} m</div></section>`;
+}
+function card(a,b,c){return `<div class="comparison-card"><small>${a}</small><strong>${b}</strong><small>${c}</small></div>`}
+function controlHTML(){
+ if(state.mode==='spring')return '<p class="mass-caption">選擇 B 的砝碼（點選或拖到右側掛鉤）</p><div class="mass-grid">'+[0,.5,1,1.5,2].map(m=>`<button data-mass="${m}" aria-pressed="${state.mass===m}">${fmt(m)} kg</button>`).join('')+'</div>';
+ return `<div class="slider-row"><label for="pull">拉力</label><input id="pull" type="range" min="0" max="16" step="1" value="${state.pull}" aria-label="拉力牛頓"><span id="pull-label">${state.pull} N</span></div><div class="slider-row"><button id="play" aria-pressed="false">▶ 播放</button><input id="time" type="range" min="0" max="50" step="1" value="${Math.round(state.time*100)}" aria-label="模擬時間"><span id="time-label">${fmt(state.time)} s</span></div><p class="caption">同一拉力從靜止開始，播放時兩組同時受力。</p>`;
+}
+function render(){
+ const a=labels[state.mode];$('stage-title').textContent=a[0];$('purpose').textContent=a[1];$('focus').textContent=a[2];$('coach-message').textContent=a[3];
+ const springMode=state.mode==='spring';document.querySelector('.visual').classList.toggle('friction-card',!springMode);let cards,meaning,title;
+ if(springMode){const r=spring(state.mass);$('scenes').innerHTML=springCard('A',.5)+springCard('B',state.mass);$('scene-label').textContent='兩根相同彈簧，掛不同砝碼';$('scene-note').textContent='同一把尺、相同自然長。超過 30 cm 彈性限度後不可用虎克定律預測；圖僅標出限度。';cards=card('A 0.5 kg 基準','5 N → 10 cm','相同彈簧常數 50 N/m')+card('B 自選重量',r.over?'超過限度':fmt(r.F)+' N → '+fmt(r.x)+' cm',r.over?'停止套用線性關係，非實測伸長':'與 A 同一把尺');title='彈性限度內，成正比';meaning='砝碼加倍，伸長加倍。超限後不能再用這個比例推算實際伸長。';document.querySelectorAll('button[data-mass]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.mass)===state.mass)))}
+ else{const m=state.mode==='mass'?4:2,face=state.mode==='area'?'narrow':'wide',comparison=state.mode!=='friction',r=friction({massKg:2,pull:state.pull}),q=friction({massKg:m,pull:state.pull});$('scenes').innerHTML=frictionCard('A',2,'wide',state.pull,state.time)+(comparison?frictionCard('B',m,face,state.pull,state.time):'');$('scene-label').textContent=comparison?'同樣拉力、同時從靜止開始':'用彈簧秤水平拉動木塊';$('scene-note').textContent='藍色箭頭是拉力、橙色箭頭是摩擦力；同材質的理想乾摩擦，位移用相同尺度計算。';cards=card('A 最大靜摩擦',fmt(r.fs)+' N',r.kind==='moving'?'已滑動，動摩擦 '+fmt(r.fk)+' N':r.kind==='edge'?'恰到臨界；尚未開始滑動':'靜摩擦隨拉力變化')+(comparison?card('B 最大靜摩擦',fmt(q.fs)+' N',q.kind==='moving'?'已滑動，動摩擦 '+fmt(q.fk)+' N':q.kind==='edge'?'恰到臨界':'靜止'):card('滑動時摩擦',fmt(r.fk)+' N','須先超過最大靜摩擦'));title=state.mode==='mass'?'較重，需要較大拉力':'area'===state.mode?'接觸面積不決定摩擦':'拉力不一定讓木塊移動';meaning=state.mode==='mass'?'同樣材質，B 的正向力是 A 的兩倍，最大靜摩擦也兩倍。':state.mode==='area'?'重量、材質不變，面積變小並不改變理想模型中的摩擦力。':'小於或等於最大靜摩擦時，木塊可靜止；超過後轉為動摩擦，木塊加速。';$('pull-label').textContent=state.pull+' N';$('time-label').textContent=fmt(state.time)+' s';$('time').value=String(Math.round(state.time*100))}
+ $('comparison').innerHTML=cards;$('meaning-title').textContent=title;$('meaning').textContent=meaning;
+}
+let raf=0,last=0;
+function play(v){state.playing=v;cancelAnimationFrame(raf);last=0;const b=$('play');if(b){b.textContent=v?'⏸ 暫停':'▶ 播放';b.setAttribute('aria-pressed',String(v))}if(v)raf=requestAnimationFrame(tick)}
+function tick(now){if(!state.playing)return;if(last)state.time=Math.min(.5,state.time+(now-last)*.00014);last=now;render();if(state.time>=.5)play(false);else raf=requestAnimationFrame(tick)}
+function refreshControls(){ $('controls').innerHTML=controlHTML();render() }
+function reset(){play(false);state.mass=1;state.pull=9;state.time=0;refreshControls()}
+const modes=document.querySelector('.modes');
+function chooseMode(b){if(!b||state.mode===b.dataset.mode)return;state.mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));reset()}
+modes.addEventListener('click',e=>chooseMode(e.target.closest('[data-mode]')));
+let modeTap=null;
+modes.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-mode]');if(e.pointerType==='touch'&&b)modeTap={id:e.pointerId,b,x:e.clientX,y:e.clientY}});
+modes.addEventListener('pointerup',e=>{if(modeTap?.id===e.pointerId&&Math.hypot(e.clientX-modeTap.x,e.clientY-modeTap.y)<10)chooseMode(modeTap.b);modeTap=null});
+modes.addEventListener('pointercancel',()=>{modeTap=null});
+$('controls').addEventListener('input',e=>{if(e.target.id==='pull'){play(false);state.pull=Number(e.target.value);state.time=0;render()}if(e.target.id==='time'){play(false);state.time=Number(e.target.value)/100;render()}});
+$('controls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='play'){if(state.time>=.5)state.time=0;play(!state.playing)}else if(b.dataset.mass!==undefined&&(!dragMoved||e.detail===0)){state.mass=Number(b.dataset.mass);render()}});
+let drag=null,dragMoved=false;
+$('controls').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-mass]');if(!b||e.button!==0)return;drag={id:e.pointerId,m:Number(b.dataset.mass),b,x:e.clientX,y:e.clientY};dragMoved=false;b.setPointerCapture(e.pointerId)});
+$('controls').addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8&&!dragMoved){dragMoved=true;const g=document.createElement('div');g.id='mass-ghost';g.textContent=fmt(drag.m)+' kg';document.body.append(g)}if(dragMoved){const g=$('mass-ghost');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';const target=document.querySelector('[data-side=B]');const r=target.getBoundingClientRect();target.dataset.dropActive=String(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)}});
+function finishDrag(e,commit){if(!drag||e.pointerId!==drag.id)return;const target=document.querySelector('[data-side=B]');if(target){const r=target.getBoundingClientRect();if(commit&&dragMoved&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){state.mass=drag.m;render()}document.querySelector('[data-side=B]')?.removeAttribute('data-drop-active')} $('mass-ghost')?.remove();drag=null}
+$('controls').addEventListener('pointerup',e=>finishDrag(e,true));$('controls').addEventListener('pointercancel',e=>finishDrag(e,false));
+$('guide-toggle').addEventListener('click',()=>{state.guide=!state.guide;$('coach').hidden=!state.guide;$('guide-toggle').setAttribute('aria-pressed',String(state.guide));$('guide-toggle').textContent='余老師引導 '+(state.guide?'✓':'關')});
+$('reset').addEventListener('click',reset);document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false)});refreshControls();

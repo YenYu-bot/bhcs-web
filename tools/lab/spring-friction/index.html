@@ -10,118 +10,21 @@
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/spring-friction/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"彈簧與摩擦實驗桌","description":"掛砝碼量彈簧伸長、找出彈性限度；再用彈簧秤拉木塊，找出靜摩擦、最大靜摩擦和動摩擦，比較正向力與接觸面積。","url":"https://www.bhcs.com.tw/tools/lab/spring-friction/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<meta name="theme-color" content="#F2FBFF">
 <title>彈簧與摩擦實驗桌｜百宏文教</title>
 <meta name="description" content="掛砝碼量彈簧伸長、找出彈性限度；再用彈簧秤拉木塊，找出靜摩擦、最大靜摩擦和動摩擦，比較正向力與接觸面積。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="./spring.css">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<header class="lab-bar">
-  <a class="lab-brand" href="../../science/">百宏 · 小小研究員</a>
-  <h1 class="lab-title">彈簧與摩擦實驗桌</h1>
-  <ol class="lab-steps" id="steps" aria-label="任務進度"></ol>
-  <div class="lab-bar-actions">
-    <button type="button" class="btn-ghost" id="why">彈力與摩擦力</button>
-    <button type="button" class="btn-dark" id="open-notes">研究手冊 <span class="badge" id="note-count">0</span></button>
-  </div>
-</header>
-
-<main class="stage" id="stage">
-  <div class="scene-area">
-    <div class="readouts p-readouts" aria-label="讀值">
-      <div class="reading"><span class="reading-label" id="l-1"></span><span class="reading-num num" id="r-1">0</span><span class="reading-unit" id="u-1"></span><span class="reading-formula" id="n-1"></span></div>
-      <div class="reading"><span class="reading-label" id="l-2"></span><span class="reading-num num" id="r-2">0</span><span class="reading-unit" id="u-2"></span><span class="reading-formula" id="n-2"></span></div>
-      <div class="reading"><span class="reading-label" id="l-3"></span><span class="reading-num num" id="r-3">0</span><span class="reading-unit" id="u-3"></span><span class="reading-formula" id="n-3"></span></div>
-    </div>
-    <section class="graph-board" id="graph-board" aria-labelledby="graph-title">
-      <h2 id="graph-title"></h2>
-      <svg id="graph" viewBox="0 0 320 200" role="img" aria-label="實驗結果圖"></svg>
-      <ul class="graph-key" id="graph-key"></ul>
-    </section>
-    <div class="scene-wrap">
-      
-      <p class="unit-chip" id="unit-chip"></p>
-      <svg id="scene" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="group" aria-label="彈簧與摩擦實驗桌">
-        <image href="../../../assets/science/props/bg-physics-bench.webp" x="-877" y="-768" width="2755" height="1668" preserveAspectRatio="none" aria-hidden="true"/>
-        <g id="rig"></g>
-      </svg>
-    </div>
-  </div>
-
-  <aside class="panel" aria-label="任務、余老師與操作">
-    <section class="task" id="task" aria-live="polite">
-      <span class="task-kicker" id="task-kicker"></span>
-      <h2 class="task-title" id="task-title"></h2>
-      <p class="task-goal" id="task-goal"></p>
-      <div class="task-row"><button type="button" id="task-reset">重來這一步</button><button type="button" class="go" id="task-go" hidden></button><button type="button" class="clear" id="clear-records">清空紀錄</button></div>
-    </section>
-
-    <div class="teacher" id="teacher">
-      <div class="teacher-pic" id="teacher-pic" data-pose="point" role="img" aria-label="余老師"></div>
-      <div class="bubble" id="bubble"></div>
-    </div>
-
-    <section class="dock" id="dock-pull" aria-label="操作">
-      <div id="ctl-box">
-        <span class="dock-label" id="ctl-label"></span>
-        <div class="picker-btns" id="ctl-btns"></div>
-      </div>
-      <button type="button" class="btn-main" id="save">收下這次觀察</button>
-    </section>
-
-    <section class="dock" id="dock-quiz" aria-label="說說看" hidden>
-      <span class="dock-label" id="quiz-q"></span>
-      <div class="quiz" id="quiz"></div>
-    </section>
-
-    <section class="evidence" id="evidence" aria-labelledby="evidence-title">
-      <div class="evidence-head"><h2 id="evidence-title">我的證據</h2><span><span id="ev-count">0</span> 張</span></div>
-      <p class="evidence-empty" id="ev-empty">做出結果後按「收下這次觀察」，卡片會飛到這裡。</p>
-      <ol class="chips" id="chips"></ol>
-    </section>
-  </aside>
-</main>
-
-<p class="sr-only" id="live" role="status" aria-live="polite"></p>
-
-<dialog id="why-dialog" aria-labelledby="why-title">
-  <h2 id="why-title">彈力與摩擦力</h2>
-  <p><b>單位</b>：本實驗取 <b>1 公斤重 ＝ 10 N</b>。一個 0.5 kg 的砝碼重 5 N；2 kg 的木塊重 20 N。</p>
-  <p><b>虎克定律</b>：在彈性限度內，彈簧的伸長量和受力成正比。本實驗的彈簧受力 5 N 伸長 10 cm；伸長超過 30 cm 就超過彈性限度，比例關係不再成立，彈簧可能無法恢復原長。</p>
-  <p><b>靜摩擦力</b>：木塊沒動時，摩擦力和拉力一樣大、方向相反，拉力變大它也跟著變大。<b>最大靜摩擦力</b>是它最多能有多大；拉力一超過，木塊就開始滑動。</p>
-  <p><b>動摩擦力</b>：滑動時的摩擦力，比最大靜摩擦力小。</p>
-  <ul>
-    <li>正向力：桌面垂直向上支撐木塊的力；水平拉時等於木塊（含上面砝碼）的重量。正向力越大，摩擦力越大。</li>
-    <li>同一個木塊翻面，只改接觸面積、不改正向力和接觸面材質，摩擦力不變。</li>
-    <li>數值是教學模擬：最大靜摩擦 ＝ 0.3 × 正向力，動摩擦 ＝ 0.2 × 正向力，不是實測。</li>
-  </ul>
-  <div class="dialog-actions"><button type="button" class="btn-main" data-close>知道了</button></div>
-</dialog>
-
-<dialog id="notes-dialog" aria-labelledby="notes-title">
-  <h2 id="notes-title">研究手冊</h2>
-  <p class="notes-tip">把同一個實驗的紀錄放在一起比，看只改一個條件時什麼跟著變。</p>
-  <div class="notes-scroll"><table class="notes-table"><thead><tr><th>#</th><th>實驗</th><th>條件</th><th>讀值</th><th>說明</th></tr></thead><tbody id="notes-body"></tbody></table></div>
-  <div class="dialog-actions">
-    <button type="button" class="btn-soft" id="reset-all">清除紀錄重新開始</button>
-    <button type="button" class="btn-main" data-close>關閉</button>
-  </div>
-</dialog>
-
-<dialog id="finish-dialog" aria-labelledby="finish-title">
-  <p class="finish-kicker">彈簧與摩擦實驗桌 · 全部完成</p>
-  <h2 id="finish-title">你找到彈力和摩擦力的規律了！</h2>
-  <div class="stars" id="stars" aria-label="完成 7 個任務"></div>
-  <div class="finish-rule">彈性限度內，伸長量和受力成正比。靜摩擦跟著拉力變；超過最大靜摩擦就滑動，動摩擦比較小；正向力越大摩擦越大，接觸面積不影響。</div>
-  <ul class="finish-list" id="finish-list"></ul>
-  <div class="dialog-actions">
-    <button type="button" class="btn-soft" data-close>再玩一次</button>
-    <a class="btn-main" href="../incline/">去斜面實驗桌</a>
-  </div>
-</dialog>
-
-<script type="module" src="./spring.js"></script>
-</body>
-</html>
+<body><main class="lab">
+<header class="head"><div class="brand"><span class="mark">⚖</span><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="links"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>彈簧與摩擦實驗室</h1><p class="sub">掛砝碼、拉木塊、放上額外重量，觀察彈簧伸長與摩擦的變化。</p>
+<nav class="modes" aria-label="選擇實驗"><button data-mode="spring" aria-pressed="true">彈簧伸長</button><button data-mode="friction" aria-pressed="false">拉力與摩擦</button><button data-mode="mass" aria-pressed="false">重量比較</button><button data-mode="area" aria-pressed="false">接觸面積</button></nav><div class="board"><section class="card workbench"><div class="stage-head"><h2><span></span><b id="stage-title"></b></h2><span class="hint">同步對照</span></div>
+<div class="purpose"><div><b>實驗目的</b><span id="purpose"></span></div><div><b>觀察重點</b><span id="focus"></span></div></div>
+<div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+<div class="control-box"><div id="controls"></div><button id="reset">重設</button></div>
+<div class="visual"><div class="scene-head"><strong id="scene-label">兩組同步比較</strong><span>相同尺度・模型示意</span></div><div id="scenes"></div><p id="scene-note" class="micro-note"></p></div>
+</section><aside class="card observation"><h2>即時觀察<span>LIVE</span></h2><div id="comparison"></div><div class="meaning"><strong id="meaning-title"></strong><p id="meaning"></p></div></aside></div>
+<footer>百宏文教機構・自由操作，不記名、不計分・理想化模型：g＝10 m/s²；原紀錄仍保留</footer></main>
+<noscript>此實驗需要 JavaScript。</noscript><script type="module" src="free-play.mjs?v=1"></script></body></html>

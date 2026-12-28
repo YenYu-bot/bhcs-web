@@ -68,7 +68,7 @@ export const primaryLabDesks=Object.freeze([
  {id:'circulation',file:'lab/circulation/',title:'血液循環實驗桌',subject:'生物',unit:'運輸作用',minutes:'5–15',kind:'自由操作實驗',description:'直接點選四條主要血管追蹤肺循環與體循環，拖動運動強度觀察心跳、每搏輸出量和心輸出量。',previousFile:'lab/circulation/legacy.html',previousLabel:'舊版血液循環研究手冊與原紀錄'},
  {id:'nerve-reflex',file:'lab/nerve-reflex/',title:'神經反射實驗桌',subject:'生物',unit:'協調作用',minutes:'5–15',kind:'自由操作實驗',description:'實際觸發膝跳、縮手和接球，觀察訊號經脊髓或大腦的路徑；拖尺比較落下距離和反應時間，也可試玩接尺。',previousFile:'lab/nerve-reflex/legacy.html',previousLabel:'舊版神經反射研究手冊與原紀錄'},
  {id:'homeostasis',file:'lab/homeostasis/',title:'體內恆定實驗桌',subject:'生物',unit:'恆定性',minutes:'5–15',kind:'自由操作實驗',description:'拖動環境溫度觀察皮膚血管與汗腺；自由比較進食、胰島素與運動對血糖的影響。',previousFile:'lab/homeostasis/legacy.html',previousLabel:'舊版體內恆定研究手冊與原紀錄'},
- {id:'spring-friction',file:'lab/spring-friction/',title:'彈簧與摩擦實驗桌',unit:'力的測量',minutes:'15–20',description:'掛砝碼量伸長，觀察靜摩擦到滑動的臨界點，再比較正向力與接觸面積。'},
+ {id:'spring-friction',file:'lab/spring-friction/',title:'彈簧與摩擦實驗桌',unit:'力的測量',minutes:'5–15',kind:'自由操作實驗',description:'拖砝碼比較彈簧伸長與彈性限度，同時拉木塊觀察靜摩擦、動摩擦、不同重量與接觸面積。',previousFile:'lab/spring-friction/legacy.html',previousLabel:'舊版彈簧與摩擦研究手冊與原紀錄'},
  {id:'electric-power',file:'lab/electric-power/',title:'電流熱效應實驗桌',unit:'電流熱效應',minutes:'15–20',description:'用電表與加熱實驗，比較固定電壓、固定電流時的電功率、電能及水溫。'},
  {id:'electrostatics',file:'lab/electrostatics/',title:'靜電感應實驗桌',unit:'靜電',minutes:'10–15',description:'帶電棒靠近金屬球，看電子怎麼移動；比較只靠近、接地、兩種移開順序與接觸起電。'},
  {id:'equilibrium',file:'lab/equilibrium/',title:'化學平衡實驗桌',subject:'理化',unit:'可逆反應',minutes:'10–15',description:'密閉燒瓶裡的可逆反應：從哪一邊開始都到同一個平衡，改變溫度或加入反應物，平衡會移動。'},

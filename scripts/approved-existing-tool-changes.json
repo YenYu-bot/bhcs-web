@@ -6603,6 +6603,27 @@
       "approved_blob": "899276baed9c69667dd8d9b35f194bf8c8e38245",
       "reason": "波的疊加與駐波自由操作：可見質點運動、兩端反射、連續疊加與固定尺度駐波；保留原模型和舊筆記。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/spring-friction/index.html",
+      "baseline_blob": "3dce4fd66bf5bb0e0a198d707895ee87b54238d6",
+      "approved_blob": "3102736bd12f91d44c01c6ddd365c96d2fce77cd",
+      "reason": "彈簧與摩擦自由操作：拖砝碼、同步位移與正向力比較、超彈性限度不外推；保留舊模型及原手冊紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "bba7e9240ebcd193c17ca43484b713f65aadc30e",
+      "approved_blob": "90b115e48109581b10b58cccc728f0b937f70e76",
+      "reason": "彈簧與摩擦自由操作：拖砝碼、同步位移與正向力比較、超彈性限度不外推；保留舊模型及原手冊紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "899276baed9c69667dd8d9b35f194bf8c8e38245",
+      "approved_blob": "8c10066fe8e0c5c06ccf934f0045d1b864694122",
+      "reason": "彈簧與摩擦自由操作：拖砝碼、同步位移與正向力比較、超彈性限度不外推；保留舊模型及原手冊紀錄。",
+      "pull_request": null
     }
   ]
 }
