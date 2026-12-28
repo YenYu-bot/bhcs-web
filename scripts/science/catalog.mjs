@@ -54,7 +54,7 @@ export const primaryLabDesks=Object.freeze([
  {id:'wave-sound',file:'lab/wave-sound/',title:'波動與聲音實驗桌',unit:'波與聲',minutes:'15–20',description:'用喇叭和空氣柱比較頻率與波長，找出兩端開口與一端封閉的管各在哪些頻率共振，再換管長比較基頻。'},
  {id:'electromagnetism',file:'lab/electromagnetism/',title:'電磁實驗桌',unit:'電與磁',minutes:'15–20',description:'通電線圈變成電磁鐵：改變匝數與電流比較吸起的迴紋針，電流反向磁極也反向；再把磁鐵插進線圈，看感應電流。'},
  {id:'pressure-fluid',file:'lab/pressure/',title:'水壓與氣壓實驗桌',unit:'壓力與流體',minutes:'5–15',kind:'自由操作實驗',description:'自由拖動水下探頭、選擇液體、推拉密閉針筒，或調整大氣壓；比較即時數值與曲線，余老師提供可關閉的操作提示。',previousFile:'lab/pressure/legacy.html',previousLabel:'舊版水壓與氣壓研究手冊與原紀錄'},
- {id:'solubility',file:'lab/solubility/',title:'溶解度實驗桌',unit:'物質與溶液',minutes:'15–20',description:'一匙一匙把教學溶質加進水裡，看杯底何時留下固體；再升溫、降溫、加水，分清溶解度、飽和與濃度。'},
+ {id:'solubility',file:'lab/solubility/',title:'溶解度實驗桌',unit:'物質與溶液',minutes:'5–15',kind:'自由操作實驗',description:'直接拖藥匙或量杯，自由改變溶質、水量與溫度，比較兩杯結晶、飽和與濃度。',previousFile:'lab/solubility/legacy.html',previousLabel:'舊版溶解度研究手冊與原紀錄'},
  {id:'energy',file:'lab/energy/',title:'能量轉換實驗桌',unit:'力學與能量',minutes:'5–15',kind:'自由操作實驗',description:'直接拖動或播放小車下滑，自訂質量、起始高度和摩擦生熱比例，讓位能、動能、熱能、速率即時連動並比較同位置的不同設定。',previousFile:'lab/energy/legacy.html',previousLabel:'舊版能量轉換研究手冊與原紀錄'},
  {id:'moon-eclipse',file:'lab/moon/',title:'月相與日月食實驗桌',subject:'地科',unit:'天文',minutes:'10–15',description:'讓月球繞地球走一圈，看月相怎麼變；再比較交點位置，找出日食與月食的條件。'},
  {id:'seasons',file:'lab/seasons/',title:'四季實驗桌',subject:'地科',unit:'天文',minutes:'15–20',description:'比較夏至、冬至與春分的正午太陽高度和白天長度，換緯度、把地軸扶正，找出四季的原因。'},

@@ -184,6 +184,15 @@ test('friction efficiency lab desk browser gate is required and fail closed', ()
   assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
 });
 
+test('solubility free-play gate remains additional to legacy notebook checks', () => {
+  const script='scripts/check_solubility_free_play_browser.cjs';
+  assert.equal(count(wf,script),1);
+  assert.ok(jobs['science-stations'].text.includes('node '+script));
+  assert.ok(fs.existsSync(path.join(root,script)));
+  assert.ok(wf.includes('node scripts/check_science_notebook_browser.cjs'));
+  assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
+});
+
 test('motion graphs native gate retains all station checks and mandatory artifacts', () => {
  const station=jobs['science-motion'].text;
  assert.equal(count(station,'run: sudo apt-get install -y xvfb xauth'),1);
