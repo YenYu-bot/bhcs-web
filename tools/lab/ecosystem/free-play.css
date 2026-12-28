@@ -52,3 +52,17 @@ body{background:radial-gradient(ellipse at 80% 0,#d8f1d7 0,transparent 45%),#f2f
 @media(max-width:760px){.scene[data-mode=energy]{max-height:310px}.scene[data-mode=population]{max-height:365px}.controls button,.controls input{scroll-margin-top:395px}}
 
 #population-play{padding:4px 10px;margin:0;background:#eef7f3}#play-pop{background:#25865a;color:#fff;border-color:#20774f;font-weight:850;font-size:15px}
+
+/* One concrete observation question and a visual-to-concept explanation. */
+.concept-card{margin:7px 17px;background:#f1f9ea;border:1px solid #d4e8ca;border-radius:13px;padding:7px 11px}
+.concept-label{font-size:11px;font-weight:850;color:#28794d;background:#e0f2d8;display:inline-block;padding:2px 6px;border-radius:6px}
+.concept-card strong{font-size:15px;color:#286b43;display:block;margin:3px 0}.concept-card p{font-size:12px;color:#4e6c5b;line-height:1.35;margin:0}
+.meaning-card{margin:7px 12px;background:#fffaf0;border:1px solid #eadcbc;border-radius:13px;padding:8px 10px}
+.meaning-heading{display:flex;align-items:center;gap:5px;color:#866024;font-size:14px}.meaning-heading span{font-size:16px}.meaning-card p{font-size:13px;color:#614f32;line-height:1.45;margin:5px 0 0}
+.meaning-visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.meaning-visual>div{background:white;border:1px solid #ecdfc5;border-radius:9px;padding:5px 7px;font-size:11px;color:#6a593c;font-weight:750}
+.meaning-visual b{color:#805b1f;display:block;margin-top:3px}
+.mini-energy{display:flex;gap:3px;margin-top:5px}.mini-energy i{display:block;flex:1;height:13px;border-radius:3px;background:#f3eadb;overflow:hidden;max-width:35px}.mini-energy i em{display:block;height:100%;background:#d57641}
+.meaning-growth{display:grid;gap:5px;margin:5px 0}.meaning-growth>div{display:grid;grid-template-columns:100px minmax(0,1fr) 54px;align-items:center;gap:5px;font-size:11px;color:#5d684b;font-weight:750}
+.meaning-growth .mini-track{height:13px;background:#e7eddc;border-radius:6px;overflow:hidden}.meaning-growth .mini-track i{display:block;height:100%;background:#4a9c61}
+@media(max-width:760px){.concept-card{margin:6px 10px;padding:6px 9px}.concept-card strong{font-size:13px}.concept-card p{font-size:11px}.meaning-card{margin:5px 8px;padding:6px 8px}.meaning-card p{font-size:12px}.meaning-heading{font-size:13px}.meaning-growth>div{grid-template-columns:79px minmax(0,1fr) 46px;font-size:10px}}
