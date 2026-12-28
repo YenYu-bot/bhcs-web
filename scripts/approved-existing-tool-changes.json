@@ -6666,6 +6666,27 @@
       "approved_blob": "e78e79417a779967f51988b704170cd3941140f1",
       "reason": "滑輪自由操作：四裝置同箱高或同拉繩距離、同尺度實際繩段與箱輪運動、拖拉把手；保留原模型及原手冊紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/incline/index.html",
+      "baseline_blob": "2b9af0382e78252d56930e5b02e7964405df1794",
+      "approved_blob": "428032ef54eed19c1e6f53a2331688ae628e2a7f",
+      "reason": "斜面自由操作：雙坡同高度、同長度與摩擦比較，真實同尺度坡面及拖箱，原模型與舊手冊紀錄保留。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "07f9e42c1b08082a5da039abcf2eacfcd8ae92ef",
+      "approved_blob": "e6b0145c02bb992583ff881eea238ba535e68793",
+      "reason": "斜面自由操作：雙坡同高度、同長度與摩擦比較，真實同尺度坡面及拖箱，原模型與舊手冊紀錄保留。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "e78e79417a779967f51988b704170cd3941140f1",
+      "approved_blob": "8f7ce788569ab4929ac64140fbcf3a605c45401d",
+      "reason": "斜面自由操作：雙坡同高度、同長度與摩擦比較，真實同尺度坡面及拖箱，原模型與舊手冊紀錄保留。",
+      "pull_request": null
     }
   ]
 }

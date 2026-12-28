@@ -29,9 +29,9 @@ export const standalonePublic = Object.freeze([Object.freeze({
  minutes:'5–15',kind:'自由操作實驗',previousFile:'lab/pulley/legacy.html',previousLabel:'舊版滑輪研究手冊與原紀錄'
 }),Object.freeze({
  file:'lab/incline/',title:'斜面實驗桌',subject:'理化',grade:'國中',unit:'斜面、拉力與功',
- description:'沿不同長度、高度的斜面把同一個木箱拉上去，比較怎樣最省力、功有沒有改變，以及摩擦的影響。',
+ description:'自由選長度、高度並拖木箱同步比較；相同坡面比較摩擦力及輸入功、位能與轉熱。',
  prior:'力、距離與單位換算',goals:'沿坡距離與垂直升高、理想斜面省力不省功、摩擦的影響',
- minutes:'20–30',kind:'引導實驗桌'
+ minutes:'5–15',kind:'自由操作實驗',previousFile:'lab/incline/legacy.html',previousLabel:'舊版斜面研究手冊與原紀錄'
 }),Object.freeze({
  file:'lab/friction-efficiency/',title:'摩擦與機械效率實驗桌',subject:'理化',grade:'國中',unit:'摩擦、功與機械效率',
  description:'同一個木箱、同一個斜面，只換光滑、粗糙、砂紙三種坡面，看拉力做的功有多少變成位能、多少被摩擦變成熱，算出機械效率。',
