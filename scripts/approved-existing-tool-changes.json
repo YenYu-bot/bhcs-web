@@ -6337,6 +6337,13 @@
       "approved_blob": "ebd8f401a482dc4dd109887ba0b78b3f409d3678",
       "reason": "Reaction rate controlled surface area, concentration, temperature, catalyst visual comparison and matching catalogue metadata.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/circulation/index.html",
+      "baseline_blob": "7d3790b53c15e91d847dbb7f885f6bbd80762bfd",
+      "approved_blob": "e31e42581ad101dc44e73ed3bdee0009827972f8",
+      "reason": "Circulation synchronized visible heart beats and output comparison, original route and notebook preserved.",
+      "pull_request": null
     }
   ]
 }

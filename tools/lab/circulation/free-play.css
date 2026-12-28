@@ -31,3 +31,41 @@ body{background:radial-gradient(ellipse at 80% 0,#ffdede 0,transparent 45%),#fff
 @media(max-width:760px){.scene{max-height:290px}.visual-sticky{position:sticky;top:0;z-index:2}.visual-caption{font-size:10px;padding:4px 8px}.visual-caption button{font-size:11px;min-height:34px}.controls button,.controls input{scroll-margin-top:350px}.organ-label{font-size:18px}.room-label{font-size:18px}.scene #labels text{font-size:20px}.instant span{font-size:10px}.instant b{font-size:14px}.instant b small{font-size:10px}.vessel-choices button{font-size:12px;padding:5px 3px}.route-card{gap:4px;font-size:12px;padding:9px 5px}}
 .route-card .route-selected{background:#fff3cf;border-color:#eabf59;font-weight:900}
 @media(max-width:420px){.route-card{gap:2px;padding:8px 3px;font-size:11px}.route-card .node{padding:5px 3px}.route-card .arrow{font-size:11px}}
+
+/* Exercise: identical comparison clock, separately scaled per-beat and cumulative volume. */
+#exercise-visual{padding:8px 12px;background:#fffbfa}
+.compare-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px;color:#813c4a;font-size:15px}
+.compare-head span{background:#f9e8eb;border-radius:9px;padding:3px 9px;font-variant-numeric:tabular-nums;font-size:13px;font-weight:850}
+.heart-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.heart-panel{border:1px solid #e8c7cf;border-radius:14px;background:#fff3f3;padding:8px;min-width:0}
+.heart-panel[data-heart="rest"]{border-color:#bbd8ed;background:#f2f9ff}
+.heart-panel h3{margin:0;text-align:center;color:#a44250;font-size:15px;font-weight:850}
+.heart-panel[data-heart="rest"] h3{color:#256da3}
+.heart-drawing{display:block;width:100%;height:clamp(100px,18vw,176px)}
+.heart-drawing text{font-size:11px;font-family:inherit;fill:#684956;font-weight:750;text-anchor:middle}
+.heart-pulse{transform-box:fill-box;transform-origin:center}
+.heart-volume{font-size:12px;font-weight:850;display:flex;justify-content:space-between;gap:3px;align-items:center}
+.heart-volume b{font-variant-numeric:tabular-nums;color:#a44250}
+.heart-panel[data-heart="rest"] .heart-volume b{color:#256da3}
+.stroke-gauge{height:9px;border:1px solid #e4cad0;border-radius:99px;background:white;overflow:hidden;margin:4px 0 5px}
+.stroke-gauge i{display:block;height:100%;background:#d75f72;border-radius:99px}
+.heart-panel[data-heart="rest"] .stroke-gauge i{background:#d75f72}
+.beat-count{font-size:12px;display:flex;justify-content:space-between;gap:2px;color:#6a5059;font-weight:750}
+.beat-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:4px 0;min-height:31px}
+.beat-grid i{display:block;width:100%;aspect-ratio:1;max-width:11px;border:1px solid #d7b5bc;border-radius:50%;background:#fff}
+.beat-grid i.done{background:#d75f72;border-color:#d75f72}
+.heart-panel[data-heart="rest"] .beat-grid i{border-color:#a6c9e2}
+.heart-panel[data-heart="rest"] .beat-grid i.done{background:#d75f72;border-color:#d75f72}
+.compare-legend{display:flex;gap:12px;justify-content:center;font-size:11px;color:#765c68;margin:5px 0}
+.compare-legend span{display:flex;align-items:center;gap:4px}.compare-legend i{width:10px;height:10px;border:1px solid #d7b5bc;background:#fff;border-radius:50%}.compare-legend span:last-child i{background:#d75f72}
+.compare-note{margin:2px 0 5px;font-size:11px;color:#806575;line-height:1.35}
+.time-row{display:flex;align-items:center;gap:6px}.time-row button{min-height:42px;border:1px solid #e4adb7;background:#fff;border-radius:10px;font-weight:850;color:#a44250;font-size:13px;padding:4px 9px;white-space:nowrap}
+#compare-play{background:#c6505c;color:white;border-color:#b74751}.time-row input{flex:1;min-width:0;accent-color:#c6505c}
+@media(max-width:760px){#exercise-visual{padding:7px 8px}.heart-panel{padding:6px}.heart-drawing{height:115px}.heart-panel h3{font-size:13px}.compare-head{font-size:13px}.heart-volume,.beat-count{font-size:11px}.beat-grid{gap:2px;min-height:28px}.compare-note{font-size:10px}.time-row button{font-size:12px;padding:4px 7px}.visual-sticky:has(#exercise-visual:not([hidden])){position:relative;top:auto}.controls:has(#intensity) button,.controls input{scroll-margin-top:120px}}
+@media(max-width:360px){.heart-drawing{height:102px}.heart-panel .beat-count{font-size:10px}.compare-legend{gap:8px}.heart-volume{font-size:10px}}
+
+#exercise-controls{margin:2px 0 10px;padding:7px 9px;background:#fff;border:1px solid #efdddf;border-radius:12px}
+#exercise-controls .exercise-label{margin:0;font-size:13px}
+#exercise-controls .choices{margin-top:0}
+#exercise-controls .choices button{min-height:36px}
+@media(max-width:760px){#exercise-controls{padding:5px 6px;margin-bottom:6px}#exercise-controls input[type=range]{height:31px}#exercise-controls .choices button{min-height:44px;font-size:12px}}

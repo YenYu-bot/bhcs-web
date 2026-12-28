@@ -24,6 +24,25 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   await click('[data-mode=exercise]');const model=i=>[70+1.1*i,70+.4*i,(70+1.1*i)*(70+.4*i)/1000];
   for(const i of [0,50,100]){await click('[data-int="'+i+'"]');const [hr,sv,co]=model(i),f=x=>String(Math.round(x*100)/100);assert.equal(await txt('#hr'),f(hr)+' 次');assert.equal(await txt('#sv'),f(sv)+' mL');assert.equal(await txt('#co'),f(co)+' L／分');assert.equal(await p.locator('#intensity').inputValue(),String(i));}
   assert.match(await txt('#coach-message'),/最高強度/);
+  // Actual paired heart visuals: one dot per complete beat, same 4L vessel scale.
+  assert.equal(await p.locator('#scene').isVisible(),false);assert.equal(await p.locator('#exercise-visual').isVisible(),true);
+  const compare=async()=>p.locator('[data-heart]').evaluateAll(ps=>ps.map(x=>({beats:+x.dataset.beats,volume:+x.dataset.volume,time:+x.dataset.time,dots:x.querySelectorAll('.beat-grid i').length,done:x.querySelectorAll('.beat-grid i.done').length,fill:+x.querySelector('.volume-fill').getAttribute('height'),pulse:x.querySelector('.heart-pulse').style.transform})));
+  const same=async t=>{const v=await compare();assert.equal(v[0].beats,Math.floor(t*70/60));assert.equal(v[1].beats,Math.floor(t*180/60));assert.equal(v[0].volume,v[0].beats*70);assert.equal(v[1].volume,v[1].beats*110);assert.equal(v[0].done,v[0].beats);assert.equal(v[1].done,v[1].beats);assert.equal(v[0].dots,11);assert.equal(v[1].dots,30);for(const x of v)assert.ok(Math.abs(x.fill-x.volume*70/4000)<1e-8);return v;};
+  await same(0);
+  const time=p.locator('#compare-scrub');await time.focus();await p.keyboard.press('End');const end=await same(10);assert.deepEqual(end.map(x=>x.volume),[770,3300]);
+  if(process.env.CIRC_SCREENSHOT){await p.evaluate(()=>{document.activeElement?.blur();scrollTo(0,0)});await p.waitForTimeout(500);await p.screenshot({path:process.env.CIRC_SCREENSHOT+'-compare-end-'+w+'.png',fullPage:true,animations:'disabled'});}
+  assert.equal(await p.locator('[data-heart=rest] .volume-fill').getAttribute('fill'),await p.locator('[data-heart=active] .volume-fill').getAttribute('fill'),'rest and exercise both illustrate blood from the same side of the heart');
+  if(w===390){
+   // Same palette even if Android/Chromium attempts to force dark mode.
+   const clip=await p.locator('#heart-comparison').boundingBox();const bright=await p.screenshot({clip,animations:'disabled'});await p.emulateMedia({colorScheme:'dark'});const dark=await ctx.newCDPSession(p);await dark.send('Emulation.setAutoDarkModeOverride',{enabled:true});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await assertSamePalette(p,bright,await p.screenshot({clip,animations:'disabled'}),'paired hearts',{allowTwoLevelDither:true});await dark.detach();await p.emulateMedia({colorScheme:'light'});
+  }
+  if(process.env.CIRC_SCREENSHOT){const mask=await p.addStyleTag({content:'#heart-comparison h3,#heart-comparison text,#heart-comparison .heart-volume,#heart-comparison .beat-count{visibility:hidden!important}'});await p.locator('#heart-comparison').screenshot({path:process.env.CIRC_SCREENSHOT+'-no-numbers-'+w+'.png',animations:'disabled'});await mask.evaluate(e=>e.remove());}
+
+  await click('#compare-reset');await same(0);await click('#compare-play');await p.waitForFunction(()=>+document.querySelector('[data-heart=active]').dataset.time>1.2);await p.waitForFunction(()=>document.querySelector('[data-heart=active] .heart-pulse').style.transform!=='scale(1)');
+  await click('#compare-play');const paused=await compare();assert.ok(paused[1].beats>paused[0].beats);await p.waitForTimeout(160);assert.deepEqual(await compare(),paused);
+  await click('[data-int="50"]');assert.equal((await compare())[0].time,0);assert.equal((await compare())[1].time,0);assert.equal((await compare())[1].dots,20);
+  await click('[data-int="100"]');await overflow();
+
   // Keyboard and a real slider drag both change the continuous (not just preset) value.
   await p.locator('#intensity').focus();await p.keyboard.press('Home');await p.keyboard.press('ArrowRight');assert.equal(await p.locator('#intensity').inputValue(),'1');
   const slider=p.locator('#intensity');await slider.scrollIntoViewIfNeeded();const v=await slider.boundingBox(),x=v.x+v.width*.18,y=v.y+v.height/2,X=v.x+v.width*.73;
@@ -32,12 +51,12 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   if(process.env.CIRC_SCREENSHOT){await click('[data-int="100"]');await p.evaluate(()=>{document.activeElement?.blur();scrollTo(0,0)});await p.waitForTimeout(650);await p.screenshot({path:process.env.CIRC_SCREENSHOT+'-exercise-'+w+'.png',fullPage:true,animations:'disabled'});}
   // Reduced motion is paused but manual playback works, and intensity changes
   // do not replace/reset the blood particles. Compare identical elapsed times.
-  await click('#reset');const progress=()=>p.locator('[data-particle="0"]').getAttribute('data-progress');
+  await click('[data-mode=route]');await click('#reset');const progress=()=>p.locator('[data-particle="0"]').getAttribute('data-progress');
   const before=await progress();await click('#flow-toggle');await p.waitForTimeout(500);await click('#flow-toggle');const slow=+(await progress());assert.ok(slow>+before+.015,slow);await p.waitForTimeout(150);assert.equal(+(await progress()),slow);
   await click('[data-int="100"]');assert.equal(+(await progress()),slow);await click('#flow-toggle');await p.waitForTimeout(500);await click('#flow-toggle');const fast=+(await progress())-slow;assert.ok(fast>slow*1.35,JSON.stringify({slow,fast}));
-  await click('[data-mode=route]');assert.equal(await txt('#intensity-label'),'100%');await click('#guide-toggle');assert.equal(await p.locator('#coach').isVisible(),false);assert.equal(await p.locator('.purpose').isVisible(),true);await click('#guide-toggle');await overflow();
+  await click('[data-mode=exercise]');await click('[data-mode=route]');assert.equal(await txt('#intensity-label'),'100%');await click('#guide-toggle');assert.equal(await p.locator('#coach').isVisible(),false);assert.equal(await p.locator('.purpose').isVisible(),true);await click('#guide-toggle');await overflow();
   const key='bhcs.lab.circulation.v1';assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),null);await p.locator('a[href="legacy.html"]').click();await p.waitForSelector('html[data-notebook-ready]');await click('#save');await p.waitForTimeout(800);assert.equal(await txt('#note-count'),'1');const old=await p.evaluate(k=>localStorage.getItem(k),key);await p.locator('a.lab-brand').click();await p.waitForSelector('[data-particle]');await click('[data-site=vc]');assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),old);
-  assert.deepEqual(errors,[]);assert.deepEqual(fails,[]);await ctx.close();console.log('PASS circulation '+w+'px full closed loop, four vessels, real slider, output, animation and legacy');
+  assert.deepEqual(errors,[]);assert.deepEqual(fails,[]);await ctx.close();console.log('PASS circulation '+w+'px full closed loop, four vessels, paired heart beat visuals, real slider, output, animation and legacy');
  }
  // Normal-motion preference starts automatically; reduced motion starts
  // paused above, but never blocks explicit playback.
