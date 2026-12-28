@@ -81,7 +81,7 @@ export const primaryLabDesks=Object.freeze([
  {id:'tides',file:'lab/tides/',title:'潮汐實驗桌',subject:'地科',unit:'潮汐',minutes:'10–15',description:'看一天兩次的漲退潮，再比較新月、上弦與滿月時的大潮和小潮。'},
  {id:'circuit-desk',file:'lab/circuit/',title:'電路實驗桌',unit:'電與磁',minutes:'15–20',description:'接通開關，比較電池數、串聯與並聯時每顆燈泡的電流、電壓與亮度。'},
  {id:'phase-desk',file:'lab/phase/',title:'熱與物態實驗桌',unit:'熱學',minutes:'15–20',description:'持續加熱一塊冰，看溫度曲線在熔化與沸騰時為什麼變平，再比較質量加倍的結果。'},
- {id:'balance-desk',file:'lab/balance/',title:'化學反應式平衡實驗桌',unit:'物質與化學',minutes:'15–20',description:'調整係數，數一數兩邊每種原子的個數，把氫氣燃燒、合成氨與甲烷燃燒的反應式平衡。'},
+ {id:'balance-desk',file:'lab/balance/',title:'化學反應式平衡實驗桌',unit:'物質與化學',minutes:'5–15',kind:'自由操作實驗',description:'自由拖放或點選分子，逐一配對氫、氧、氮、碳原子；比較三種反應的係數及最簡整數比。',previousFile:'lab/balance/legacy.html',previousLabel:'舊版化學反應式平衡研究手冊與原紀錄'},
  {id:'indicator-desk',file:'lab/indicator/',title:'酸鹼指示劑實驗桌',unit:'物質與化學',minutes:'5–15',kind:'自由操作實驗',description:'拖動滴管或點五支試管，比較石蕊、酚酞與廣用指示劑的顏色；各組新溶液分開觀察。',previousFile:'lab/indicator/legacy.html',previousLabel:'舊版酸鹼指示劑研究手冊與原紀錄'},
  {id:'newton-desk',file:'lab/newton/',title:'力與運動實驗桌',unit:'力學',minutes:'15–20',description:'改變拉力、質量與摩擦力，看小車每秒的位置，找出合力、質量與加速度的關係。'},
  {id:'color-desk',file:'lab/color/',title:'色光與顏料實驗桌',unit:'光學',minutes:'5–15',kind:'自由操作實驗',description:'自由開關紅綠藍燈、拖或點青洋紅黃顏料疊色，比較三原色相加與相減，並用四種光色同步照射三種物體。',previousFile:'lab/color/legacy.html',previousLabel:'舊版色光與顏料研究手冊與原紀錄'},

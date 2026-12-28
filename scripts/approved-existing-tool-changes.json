@@ -6708,6 +6708,27 @@
       "approved_blob": "757f500ce00b83509c8c70bf46c5b26ac4ddb31f",
       "reason": "摩擦與機械效率自由操作：三坡面同距離，拖箱觀察拉力及轉熱、同尺度功與機械效率；原模型、舊手冊與拖曳測試保留。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/balance/index.html",
+      "baseline_blob": "7b36413aa6d26f539bb22cf8076c312d77aa6e1e",
+      "approved_blob": "f178c007eb7015c4ecaaf40d4071688a55a5e74b",
+      "reason": "化學反應式平衡自由操作：拖放分子，逐元素一一對應，保留原模型與手冊及記錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "160f5d51204f69d828b19538f28b9ef885b849fe",
+      "approved_blob": "ba369f4ee75519f0768e0cbbdf2141fb19f7281a",
+      "reason": "化學反應式平衡自由操作：拖放分子，逐元素一一對應，保留原模型與手冊及記錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "757f500ce00b83509c8c70bf46c5b26ac4ddb31f",
+      "approved_blob": "e97755fe6f6a7412a28b4ed2219909c0196aeb42",
+      "reason": "化學反應式平衡自由操作：拖放分子，逐元素一一對應，保留原模型與手冊及記錄。",
+      "pull_request": null
     }
   ]
 }

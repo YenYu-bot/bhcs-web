@@ -417,3 +417,10 @@ test('the seven retired desks have no browser gate or job; their redirects repla
   const tests = JSON.parse(fs.readFileSync(path.join(root, 'scripts/package.json'), 'utf8')).scripts.test;
   for (const old of ['buoyancy-lab','lever-desk','pulley-desk','incline-desk','specific-heat-desk','solubility-desk','metal-activity-desk']) assert.ok(tests.includes('npm run test:' + old), old + ' model tests still run');
 });
+
+test('balance free-play gate retains original shared desk and notebook checks',()=>{
+ assert.equal(count(jobs['science-stations'].text,'node scripts/check_balance_free_play_browser.cjs'),1);
+ assert.ok(fs.existsSync(path.join(root,'scripts/check_balance_free_play_browser.cjs')));
+ assert.ok(fs.readFileSync(path.join(root,'scripts/check_lab_desks_browser.cjs'),'utf8').includes("id==='balance'||['microscope'"));
+ assert.ok(fs.readFileSync(path.join(root,'scripts/check_science_notebook_browser.cjs'),'utf8').includes("station==='balance'?'#molecule-trays [data-group]'"));
+});
