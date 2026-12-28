@@ -1,5 +1,5 @@
 import {calculate} from '../../../scripts/science/models.mjs';
-import {defs,skin,thermo} from './free-art.mjs';
+import {defs,skin,thermo} from './free-art.mjs?v=3';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],svg=$('#scene'),NS='http://www.w3.org/2000/svg';
 const S={mode:'temp',env:25,carb:0,exercise:0,insulin:'normal',guide:true};
 const model=()=>calculate('homeostasis',S),envs=[10,25,35],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -58,13 +58,45 @@ function buildGlucose(){
  $('#glucose-pairs').innerHTML=['normal','selected'].map(key=>{
  const title=key==='normal'?'正常分泌參考組':S.insulin==='low'?'胰島素不足':'目前：正常分泌';
  return `<article class="glucose-panel" data-group="${key}"><h3>${title}</h3><svg class="glucose-drawing" viewBox="0 0 158 170" role="img" aria-label="${title}，腸道、血液、肝臟與組織細胞">
- <defs><marker id="gold-arrow-${key}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ba881c"/></marker><marker id="signal-arrow-${key}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8d6bc3"/></marker></defs>
- <rect x="8" y="3" width="62" height="35" rx="9" fill="#fff0d6" stroke="#e5bf7e"/><path d="M17 19q5-12 10 0t10 0t10 0t10 0" fill="none" stroke="#d7a355" stroke-width="4" stroke-linecap="round"/><text x="39" y="34">腸道</text>
- <path d="M109 9q28-13 38 5l-5 18-34 1-10-12z" fill="#d88b72" stroke="#b16b58"/><text x="123" y="32" style="fill:#713e39">肝臟</text>
- <rect x="5" y="55" width="148" height="45" rx="15" fill="#ffe5e1" stroke="#de938a" stroke-width="1.5"/>
+ <defs>
+ <linearGradient id="gut-${key}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe1bc"/><stop offset="1" stop-color="#cd8b70"/></linearGradient>
+ <linearGradient id="hepatic-${key}" x1="0" y1="0" x2="0.85" y2="1"><stop stop-color="#f3b9a0"/><stop offset=".5" stop-color="#cf7968"/><stop offset="1" stop-color="#a14d4a"/></linearGradient>
+ <linearGradient id="vessel-wall-${key}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e1a093"/><stop offset=".45" stop-color="#f5c5b7"/><stop offset="1" stop-color="#d28a83"/></linearGradient>
+ <linearGradient id="vessel-lumen-${key}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fbdad1"/><stop offset=".48" stop-color="#fff1e8"/><stop offset="1" stop-color="#f4b9af"/></linearGradient>
+ <radialGradient id="glucose-bead-${key}" cx=".34" cy=".22" r=".8"><stop stop-color="#fff5b0"/><stop offset=".48" stop-color="#f3c34f"/><stop offset="1" stop-color="#cc8c14"/></radialGradient>
+ <radialGradient id="cell-body-${key}" cx=".38" cy=".3" r=".85"><stop stop-color="#eff8df"/><stop offset=".65" stop-color="#c0e4cc"/><stop offset="1" stop-color="#87bda6"/></radialGradient>
+ <radialGradient id="nucleus-${key}" cx=".3" cy=".3" r=".8"><stop stop-color="#a0d4ba"/><stop offset="1" stop-color="#468f82"/></radialGradient>
+ <marker id="gold-arrow-${key}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ba881c"/></marker><marker id="signal-arrow-${key}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8d6bc3"/></marker></defs>
+ <!-- Layered organ cutaways: the visual model keeps the same pathways and counts. -->
+ <g data-art="intestine">
+   <path d="M17 9Q13 3 22 3H56Q65 3 65 11V22Q65 30 55 29L50 27L45 31" fill="none" stroke="#a56f5f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M17 9Q13 3 22 3H56Q65 3 65 11V22Q65 30 55 29L50 27L45 31" fill="none" stroke="url(#gut-${key})" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M17 9Q10 15 15 24Q20 30 25 24" fill="none" stroke="#ae7666" stroke-width="7" stroke-linecap="round"/>
+   <path d="M17 9Q10 15 15 24Q20 30 25 24" fill="none" stroke="#eec3a4" stroke-width="5.5" stroke-linecap="round"/>
+   <path d="M27 10Q21 11 24 16T36 16Q42 16 41 11T51 11Q57 11 55 17Q52 22 43 21H31Q23 21 27 25T41 26" fill="none" stroke="#b17a65" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M27 10Q21 11 24 16T36 16Q42 16 41 11T51 11Q57 11 55 17Q52 22 43 21H31Q23 21 27 25T41 26" fill="none" stroke="#f2c6a2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M21 2H53M63 12V20M29 9Q25 10 26 13" fill="none" stroke="#ffe8ce" stroke-width="1.15" stroke-linecap="round"/>
+   <text x="39" y="38">腸道</text>
+ </g>
+ <g data-art="liver">
+   <path d="M96 11Q101 4 115 4Q127 2 142 7Q150 11 147 19Q144 25 137 27L128 24Q119 32 108 30Q96 29 94 22Q92 16 96 11Z" fill="url(#hepatic-${key})" stroke="#925453" stroke-width="1.1"/>
+   <path d="M129 6Q132 14 128 24M100 16Q110 8 124 8" stroke="#a65d54" stroke-width="1.15" fill="none" opacity=".8"/>
+   <path d="M98 13Q106 6 120 7" stroke="#ffddbe" stroke-width="1.6" fill="none" opacity=".85" stroke-linecap="round"/>
+   <path d="M117 26Q119 21 124 22" stroke="#f5bd9b" fill="none" stroke-width="1.4"/>
+   <text x="123" y="38">肝臟</text>
+ </g>
+ <g data-art="vessel">
+   <rect x="4" y="54" width="150" height="47" rx="19" fill="url(#vessel-wall-${key})" stroke="#b66e72" stroke-width="1.1"/>
+   <rect x="8" y="58" width="142" height="39" rx="15" fill="url(#vessel-lumen-${key})" stroke="#d69089" stroke-width="1.1"/>
+   <path d="M22 57H135M22 98H135" fill="none" stroke="#fbe4d7" stroke-width="1.5" stroke-linecap="round"/>
+   ${[[22,77,-16],[58,78,16],[94,77,-10],[136,78,15]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})" opacity=".58"><ellipse rx="9" ry="3.7" fill="#d57677" stroke="#b75e65" stroke-width=".5"/><ellipse rx="4.6" ry="1.5" fill="#f5b6ac"/></g>`).join('')}
+ </g>
  <text x="79" y="51">血液</text>
- ${Array.from({length:20},(_,i)=>`<circle class="blood-sugar" cx="${14+i%10*14.4}" cy="${68+Math.floor(i/10)*18}" r="4.5" fill="#e9b540" stroke="#b28416" stroke-width=".9" visibility="hidden"/>`).join('')}
- <g fill="#d3ebd9" stroke="#78b38c"><rect x="9" y="127" width="44" height="30" rx="12"/><rect x="57" y="127" width="44" height="30" rx="12"/><rect x="105" y="127" width="44" height="30" rx="12"/></g><g fill="#77ae88"><circle cx="31" cy="142" r="5"/><circle cx="79" cy="142" r="5"/><circle cx="127" cy="142" r="5"/></g>
+ ${Array.from({length:20},(_,i)=>`<circle class="blood-sugar" cx="${14+i%10*14.4}" cy="${68+Math.floor(i/10)*18}" r="4.5" fill="url(#glucose-bead-${key})" stroke="#aa7516" stroke-width=".85" visibility="hidden"/>`).join('')}
+ <g data-art="cells">
+ ${[31,79,127].map((x,i)=>`<g transform="translate(${x} 142)"><path d="M-22 -1Q-21 -12 -11 -15Q0 -17 13 -13Q23 -9 23 1Q21 12 10 15Q-3 17 -15 12Q-24 8 -22 -1Z" fill="url(#cell-body-${key})" stroke="#609c8b" stroke-width="1"/><path d="M-17 -6Q-14 -12 -7 -12M-19 4Q-17 10 -11 11M11 -11Q18 -8 18 -2" fill="none" stroke="#f6ffe9" stroke-width="1.2" stroke-linecap="round"/>
+ <ellipse rx="7" ry="6" fill="url(#nucleus-${key})" stroke="#477f78" stroke-width=".8"/><circle cx="-1.5" cy="-1.5" r="2" fill="#c8ead5"/><path d="M-15 3q4 -4 6 0M10 5q4 -5 7 0M11 -5q3 -3 6 0" fill="none" stroke="#70aa92" stroke-width="1.2" stroke-linecap="round"/></g>`).join('')}
+ </g>
  <text x="79" y="168">肌肉等組織細胞</text>
  <g class="move-meal" visibility="hidden"><path d="M39 39V57" stroke="#ba881c" stroke-width="2.4" fill="none" marker-end="url(#gold-arrow-${key})"/><circle class="travel-dot" r="4.5" fill="#e9b540" stroke="#b28416"/></g>
  <g class="move-uptake" visibility="hidden"><path d="M79 101V127" stroke="#ba881c" stroke-width="2.4" fill="none" marker-end="url(#gold-arrow-${key})"/><circle class="travel-dot" r="4.5" fill="#e9b540" stroke="#b28416"/></g>
@@ -138,6 +170,7 @@ function render(){
   set('#meal-label',S.carb?'60g':'不進食');set('#insulin-label',S.insulin==='low'?'不足':'正常');set('#exercise-label',S.exercise?'30 分':'0 分');
   let desc=S.carb&&S.insulin==='low'?'胰島素不足情境：峰值更高、餐後回穩較慢。':S.carb?'進食後升高，胰島素作用使血糖下降。':S.exercise?'運動消耗葡萄糖；低於模型參考帶時升糖素參與調節。':'目前模型血糖維持在基準值。';
   if(S.carb&&S.exercise)desc+=' 圖中運動安排於餐後回穩之後。';
+  $('#combined-cue').hidden=!(S.carb&&S.exercise);
   $('#observation').innerHTML='<div class="status"><span>血糖恆定（模型）</span><strong>'+ (r.hormones.length?r.hormones.join('、')+' 參與調節':'未達模型調節門檻')+'</strong><p>'+desc+'</p></div>'+row('胰島素',r.peak>110?(S.insulin==='low'?'作用不足情境':'促進血糖下降'):'未達模型門檻')+row('升糖素',r.min<80?'促進血糖上升':'未達模型門檻')+row('模型起始值','90 mg/dL');
  }
  set('#model-note',modeNote);placeTouch();

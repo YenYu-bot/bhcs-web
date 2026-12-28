@@ -15,7 +15,7 @@
 <title>體內恆定實驗桌｜百宏文教</title>
 <meta name="description" content="拖動環境溫度觀察皮膚血管與汗腺；自由比較進食、胰島素與運動對血糖的影響。">
 <link rel="icon" href="../../../assets/favicon.png">
-<link rel="stylesheet" href="free-play.css?v=2">
+<link rel="stylesheet" href="free-play.css?v=3">
 </head>
 <body>
 <main class="lab">
@@ -37,6 +37,7 @@
    <div id="glucose-control-slot"></div>
    <div class="glucose-head"><b>同樣進食、運動，觀察血糖調節</b><span id="glucose-time">0.0 h</span></div>
    <div id="glucose-pairs" class="glucose-pairs"></div>
+   <p class="combined-cue" id="combined-cue" hidden>兩組共用時間軸，但各自回穩後才運動；同一刻可能在不同階段。要單看胰島素差異，可先關閉運動。</p>
    <div class="glucose-key"><span><i class="sugar-key"></i>葡萄糖</span><span><i class="signal-key"></i>激素調節訊號</span><span><i class="cell-key"></i>組織細胞</span></div>
    <p class="glucose-note">血中每個黃點約代表模型 10 mg/dL（不是實際分子數）。箭頭僅顯示概念方向，並不表示真正的轉運量或激素濃度。</p>
    <div class="glucose-time-row"><button id="glucose-play" aria-pressed="false">▶ 同步播放</button><input id="glucose-scrub" type="range" min="0" max="8" step="0.1" value="0" aria-label="經過時間（小時）"><button id="glucose-restart" aria-label="重設比較時間">↺</button></div>
@@ -66,5 +67,5 @@
 </div>
 <footer>百宏文教機構 · 自由操作，不記名、不計分。數值是簡化教學模型，不是個人健康指標，不可用於診斷或用藥決策。</footer>
 </main>
-<script type="module" src="free-play.mjs?v=2"></script>
+<script type="module" src="free-play.mjs?v=3"></script>
 </body></html>
