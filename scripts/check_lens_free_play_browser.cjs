@@ -26,11 +26,12 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
    else{await p.mouse.move(point.x,point.y);await p.mouse.down();await p.mouse.move(end.x,end.y,{steps:4});await p.mouse.up();}
   };
   await check(30,15,-.5,'real');assert.match(await txt('#screen-status'),/未對焦/);
+  const initialImageHeight=await p.locator('#eye-picture').evaluate(e=>e.getBoundingClientRect().height);
   if(process.env.LENS_SCREENSHOT){await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:process.env.LENS_SCREENSHOT+'-blur-'+w+'.png',fullPage:true});}
   await drag('screen',-9);near((await read()).screen,15);assert.equal(await p.locator('#screen-status').getAttribute('data-sharp'),'true');assert.equal(await p.locator('#blur-amount').getAttribute('stdDeviation'),'0');
   if(process.env.LENS_SCREENSHOT){await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:process.env.LENS_SCREENSHOT+'-sharp-'+w+'.png',fullPage:true});}
   await click('[data-u="20"]');await check(20,20,-1,'real');assert.match(await txt('#screen-status'),/未對焦/);await drag('screen',5,8);near((await read()).screen,20);assert.equal(await p.locator('#screen-status').getAttribute('data-sharp'),'true');
-  await click('[data-u="15"]');await check(15,30,-2,'real');await drag('screen',10,-8);near((await read()).screen,30);assert.equal(await p.locator('#screen-status').getAttribute('data-sharp'),'true');assert.equal(await p.locator('#image').isVisible(),true);
+  await click('[data-u="15"]');await check(15,30,-2,'real');const enlargedImageHeight=await p.locator('#eye-picture').evaluate(e=>e.getBoundingClientRect().height);assert.ok(Math.abs(enlargedImageHeight/initialImageHeight-4)<.003,'same scale across the .5x and 2x cases');await drag('screen',10,-8);near((await read()).screen,30);assert.equal(await p.locator('#screen-status').getAttribute('data-sharp'),'true');assert.equal(await p.locator('#image').isVisible(),true);
   if(process.env.LENS_SCREENSHOT){await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:process.env.LENS_SCREENSHOT+'-real-'+w+'.png',fullPage:true});}
   await click('[data-u="10"]');await check(10,0,0,'focus');assert.match(await txt('#screen-status'),/光線平行/);assert.equal(await p.locator('#image').isVisible(),false);
   await click('[data-u="5"]');await check(5,-10,2,'virtual');assert.match(await txt('#screen-status'),/不能投/);assert.ok((await p.locator('#virtual-a').getAttribute('d')).length>0);

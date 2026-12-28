@@ -6481,7 +6481,7 @@
     {
       "path": "tools/lab/lens/index.html",
       "baseline_blob": "08a9c1e4de99843cbbd80fbc1d2dd0616d4837c2",
-      "approved_blob": "0b6480619a30373989bfebabc7f1363f59913fc3",
+      "approved_blob": "3a0d1b9e5a20df1eef45ae1c12442e28b787b5d0",
       "reason": "透鏡成像自由觀察與光屏對焦、真主光線模型，保留舊研究手冊與原紀錄；更新入口和目錄。",
       "pull_request": null
     },

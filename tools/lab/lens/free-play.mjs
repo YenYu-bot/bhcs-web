@@ -44,10 +44,10 @@ function render(){
  if(manageable){trans('#screen-picture','translate(90 75) scale(2.3 -2.3)');$('#blur-amount').setAttribute('stdDeviation',sharp?0:Math.min(8,1.5+Math.abs(scr-o.v)*.5));}
  const screenStatus=sharp?'接到清楚的倒立實像':virtual?'虛像不能投在光屏':!finite?'光線平行，接不到有限像':!manageable?'像在畫面外或超出光屏範圍':'尚未對焦，移動光屏';
  setText('#screen-status',screenStatus);$('#screen-status').dataset.sharp=String(sharp);
- const eyeFits=finite&&Math.abs(o.m)<=2.7;const commonScale=eyeFits?Math.min(1.8,2.6/Math.max(1,Math.abs(o.m))):1.8;
+ const eyeFits=finite&&Math.abs(o.m)<=2.7;const commonScale=eyeFits?Math.min(1.3,2.6/Math.max(1,Math.abs(o.m))):1.3;
  show('#eye-picture',eyeFits);
  trans('#reference-picture','translate(47 95) scale('+commonScale+')');if(eyeFits)trans('#eye-picture','translate(131 95) scale('+Math.abs(o.m)*commonScale+' '+o.m*commonScale+')');
- setText('#eye-label',eyeFits?(virtual?'虛像':'實像'):'');
+ setText('#eye-label',eyeFits?(virtual?'虛像':'實像'):'');setText('#ratio-note',eyeFits&&commonScale<1.3?'像較大，兩圖同比縮小以放得下':'兩圖固定同尺度，可比較大小');
  setText('#eye-status',!finite?'無有限像':!eyeFits?'像太大，超出比較框':virtual?'從右側透過鏡片可看到正立虛像':'倒立實像（光路示意）');
  // A real-image preview shows optical geometry, not a guaranteed naked-eye view.
  const size=finite?(Math.abs(Math.abs(o.m)-1)<1e-6?'等大':Math.abs(o.m)>1?'放大':'縮小'):'';
