@@ -15,7 +15,7 @@ const stations = {
   'spring-friction':'bhcs.lab.spring-friction.v1', neutralization:'bhcs.lab.neutralization.v1',
   mirror:'bhcs.lab.mirror.v1', lens:'bhcs.lab.lens.v1',
   'reflection-refraction':'bhcs.lab.reflection-refraction.v1', pressure:'bhcs.lab.pressure.v1',
-  'friction-efficiency':'bhcs.lab.friction-efficiency.v1', indicator:'bhcs.lab.indicator.v1', color:'bhcs.lab.color.v1', eye:'bhcs.lab.eye.v1'
+  'friction-efficiency':'bhcs.lab.friction-efficiency.v1', indicator:'bhcs.lab.indicator.v1', color:'bhcs.lab.color.v1', eye:'bhcs.lab.eye.v1', 'wave-sound':'bhcs.lab.wave-sound.v1'
 };
 const harness = '/__notebook_test__';
 const ready = 'html[data-notebook-ready="ready"]';
@@ -78,9 +78,9 @@ async function waitForRow(page, key, matches, label, timeoutMs = 2500) {
     }, stations);
     for (const [station, key] of Object.entries(stations)) {
       await page.goto(`${origin}/tools/lab/${station}/`);
-      if (['pressure','buoyancy','reaction-rate','solubility','heat','reflection-refraction','neutralization','indicator','lens','mirror','color','eye'].includes(station)) {
+      if (['pressure','buoyancy','reaction-rate','solubility','heat','reflection-refraction','neutralization','indicator','lens','mirror','color','eye','wave-sound'].includes(station)) {
         // The default free-play entry must not import or rewrite old notebook data.
-        await page.locator(station==='solubility'?'#beakers [data-cup]':station==='heat'?'#samples [data-config]':station==='reflection-refraction'?'#scenes [data-media]':station==='neutralization'?'#samples [data-cup]':station==='indicator'?'#rack [data-tube]':station==='color'?'#palette-controls [data-color-key]':station==='eye'?'#scene #focus-dot':'#scene [data-handle]').first().waitFor({state:'attached'});
+        await page.locator(station==='solubility'?'#beakers [data-cup]':station==='heat'?'#samples [data-config]':station==='reflection-refraction'?'#scenes [data-media]':station==='neutralization'?'#samples [data-cup]':station==='indicator'?'#rack [data-tube]':station==='color'?'#palette-controls [data-color-key]':station==='eye'?'#scene #focus-dot':station==='wave-sound'?'#waves [data-particle]':'#scene [data-handle]').first().waitFor({state:'attached'});
         assert.equal(await page.locator(ready).count(),0,'free play does not open a notebook');
         assert.equal(await row(page,key),undefined,'free play does not create a notebook row');
         assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key), {qa:key});

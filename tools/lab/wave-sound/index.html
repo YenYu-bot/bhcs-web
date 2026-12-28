@@ -10,15 +10,28 @@
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/wave-sound/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"波動與聲音實驗桌","description":"用喇叭和空氣柱比較頻率、波長與共振：頻率加倍波長減半，開管與閉管各在哪些頻率共振。","url":"https://www.bhcs.com.tw/tools/lab/wave-sound/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<meta name="theme-color" content="#F2FBFF">
 <title>波動與聲音實驗桌｜百宏文教</title>
-<meta name="description" content="用喇叭和空氣柱比較頻率、波長與共振：頻率加倍波長減半，開管與閉管各在哪些頻率共振。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
+<meta name="description" content="比較空氣中的疏密波、管口與管長如何影響共振。">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<body><main class="lab">
+<header class="head"><div class="brand"><span class="mark">〰</span><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="links"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>波動與聲音實驗室</h1><p class="sub">調整喇叭頻率、換管口、拉長或縮短空氣柱，觀察疏密波與共振。</p>
+<nav class="modes" aria-label="選擇實驗"><button data-mode="travel" aria-pressed="true">〰 頻率與波長</button><button data-mode="ends" aria-pressed="false">◉ 管口比較</button><button data-mode="length" aria-pressed="false">↔ 管長比較</button></nav>
+<div class="board"><section class="card workbench"><div class="stage-head"><h2><span></span><b id="stage-title"></b></h2><span class="hint">同步對照</span></div>
+<div class="purpose"><div><b>實驗目的</b><span id="purpose"></span></div><div><b>觀察重點</b><span id="focus"></span></div></div>
+<div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+<div class="visual"><div class="scene-head"><strong>同時觀察 A、B 兩組</strong><span>慢速示意・相同尺度</span></div>
+<div class="waves" id="waves"></div>
+<div class="legend"><i class="particle-key"></i>同一個空氣質點 <i class="node-key"></i>位移波節（不動）</div>
+<p class="micro-note">空氣質點沿水平方向往復，行進聲波的疏密區前進。藍色深淺加強疏密對比；慢動作與振幅為示意，非實測時間或音量。</p>
+</div>
+<div class="controls"><div class="control-title"><strong>調整實驗條件</strong><button id="reset">重設</button></div><div id="settings"></div>
+<div class="control-title"><strong>觀察時間</strong><span id="phase-label">相位</span></div><div class="play-controls"><button id="play" aria-pressed="false">▶ 播放</button><input id="phase" type="range" min="0" max="100" step="1" value="0" aria-label="慢動作相位"></div>
+<div class="tone"><button id="tone-a">♪ 聽 A 音調</button><button id="tone-b">♪ 聽 B 音調</button><small id="tone-note">短音示範，音量相同；不模擬管內實際音量。請先調低裝置音量。</small></div></div>
+</section><aside class="card observation"><h2>即時觀察<span>LIVE</span></h2><div id="comparison"></div><div class="meaning"><strong id="meaning-title"></strong><p id="meaning"></p></div></aside></div>
+<footer>百宏文教機構・自由操作，不記名、不計分・理想聲速 340 m/s，不計管口修正</footer></main>
+<noscript>此實驗需要 JavaScript。</noscript><script type="module" src="free-play.mjs?v=1"></script></body></html>

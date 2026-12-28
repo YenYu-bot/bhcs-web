@@ -51,7 +51,7 @@ export const completedDeskPublic=Object.freeze([
 // Public lab desks, in directory order. The earlier 新探究 pages they replaced were removed.
 export const primaryLabDesks=Object.freeze([
  {id:'optics',file:'lab/lens/',title:'透鏡成像實驗桌',unit:'光學與透鏡成像',minutes:'5–15',kind:'自由操作實驗',description:'自由拖動蠟燭與光屏，觀察凸透鏡及凹透鏡的兩條主光線、對焦、實像和虛像。',previousFile:'lab/lens/legacy.html',previousLabel:'舊版透鏡成像研究手冊與原紀錄'},
- {id:'wave-sound',file:'lab/wave-sound/',title:'波動與聲音實驗桌',unit:'波與聲',minutes:'15–20',description:'用喇叭和空氣柱比較頻率與波長，找出兩端開口與一端封閉的管各在哪些頻率共振，再換管長比較基頻。'},
+ {id:'wave-sound',file:'lab/wave-sound/',title:'波動與聲音實驗桌',unit:'波與聲',minutes:'5–15',kind:'自由操作實驗',description:'同步比較行進聲波的疏密與粒子運動、開閉管與不同管長的共振；可調頻率、拖曳相位與聽短音。',previousFile:'lab/wave-sound/legacy.html',previousLabel:'舊版波動與聲音研究手冊與原紀錄'},
  {id:'electromagnetism',file:'lab/electromagnetism/',title:'電磁實驗桌',unit:'電與磁',minutes:'15–20',description:'通電線圈變成電磁鐵：改變匝數與電流比較吸起的迴紋針，電流反向磁極也反向；再把磁鐵插進線圈，看感應電流。'},
  {id:'pressure-fluid',file:'lab/pressure/',title:'水壓與氣壓實驗桌',unit:'壓力與流體',minutes:'5–15',kind:'自由操作實驗',description:'自由拖動水下探頭、選擇液體、推拉密閉針筒，或調整大氣壓；比較即時數值與曲線，余老師提供可關閉的操作提示。',previousFile:'lab/pressure/legacy.html',previousLabel:'舊版水壓與氣壓研究手冊與原紀錄'},
  {id:'solubility',file:'lab/solubility/',title:'溶解度實驗桌',unit:'物質與溶液',minutes:'5–15',kind:'自由操作實驗',description:'直接拖藥匙或量杯，自由改變溶質、水量與溫度，比較兩杯結晶、飽和與濃度。',previousFile:'lab/solubility/legacy.html',previousLabel:'舊版溶解度研究手冊與原紀錄'},
