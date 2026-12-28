@@ -15,7 +15,7 @@
 <title>體內恆定實驗桌｜百宏文教</title>
 <meta name="description" content="拖動環境溫度觀察皮膚血管與汗腺；自由比較進食、胰島素與運動對血糖的影響。">
 <link rel="icon" href="../../../assets/favicon.png">
-<link rel="stylesheet" href="free-play.css?v=1">
+<link rel="stylesheet" href="free-play.css?v=2">
 </head>
 <body>
 <main class="lab">
@@ -33,6 +33,15 @@
  <div class="purpose"><div><b>實驗目的</b><span id="purpose"></span></div><div><b>觀察重點</b><span id="focus"></span></div></div>
  <div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
  <div class="visual-sticky" id="visual">
+  <section id="glucose-visual" hidden aria-label="血糖調節同步對照">
+   <div id="glucose-control-slot"></div>
+   <div class="glucose-head"><b>同樣進食、運動，觀察血糖調節</b><span id="glucose-time">0.0 h</span></div>
+   <div id="glucose-pairs" class="glucose-pairs"></div>
+   <div class="glucose-key"><span><i class="sugar-key"></i>葡萄糖</span><span><i class="signal-key"></i>激素調節訊號</span><span><i class="cell-key"></i>組織細胞</span></div>
+   <p class="glucose-note">血中每個黃點約代表模型 10 mg/dL（不是實際分子數）。箭頭僅顯示概念方向，並不表示真正的轉運量或激素濃度。</p>
+   <div class="glucose-time-row"><button id="glucose-play" aria-pressed="false">▶ 同步播放</button><input id="glucose-scrub" type="range" min="0" max="8" step="0.1" value="0" aria-label="經過時間（小時）"><button id="glucose-restart" aria-label="重設比較時間">↺</button></div>
+   <div class="glucose-curve-label">右側情境的血糖曲線</div>
+  </section>
   <div id="scene-wrap"><svg id="scene" class="scene" viewBox="0 0 640 380" role="group" aria-label="皮膚剖面與血糖曲線"></svg><div id="thermo-touch" aria-hidden="true" hidden></div></div>
   <div class="visual-caption" id="legend"></div>
   <div id="readouts" class="instant" aria-live="polite"></div>
@@ -42,7 +51,7 @@
     <div class="control-label"><span>環境溫度</span><span id="temp-label"></span></div>
     <div class="choices" role="group" aria-label="環境溫度"><button data-env="10">❄ 10°C</button><button data-env="25">☁ 25°C</button><button data-env="35">☀ 35°C</button></div>
   </div>
-  <div id="glucose-controls" hidden>
+  <div id="glucose-control-home"><div id="glucose-controls" hidden>
     <div class="control-label"><span>進食情境（醣類）</span><span id="meal-label"></span></div>
     <div class="choices"><button data-carb="0">不進食</button><button data-carb="60">🍚 60g</button></div>
     <div class="control-label range-label"><span>胰島素分泌（模型）</span><span id="insulin-label"></span></div>
@@ -50,12 +59,12 @@
     <div class="control-label range-label"><span>運動情境</span><span id="exercise-label"></span></div>
     <div class="choices"><button data-exercise="0">不運動</button><button data-exercise="30">👟 運動 30 分</button></div>
   </div>
-  <div class="reset-row"><button id="reset">重設此實驗 ↺</button></div>
+  </div><div class="reset-row"><button id="reset">重設此實驗 ↺</button></div>
  </div>
 </section>
 <aside class="side"><section class="card observation"><h2>即時觀察 <span class="live">LIVE</span></h2><div id="observation"></div><p class="micro-note" id="model-note"></p></section></aside>
 </div>
 <footer>百宏文教機構 · 自由操作，不記名、不計分。數值是簡化教學模型，不是個人健康指標，不可用於診斷或用藥決策。</footer>
 </main>
-<script type="module" src="free-play.mjs?v=1"></script>
+<script type="module" src="free-play.mjs?v=2"></script>
 </body></html>

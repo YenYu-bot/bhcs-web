@@ -6351,6 +6351,13 @@
       "approved_blob": "2a5bafbd025e86653f5b19168118c155a2c86078",
       "reason": "Ecosystem concrete observation questions, energy transfer meaning and fixed resource-limited population comparison.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/homeostasis/index.html",
+      "baseline_blob": "2c45ed9ac65a02076617070c6572238ca5592baa",
+      "approved_blob": "26b143b6dbbe127af7b18d798131448e39ab8b04",
+      "reason": "體內恆定自由觀察增加同期血糖粒子與胰島素訊號對照，保留舊模型紀錄。",
+      "pull_request": null
     }
   ]
 }
