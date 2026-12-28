@@ -78,7 +78,7 @@ async function waitForRow(page, key, matches, label, timeoutMs = 2500) {
     }, stations);
     for (const [station, key] of Object.entries(stations)) {
       await page.goto(`${origin}/tools/lab/${station}/`);
-      if (['pressure','buoyancy'].includes(station)) {
+      if (['pressure','buoyancy','reaction-rate'].includes(station)) {
         // The default free-play entry must not import or rewrite old notebook data.
         await page.locator('#scene [data-handle]').waitFor({state:'attached'});
         assert.equal(await page.locator(ready).count(),0,'free play does not open a notebook');
@@ -152,7 +152,7 @@ async function waitForRow(page, key, matches, label, timeoutMs = 2500) {
     assert.equal(Number(await page.locator('#time-slider').inputValue()),motion.value.t);
 
     // Shared-engine desks: a tap in the scene saves state; reload restores it.
-    await page.goto(origin + '/tools/lab/reaction-rate/');
+    await page.goto(origin + '/tools/lab/reaction-rate/legacy.html');
     await page.locator(ready).waitFor({state:'attached'});
     await page.locator('#rig [data-drag=flask]').click();
     await waitForRow(page,key,value => value?.s?.t === 10,'reaction 10-second state did not persist',5000);
@@ -181,7 +181,7 @@ async function waitForRow(page, key, matches, label, timeoutMs = 2500) {
       Object.defineProperty(globalThis, 'indexedDB', {get(){throw Error('test database access denied');}});
       Object.defineProperty(navigator, 'locks', {value:undefined});
     });
-    await page.goto(origin + '/tools/lab/reaction-rate/');
+    await page.goto(origin + '/tools/lab/reaction-rate/legacy.html');
     await page.locator('html[data-notebook-ready="unavailable"]').waitFor({state:'attached'});
     await page.locator(warning).waitFor({state:'visible'});
     assert.match(await page.locator(warning).innerText(), /無法讀寫/);

@@ -6288,6 +6288,27 @@
       "approved_blob": "5f0a69f6da9eecc296fc0fd94d2ea5ab83d5c800",
       "reason": "Ecosystem free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/reaction-rate/index.html",
+      "baseline_blob": "6666a1e53074893e9ecd20abee6be77905faf542",
+      "approved_blob": "2fe93d2a13ea304e59255170934b19a4bce10e83",
+      "reason": "Reaction rate free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "5b4c3f965d5af0545b9d8d43400102d96a48503f",
+      "approved_blob": "fc0c615067604754c8ee08233acdaa2b58c9875e",
+      "reason": "Reaction rate free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "5f0a69f6da9eecc296fc0fd94d2ea5ab83d5c800",
+      "approved_blob": "08ed651754d4f69f11bd2aeaaf56d74e26fad095",
+      "reason": "Reaction rate free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
     }
   ]
 }
