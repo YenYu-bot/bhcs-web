@@ -21,7 +21,27 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   await check('litmus',[]);await drag('hcl');await check('litmus',['hcl']);await drag('vinegar',true);await check('litmus',['hcl']);await drag('water',false,true);await check('litmus',['hcl']);
   for(const k of keys.slice(1))await click('[data-tube="'+k+'"]');await check('litmus',keys);
   async function snap(name){if(process.env.INDICATOR_SCREENSHOT){await p.evaluate(()=>{document.activeElement?.blur();scrollTo(0,0)});await p.waitForTimeout(300);await p.screenshot({path:process.env.INDICATOR_SCREENSHOT+'-'+name+'-'+w+'.png',fullPage:true,animations:'disabled'});const mask=await p.addStyleTag({content:'#rack .tube-label,#rack .tube-color{visibility:hidden!important}'});await p.locator('#rack').screenshot({path:process.env.INDICATOR_SCREENSHOT+'-'+name+'-no-numbers-'+w+'.png',animations:'disabled'});await mask.evaluate(e=>e.remove());}}
-  await snap('litmus');await click('[data-ind="phenol"]');await check('phenol',[]);await drag('water');await check('phenol',['water']);await click('[data-tube="hcl"]');assert.match(await txt('#meaning-text'),/顏色相同/);for(const k of ['vinegar','soda','naoh'])await click('[data-tube="'+k+'"]');const ph=await check('phenol',keys);assert.equal(ph[0].fill,ph[2].fill);assert.notEqual(ph[2].fill,ph[3].fill);assert.notEqual(ph[3].fill,ph[4].fill);await snap('phenol');
+  await snap('litmus');await click('[data-ind="phenol"]');await check('phenol',[]);await drag('water');await check('phenol',['water']);await click('[data-tube="hcl"]');await p.waitForFunction(()=>document.querySelector('[data-tube="hcl"]').dataset.tested==='true');assert.match(await txt('#meaning-text'),/顏色相同/);for(const k of ['vinegar','soda','naoh'])await click('[data-tube="'+k+'"]');const ph=await check('phenol',keys);assert.equal(ph[0].fill,ph[2].fill);assert.notEqual(ph[2].fill,ph[3].fill);assert.notEqual(ph[3].fill,ph[4].fill);await snap('phenol');
+  if(mobile){
+   // Real touch cancellation and scroll-like movement over a sample must not drop liquid.
+   await click('#reset');await check('phenol',[]);
+   const target=p.locator('[data-tube="hcl"]');await target.scrollIntoViewIfNeeded();
+   const box=await target.boundingBox(),point={x:box.x+box.width/2,y:box.y+box.height/2},c=await ctx.newCDPSession(p);
+   await c.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+   await c.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
+   await check('phenol',[]);
+   await c.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+   await c.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:point.x,y:point.y-45}]});
+   await c.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await c.detach();
+   await p.waitForTimeout(250);await check('phenol',[]);
+   // Repeated real drag-then-tap on both phone widths (independent samples).
+   for(let i=0;i<3;i++){
+     await click('#reset');await check('phenol',[]);
+     await drag('water');await check('phenol',['water']);
+     await click('[data-tube="hcl"]');await check('phenol',['hcl','water']);
+   }
+   for(const k of ['vinegar','soda','naoh'])await click('[data-tube="'+k+'"]');await check('phenol',keys);
+  }
   await click('[data-ind="universal"]');await check('universal',[]);await p.locator('#dropper').focus();await p.keyboard.press('Enter');assert.equal(await p.evaluate(()=>document.activeElement.dataset.tube),'hcl');await p.keyboard.press('Enter');await check('universal',['hcl']);for(const k of keys.slice(1))await click('[data-tube="'+k+'"]');await check('universal',keys);assert.match(await txt('#results'),/約 pH 13/);await snap('universal');await overflow();
   await click('[data-ind="litmus"]');await check('litmus',keys);await click('#reset');await check('litmus',[]);await click('[data-ind="phenol"]');await check('phenol',keys);await click('[data-ind="universal"]');await check('universal',keys);await click('#guide-toggle');assert.equal(await p.locator('#coach').isVisible(),false);assert.equal(await p.locator('.purpose').isVisible(),true);await click('#guide-toggle');
   if(w===390){await p.evaluate(async()=>{document.activeElement?.blur();await document.fonts.ready});await p.waitForTimeout(500);const scene=p.locator('#rack'),head=p.locator('.head'),a=await head.screenshot({animations:'disabled'}),s=await scene.screenshot({animations:'disabled'});await p.emulateMedia({colorScheme:'dark'});const c=await ctx.newCDPSession(p);await c.send('Emulation.setAutoDarkModeOverride',{enabled:true});assert.match(await p.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),/only light|light only/);await assertSamePalette(p,a,await head.screenshot({animations:'disabled'}),'indicator header');await assertSamePalette(p,s,await scene.screenshot({animations:'disabled'}),'indicator five tubes',{allowTwoLevelDither:true});await c.send('Emulation.setAutoDarkModeOverride',{enabled:false});await c.detach();await p.emulateMedia({colorScheme:'light'});}
@@ -30,6 +50,23 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   const old=await readNotebook();assert.ok(old?.value?.records?.length===1);await p.goto(origin+'/tools/lab/indicator/');await click('[data-ind="universal"]');await click('[data-tube="naoh"]');assert.deepEqual(await readNotebook(),old);
   assert.deepEqual(errors,[]);assert.deepEqual(fails,[]);await ctx.close();console.log('PASS indicator '+w+'px all 15 colors and independent racks, true drag/tap/cancel/miss, keyboard, palette, legacy');
  }
- const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'no-preference'}),p=await ctx.newPage();await p.goto(origin+'/tools/lab/indicator/');await p.locator('[data-tube="hcl"]').tap();const d=p.locator('[data-tube="hcl"] [data-drop]');await p.waitForFunction(()=>+getComputedStyle(document.querySelector('[data-tube="hcl"] [data-drop]')).opacity>.5);const first=await d.evaluate(e=>getComputedStyle(e).transform);await p.waitForTimeout(100);const second=await d.evaluate(e=>getComputedStyle(e).transform);assert.notEqual(first,second);await p.waitForTimeout(520);assert.equal(await d.evaluate(e=>getComputedStyle(e).opacity),'0');await ctx.close();console.log('PASS ordinary-motion colored drop travel and expiry');
+ const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'no-preference'}),p=await ctx.newPage();
+ await p.goto(origin+'/tools/lab/indicator/');await p.locator('[data-ind="universal"]').tap();
+ const tube=p.locator('[data-tube="vinegar"]'),d=tube.locator('[data-drop]'),liquid=tube.locator('[data-liquid]');
+ await tube.tap();
+ const initial=await liquid.getAttribute('fill');assert.equal(initial,'#eaf4fb','the liquid must stay original until drop contact');assert.equal(await tube.getAttribute('data-tested'),'false');
+ await p.waitForFunction(()=>+getComputedStyle(document.querySelector('[data-tube="vinegar"] [data-drop]')).opacity>.5);
+ const first=await d.evaluate(e=>getComputedStyle(e).transform);
+ assert.equal(await liquid.getAttribute('fill'),'#eaf4fb','no color change during falling drop');
+ await p.waitForTimeout(70);const second=await d.evaluate(e=>getComputedStyle(e).transform);assert.notEqual(first,second);
+ await p.waitForFunction(()=>document.querySelector('[data-tube="vinegar"]').dataset.tested==='true');
+ assert.equal(await liquid.getAttribute('fill'),'#F0913A');
+ const contact=await d.evaluate(e=>{const t=e.closest('[data-tube]'),f=t.querySelector('[data-liquid]'),a=e.getBoundingClientRect(),b=f.getBoundingClientRect(),hit=document.elementFromPoint(a.x+a.width/2,a.y+a.height/2);return{distance:Math.abs(a.bottom-b.top),visible:+getComputedStyle(e).opacity,foreground:hit===e};});
+ assert.ok(contact.distance<=2&&contact.visible>.5&&contact.foreground,'drop must visibly reach liquid before changing '+JSON.stringify(contact));
+ await p.waitForTimeout(300);assert.equal(await d.evaluate(e=>getComputedStyle(e).opacity),'0');
+ // Switching the indicator or replacing the rack must cancel any pending drop.
+ await p.locator('[data-tube="hcl"]').tap();assert.equal(await p.locator('[data-tube="hcl"]').getAttribute('data-tested'),'false');await p.locator('[data-ind="phenol"]').tap();await p.waitForTimeout(600);assert.equal(await p.locator('[data-tube="hcl"]').getAttribute('data-tested'),'false');await p.locator('[data-ind="universal"]').tap();assert.equal(await p.locator('[data-tube="hcl"]').getAttribute('data-tested'),'false');
+ await p.locator('[data-tube="water"]').tap();assert.equal(await p.locator('[data-tube="water"]').getAttribute('data-tested'),'false');await p.locator('#reset').tap();await p.waitForTimeout(600);assert.equal(await p.locator('[data-tube][data-tested=true]').count(),0);assert.equal(await p.locator('.falling,.arrived').count(),0);await ctx.close();
+ console.log('PASS ordinary-motion drop reaches visible liquid before color change; switch/reset cancel pending contact');
  }finally{await b.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exit(1)});

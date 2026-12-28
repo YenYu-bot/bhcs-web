@@ -6460,7 +6460,7 @@
     {
       "path": "tools/lab/indicator/index.html",
       "baseline_blob": "d687225529451a96de138ebb3b97ee03463a03f4",
-      "approved_blob": "34e47761f4e9544ad82ac4a30ebc891613a1d3c4",
+      "approved_blob": "d6583f0275f21a17903c886d771c84383eff56b1",
       "reason": "酸鹼指示劑自由拖曳、獨立試管與顏色比較，原模型、舊研究手冊／紀錄完整保留。",
       "pull_request": null
     },

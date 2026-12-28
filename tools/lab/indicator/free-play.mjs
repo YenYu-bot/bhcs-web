@@ -9,11 +9,35 @@ const notes={litmus:['利用石蕊的顏色分辨酸、中、鹼。','比較哪�
 function tube(k,i){
  const name=sampleName(k);
  return '<button class="tube" data-tube="'+k+'" data-tested="false" aria-label="在'+name+'滴入目前指示劑"><svg viewBox="0 0 80 150" aria-hidden="true"><defs><linearGradient id="glass-'+i+'" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ceebe8" stop-opacity=".72"/><stop offset=".2" stop-color="#fff" stop-opacity=".1"/><stop offset=".65" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#90b9b8" stop-opacity=".4"/></linearGradient><clipPath id="tube-clip-'+i+'"><path d="M21 21H59V117A19 19 0 0 1 21 117Z"/></clipPath></defs>'+
- '<path data-drop class="fall" d="M40 5q-6 8 0 12q6-4 0-12z" fill="#8e5bb5"/>'+
- '<path d="M21 21V117a19 19 0 0 0 38 0V21" fill="#fff" stroke="#7eaaa7" stroke-width="2"/><g clip-path="url(#tube-clip-'+i+')"><rect class="liquid" data-liquid x="21" y="66" width="38" height="70" fill="'+colorless+'"/><ellipse cx="40" cy="66" rx="19" ry="3.3" fill="#fff" opacity=".45"/></g><path d="M21 21V117a19 19 0 0 0 38 0V21" fill="url(#glass-'+i+')" stroke="#8db7b5" stroke-width="1.8"/><ellipse cx="40" cy="21" rx="21" ry="4.5" stroke="#7ca9a6" stroke-width="1.8" fill="#faffff"/><path d="M26 29V116Q26 125 31 130" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".82"/><path d="M18 143H62" stroke="#9ebeb3" stroke-width="5" opacity=".4" stroke-linecap="round"/></svg>'+
+ '<path d="M21 21V117a19 19 0 0 0 38 0V21" fill="#fff" stroke="#7eaaa7" stroke-width="2"/><g clip-path="url(#tube-clip-'+i+')"><rect class="liquid" data-liquid x="21" y="66" width="38" height="70" fill="'+colorless+'"/><ellipse cx="40" cy="66" rx="19" ry="3.3" fill="#fff" opacity=".45"/></g><path d="M21 21V117a19 19 0 0 0 38 0V21" fill="url(#glass-'+i+')" stroke="#8db7b5" stroke-width="1.8"/><ellipse cx="40" cy="21" rx="21" ry="4.5" stroke="#7ca9a6" stroke-width="1.8" fill="#faffff"/><path d="M26 29V116Q26 125 31 130" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".82"/><path d="M18 143H62" stroke="#9ebeb3" stroke-width="5" opacity=".4" stroke-linecap="round"/><path data-drop class="fall" d="M40 5q-6 8 0 12q6-4 0-12z" fill="#8e5bb5"/></svg>'+
  '<span class="tube-label">'+name+'</span><span class="tube-color" data-color>未滴入</span></button>';
 }
-function build(){ $('#rack').innerHTML=keys.map(tube).join('');for(const b of $$('[data-tube]'))b.onclick=()=>apply(b.dataset.tube);render();}
+function build(){
+ $('#rack').innerHTML=keys.map(tube).join('');
+ for(const b of $$('[data-tube]')){
+   let tap=null,handledTouch=-Infinity;
+   b.addEventListener('pointerdown',e=>{
+     if(e.pointerType!=='touch'&&e.pointerType!=='pen'||!e.isPrimary||e.button!==0)return;
+     tap={id:e.pointerId,x:e.clientX,y:e.clientY};
+   });
+   b.addEventListener('pointermove',e=>{if(tap?.id===e.pointerId&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>10)tap=null;});
+   b.addEventListener('pointercancel',e=>{if(tap?.id===e.pointerId)tap=null;});
+   b.addEventListener('pointerup',e=>{
+     if(tap?.id!==e.pointerId)return;
+     const start=tap;tap=null;
+     if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>10||hit(e)!==b)return;
+     // A real touch tap must work even right after releasing a captured drag.
+     handledTouch=performance.now();apply(b.dataset.tube);
+   });
+   b.addEventListener('click',e=>{
+     // Keep mouse and keyboard activation, but don't repeat a touch tap's drop.
+     if(e.detail!==0&&(e.pointerType==='touch'||e.pointerType==='pen'||e.sourceCapabilities?.firesTouchEvents||
+       (!e.pointerType&&performance.now()-handledTouch<700)))return;
+     apply(b.dataset.tube);
+   });
+ }
+ render();
+}
 function copy(){const n=notes[ind];$('#purpose').textContent=n[0];$('#focus').textContent=n[1];$('#coach-message').textContent=n[2];$('#tool-label').textContent=IND[ind]+'滴管';$$('[data-dropper-liquid]').forEach(e=>e.setAttribute('fill',toolColor[ind]));}
 function render(){
  const yielded=tests[ind];copy();$$('[data-ind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ind===ind)));$('#tested-count').textContent='已觀察 '+yielded.size+'／5';$('#fresh-note').textContent=IND[ind]+' 專用試管組・每種指示劑都用新溶液，不混合。';
@@ -26,9 +50,30 @@ function render(){
  $('#reference-note').textContent=ind==='litmus'?'模型中酸性呈紅色、中性紫色、鹼性藍色；實際變色有範圍。':ind==='phenol'?'無色可能酸性或中性，粉紅表示已達酚酞變色的鹼性範圍。顏色不是精密 pH 計。':'廣用指示劑可估計 pH，而非精確量測；此為常見溶液近似值。';
  $('#meaning-text').textContent=!res?'選一支試管滴入'+IND[ind]+'，再比較另一支。':ind==='phenol'&&res.kind!=='base'?'這支呈無色，但無色不能分辨酸性和中性。'+(yielded.has('hcl')&&yielded.has('water')?'稀鹽酸和純水的顏色相同，就是這項限制。':'試試稀鹽酸與純水對照。'):ind==='phenol'?'這支變成'+res.color+'，顯示已進入酚酞變色的鹼性範圍。':ind==='litmus'?'石蕊在'+res.name+'呈'+res.color+'。把酸性、中性與鹼性試管並排看，找出顏色規律。':'這支溶液呈'+res.color+'，模型約 pH '+res.ph+'。由紅橙到藍紫能比較酸鹼性及強弱，不能當精密讀值。';
 }
-const timers=new Map();
-function clearDrops(){for(const id of timers.values())clearTimeout(id);timers.clear();$$('[data-drop]').forEach(e=>e.classList.remove('falling','static'));}
-function apply(k){if(!SOL[k])return;tests[ind].add(k);last[ind]=k;render();const d=$('[data-tube="'+k+'"] [data-drop]');clearTimeout(timers.get(k));d.classList.remove('falling','static');void d.getBoundingClientRect();d.classList.add('falling');if(matchMedia('(prefers-reduced-motion:reduce)').matches)d.classList.add('static');timers.set(k,setTimeout(()=>{d.classList.remove('falling','static');timers.delete(k);},480));}
+const pending=new Map();
+function stopDrop(k){
+ const p=pending.get(k);if(!p)return;clearTimeout(p.timer);if(p.contact)p.drop.removeEventListener('animationend',p.contact);
+ p.drop.classList.remove('falling','static','arrived');pending.delete(k);
+}
+function clearDrops(){for(const k of [...pending.keys()])stopDrop(k);}
+function record(k,group){if(ind!==group)return;tests[group].add(k);last[group]=k;render();}
+function apply(k){
+ if(!SOL[k]||pending.has(k))return;
+ const d=$('[data-tube="'+k+'"] [data-drop]'),group=ind,p={drop:d,contact:null,timer:0};pending.set(k,p);
+ d.classList.remove('falling','static','arrived');void d.getBoundingClientRect();
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){
+   // Respect reduced motion: give immediate feedback without waiting for animation.
+   record(k,group);d.classList.add('falling','static');p.timer=setTimeout(()=>stopDrop(k),220);return;
+ }
+ // Keep the initial liquid until the visible droplet reaches its meniscus.
+ // The foreground drop starts at y=5–17; a 49-unit fall ends exactly at y=66.
+ p.contact=()=>{
+   if(pending.get(k)!==p||ind!==group)return;
+   d.classList.remove('falling');d.classList.add('arrived');
+   record(k,group);p.timer=setTimeout(()=>stopDrop(k),220);
+ };
+ d.addEventListener('animationend',p.contact,{once:true});d.classList.add('falling');
+}
 const tool=$('#dropper');
 function hit(e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('#rack [data-tube]');}
 function clearDrag(){if(!drag)return;drag.ghost?.remove();$$('.tube.over').forEach(b=>b.classList.remove('over'));drag=null;}
