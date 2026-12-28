@@ -19,7 +19,7 @@ async function fill(t,vals){
   for(let i=0;i<vals.length;i++)await ins.nth(i).fill(String(vals[i]));
   await t.p.click('#check');await t.wait(200);
 }
-runDesk('/tools/lab/friction-efficiency/',async t=>{
+runDesk('/tools/lab/friction-efficiency/legacy.html',async t=>{
   assert.match(await t.kicker(),/任務 1/);
   assert.deepEqual(await reads(t),['6','0','0']);
   await toTop(t);

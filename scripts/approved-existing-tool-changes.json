@@ -6687,6 +6687,27 @@
       "approved_blob": "8f7ce788569ab4929ac64140fbcf3a605c45401d",
       "reason": "斜面自由操作：雙坡同高度、同長度與摩擦比較，真實同尺度坡面及拖箱，原模型與舊手冊紀錄保留。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/friction-efficiency/index.html",
+      "baseline_blob": "1f7eded00fbbd7512cb237b1257e7fc52a794878",
+      "approved_blob": "45138d6cdefd3906725ab22ba0c0f2740ed6ec38",
+      "reason": "摩擦與機械效率自由操作：三坡面同距離，拖箱觀察拉力及轉熱、同尺度功與機械效率；原模型、舊手冊與拖曳測試保留。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "e6b0145c02bb992583ff881eea238ba535e68793",
+      "approved_blob": "160f5d51204f69d828b19538f28b9ef885b849fe",
+      "reason": "摩擦與機械效率自由操作：三坡面同距離，拖箱觀察拉力及轉熱、同尺度功與機械效率；原模型、舊手冊與拖曳測試保留。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "8f7ce788569ab4929ac64140fbcf3a605c45401d",
+      "approved_blob": "757f500ce00b83509c8c70bf46c5b26ac4ddb31f",
+      "reason": "摩擦與機械效率自由操作：三坡面同距離，拖箱觀察拉力及轉熱、同尺度功與機械效率；原模型、舊手冊與拖曳測試保留。",
+      "pull_request": null
     }
   ]
 }

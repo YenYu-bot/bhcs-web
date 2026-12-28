@@ -34,9 +34,9 @@ export const standalonePublic = Object.freeze([Object.freeze({
  minutes:'5–15',kind:'自由操作實驗',previousFile:'lab/incline/legacy.html',previousLabel:'舊版斜面研究手冊與原紀錄'
 }),Object.freeze({
  file:'lab/friction-efficiency/',title:'摩擦與機械效率實驗桌',subject:'理化',grade:'國中',unit:'摩擦、功與機械效率',
- description:'同一個木箱、同一個斜面，只換光滑、粗糙、砂紙三種坡面，看拉力做的功有多少變成位能、多少被摩擦變成熱，算出機械效率。',
+ description:'拖動同重量木箱，同距離比較光滑、粗糙、砂紙坡面；觀察轉熱、輸入功、有效功和機械效率。',
  prior:'力、距離、功與單位換算',goals:'公平比較、輸入功與有效功、摩擦轉為熱、機械效率的計算',
- minutes:'15–20',kind:'引導實驗桌'
+ minutes:'5–15',kind:'自由操作實驗',previousFile:'lab/friction-efficiency/legacy.html',previousLabel:'舊版摩擦與機械效率研究手冊與原紀錄'
 }),Object.freeze({
  file:'motion-graphs-desk/',title:'小車運動圖實驗桌',subject:'理化',grade:'國中',unit:'位置、速度與運動圖',
  description:'先觀察小車、讀位置並自己作圖，再以五個案例判讀 x–t、v–t 圖、等加速度、折返及位移與路程。入門與進階紀錄分開保存在目前瀏覽器與網站；私人原型站紀錄不會自動移入官網。',
