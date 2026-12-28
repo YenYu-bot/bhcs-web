@@ -2203,7 +2203,7 @@
     {
       "path": "tools/lab/homeostasis/index.html",
       "baseline_blob": "af42a62e5f288c399d35cd50db58755b7111ca43",
-      "approved_blob": "8bdbc57dc3393994242cd6dc1ea4410c8991088e",
+      "approved_blob": "2c45ed9ac65a02076617070c6572238ca5592baa",
       "reason": "Search indexing: the lab desk replaces its removed 新探究 page, so the noindex tag is replaced by a self canonical and the desk joins the sitemap.",
       "pull_request": null
     },
@@ -2609,7 +2609,7 @@
     {
       "path": "tools/lab/homeostasis/index.html",
       "baseline_blob": "8bdbc57dc3393994242cd6dc1ea4410c8991088e",
-      "approved_blob": "7588b2f2e57bc80a3fbc2922464ff519cc6585c5",
+      "approved_blob": "2c45ed9ac65a02076617070c6572238ca5592baa",
       "reason": "Share preview: og tags and LearningResource JSON-LD added to the lab desk head.",
       "pull_request": null
     },
@@ -6203,6 +6203,27 @@
       "baseline_blob": "48e0cb9801b30a81f0de5092a9077d285b5d9f32",
       "approved_blob": "44f6059d8a24605f27e55e6702b9dad6b80bb233",
       "reason": "Nerve reflex free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/homeostasis/index.html",
+      "baseline_blob": "7588b2f2e57bc80a3fbc2922464ff519cc6585c5",
+      "approved_blob": "2c45ed9ac65a02076617070c6572238ca5592baa",
+      "reason": "Homeostasis free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "d542397f7cbb12d1d61e3ae358a0da2730e0ddd5",
+      "approved_blob": "b5b73a72f223011b6959944acaeda5d6d699d357",
+      "reason": "Homeostasis free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "44f6059d8a24605f27e55e6702b9dad6b80bb233",
+      "approved_blob": "2024009cd7b98560736453eaea1dec5c21398b94",
+      "reason": "Homeostasis free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
       "pull_request": null
     }
   ]
