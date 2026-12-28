@@ -15,7 +15,7 @@
 <title>光合作用實驗桌｜百宏文教</title>
 <meta name="description" content="自由移動檯燈、調整二氧化碳與水溫，即時比較水蘊草的氣泡速率，觀察光合作用的限制因素。">
 <link rel="icon" href="../../../assets/favicon.png">
-<link rel="stylesheet" href="free-play.css?v=1">
+<link rel="stylesheet" href="free-play.css?v=2">
 </head>
 <body>
 <main class="lab">
@@ -88,10 +88,19 @@
 <aside class="side">
   <section class="card observation">
     <h2>即時觀察 <span class="live">LIVE</span></h2>
-    <div class="status"><span>目前的限制情形</span><strong id="limit"></strong><p id="limit-note"></p></div>
     <h3>一次比較一個條件</h3>
     <div class="choices compare-choices" role="group" aria-label="選擇比較條件"><button data-compare="light">光照</button><button data-compare="co2">CO₂</button><button data-compare="temp">水溫</button></div>
     <p id="fixed" class="fixed"></p>
+    <section id="photo-pair" class="photo-pair" aria-label="雙水槽同步比較">
+      <div class="pair-head"><b>雙水槽・同步觀察</b><span id="pair-time">0 秒</span></div>
+      <div id="pair-fixed-controls" class="pair-fixed-controls"></div>
+      <div id="pair-settings" class="choices" role="group" aria-label="右水槽比較條件"></div>
+      <div id="pair-tanks" class="pair-tanks"></div>
+      <div class="pair-clock"><button id="pair-play" aria-pressed="false">▶ 同步播放</button><input id="pair-scrub" type="range" min="0" max="60" step="1" value="0" aria-label="比較經過秒數"><button id="pair-reset" aria-label="重設比較時間">↺</button></div>
+      <div class="pair-interpretation" id="pair-interpretation"></div>
+      <p class="pair-note">每個圓點＝累計 1 個氣泡（非氣體體積）；時間加快 6 倍。兩槽只改一項條件，其他固定。</p>
+    </section>
+    <div class="status"><span>目前的限制情形</span><strong id="limit"></strong><p id="limit-note"></p></div>
     <div id="bars" aria-label="氣泡速率模型比較圖"></div>
     <p class="axis">共用刻度 0–30 個／分鐘</p>
     <p class="micro-note">模型示意；氣泡動畫加快 6 倍。實際氣泡大小及速率會因材料與實驗條件而不同。</p>
@@ -100,6 +109,6 @@
 </div>
 <footer>百宏文教機構 · 自由操作，不記名、不計分。</footer>
 </main>
-<script type="module" src="free-play.mjs?v=1"></script>
+<script type="module" src="free-play.mjs?v=2"></script>
 </body>
 </html>

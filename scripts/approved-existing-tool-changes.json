@@ -6358,6 +6358,13 @@
       "approved_blob": "26b143b6dbbe127af7b18d798131448e39ab8b04",
       "reason": "體內恆定自由觀察增加同期血糖粒子與胰島素訊號對照，保留舊模型紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/photosynthesis/index.html",
+      "baseline_blob": "0d9fd5abffcc321f7386990427419cf52ef485f5",
+      "approved_blob": "a2d03484a6c1543084b3b33bb49861a5260f98de",
+      "reason": "光合作用增加雙水槽同時間氣泡數與視覺對照，保留原單槽操作和模型。",
+      "pull_request": null
     }
   ]
 }

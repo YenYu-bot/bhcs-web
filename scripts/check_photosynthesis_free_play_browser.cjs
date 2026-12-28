@@ -44,8 +44,30 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
     const options={light:[1,2,3],co2:['low','high'],temp:[10,25,40]}[axis];
     const exp=options.map(v=>Math.min((axis==='light'?v:l)*10,(axis==='co2'?v:c)==='low'?20:40)*((axis==='temp'?v:t)===25?1:.5));
     assert.deepEqual(await rates(),exp);assert.equal(Number(await text('#rate')),expected);assert.equal(await p.locator('.bar-row.current').count(),1);
+    const pairs=await p.locator('[data-tank]').evaluateAll(es=>es.map(e=>[JSON.parse(e.dataset.conditions),+e.dataset.rate]));
+    const ref={light:2,co2:'low',temp:25}[axis],rstate={light:l,co2:c,temp:t,[axis]:ref};
+    assert.deepEqual(pairs,[[rstate,Math.min(rstate.light*10,rstate.co2==='low'?20:40)*(rstate.temp===25?1:.5)],[{light:l,co2:c,temp:t},expected]]);
    }
   }
+  // Real paired visible bubble counts, same simulated time and other factors.
+  const pair=()=>p.locator('[data-tank]').evaluateAll(es=>es.map(e=>({rate:+e.dataset.rate,count:+e.dataset.count,time:+e.dataset.time,dots:e.querySelectorAll('.bubble-dots i.emitted').length,bubbles:[...e.querySelectorAll('[data-pair-bubbles] circle')].map(n=>[n.getAttribute('data-pair-emission'),n.getAttribute('cy')])})));
+  const check=async(counts)=>{const a=await pair();assert.deepEqual(a.map(x=>x.count),counts);assert.deepEqual(a.map(x=>x.dots),counts);return a;};
+  const scrub=p.locator('#pair-scrub');
+  await select('temp',25);await select('co2','high');await click('[data-compare=light]');await click('[data-pair-value="3"]');await check([0,0]);await scrub.focus();await p.keyboard.press('End');let high=await check([20,30]);assert.ok(high[1].bubbles.length>high[0].bubbles.length);assert.match(await text('#pair-interpretation'),/B 水槽冒泡較多/);
+  if(process.env.PHOTO_SCREENSHOT){await p.locator('#photo-pair').screenshot({path:process.env.PHOTO_SCREENSHOT+'-paired-high-'+w+'.png',animations:'disabled'});const mask=await p.addStyleTag({content:'#pair-tanks h4,#pair-tanks .pair-count{visibility:hidden!important}'});await p.locator('#pair-tanks').screenshot({path:process.env.PHOTO_SCREENSHOT+'-no-numbers-high-'+w+'.png',animations:'disabled'});await mask.evaluate(e=>e.remove());}
+  if(w===390){
+   await p.evaluate(()=>document.activeElement?.blur());await p.locator('#pair-tanks').scrollIntoViewIfNeeded();await p.waitForTimeout(650);
+   const palette=()=>p.locator('#pair-tanks, #pair-tanks *').evaluateAll(es=>es.map(e=>{const c=getComputedStyle(e);return [c.color,c.backgroundColor,c.borderColor,c.fill,c.stroke,c.opacity]}));
+   const first=await palette(),tanks=p.locator('.pair-tank svg');
+   const bright=[];for(let i=0;i<2;i++)bright.push(await tanks.nth(i).screenshot({animations:'disabled'}));await p.emulateMedia({colorScheme:'dark'});const d=await ctx.newCDPSession(p);await d.send('Emulation.setAutoDarkModeOverride',{enabled:true});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await p.waitForTimeout(300);
+   assert.deepEqual(await palette(),first);for(let i=0;i<2;i++)await assertSamePalette(p,bright[i],await tanks.nth(i).screenshot({animations:'disabled'}),'photosynthesis paired tank '+i,{allowTwoLevelDither:true});
+   await d.detach();await p.emulateMedia({colorScheme:'light'});
+  }
+  await p.locator('[data-pair-fixed=co2]').selectOption('low');assert.equal(await p.locator('[data-compare=light]').getAttribute('aria-pressed'),'true');assert.equal(await text('#co2-value'),'低');await scrub.focus();await p.keyboard.press('End');const low=await check([20,20]);assert.deepEqual(low[0].bubbles,low[1].bubbles);assert.match(await text('#pair-interpretation'),/同時間冒泡數相同/);
+  if(process.env.PHOTO_SCREENSHOT){await p.locator('#photo-pair').screenshot({path:process.env.PHOTO_SCREENSHOT+'-paired-low-'+w+'.png',animations:'disabled'});const mask=await p.addStyleTag({content:'#pair-tanks h4,#pair-tanks .pair-count{visibility:hidden!important}'});await p.locator('#pair-tanks').screenshot({path:process.env.PHOTO_SCREENSHOT+'-no-numbers-low-'+w+'.png',animations:'disabled'});await mask.evaluate(e=>e.remove());}
+  await click('#pair-reset');await check([0,0]);await click('#pair-play');await p.waitForFunction(()=>+document.querySelector('[data-tank=right]').dataset.time>=10);await click('#pair-play');const paused=await pair();assert.ok(paused[0].count>0);assert.equal(paused[0].count,paused[1].count);await p.waitForTimeout(160);assert.deepEqual(await pair(),paused);
+  await click('[data-pair-value="1"]');await check([0,0]);assert.equal(await text('#rate'),'10');
+  await noOverflow();
   await click('#reset');assert.equal(await text('#rate'),'10');await click('#guide-toggle');assert.equal(await p.locator('#coach').isVisible(),false);assert.equal(await p.locator('.purpose').isVisible(),true);await click('#guide-toggle');await noOverflow();
   if(w===390){
    // Capture both regions together at a fixed viewport position. Locator
@@ -79,7 +101,7 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   const before=await p.evaluate(k=>localStorage.getItem(k),key);
   await p.locator('a.lab-brand').click();await p.waitForSelector('#plants path');await select('co2','low');assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),before);
   await p.locator('a[href="legacy.html"]').click();await p.waitForSelector('html[data-notebook-ready]');assert.equal(await text('#note-count'),'1');
-  assert.deepEqual(errors,[]);assert.deepEqual(fail,[]);await ctx.close();console.log('PASS photosynthesis '+w+'px drag, all 18 settings, comparison axes, legacy and palette');
+  assert.deepEqual(errors,[]);assert.deepEqual(fail,[]);await ctx.close();console.log('PASS photosynthesis '+w+'px drag, all 18 settings, paired bubble observations and plateau, comparison axes, legacy and palette');
  }
  // Animation remains live at normal motion; increased rate changes actual
  // bubble emission count, not just the static number or graphic.

@@ -56,6 +56,64 @@ function positionLamp(x){
   lamp.setAttribute('transform','translate('+x+' 0)');
   $('beam-shape').setAttribute('d','M'+(x+60)+' 77L319 65L319 257L'+(x+65)+' 126Z');
 }
+// Matched comparison time, one variable changed. Counts are actual model
+// bubble emissions, not measured gas volume. The original draggable tank stays live.
+let pairTime=0,pairPlaying=false,pairLast=0,pairRAF=0,pairSignature='';
+const refValues={light:2,co2:'low',temp:25},pairState=side=>side==='left'?{...state,[compare]:refValues[compare]}:{...state};
+const pairName=(k,v)=>k==='light'?label(k,v)+'光':k==='co2'?'CO₂ '+label(k,v):label(k,v);
+function buildPair(){
+ const signature=JSON.stringify([compare,state.light,state.co2,state.temp]);
+ if(signature===pairSignature)return;
+ pairSignature=signature;pairTime=0;pairFlow(false);
+ if($('pair-settings').dataset.axis!==compare){$('pair-settings').dataset.axis=compare;$('pair-settings').replaceChildren(...values[compare].map(v=>{const b=document.createElement('button');b.type='button';b.dataset.pairValue=String(v);b.textContent=pairName(compare,v);b.setAttribute('aria-pressed',String(state[compare]===v));b.onclick=()=>set(compare,v);return b;}));}
+ for(const b of $('pair-settings').querySelectorAll('button'))b.setAttribute('aria-pressed',String(String(state[compare])===b.dataset.pairValue));
+ const fixed=$('pair-fixed-controls'),names={light:'固定光照',co2:'固定 CO₂',temp:'固定水溫'};
+ if(fixed.dataset.axis!==compare){fixed.dataset.axis=compare;fixed.replaceChildren(...Object.keys(values).filter(k=>k!==compare).map(k=>{
+  const row=document.createElement('label'),title=document.createElement('span'),input=document.createElement('select');title.textContent=names[k];input.dataset.pairFixed=k;input.setAttribute('aria-label',names[k]);
+  for(const v of values[k]){const option=document.createElement('option');option.value=String(v);option.textContent=pairName(k,v);input.append(option);}
+  input.onchange=()=>{state={...state,[k]:k==='co2'?input.value:Number(input.value)};render();};row.append(title,input);return row;
+ }));}
+ for(const input of fixed.querySelectorAll('select'))input.value=String(state[input.dataset.pairFixed]);
+
+ $('pair-tanks').replaceChildren();
+ for(const side of ['left','right']){
+  const st=pairState(side),r=photo(st),panel=document.createElement('article');panel.className='pair-tank';panel.dataset.tank=side;panel.dataset.rate=String(r.rate);panel.dataset.conditions=JSON.stringify(st);
+  panel.innerHTML=`<h4>${side==='left'?'A 參考':'B 目前'}・${pairName(compare,st[compare])}</h4><svg viewBox="0 0 144 146" role="img" aria-label="${side==='left'?'A 參考':'B 目前'}水蘊草冒泡"></svg><div class="pair-count"><span>累計冒泡</span><b data-pair-count>0</b></div><div class="bubble-dots" aria-hidden="true">${'<i></i>'.repeat(30)}</div>`;
+  $('pair-tanks').append(panel);const v=panel.querySelector('svg');
+  svg('rect',{x:4,y:31,width:135,height:109,rx:12,fill:'#c9eff6',stroke:'#69adc6','stroke-width':1.5},v);
+  svg('path',{d:'M5 33Q39 37 70 33T138 33',stroke:'#8ec3d4','stroke-width':1.6,fill:'none'},v);
+  svg('path',{d:'M5 130Q70 120 139 130V138H5Z',fill:'#d8c79e'},v);
+  const gl=svg('g',{'data-pair-lamp':st.light},v);
+  svg('path',{d:'M54 4H90L96 18H48Z',fill:'#f1ce68',stroke:'#b68929','stroke-width':1.5},gl);
+  for(let j=0;j<st.light;j++)svg('path',{d:`M${59-j*3} 20L${49-j*11} 52M${85+j*3} 20L${95+j*11} 52`,stroke:'#efbc39','stroke-width':2.5,opacity:.82,'stroke-linecap':'round'},gl);
+  const plants=svg('g',{'data-pair-plants':'true'},v);
+  for(const [x,h,lean,seed] of [[41,65,-7,5],[72,78,7,14],[101,59,-4,23]])elodea(svg,plants,{x,y:132,h,lean,seed,scale:.72});
+  const tempColor=st.temp===10?'#318ac9':st.temp===40?'#e15f45':'#28a47e',top={10:86,25:69,40:50}[st.temp];
+  svg('rect',{x:122,y:45,width:7,height:66,rx:3.5,fill:'#fff',stroke:'#759cac'},v);svg('rect',{x:124,y:top,width:3,height:108-top,rx:1.5,fill:tempColor},v);svg('circle',{cx:125.5,cy:112,r:5.2,fill:tempColor,stroke:'#6f9aaa'},v);
+  svg('g',{'data-pair-bubbles':'true'},v);
+ }
+ updatePair();
+}
+function updatePair(){
+ $('pair-time').textContent=Math.floor(pairTime)+' 秒';$('pair-scrub').value=Math.floor(pairTime);
+ const amounts=[];
+ for(const panel of $('pair-tanks').querySelectorAll('[data-tank]')){
+  const st=pairState(panel.dataset.tank),rate=photo(st).rate,n=Math.min(30,Math.floor(pairTime*rate/60+1e-9));amounts.push(n);
+  panel.dataset.count=n;panel.dataset.time=pairTime.toFixed(3);panel.querySelector('[data-pair-count]').textContent=n+' 個';
+  [...panel.querySelectorAll('.bubble-dots i')].forEach((dot,i)=>dot.classList.toggle('emitted',i<n));
+  const group=panel.querySelector('[data-pair-bubbles]');group.replaceChildren();
+  for(let i=1;i<=n;i++){const age=pairTime-i*60/rate;if(age>=12||age<0)continue;
+   const x=25+(i*31)%84+2*Math.sin(age+.5*i),y=91-56*age/12;
+   svg('circle',{cx:x.toFixed(2),cy:y.toFixed(2),r:4.5+(i%3)*.6,fill:'#fff','fill-opacity':.88,stroke:'#2b96b8','stroke-width':1.35,'data-pair-emission':i},group);}
+ }
+ $('pair-interpretation').textContent=pairTime<1?'按同步播放，或拖時間比較氣泡。':pairTime>=60?(amounts[0]===amounts[1]?'同時間冒泡數相同，本模型的速率沒有增加。':(amounts[1]>amounts[0]?'B 水槽冒泡較多，模型速率較快。':'A 水槽冒泡較多，模型速率較快。')):'觀察兩水槽的氣泡產生快慢。';
+}
+function pairFlow(on){cancelAnimationFrame(pairRAF);pairPlaying=on;pairLast=0;$('pair-play').setAttribute('aria-pressed',String(on));$('pair-play').textContent=on?'Ⅱ 暫停':pairTime>=60?'▶ 再比較':'▶ 同步播放';if(on)pairRAF=requestAnimationFrame(pairTick);}
+function pairTick(now){if(!pairPlaying)return;const dt=pairLast?Math.min(.1,(now-pairLast)/1000):0;pairLast=now;pairTime=Math.min(60,pairTime+dt*6);updatePair();if(pairTime>=60)pairFlow(false);else pairRAF=requestAnimationFrame(pairTick);}
+function resetPair(){pairTime=0;pairFlow(false);updatePair();}
+$('pair-play').onclick=()=>{if(pairPlaying){pairFlow(false);return;}if(pairTime>=60)resetPair();pairFlow(true);};
+$('pair-scrub').oninput=e=>{pairTime=+e.target.value;pairFlow(false);updatePair();};
+$('pair-reset').onclick=resetPair;
 function render(){
   const r=photo(state);rate=r.rate;
   if(!gesture)positionLamp(xFor(state.light));
@@ -86,13 +144,14 @@ function render(){
     const n=document.createElement('strong');n.textContent=String(result);
     row.append(name,track,n);row.setAttribute('aria-label',name.textContent+' '+result+' 個／分鐘'+(state[compare]===v?'，目前設定':''));return row;
   }));
-  $('coach-message').textContent=compare==='temp'?'固定光照和 CO₂，換成 10°C 或 40°C，比比氣泡速度。':compare==='co2'?'試試強光下切換 CO₂ 高、低，觀察速率是否改變。':'把檯燈往右拖近水蘊草，觀察每分鐘氣泡數。再試 CO₂ 低時的強光。';
+  buildPair();
+  $('coach-message').textContent=compare==='temp'?'固定光照和 CO₂，換水溫，再同步播放雙水槽。':compare==='co2'?'試試強光下 CO₂ 高、低，看看同步冒泡差異。':'把檯燈往光強方向拖，試雙水槽同期冒泡；再降低 CO₂ 比較。';
 }
 function set(key,value){state={...state,[key]:value};compare=key;render();}
 for(const b of document.querySelectorAll('[data-setting]'))b.addEventListener('click',()=>{const k=b.dataset.setting;set(k,k==='co2'?b.dataset.value:Number(b.dataset.value));});
 for(const b of document.querySelectorAll('[data-compare]'))b.addEventListener('click',()=>{compare=b.dataset.compare;render();});
 $('guide-toggle').addEventListener('click',()=>{guide=!guide;$('coach').hidden=!guide;$('guide-toggle').setAttribute('aria-pressed',String(guide));$('guide-toggle').textContent=guide?'余老師引導 ✓':'余老師引導';});
-$('reset').addEventListener('click',()=>{state={...initial};compare='light';gesture=null;render();setMotion();});
+$('reset').addEventListener('click',()=>{state={...initial};compare='light';gesture=null;pairSignature='';render();setMotion();});
 function point(e){
   const pt=scene.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(scene.getScreenCTM().inverse());
 }
