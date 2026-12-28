@@ -6750,6 +6750,13 @@
       "approved_blob": "051fd7e04c2eee43f8a461aca7581f848e8d7498",
       "reason": "原子結構自由操作：保留參考原子並拖放粒子比較元素、同位素及電荷；原模型和舊紀錄保留。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/lever/index.html",
+      "baseline_blob": "02a93f213f8a63646504219f448b7b9234ca0d56",
+      "approved_blob": "3a8bbeacaab41689a40c989c0df23865eb4f557a",
+      "reason": "槓桿首頁亮色回歸：不透明頁首與純色標誌消除強制深色合成抖色，保留原始檢查門檻。",
+      "pull_request": null
     }
   ]
 }
