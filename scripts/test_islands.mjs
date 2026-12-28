@@ -62,7 +62,7 @@ await flush();
 test('the map shows four islands and the dock without errors',()=>{
   assert.deepEqual(errors,[]);
   assert.equal(pins().length,5);
-  assert.match(pins()[1].textContent,/國中島171 項/);
+  assert.match(pins()[1].textContent,/國中島172 項/);
 });
 pins()[1].click();await flush();
 test('entering 國中島 shows its five subject areas',()=>{
@@ -113,7 +113,7 @@ const field=document.getElementById('resource-search');field.value='透鏡';fiel
 test('search results show on the map: only 國中島 keeps matches',()=>{
   const dims=pins().slice(0,4).map(p=>p.classList.contains('dim'));
   assert.deepEqual(dims,[true,false,true,true]);
-  assert.match(pins()[1].textContent,/ \/ 171 項/);
+  assert.match(pins()[1].textContent,/ \/ 172 項/);
 });
 test('while searching, the 第一次來？ dock and the featured picks are both hidden',()=>{
   assert.equal(pins().length,4,'dock pin hidden');
@@ -137,6 +137,9 @@ test('every link in the resource list can be reached from the islands',()=>{
 });
 test('VocabMaster is on 國小島, 國中島 and 高中島',()=>{
   assert.deepEqual(reached.get('https://yenyu-bot.github.io/vocabmaster/'),['elem-eng','jh-eng','hs-eng']);
+});
+test('百宏英文 is on the same three islands, next to VocabMaster',()=>{
+  assert.deepEqual(reached.get('https://yenyu-bot.github.io/vocabmaster/trial.html'),['elem-eng','jh-eng','hs-eng']);
 });
 test('the map explains that cross-level items make the island totals add up to more than the total',()=>{
   const total=document.querySelectorAll('.res-sec .tpills > a, .res-sec .science-category li > a').length;

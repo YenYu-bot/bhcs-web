@@ -11,6 +11,7 @@ const links=[...original.querySelectorAll(selector)];
 const contracts=[
  ['gept-entry-note','AKfycbzFOHfIic9mrBdJEw69B5IINKacgAlr7Ivxk9p1qIHfAR-RDeQUXN8508vn85RxmoD9zw',['姓名必填','班級選填','麥克風','交卷時會上傳錄音供老師評閱']],
  ['vocab-entry-note','https://yenyu-bot.github.io/vocabmaster/',['帳號登入','練習進度與積分','請洽老師']],
+ ['baihong-english-entry-note','https://yenyu-bot.github.io/vocabmaster/trial.html',['百宏學生','帳號登入','學號','請洽老師']],
  ['phonics-entry-note','https://yenyu-bot.github.io/bhcs-phonics/',['不用登入','不會上傳','錄的聲音只存在那台電腦']],
  ['cap-entry-note','AKfycby3GGiT4EzfyhmUBirNQSTrM3Cgnj24pSm21iqfDgD4AbuJ4J0ZhE2M0miKjVPl7ugBwg',['姓名','班級','系統公告','老師覆核','閱讀與聽力']],
  ['gsat-entry-note','AKfycbxi11grwSKRsF7KwjoCRkE6b6t05K1n1gWcU2Pvyt3-AquVmLezYRqY31MEI_3V3wzx',['姓名','班級','系統公告','非選擇題','老師評閱']]
@@ -26,7 +27,7 @@ test('metadata and visible prose avoid blanket anonymous/no-data claims',()=>{
 test('every external entry has visible, adjacent and accessible disclosure without JS',()=>{
  const external=links.filter(a=>/^https?:/.test(a.getAttribute('href')));assert.equal(external.length,contracts.length);
  for(const [id,key,words] of contracts){
-  const a=external.find(a=>a.href.includes(key));assert.ok(a,key);assert.equal(a.getAttribute('aria-describedby'),id);
+  const a=external.find(a=>key.startsWith('https:')?a.getAttribute('href')===key:a.href.includes(key));assert.ok(a,key);assert.equal(a.getAttribute('aria-describedby'),id);
   const note=original.getElementById(id);assert.ok(note);assert.equal(a.nextElementSibling,note);assert.ok(note.classList.contains('resource-entry-note'));assert.equal(note.hidden,false);assert.equal(note.getAttribute('aria-hidden'),null);
   for(const word of words)assert.ok(note.textContent.includes(word),`${id}: ${word}`);
   assert.match(note.textContent,/保存期限、查閱與刪除方式請洽櫃檯 04-2232-0448/,`${id}: policy contact`);
