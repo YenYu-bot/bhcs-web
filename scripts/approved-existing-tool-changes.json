@@ -6344,6 +6344,13 @@
       "approved_blob": "e31e42581ad101dc44e73ed3bdee0009827972f8",
       "reason": "Circulation synchronized visible heart beats and output comparison, original route and notebook preserved.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/ecosystem/index.html",
+      "baseline_blob": "572bc810698b38a94d4684cae6eaad3bf21ff799",
+      "approved_blob": "32c62b1e71f9b473a4330d439b0a80f73934351e",
+      "reason": "Ecosystem concrete observation questions, energy transfer meaning and fixed resource-limited population comparison.",
+      "pull_request": null
     }
   ]
 }
