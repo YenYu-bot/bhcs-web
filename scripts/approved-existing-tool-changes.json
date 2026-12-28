@@ -6120,6 +6120,27 @@
       "approved_blob": "4d0deebfca8db594cc71df6d33bac9580fc2f56c",
       "reason": "Earthquake free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/genetics/index.html",
+      "baseline_blob": "7ac7a859efd10fb3f9c44cff8bae0465e76ad895",
+      "approved_blob": "2bcf03ef492174cc0e78cf6fa83d0c2594934043",
+      "reason": "Genetics free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "9e54b0721299fd981a349fa6b5d396de5617cd76",
+      "approved_blob": "ecb480eb0e4eab1a6ba8ff8b557543a83e20e120",
+      "reason": "Genetics free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "4d0deebfca8db594cc71df6d33bac9580fc2f56c",
+      "approved_blob": "2f966a27c6ca7c1f03672d8d47cd3bbed269f17d",
+      "reason": "Genetics free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
     }
   ]
 }
