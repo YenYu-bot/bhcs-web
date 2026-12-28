@@ -6757,6 +6757,27 @@
       "approved_blob": "3a8bbeacaab41689a40c989c0df23865eb4f557a",
       "reason": "槓桿首頁亮色回歸：不透明頁首與純色標誌消除強制深色合成抖色，保留原始檢查門檻。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/newton/index.html",
+      "baseline_blob": "d12c2f76312df3ef787758e54f1e72333bdf63a8",
+      "approved_blob": "051d4827ff55ef8521ad8fdd5def69654acc32cf",
+      "reason": "力與運動自由操作：雙軌同時間同尺度，四項自訂變數及動態比較，保留舊版、模型、紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "cb693adc6dff4e04c625153121b97c3bc6d2dfc9",
+      "approved_blob": "9d7436fca6bf1d78f9605dc0c94e4fd80a119f18",
+      "reason": "力與運動自由操作：雙軌同時間同尺度，四項自訂變數及動態比較，保留舊版、模型、紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "051fd7e04c2eee43f8a461aca7581f848e8d7498",
+      "approved_blob": "56391a010039baf2f44994e3713c640a7311da7c",
+      "reason": "力與運動自由操作：雙軌同時間同尺度，四項自訂變數及動態比較，保留舊版、模型、紀錄。",
+      "pull_request": null
     }
   ]
 }

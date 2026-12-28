@@ -431,3 +431,10 @@ test('atom free-play gate retains original shared desk and notebook',()=>{
  assert.ok(fs.readFileSync(path.join(root,'scripts/check_lab_desks_browser.cjs'),'utf8').includes("id==='atom'||id==='balance'"));
  assert.ok(fs.readFileSync(path.join(root,'scripts/check_science_notebook_browser.cjs'),'utf8').includes("station==='atom'?'#atom-scenes [data-side=B] svg'"));
 });
+
+test('newton free-play gate retains original shared desk and notebook',()=>{
+ assert.equal(count(jobs['science-stations'].text,'node scripts/check_newton_free_play_browser.cjs'),1);
+ assert.ok(fs.existsSync(path.join(root,'scripts/check_newton_free_play_browser.cjs')));
+ assert.ok(fs.readFileSync(path.join(root,'scripts/check_lab_desks_browser.cjs'),'utf8').includes("id==='newton'||id==='atom'"));
+ assert.ok(fs.readFileSync(path.join(root,'scripts/check_science_notebook_browser.cjs'),'utf8').includes("station==='newton'?'#scenes [data-side=B] .cart'"));
+});
