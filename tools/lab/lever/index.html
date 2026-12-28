@@ -10,119 +10,23 @@
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/lever/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"槓桿實驗桌","description":"動手掛砝碼，看槓桿往哪邊倒，找出讓兩邊平衡的規律。","url":"https://www.bhcs.com.tw/tools/lab/lever/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<meta name="theme-color" content="#F2FBFF">
 <title>槓桿實驗桌｜百宏文教</title>
 <meta name="description" content="動手掛砝碼，看槓桿往哪邊倒，找出讓兩邊平衡的規律。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="./lever.css">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<header class="lab-bar">
-  <a class="lab-brand" href="../../science/">百宏 · 小小研究員</a>
-  <h1 class="lab-title">槓桿實驗桌</h1>
-  <ol class="lab-steps" id="steps" aria-label="任務進度"></ol>
-  <div class="lab-bar-actions">
-    <button type="button" class="btn-ghost" id="why">為什麼？</button>
-    <button type="button" class="btn-dark" id="open-notes">研究手冊 <span class="badge" id="note-count">0</span></button>
-  </div>
-</header>
-
-<main class="stage" id="stage">
-  <div class="scene-area">
-    <div class="readouts" aria-label="兩側力矩">
-      <div class="reading"><span class="reading-label">左邊力矩</span><span class="reading-num num" id="left-num">0</span><span class="reading-unit">N·cm</span><span class="reading-formula" id="left-formula"></span></div>
-      <span class="sign num" id="sign" aria-hidden="true">=</span>
-      <div class="reading right"><span class="reading-label">右邊力矩</span><span class="reading-num num" id="right-num">0</span><span class="reading-unit">N·cm</span><span class="reading-formula" id="right-formula"></span></div>
-    </div>
-    <div class="scene-wrap">
-      <p class="unit-chip" aria-label="單位換算：1 公斤重等於 10 牛頓，每個砝碼 0.5 公斤重等於 5 牛頓"><span>換算</span><b>1 公斤重 ＝ 10 N</b><span>一個砝碼 0.5 公斤重 ＝ 5 N</span></p>
-      <svg id="scene" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="group" aria-label="槓桿實驗桌：木板中央是支點，左右各有 10 個掛點，每格 5 公分">
-        <image href="../../../assets/science/props/bg-physics-bench.webp" x="-877" y="-768" width="2755" height="1668" preserveAspectRatio="none" aria-hidden="true"/>
-        <g aria-hidden="true">
-          <rect x="400" y="500" width="200" height="26" rx="8" fill="#C48E4C" stroke="#23304A" stroke-width="4"/>
-          <rect x="475" y="290" width="50" height="214" fill="#D9A867" stroke="#23304A" stroke-width="4"/>
-          <image href="../../../assets/science/props/prop-lever-fulcrum.webp" x="436" y="199" width="128" height="97"/>
-        </g>
-        <g id="beam"></g>
-        <g id="hang"></g>
-        <g id="ghost" aria-hidden="true" pointer-events="none"></g>
-        <g id="drag" aria-hidden="true" pointer-events="none"></g>
-      </svg>
-    </div>
-  </div>
-
-  <aside class="panel" aria-label="任務、余老師與操作">
-    <section class="task" id="task" aria-live="polite">
-      <span class="task-kicker" id="task-kicker">任務 1 / 5</span>
-      <h2 class="task-title" id="task-title"></h2>
-      <p class="task-goal" id="task-goal"></p>
-      <div class="task-row"><button type="button" id="task-reset">重來這一步</button><button type="button" class="go" id="task-go" hidden></button><button type="button" class="clear" id="clear-records">清空紀錄</button></div>
-    </section>
-    <div class="teacher" id="teacher">
-      <div class="teacher-pic" id="teacher-pic" data-pose="point" role="img" aria-label="余老師"></div>
-      <div class="bubble" id="bubble"></div>
-    </div>
-
-    <section class="dock" aria-label="操作">
-      <div class="tray-box">
-        <span class="dock-label">砝碼盤 <small>每個 5 N，拖到木板上</small></span>
-        <div class="tray" id="tray"></div>
-      </div>
-      <div class="picker" id="picker">
-        <span class="dock-label" id="pick-label">點一個砝碼來移動</span>
-        <div class="picker-btns">
-          <button type="button" class="btn-soft" id="move-left">◀ 5 cm</button>
-          <button type="button" class="btn-soft" id="move-right">5 cm ▶</button>
-          <button type="button" class="btn-soft" id="to-tray">放回盤子</button>
-        </div>
-      </div>
-      <button type="button" class="btn-main" id="save">收下這次觀察</button>
-    </section>
-
-    <section class="evidence" id="evidence" aria-labelledby="evidence-title">
-      <div class="evidence-head"><h2 id="evidence-title">我的證據</h2><span><span id="ev-count">0</span> 張</span></div>
-      <p class="evidence-empty" id="ev-empty">做出結果後按「收下這次觀察」，卡片會飛到這裡。</p>
-      <ol class="chips" id="chips"></ol>
-    </section>
-  </aside>
-</main>
-
-<p class="sr-only" id="live" role="status" aria-live="polite"></p>
-
-<dialog id="why-dialog" aria-labelledby="why-title">
-  <h2 id="why-title">為什麼會平衡？</h2>
-  <p><b>力矩 ＝ 力 × 力臂。</b>力臂是支點到掛點的距離。左右兩邊的力矩一樣大，槓桿就不會開始轉動。</p>
-  <ul>
-    <li>每個砝碼 0.5 kg，重 5 N（g＝10 N/kg）。</li>
-    <li>掛點每格 5 cm，兩邊各 50 cm；同一個掛點最多掛 4 個。</li>
-    <li>這是理想模型：支點在正中間、木板不計重量、砝碼垂直往下拉。</li>
-    <li>木板傾斜只表示「放開時一開始會往哪邊轉」，不是真的停下來的角度。</li>
-  </ul>
-  <div class="dialog-actions"><button type="button" class="btn-main" data-close>知道了</button></div>
-</dialog>
-
-<dialog id="notes-dialog" aria-labelledby="notes-title">
-  <h2 id="notes-title">研究手冊</h2>
-  <p class="notes-tip">每一張都是你親手收下的證據。比較兩張，看看只改了什麼、力矩怎麼跟著變。</p>
-  <div class="notes-scroll"><table class="notes-table"><thead><tr><th>#</th><th>步驟</th><th>左邊</th><th>右邊</th><th>結果</th></tr></thead><tbody id="notes-body"></tbody></table></div>
-  <div class="dialog-actions">
-    <button type="button" class="btn-soft" id="reset-all">清除紀錄重新開始</button>
-    <button type="button" class="btn-main" data-close>關閉</button>
-  </div>
-</dialog>
-
-<dialog id="finish-dialog" aria-labelledby="finish-title">
-  <p class="finish-kicker">槓桿實驗桌 · 全部完成</p>
-  <h2 id="finish-title">你找到槓桿平衡的規律了！</h2>
-  <div class="stars" id="stars" aria-label="完成 4 個任務中的 4 個"></div>
-  <div class="finish-rule">左邊「力 × 力臂」＝ 右邊「力 × 力臂」，槓桿就平衡。</div>
-  <ul class="finish-list" id="finish-list"></ul>
-  <div class="dialog-actions">
-    <button type="button" class="btn-soft" data-close>繼續自由探索</button>
-    <a class="btn-main" href="../../science/">回研究站</a>
-  </div>
-</dialog>
-
-<script type="module" src="./lever.js"></script>
-</body>
-</html>
+<body><main class="lab">
+<header class="head"><div class="brand"><span class="mark">⚖</span><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="links"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>槓桿實驗室</h1><p class="sub">從砝碼盤取砝碼掛上木板，移近或遠離支點，觀察哪邊先往下轉。</p>
+<div class="board"><section class="card workbench"><div class="stage-head"><h2><span></span><b>自由掛砝碼</b></h2><span class="hint">初始轉向示意</span></div>
+<div class="purpose"><div><b>實驗目的</b><span>找出力的大小與力臂長度如何影響槓桿平衡。</span></div><div><b>觀察重點</b><span>木板向哪側傾倒；兩邊力矩是否相等。</span></div></div>
+<div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message">把右側砝碼移近支點，再比較木板傾倒方向。</p></div></div>
+<div class="visual"><div class="scene-head"><strong>每個砝碼 5 N｜每格 5 cm</strong><span>從水平靜止釋放</span></div><div id="stage-scene"><svg id="scene" viewBox="0 0 760 310" role="img" aria-label="槓桿木板與兩側掛點"><defs><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#e6bd7d"/><stop offset="1" stop-color="#ad783d"/></linearGradient><linearGradient id="iron" x2="0" y2="1"><stop stop-color="#cad8e2"/><stop offset="1" stop-color="#608398"/></linearGradient></defs><g id="rig"></g></svg><div id="scene-result" aria-live="polite"></div><div class="quick-moments"><span>左力矩 <b id="quick-left"></b></span><span>右力矩 <b id="quick-right"></b></span></div></div>
+<div class="hook-note">拖曳砝碼到掛點；也可先選砝碼，再點掛點或用下方位置滑桿精調。</div><p class="micro-note">力矩以木板水平時的垂直向下重力計算；傾斜角只表示初始轉向，不代表最後角度。</p></div>
+<div class="control-box"><div class="control-heading"><strong>砝碼盤與已掛砝碼</strong><div><button id="reset">原始平衡</button><button id="clear">全部取下</button></div></div><div id="weights" class="weight-grid"></div><div class="selected-line"><strong id="selected-name">已選砝碼</strong><span id="selected-position"></span></div>
+<div class="slot-controls"><button id="left">← 左移 5</button><input id="position" type="range" min="-50" max="50" step="5" value="0" aria-label="所選砝碼掛點位置"><button id="right">右移 5 →</button></div><div class="position-scale"><span>左 50 cm</span><span>0</span><span>右 50 cm</span></div><div class="action-row"><button id="center">掛到支點 0 cm</button><button id="return-tray">放回砝碼盤</button></div></div>
+</section><aside class="card observation"><h2>即時觀察<span>LIVE</span></h2><div id="comparison"></div><div class="meaning"><strong id="meaning-title"></strong><p id="meaning"></p></div></aside></div>
+<footer>百宏文教機構・自由操作，不記名、不計分・忽略木板自重力矩與支點摩擦；舊筆記仍保留</footer></main>
+<noscript>此實驗需要 JavaScript。</noscript><script type="module" src="free-play.mjs?v=1"></script></body></html>

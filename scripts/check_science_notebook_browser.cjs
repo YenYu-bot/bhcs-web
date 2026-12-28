@@ -32,17 +32,23 @@ const server = http.createServer((req, res) => {
 });
 
 async function row(page, key) {
-  return page.evaluate(key => new Promise((resolve, reject) => {
-    const opening = indexedDB.open('bhcs.lab.notebooks.v1', 1);
-    opening.onerror = () => reject(opening.error);
-    opening.onsuccess = () => {
-      const db = opening.result;
-      const tx = db.transaction('notebooks', 'readonly');
-      const get = tx.objectStore('notebooks').get(key);
-      tx.oncomplete = () => { db.close(); resolve(get.result); };
-      tx.onabort = () => { db.close(); reject(tx.error); };
-    };
-  }), key);
+  return page.evaluate(async key => {
+    // An unvisited free-play page may be the very first station. A read-only
+    // check must not create the database (or an empty version-1 schema).
+    if (!(await indexedDB.databases()).some(db => db.name === 'bhcs.lab.notebooks.v1')) return undefined;
+    return new Promise((resolve, reject) => {
+      const opening = indexedDB.open('bhcs.lab.notebooks.v1', 1);
+      opening.onerror = () => reject(opening.error);
+      opening.onsuccess = () => {
+        const db = opening.result;
+        if (!db.objectStoreNames.contains('notebooks')) { db.close(); reject(new Error('notebook store missing')); return; }
+        const tx = db.transaction('notebooks', 'readonly');
+        const get = tx.objectStore('notebooks').get(key);
+        tx.oncomplete = () => { db.close(); resolve(get.result); };
+        tx.onabort = () => { db.close(); reject(tx.error); };
+      };
+    });
+  }, key);
 }
 
 async function clearDesk(page, station) {
@@ -78,9 +84,9 @@ async function waitForRow(page, key, matches, label, timeoutMs = 2500) {
     }, stations);
     for (const [station, key] of Object.entries(stations)) {
       await page.goto(`${origin}/tools/lab/${station}/`);
-      if (['pressure','buoyancy','reaction-rate','solubility','heat','reflection-refraction','neutralization','indicator','lens','mirror','color','eye','wave-sound','wave','spring-friction'].includes(station)) {
+      if (['pressure','buoyancy','reaction-rate','solubility','heat','reflection-refraction','neutralization','indicator','lens','mirror','color','eye','wave-sound','wave','spring-friction','lever'].includes(station)) {
         // The default free-play entry must not import or rewrite old notebook data.
-        await page.locator(station==='solubility'?'#beakers [data-cup]':station==='heat'?'#samples [data-config]':station==='reflection-refraction'?'#scenes [data-media]':station==='neutralization'?'#samples [data-cup]':station==='indicator'?'#rack [data-tube]':station==='color'?'#palette-controls [data-color-key]':station==='eye'?'#scene #focus-dot':station==='wave-sound'?'#waves [data-particle]':station==='wave'?'#travel-wave .rope':station==='spring-friction'?'#scenes [data-side=B]':'#scene [data-handle]').first().waitFor({state:'attached'});
+        await page.locator(station==='solubility'?'#beakers [data-cup]':station==='heat'?'#samples [data-config]':station==='reflection-refraction'?'#scenes [data-media]':station==='neutralization'?'#samples [data-cup]':station==='indicator'?'#rack [data-tube]':station==='color'?'#palette-controls [data-color-key]':station==='eye'?'#scene #focus-dot':station==='wave-sound'?'#waves [data-particle]':station==='wave'?'#travel-wave .rope':station==='spring-friction'?'#scenes [data-side=B]':station==='lever'?'#scene [data-weight]':'#scene [data-handle]').first().waitFor({state:'attached'});
         assert.equal(await page.locator(ready).count(),0,'free play does not open a notebook');
         assert.equal(await row(page,key),undefined,'free play does not create a notebook row');
         assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key), {qa:key});
