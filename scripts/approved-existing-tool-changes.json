@@ -6799,6 +6799,27 @@
       "approved_blob": "4bede6d2ede0b638309dc24a7d6ce306986232c5",
       "reason": "電路自由操作：雙電路同時比較接法、燈泡亮度、開關和電池，保留原模型與紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/electric-power/index.html",
+      "baseline_blob": "0c9aa947e202af928f2d746f42dffe6b66e53dad",
+      "approved_blob": "34f4a96b88f57175444c158d14b99dbd741f704d",
+      "reason": "電流熱效應自由操作：雙燒杯同步升溫、電度表比較，保留原模型及紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "d0c053d3537028adaa2b8e2c88225543d335f54d",
+      "approved_blob": "5755cf78307aa9041956bb4c7c22fadc04f2d232",
+      "reason": "電流熱效應自由操作：雙燒杯同步升溫、電度表比較，保留原模型及紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "4bede6d2ede0b638309dc24a7d6ce306986232c5",
+      "approved_blob": "d52a2b12b9f095ec77b8b464d7fc5f7f746bf64c",
+      "reason": "電流熱效應自由操作：雙燒杯同步升溫、電度表比較，保留原模型及紀錄。",
+      "pull_request": null
     }
   ]
 }
