@@ -96,8 +96,8 @@ export const primaryLabDesks=Object.freeze([
 
 export const mirrorLabDesk=Object.freeze({
  file:'lab/mirror/',title:'面鏡成像實驗桌',subject:'理化',grade:'國中',unit:'光學與面鏡成像',
- description:'比較平面鏡、凸面鏡與凹面鏡。切換凹面鏡的五種物距，比較焦點內外，並用光屏檢查能否接到實像。',
- minutes:'15–25',kind:'引導實驗桌'
+ description:'自由拖動蠟燭與鏡前光屏，切換平面鏡、凸面鏡與凹面鏡，觀察反射光路、實虛像與對焦。',
+ minutes:'5–15',kind:'自由操作實驗',previousFile:'lab/mirror/legacy.html',previousLabel:'舊版面鏡成像研究手冊與原紀錄'
 });
 
 
