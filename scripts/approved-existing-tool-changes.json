@@ -6309,6 +6309,13 @@
       "approved_blob": "08ed651754d4f69f11bd2aeaaf56d74e26fad095",
       "reason": "Reaction rate free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/ecosystem/index.html",
+      "baseline_blob": "b7541cb9c256f260671d53a579f9849f5e2c1116",
+      "approved_blob": "572bc810698b38a94d4684cae6eaad3bf21ff799",
+      "reason": "Ecosystem visible energy units and parallel rabbit population playback, original model and notebook preserved.",
+      "pull_request": null
     }
   ]
 }
