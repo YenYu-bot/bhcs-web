@@ -10,15 +10,24 @@
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/balance/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"化學反應式平衡實驗桌","description":"調整係數，數一數兩邊每種原子的個數，把氫氣燃燒、合成氨與甲烷燃燒的反應式平衡。","url":"https://www.bhcs.com.tw/tools/lab/balance/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<meta name="theme-color" content="#F2FBFF">
 <title>化學反應式平衡實驗桌｜百宏文教</title>
 <meta name="description" content="調整係數，數一數兩邊每種原子的個數，把氫氣燃燒、合成氨與甲烷燃燒的反應式平衡。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<body><main class="lab">
+<header class="head"><div class="brand"><span class="mark">⚗</span><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="links"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>化學反應式平衡實驗室</h1><p class="sub">自由增減分子，把反應前後的原子一一對上。</p>
+<div class="modes" role="group" aria-label="反應種類"><button data-rx="water" aria-pressed="true">氫氣燃燒</button><button data-rx="ammonia" aria-pressed="false">合成氨</button><button data-rx="methane" aria-pressed="false">甲烷燃燒</button></div>
+<div class="board"><section class="card workbench"><div class="stage-head"><h2><span></span>分子配對工作臺</h2><button id="reset">重設</button></div>
+<div class="purpose"><div><b>實驗目的</b><span>理解平衡反應式只改係數，不改分子本身。</span></div><div><b>觀察重點</b><span>左、右每一種原子都要一樣多；分子數不必相等。</span></div></div>
+<div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+<div class="eq" id="equation" aria-live="polite"></div>
+<div id="quick-check" aria-label="原子配對摘要"></div>
+<div id="molecule-trays" class="trays"></div>
+<p class="caption">把「＋分子」拖進同種分子的盤中，或直接點＋／−；拖出分子也能移除。化學式的下標固定不變。</p>
+</section><aside class="card observation"><h2>原子一對一比較 <span>LIVE</span></h2><div id="balance-status" role="status"></div><div id="atom-counts"></div><div class="meaning"><strong>守恆的是原子</strong><p>左右兩邊分子的數量可以不同，但各元素的原子必須一一對應。平衡後，係數還要約成最簡整數比。</p></div></aside></div>
+<footer>百宏文教機構・自由操作，不記名、不計分・分子平面示意，非真實化學反應操作</footer>
+</main><noscript>此實驗需要 JavaScript。</noscript><script type="module" src="free-play.mjs?v=1"></script></body></html>
