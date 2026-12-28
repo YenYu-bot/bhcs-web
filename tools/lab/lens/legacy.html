@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/lens/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="凸透鏡與凹透鏡成像｜透鏡成像實驗桌｜百宏文教">
+<meta property="og:description" content="凸透鏡和凹透鏡的成像差在哪裡？移動蠟燭和光屏，看凸透鏡在不同物距成什麼像；在焦點上不成像、焦點內用眼睛看虛像；再換凹透鏡比較。">
+<meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/lens/">
+<meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"透鏡成像實驗桌","description":"凸透鏡和凹透鏡的成像差在哪裡？移動蠟燭和光屏，看凸透鏡在不同物距成什麼像；在焦點上不成像、焦點內用眼睛看虛像；再換凹透鏡比較。","url":"https://www.bhcs.com.tw/tools/lab/lens/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
+<meta name="theme-color" content="#FFF8EC">
+<title>凸透鏡與凹透鏡成像｜透鏡成像實驗桌｜百宏文教</title>
+<meta name="description" content="凸透鏡和凹透鏡的成像差在哪裡？移動蠟燭和光屏，看凸透鏡在不同物距成什麼像；在焦點上不成像、焦點內用眼睛看虛像；再換凹透鏡比較。">
+<link rel="stylesheet" href="../shared/lab.css">
+<link rel="stylesheet" href="../shared/station.css">
+<link rel="stylesheet" href="./lens.css">
+</head>
+<body class="lab">
+<header class="lab-bar">
+  <a class="lab-brand" href="../../science/">百宏 · 小小研究員</a>
+  <h1 class="lab-title">透鏡成像實驗桌</h1>
+  <ol class="lab-steps" id="steps" aria-label="任務進度"></ol>
+  <div class="lab-bar-actions">
+    <button type="button" class="btn-ghost" id="why">實像和虛像</button>
+    <button type="button" class="btn-dark" id="open-notes">研究手冊 <span class="badge" id="note-count">0</span></button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div class="scene-area">
+    <div class="readouts p-readouts" aria-label="讀值">
+      <div class="reading"><span class="reading-label" id="l-1"></span><span class="reading-num num" id="r-1">0</span><span class="reading-unit" id="u-1"></span><span class="reading-formula" id="n-1"></span></div>
+      <div class="reading"><span class="reading-label" id="l-2"></span><span class="reading-num num" id="r-2">0</span><span class="reading-unit" id="u-2"></span><span class="reading-formula" id="n-2"></span></div>
+      <div class="reading"><span class="reading-label" id="l-3"></span><span class="reading-num num" id="r-3">0</span><span class="reading-unit" id="u-3"></span><span class="reading-formula" id="n-3"></span></div>
+    </div>
+    <section class="graph-board" id="graph-board" aria-labelledby="graph-title">
+      <h2 id="graph-title">成像紀錄<small>收下的結果</small></h2>
+      <div id="table" class="img-table"></div>
+    </section>
+    <div class="scene-wrap">
+      
+      <svg id="scene" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="group" aria-label="透鏡成像實驗桌：光具座上的蠟燭、凸透鏡或凹透鏡，以及可移動的紙屏">
+        <image href="../../../assets/science/props/bg-physics-bench.webp" x="-877" y="-768" width="2755" height="1668" preserveAspectRatio="none" aria-hidden="true"/>
+        <g id="rig"></g>
+      </svg>
+    </div>
+  </div>
+
+  <aside class="panel" aria-label="任務、余老師與操作">
+    <section class="task" id="task" aria-live="polite">
+      <span class="task-kicker" id="task-kicker"></span>
+      <h2 class="task-title" id="task-title"></h2>
+      <p class="task-goal" id="task-goal"></p>
+      <div class="task-row"><button type="button" id="task-reset">重來這一步</button><button type="button" class="go" id="task-go" hidden></button><button type="button" class="clear" id="clear-records">清空紀錄</button></div>
+    </section>
+
+    <div class="teacher" id="teacher">
+      <div class="teacher-pic" id="teacher-pic" data-pose="point" role="img" aria-label="余老師"></div>
+      <div class="bubble" id="bubble"></div>
+    </div>
+
+    <section class="dock" id="dock-pull" aria-label="操作">
+      <div id="ctl-box">
+        <span class="dock-label" id="ctl-label"></span>
+        <div class="picker-btns" id="ctl-btns"></div>
+      </div>
+      <div id="screen-box" hidden>
+        <span class="dock-label">光屏 <small>拖光屏，或按下面的按鈕</small></span>
+        <div class="picker-btns two"><button type="button" class="btn-soft" id="scr-near">靠近透鏡 1 cm</button><button type="button" class="btn-soft" id="scr-far">遠離透鏡 1 cm</button></div>
+      </div>
+      <button type="button" class="btn-main" id="save">收下這次觀察</button>
+    </section>
+
+    <section class="dock" id="dock-quiz" aria-label="說說看" hidden>
+      <span class="dock-label" id="quiz-q"></span>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <section class="evidence" id="evidence" aria-labelledby="evidence-title">
+      <div class="evidence-head"><h2 id="evidence-title">我的證據</h2><span><span id="ev-count">0</span> 張</span></div>
+      <p class="evidence-empty" id="ev-empty">做出結果後按「收下這次觀察」，卡片會飛到這裡。</p>
+      <ol class="chips" id="chips"></ol>
+    </section>
+  </aside>
+</main>
+
+<p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+<dialog id="why-dialog" aria-labelledby="why-title">
+  <h2 id="why-title">實像和虛像</h2>
+  <p><b>實像</b>：折射光真的會聚在一點，可以用光屏接到；透鏡的實像在透鏡另一側（物體的對面），而且是倒立的。</p>
+  <p><b>虛像</b>：折射光沒有真的會聚，是光線往回延長（虛線）交會在物體同一側；光屏接不到，要從透鏡另一側用眼睛看；透鏡的虛像是正立的。</p>
+  <ul>
+    <li><b>凸透鏡</b>（本實驗焦距 10 cm）：物體在焦點外成倒立實像，越靠近焦點，像越遠、越大；在焦點上不成像；在焦點內成正立、放大的虛像，例如放大鏡。</li>
+    <li><b>凹透鏡</b>：永遠是正立、縮小的虛像，例如近視眼鏡。</li>
+    <li>圖中只畫兩條代表光線：平行主軸的光，和通過透鏡中心的光。數值用理想薄透鏡公式計算：1/v ＝ 1/f − 1/u（與課本 1/p ＋ 1/q ＝ 1/f 相同，只是虛像的 v 記為負）。</li>
+  </ul>
+  <div class="dialog-actions"><button type="button" class="btn-main" data-close>知道了</button></div>
+</dialog>
+
+<dialog id="notes-dialog" aria-labelledby="notes-title">
+  <h2 id="notes-title">研究手冊</h2>
+  <p class="notes-tip">距離都從透鏡中心量起。比一比不同物距、不同透鏡的像。</p>
+  <div class="notes-scroll"><table class="notes-table"><thead><tr><th>#</th><th>透鏡</th><th>物距</th><th>像的位置</th><th>像</th></tr></thead><tbody id="notes-body"></tbody></table></div>
+  <div class="dialog-actions">
+    <button type="button" class="btn-soft" id="reset-all">清除紀錄重新開始</button>
+    <button type="button" class="btn-main" data-close>關閉</button>
+  </div>
+</dialog>
+
+<dialog id="finish-dialog" aria-labelledby="finish-title">
+  <p class="finish-kicker">透鏡成像實驗桌 · 全部完成</p>
+  <h2 id="finish-title">你分清實像和虛像了！</h2>
+  <div class="stars" id="stars" aria-label="完成 6 個任務"></div>
+  <div class="finish-rule">實像：折射光真的會聚，在透鏡另一側、倒立、光屏接得到。虛像：延長線交會，在物體同側、正立、光屏接不到。</div>
+  <ul class="finish-list" id="finish-list"></ul>
+  <div class="dialog-actions">
+    <button type="button" class="btn-soft" data-close>再玩一次</button>
+    <a class="btn-main" href="../mirror/">去面鏡成像實驗桌</a>
+  </div>
+</dialog>
+
+<script type="module" src="./lens.js"></script>
+</body>
+</html>

@@ -10,118 +10,50 @@
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/lens/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"透鏡成像實驗桌","description":"凸透鏡和凹透鏡的成像差在哪裡？移動蠟燭和光屏，看凸透鏡在不同物距成什麼像；在焦點上不成像、焦點內用眼睛看虛像；再換凹透鏡比較。","url":"https://www.bhcs.com.tw/tools/lab/lens/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<meta name="theme-color" content="#F3F8FF">
 <title>凸透鏡與凹透鏡成像｜透鏡成像實驗桌｜百宏文教</title>
 <meta name="description" content="凸透鏡和凹透鏡的成像差在哪裡？移動蠟燭和光屏，看凸透鏡在不同物距成什麼像；在焦點上不成像、焦點內用眼睛看虛像；再換凹透鏡比較。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="./lens.css">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<header class="lab-bar">
-  <a class="lab-brand" href="../../science/">百宏 · 小小研究員</a>
-  <h1 class="lab-title">透鏡成像實驗桌</h1>
-  <ol class="lab-steps" id="steps" aria-label="任務進度"></ol>
-  <div class="lab-bar-actions">
-    <button type="button" class="btn-ghost" id="why">實像和虛像</button>
-    <button type="button" class="btn-dark" id="open-notes">研究手冊 <span class="badge" id="note-count">0</span></button>
-  </div>
-</header>
-
-<main class="stage" id="stage">
-  <div class="scene-area">
-    <div class="readouts p-readouts" aria-label="讀值">
-      <div class="reading"><span class="reading-label" id="l-1"></span><span class="reading-num num" id="r-1">0</span><span class="reading-unit" id="u-1"></span><span class="reading-formula" id="n-1"></span></div>
-      <div class="reading"><span class="reading-label" id="l-2"></span><span class="reading-num num" id="r-2">0</span><span class="reading-unit" id="u-2"></span><span class="reading-formula" id="n-2"></span></div>
-      <div class="reading"><span class="reading-label" id="l-3"></span><span class="reading-num num" id="r-3">0</span><span class="reading-unit" id="u-3"></span><span class="reading-formula" id="n-3"></span></div>
-    </div>
-    <section class="graph-board" id="graph-board" aria-labelledby="graph-title">
-      <h2 id="graph-title">成像紀錄<small>收下的結果</small></h2>
-      <div id="table" class="img-table"></div>
-    </section>
-    <div class="scene-wrap">
-      
-      <svg id="scene" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="group" aria-label="透鏡成像實驗桌：光具座上的蠟燭、凸透鏡或凹透鏡，以及可移動的紙屏">
-        <image href="../../../assets/science/props/bg-physics-bench.webp" x="-877" y="-768" width="2755" height="1668" preserveAspectRatio="none" aria-hidden="true"/>
-        <g id="rig"></g>
-      </svg>
-    </div>
-  </div>
-
-  <aside class="panel" aria-label="任務、余老師與操作">
-    <section class="task" id="task" aria-live="polite">
-      <span class="task-kicker" id="task-kicker"></span>
-      <h2 class="task-title" id="task-title"></h2>
-      <p class="task-goal" id="task-goal"></p>
-      <div class="task-row"><button type="button" id="task-reset">重來這一步</button><button type="button" class="go" id="task-go" hidden></button><button type="button" class="clear" id="clear-records">清空紀錄</button></div>
-    </section>
-
-    <div class="teacher" id="teacher">
-      <div class="teacher-pic" id="teacher-pic" data-pose="point" role="img" aria-label="余老師"></div>
-      <div class="bubble" id="bubble"></div>
-    </div>
-
-    <section class="dock" id="dock-pull" aria-label="操作">
-      <div id="ctl-box">
-        <span class="dock-label" id="ctl-label"></span>
-        <div class="picker-btns" id="ctl-btns"></div>
-      </div>
-      <div id="screen-box" hidden>
-        <span class="dock-label">光屏 <small>拖光屏，或按下面的按鈕</small></span>
-        <div class="picker-btns two"><button type="button" class="btn-soft" id="scr-near">靠近透鏡 1 cm</button><button type="button" class="btn-soft" id="scr-far">遠離透鏡 1 cm</button></div>
-      </div>
-      <button type="button" class="btn-main" id="save">收下這次觀察</button>
-    </section>
-
-    <section class="dock" id="dock-quiz" aria-label="說說看" hidden>
-      <span class="dock-label" id="quiz-q"></span>
-      <div class="quiz" id="quiz"></div>
-    </section>
-
-    <section class="evidence" id="evidence" aria-labelledby="evidence-title">
-      <div class="evidence-head"><h2 id="evidence-title">我的證據</h2><span><span id="ev-count">0</span> 張</span></div>
-      <p class="evidence-empty" id="ev-empty">做出結果後按「收下這次觀察」，卡片會飛到這裡。</p>
-      <ol class="chips" id="chips"></ol>
-    </section>
-  </aside>
-</main>
-
-<p class="sr-only" id="live" role="status" aria-live="polite"></p>
-
-<dialog id="why-dialog" aria-labelledby="why-title">
-  <h2 id="why-title">實像和虛像</h2>
-  <p><b>實像</b>：折射光真的會聚在一點，可以用光屏接到；透鏡的實像在透鏡另一側（物體的對面），而且是倒立的。</p>
-  <p><b>虛像</b>：折射光沒有真的會聚，是光線往回延長（虛線）交會在物體同一側；光屏接不到，要從透鏡另一側用眼睛看；透鏡的虛像是正立的。</p>
-  <ul>
-    <li><b>凸透鏡</b>（本實驗焦距 10 cm）：物體在焦點外成倒立實像，越靠近焦點，像越遠、越大；在焦點上不成像；在焦點內成正立、放大的虛像，例如放大鏡。</li>
-    <li><b>凹透鏡</b>：永遠是正立、縮小的虛像，例如近視眼鏡。</li>
-    <li>圖中只畫兩條代表光線：平行主軸的光，和通過透鏡中心的光。數值用理想薄透鏡公式計算：1/v ＝ 1/f − 1/u（與課本 1/p ＋ 1/q ＝ 1/f 相同，只是虛像的 v 記為負）。</li>
-  </ul>
-  <div class="dialog-actions"><button type="button" class="btn-main" data-close>知道了</button></div>
-</dialog>
-
-<dialog id="notes-dialog" aria-labelledby="notes-title">
-  <h2 id="notes-title">研究手冊</h2>
-  <p class="notes-tip">距離都從透鏡中心量起。比一比不同物距、不同透鏡的像。</p>
-  <div class="notes-scroll"><table class="notes-table"><thead><tr><th>#</th><th>透鏡</th><th>物距</th><th>像的位置</th><th>像</th></tr></thead><tbody id="notes-body"></tbody></table></div>
-  <div class="dialog-actions">
-    <button type="button" class="btn-soft" id="reset-all">清除紀錄重新開始</button>
-    <button type="button" class="btn-main" data-close>關閉</button>
-  </div>
-</dialog>
-
-<dialog id="finish-dialog" aria-labelledby="finish-title">
-  <p class="finish-kicker">透鏡成像實驗桌 · 全部完成</p>
-  <h2 id="finish-title">你分清實像和虛像了！</h2>
-  <div class="stars" id="stars" aria-label="完成 6 個任務"></div>
-  <div class="finish-rule">實像：折射光真的會聚，在透鏡另一側、倒立、光屏接得到。虛像：延長線交會，在物體同側、正立、光屏接不到。</div>
-  <ul class="finish-list" id="finish-list"></ul>
-  <div class="dialog-actions">
-    <button type="button" class="btn-soft" data-close>再玩一次</button>
-    <a class="btn-main" href="../mirror/">去面鏡成像實驗桌</a>
-  </div>
-</dialog>
-
-<script type="module" src="./lens.js"></script>
-</body>
-</html>
+<body><main class="lab">
+<header class="head"><div class="brand"><span class="mark">🔬</span><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="links"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>透鏡成像實驗室</h1><p class="sub">移動蠟燭、拖動光屏、換一片透鏡，看看光線如何形成不同的像。</p>
+<nav class="modes" aria-label="選擇透鏡"><button data-lens="convex" aria-pressed="true">🔍 凸透鏡・會聚</button><button data-lens="concave" aria-pressed="false">◀▶ 凹透鏡・發散</button></nav>
+<div class="board"><section class="card workbench">
+<div class="stage-head"><h2><span></span>光具座</h2><span class="hint">拖動蠟燭／光屏</span></div>
+<div class="purpose"><div><b>實驗目的</b><span>理解物距與像距、成像大小及方向的關係。</span></div><div><b>觀察重點</b><span>出射光聚散、焦點內外、光屏清晰度。</span></div></div>
+<div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+<div class="visual">
+<div class="scene-label"><span>蠟燭・物體側</span><span>透鏡右側・光屏</span></div>
+<svg id="scene" viewBox="0 0 640 314" role="group" aria-label="光具座，凸透鏡或凹透鏡，兩條主光線、可拖動蠟燭與光屏">
+<defs>
+<linearGradient id="glass"><stop stop-color="#9cdaf6"/><stop offset=".48" stop-color="#f6fdff"/><stop offset="1" stop-color="#70b5ed"/></linearGradient>
+<linearGradient id="bench" x2="0" y2="1"><stop stop-color="#ebeef7"/><stop offset="1" stop-color="#b2beda"/></linearGradient>
+<clipPath id="ray-clip"><rect x="14" y="10" width="612" height="253" rx="8"/></clipPath>
+<symbol id="candle" viewBox="-20 -54 40 54"><image href="../../../assets/science/props/prop-candle.webp" x="-18" y="-54" width="36" height="54" preserveAspectRatio="none"/></symbol>
+</defs>
+<rect x="8" y="5" width="624" height="301" rx="17" fill="#f8fbff" stroke="#d4e4f4"/>
+<rect x="16" y="270" width="608" height="24" rx="6" fill="url(#bench)" stroke="#98aac5"/>
+<path d="M16 148H624" stroke="#8aa6be" stroke-dasharray="6 5" stroke-width="1.5"/>
+<g id="ticks"></g><g id="ray-layer" clip-path="url(#ray-clip)"><path id="ray-a"/><path id="ray-b"/><path id="virtual-a"/><path id="virtual-b"/><g id="image"><use href="#candle" x="-20" y="-54" width="40" height="54"/><path d="M-20 -54H20V0H-20Z" fill="none" stroke="#7369b8" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/></g></g>
+<g id="lens-shape"><path id="glass-shape" fill="url(#glass)" stroke="#5399ca" stroke-width="2"/><path d="M320 72V239" stroke="#fff" stroke-width="2.4" opacity=".9"/><path d="M320 239V268M304 268H336" stroke="#7697b5" stroke-width="5" stroke-linecap="round"/></g>
+<g id="object" data-handle="object" role="slider" tabindex="0" aria-label="物距，移動蠟燭" aria-valuemin="5" aria-valuemax="40"><rect x="-36" y="-65" width="72" height="108" rx="10" fill="transparent"/><use href="#candle" x="-20" y="-54" width="40" height="54"/><path d="M0 2V116M-16 116H16" fill="none" stroke="#9e814e" stroke-width="4" stroke-linecap="round"/><rect x="-23" y="-72" width="46" height="17" rx="8" fill="#facd87"/><text y="-60" text-anchor="middle" font-size="12" font-weight="800" fill="#69410d">↔</text></g>
+<g id="screen" data-handle="screen" role="slider" tabindex="0" aria-label="光屏距離" aria-valuemin="5" aria-valuemax="40"><rect x="-34" y="-121" width="68" height="264" rx="12" fill="transparent"/><rect x="-6" y="-103" width="12" height="207" rx="5" fill="#eef3fa" fill-opacity=".55" stroke="#6384aa" stroke-width="1.7"/><path d="M0 104V119M-19 119H19" stroke="#6384aa" stroke-width="5" stroke-linecap="round"/><rect x="-23" y="-121" width="46" height="18" rx="9" fill="#c8e6ff"/><text y="-108" text-anchor="middle" font-size="12" font-weight="800" fill="#226190">↔</text></g>
+<text id="offscreen" x="320" y="29" text-anchor="middle" font-size="15" font-weight="800" fill="#925a09"></text>
+</svg>
+<div class="legend"><span><i class="ray-a"></i>平行主軸的光</span><span><i class="ray-b"></i>通過光心的光</span><span><i class="ray-v"></i>反向延長線</span></div>
+<div class="previews">
+<div class="preview"><h3>光屏・局部放大</h3><svg viewBox="0 0 180 190" aria-label="光屏畫面"><defs><filter id="blur"><feGaussianBlur id="blur-amount" stdDeviation="0"/></filter><clipPath id="preview-clip"><rect x="6" y="6" width="168" height="178" rx="12"/></clipPath></defs><rect x="6" y="6" width="168" height="178" rx="12" fill="#eee9dc" stroke="#c5bda9"/><g clip-path="url(#preview-clip)"><ellipse id="screen-light" cx="90" cy="95" rx="35" ry="28" fill="#fff0b0" opacity=".55"/><g id="screen-picture" filter="url(#blur)"><image href="../../../assets/science/props/prop-candle.webp" x="-12" y="-30" width="24" height="30"/></g></g></svg><strong id="screen-status"></strong><small>局部放大，僅比較清晰度</small></div>
+<div class="preview"><h3>原物與像・同尺度</h3><svg viewBox="0 0 180 190" aria-label="虛像或實像示意，與原蠟燭同尺度比較"><rect x="6" y="6" width="168" height="178" rx="12" fill="#eef7ff" stroke="#b6d5f1"/><path d="M90 17V173" stroke="#c0d0dd" stroke-dasharray="3 3"/><g id="reference-picture" transform="translate(47 95)"><image href="../../../assets/science/props/prop-candle.webp" x="-11" y="-30" width="22" height="30"/></g><text x="47" y="180" font-size="11" text-anchor="middle" fill="#496788">原物</text><g id="eye-picture"><image href="../../../assets/science/props/prop-candle.webp" x="-11" y="-30" width="22" height="30"/></g><text id="eye-label" x="131" y="180" font-size="11" text-anchor="middle" fill="#496788">像</text></svg><strong id="eye-status"></strong><small id="ratio-note">兩圖固定同尺度，可比較大小</small></div>
+</div>
+<div class="controls">
+<label for="object-distance"><span>蠟燭物距</span><output id="object-value"></output></label><input id="object-distance" type="range" min="5" max="40" step="0.5" value="30">
+<div class="presets" aria-label="快速比較物距"><button data-u="30">30 cm</button><button data-u="20">20 cm</button><button data-u="15">15 cm</button><button data-u="10">10 cm</button><button data-u="5">5 cm</button></div>
+<label for="screen-distance"><span>光屏距離</span><output id="screen-value"></output></label><input id="screen-distance" type="range" min="5" max="40" step="0.5" value="24"><div class="control-actions"><button id="screen-minus">← 0.5 cm</button><button id="screen-plus">0.5 cm →</button><button id="reset">↺ 重設</button></div>
+</div>
+<p class="micro-note">光具座與像的位置採固定比例，理想薄透鏡近軸模型，焦距大小 10 cm。清晰度與亮度為示意；焦點附近的遠像可能超出畫面。</p>
+</div></section>
+<aside class="card observation"><h2>即時觀察 <span>LIVE</span></h2><div class="summary"><small>目前成像</small><strong id="kind"></strong></div><div class="metrics"><div>像距<strong id="image-distance"></strong></div><div>放大率<strong id="magnification"></strong></div></div><h3>看到了什麼？</h3><p id="meaning-text" class="meaning"></p><div class="reference"><h3>自由比較</h3><p>先用 30 cm 找清楚的像，再把蠟燭移到 15 cm，光屏需往哪裡移？</p><p>物距 5 cm 時切換凸、凹透鏡，觀察虛像的大小。</p></div></aside>
+</div><footer>百宏文教機構・自由操作，不記名、不計分。</footer></main><script type="module" src="free-play.mjs?v=2"></script></body></html>

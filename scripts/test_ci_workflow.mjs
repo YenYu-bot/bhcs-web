@@ -237,6 +237,15 @@ test('indicator free-play gate is additional and both original desk flows target
   assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
 });
 
+test('lens free-play gate retains original notebook coverage', () => {
+  const script='scripts/check_lens_free_play_browser.cjs';
+  assert.equal(count(wf,script),1);
+  assert.ok(jobs['science-stations'].text.includes('node '+script));
+  assert.ok(fs.existsSync(path.join(root,script)));
+  assert.ok(wf.includes('node scripts/check_science_notebook_browser.cjs'));
+  assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
+});
+
 test('motion graphs native gate retains all station checks and mandatory artifacts', () => {
  const station=jobs['science-motion'].text;
  assert.equal(count(station,'run: sudo apt-get install -y xvfb xauth'),1);
