@@ -6141,6 +6141,27 @@
       "approved_blob": "2f966a27c6ca7c1f03672d8d47cd3bbed269f17d",
       "reason": "Genetics free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/cell-division/index.html",
+      "baseline_blob": "ab5dc36f1f3a3df14978e37ce5ff1fdd72ab0b9c",
+      "approved_blob": "cfbd853b2494b05cecf0281fa26737424213c297",
+      "reason": "Cell division free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "ecb480eb0e4eab1a6ba8ff8b557543a83e20e120",
+      "approved_blob": "519056ffa3724b75b5fcd6c337af1378f83fe4ce",
+      "reason": "Cell division free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "2f966a27c6ca7c1f03672d8d47cd3bbed269f17d",
+      "approved_blob": "9363d6e76b72f364a1ce210b3543337e8111be5c",
+      "reason": "Cell division free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
     }
   ]
 }

@@ -6,19 +6,60 @@
 <link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/cell-division/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="細胞分裂實驗桌｜百宏文教">
-<meta property="og:description" content="一步一步看有絲分裂和減數分裂：細胞數、染色體數和 DNA 量怎麼變，同源染色體什麼時候分開。">
+<meta property="og:description" content="自由切換有絲分裂與減數分裂、拖動染色體觀察分離，並比較每個細胞的染色體數和 DNA 相對量。">
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/cell-division/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"細胞分裂實驗桌","description":"一步一步看有絲分裂和減數分裂：細胞數、染色體數和 DNA 量怎麼變，同源染色體什麼時候分開。","url":"https://www.bhcs.com.tw/tools/lab/cell-division/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"細胞分裂實驗桌","description":"自由切換有絲分裂與減數分裂、拖動染色體觀察分離，並比較每個細胞的染色體數和 DNA 相對量。","url":"https://www.bhcs.com.tw/tools/lab/cell-division/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
+<meta name="theme-color" content="#F5F2FC">
+<meta name="color-scheme" content="only light">
 <title>細胞分裂實驗桌｜百宏文教</title>
-<meta name="description" content="一步一步看有絲分裂和減數分裂：細胞數、染色體數和 DNA 量怎麼變，同源染色體什麼時候分開。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
+<meta name="description" content="自由切換有絲分裂與減數分裂、拖動染色體觀察分離，並比較每個細胞的染色體數和 DNA 相對量。">
+<link rel="icon" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<body>
+<main class="lab">
+<header class="head">
+  <div class="brand"><div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8M14 4v10L6 26a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2l-8-12V4" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21h12l4 6H6z" fill="#d5ffe7"/><circle cx="15" cy="18" r="1.8" fill="white"/></svg></div><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div>
+  <button id="guide-toggle" type="button" class="badge" aria-pressed="true">余老師引導 ✓</button>
+</header>
+<nav class="utility-links" aria-label="實驗室導覽"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>細胞分裂實驗室</h1>
+<p class="sub">DNA 先複製，染色體怎麼分？自由切換階段、拖動染色體，觀察子細胞的變化。</p>
+<nav class="modes" aria-label="分裂方式"><button data-type="mitosis" aria-pressed="true">🧬 有絲分裂</button><button data-type="meiosis" aria-pressed="false">🔬 減數分裂</button></nav>
+<div class="board">
+<section class="card stage">
+ <div class="stage-top"><h2><span class="dot"></span><span id="stage-title">間期（複製前）</span></h2><span id="hint" class="hint"></span></div>
+ <div class="purpose"><div><b>實驗目的</b><span id="purpose">比較兩種分裂的細胞數與染色體數。</span></div><div><b>觀察重點</b><span>著絲點數、姊妹染色分體與同源染色體的分離。</span></div></div>
+ <div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+ <div class="top-control"><span>母細胞 2n</span><div class="choices" role="group" aria-label="母細胞染色體數"><button data-n="2">2 條</button><button data-n="4">4 條</button><button data-n="6">6 條</button><button data-n="8">8 條</button></div></div>
+ <div class="visual-sticky" id="visual">
+  <svg id="scene" class="scene" viewBox="0 0 640 320" role="group" aria-label="細胞與染色體示意圖"></svg>
+  <div class="instant" aria-live="polite"><div><span>細胞數</span><b id="cells"></b></div><div><span>染色體／每細胞</span><b id="chromosomes"></b></div><div><span>DNA／每細胞</span><b id="dna"></b></div></div>
+  <div class="visual-caption"><span id="chromatid-note"></span><button id="centromere" aria-pressed="true">● 著絲點</button></div>
+ </div>
+ <div class="controls">
+  <label for="timeline" class="control-label"><span>自由選擇階段</span><span id="position">1 / 6</span></label>
+  <input id="timeline" type="range" min="0" max="5" step="1" value="0">
+  <div id="stage-buttons" class="stage-buttons" role="group" aria-label="細胞分裂階段"></div>
+  <div class="play-row"><button id="play">▶ 播放階段</button><button id="reset">↺ 回到複製前</button></div>
+ </div>
+</section>
+<aside class="side">
+ <section class="card observation"><h2>即時觀察 <span class="live">LIVE</span></h2>
+  <div class="status"><span>目前階段</span><strong id="status-title"></strong><p id="status-text"></p></div>
+  <div class="comparison-heading"><h3>每個細胞的數量變化</h3><span>點圖表切換</span></div>
+  <div class="chart-switch choices" role="group" aria-label="比較圖項目"><button data-chart="dna" aria-pressed="true">DNA 量（C）</button><button data-chart="chromosomes" aria-pressed="false">染色體數</button></div>
+  <div id="chart" class="chart" aria-label="各階段比較"></div>
+  <div class="obs-list">
+   <div class="obs-row"><div><b>有絲分裂完成</b><span>複製一次、分裂一次</span></div><span class="data" id="mitosis-final"></span></div>
+   <div class="obs-row"><div><b>減數分裂完成</b><span>複製一次、分裂兩次</span></div><span class="data" id="meiosis-final"></span></div>
+  </div>
+  <p class="micro-note">C 是一套未複製染色體的 DNA 相對量。圖中同一對同源染色體以同色深淺表示；DNA 複製後兩條姊妹染色分體仍算一條染色體。簡化示意，不呈現互換或完整連續細胞週期。</p>
+ </section>
+</aside>
+</div>
+<footer>百宏文教機構 · 自由操作，不記名、不計分。</footer>
+</main>
+<script type="module" src="free-play.mjs?v=1"></script>
+</body></html>
