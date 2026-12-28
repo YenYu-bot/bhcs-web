@@ -341,6 +341,19 @@ test('incline free-play gate preserves original model and notebook path', () => 
   assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
 });
 
+test('friction efficiency free-play gate preserves original guided and relative drag checks', () => {
+  const script='scripts/check_friction_free_play_browser.cjs';
+  assert.equal(count(wf,script),1);
+  assert.ok(jobs['science-stations'].text.includes('node '+script));
+  assert.ok(fs.existsSync(path.join(root,script)));
+  for(const legacy of ['scripts/check_friction_efficiency_lab_browser.cjs','scripts/check_relative_lab_drag_browser.cjs']){
+    assert.ok(wf.includes('node '+legacy));
+    assert.ok(fs.readFileSync(path.join(root,legacy),'utf8').includes("runDesk('/tools/lab/friction-efficiency/legacy.html',"));
+  }
+  assert.ok(fs.readFileSync(path.join(root,'scripts/check_science_notebook_browser.cjs'),'utf8').includes("station==='friction-efficiency'?'#scenes [data-box-x]'"));
+  assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
+});
+
 test('motion graphs native gate retains all station checks and mandatory artifacts', () => {
  const station=jobs['science-motion'].text;
  assert.equal(count(station,'run: sudo apt-get install -y xvfb xauth'),1);
