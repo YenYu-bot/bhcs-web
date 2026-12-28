@@ -10,15 +10,31 @@
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/indicator/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"酸鹼指示劑實驗桌","description":"把石蕊、酚酞和廣用指示劑滴進五種溶液，用顏色判斷酸鹼性與強弱。","url":"https://www.bhcs.com.tw/tools/lab/indicator/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<meta name="theme-color" content="#F2FAF8">
+<meta name="color-scheme" content="only light">
 <title>酸鹼指示劑實驗桌｜百宏文教</title>
 <meta name="description" content="把石蕊、酚酞和廣用指示劑滴進五種溶液，用顏色判斷酸鹼性與強弱。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<body>
+<main class="lab">
+<header class="head"><div class="brand"><span class="mark">⚗</span><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="links"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>酸鹼指示劑實驗室</h1><p class="sub">選擇指示劑，親手滴入不同試管，並排比較五種溶液的顏色。</p>
+<nav class="modes" aria-label="選擇指示劑"><button data-ind="litmus" aria-pressed="true">🟣 石蕊</button><button data-ind="phenol" aria-pressed="false">🌸 酚酞</button><button data-ind="universal" aria-pressed="false">🌈 廣用指示劑</button></nav>
+<div class="board"><section class="card workbench">
+<div class="stage-head"><h2><span></span>試管觀察台</h2><span class="hint">拖滴管／點試管</span></div>
+<div class="purpose"><div><b>實驗目的</b><span id="purpose"></span></div><div><b>觀察重點</b><span id="focus"></span></div></div>
+<div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+<div class="visual">
+<div class="tool-row"><button id="dropper" type="button" aria-label="滴管，拖到試管上或直接點選試管"><svg viewBox="0 0 100 74" aria-hidden="true"><path d="M37 12C37 4 63 4 63 12V28H37Z" fill="#465f71"/><rect x="38" y="26" width="24" height="7" rx="3" fill="#7894a0"/><path d="M43 33H57V53L51.5 62H48.5L43 53Z" fill="#eefaff" stroke="#6a9ca7" stroke-width="1.5"/><path data-dropper-liquid d="M45 40H55V52L51 59H49L45 52Z" fill="#8E5BB5"/><path d="M45 35V48" stroke="white" stroke-width="2"/><path data-dropper-liquid d="M50 64Q44 71 50 73Q56 71 50 64" fill="#8E5BB5"/></svg><span><strong id="tool-label">石蕊滴管</strong><small>拖到任一試管</small></span></button><div class="rack-tools"><b id="tested-count">已觀察 0／5</b><button id="reset" type="button">↺ 換新試管</button></div></div>
+<p class="fresh-note" id="fresh-note">每種指示劑使用獨立的一組新溶液，不混合指示劑。</p>
+<div id="rack" class="rack" aria-label="五種溶液試管"></div>
+<p class="micro-note">點選試管也可滴入。液滴和試管只為示意，模型中的色彩及 pH 是近似值；實驗由老師指導。</p>
+<div class="meaning"><b>👀 觀察結果代表什麼？</b><p id="meaning-text"></p></div>
+</div>
+</section><aside class="card observation"><h2>觀察紀錄 <span>LIVE</span></h2><div id="summary" class="summary"></div><div id="results" class="results"></div>
+<h3 id="reference-title">參考色卡</h3><div id="reference" class="reference"></div><p id="reference-note" class="micro-note"></p></aside></div>
+<footer>百宏文教機構・自由操作，不記名、不計分。</footer></main>
+<script type="module" src="free-play.mjs?v=1"></script>
+</body></html>

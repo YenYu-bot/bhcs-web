@@ -224,6 +224,19 @@ test('neutralization free-play gate is additional and legacy notebooks remain co
   assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
 });
 
+test('indicator free-play gate is additional and both original desk flows target legacy', () => {
+  const script='scripts/check_indicator_free_play_browser.cjs';
+  const legacy='scripts/check_lab_desks_browser.cjs';
+  assert.equal(count(wf,script),1);
+  assert.ok(jobs['science-stations'].text.includes('node '+script));
+  assert.equal(count(wf,legacy),1);
+  assert.ok(jobs['science-stations'].text.includes('node '+legacy));
+  assert.equal(count(fs.readFileSync(path.join(root,legacy),'utf8'),"'reaction-rate','indicator'].includes(id)?'legacy.html':''"),2);
+  assert.ok(fs.existsSync(path.join(root,script)));
+  assert.ok(wf.includes('node scripts/check_science_notebook_browser.cjs'));
+  assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
+});
+
 test('motion graphs native gate retains all station checks and mandatory artifacts', () => {
  const station=jobs['science-motion'].text;
  assert.equal(count(station,'run: sudo apt-get install -y xvfb xauth'),1);
