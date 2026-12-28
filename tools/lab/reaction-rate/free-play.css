@@ -55,3 +55,6 @@ body{background:radial-gradient(ellipse at 80% 0,#d5f0fb 0,transparent 45%),#f1f
 .play-row{padding:4px 12px;margin:0;background:#eef7fb}.play-row button{min-height:48px;font-size:16px}.play-row span{min-width:84px;font-size:12px}.comparison-chart{width:100%;height:auto;background:#f7fbfd;border:1px solid #dceaf0;border-radius:12px;margin-top:10px}.material button{font-size:14px}.visual-caption{background:#edf7fb;color:#416b82}
 @media(max-width:760px){.scene{max-height:310px}.visual-sticky{position:sticky;top:0}.controls button,.controls input{scroll-margin-top:365px}.play-row{padding:4px 8px}.play-row button{font-size:14px}.material button{font-size:13px}.instant b{font-size:15px}.comparison-chart{max-height:240px}}
 @media(max-width:360px){.play-row span{min-width:65px;font-size:11px}.instant b{font-size:13px}.visual-caption{font-size:11px}}
+
+.factor-modes{background:#e3edf7;border-color:#d7e7f2}.factor-modes button[aria-pressed=true]{color:#0877b9}.factor-note{background:#edf6fc;padding:9px 10px;border-radius:12px;font-size:13px;color:#315976}.fixed-condition{font-size:12px}
+@media(max-width:360px){.factor-modes button{font-size:12px;padding:4px 1px}.control-label #fixed-label{font-size:11px}}

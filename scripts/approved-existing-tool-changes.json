@@ -6316,6 +6316,27 @@
       "approved_blob": "572bc810698b38a94d4684cae6eaad3bf21ff799",
       "reason": "Ecosystem visible energy units and parallel rabbit population playback, original model and notebook preserved.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/reaction-rate/index.html",
+      "baseline_blob": "2fe93d2a13ea304e59255170934b19a4bce10e83",
+      "approved_blob": "ff004f61f4c24c76f93bbf3c3a5b5c26777a5ef9",
+      "reason": "Reaction rate controlled surface area, concentration, temperature, catalyst visual comparison and matching catalogue metadata.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "fc0c615067604754c8ee08233acdaa2b58c9875e",
+      "approved_blob": "4762a93da8d290d9436e9de122f34ce6dd7d7cfc",
+      "reason": "Reaction rate controlled surface area, concentration, temperature, catalyst visual comparison and matching catalogue metadata.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "08ed651754d4f69f11bd2aeaaf56d74e26fad095",
+      "approved_blob": "ebd8f401a482dc4dd109887ba0b78b3f409d3678",
+      "reason": "Reaction rate controlled surface area, concentration, temperature, catalyst visual comparison and matching catalogue metadata.",
+      "pull_request": null
     }
   ]
 }

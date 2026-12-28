@@ -6,16 +6,16 @@
 <link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/reaction-rate/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="反應速率實驗桌｜百宏文教">
-<meta property="og:description" content="讓同質量的塊狀、顆粒或粉末大理石同時反應，觀察氣泡、顆粒縮小與集氣活塞。">
+<meta property="og:description" content="雙瓶同步比較接觸面積、濃度、溫度與催化劑，觀察氣泡、反應物及集氣活塞。">
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/reaction-rate/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"反應速率實驗桌","description":"讓同質量的塊狀、顆粒或粉末大理石同時反應，觀察氣泡、顆粒縮小與集氣活塞。","url":"https://www.bhcs.com.tw/tools/lab/reaction-rate/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"反應速率實驗桌","description":"雙瓶同步比較接觸面積、濃度、溫度與催化劑，觀察氣泡、反應物及集氣活塞。","url":"https://www.bhcs.com.tw/tools/lab/reaction-rate/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
 <meta name="theme-color" content="#EFF5FC">
 <meta name="color-scheme" content="only light">
 <title>反應速率實驗桌｜百宏文教</title>
-<meta name="description" content="讓同質量的塊狀、顆粒或粉末大理石同時反應，觀察氣泡、顆粒縮小與集氣活塞。">
+<meta name="description" content="雙瓶同步比較接觸面積、濃度、溫度與催化劑，觀察氣泡、反應物及集氣活塞。">
 <link rel="icon" href="../../../assets/favicon.png">
-<link rel="stylesheet" href="free-play.css?v=1">
+<link rel="stylesheet" href="free-play.css?v=2">
 </head>
 <body>
 <main class="lab">
@@ -25,8 +25,9 @@
 </header>
 <nav class="utility-links" aria-label="實驗室導覽"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
 <h1>反應速率實驗室</h1>
-<p class="sub">同樣多的大理石，只換顆粒大小；看看哪一瓶先冒出大量氣泡。</p>
+<p class="sub">一次只改一個變因，讓兩瓶同時反應；觀察氣泡、集氣活塞和最後產物。</p>
 
+<nav class="modes factor-modes" aria-label="反應速率變因"><button data-mode="size" aria-pressed="true">接觸面積</button><button data-mode="concentration" aria-pressed="false">濃度</button><button data-mode="temperature" aria-pressed="false">溫度</button><button data-mode="catalyst" aria-pressed="false">催化劑</button></nav>
 <div class="board">
 <section class="card stage">
  <div class="stage-top"><h2><span class="dot"></span><span id="stage-title"></span></h2><span id="hint" class="hint"></span></div>
@@ -38,17 +39,20 @@
   <div class="play-row"><button id="play">▶ 同時開始反應</button><span id="play-time"></span></div><div id="readouts" class="instant" aria-live="polite"></div>
  </div>
  <div class="controls">
-  <div class="control-label"><span>右瓶的大理石</span><span>固定 0.20 g</span></div>
-  <div class="choices material"><button data-size="granule">顆粒 · 8 塊</button><button data-size="powder">粉末 · 1000 粒</button></div>
+  <div class="control-label"><span id="factor-label"></span><span id="fixed-label"></span></div>
+  <div id="size-controls" class="choices material"><button data-size="granule">顆粒 · 8 塊</button><button data-size="powder">粉末 · 1000 粒</button></div>
+  <div id="concentration-controls" class="choices material" hidden><button data-condition="standard">1.0 M</button><button data-condition="strong">1.5 M</button></div>
+  <div id="temperature-controls" class="choices material" hidden><button data-condition="room">25°C</button><button data-condition="warm">35°C</button></div>
+  <p id="catalyst-controls" class="factor-note" hidden>左瓶不加，右瓶加入二氧化錳（MnO₂）。其餘條件相同，催化劑不因反應而被消耗。</p>
   <label class="control-label range-label" for="time"><span>共同時間（模擬秒）</span><span id="time-label"></span></label>
   <input id="time" type="range" min="0" max="180" step="1" value="0">
-  <div class="choices"><button data-time="0">0 秒</button><button data-time="10">10 秒</button><button data-time="18">18 秒</button><button data-time="90">90 秒</button><button data-time="180">180 秒</button></div>
+  <div class="choices"><button data-time="0">0 秒</button><button data-time="3" hidden>3 秒</button><button data-time="10">10 秒</button><button data-time="18">18 秒</button><button data-time="90">90 秒</button><button data-time="180">180 秒</button></div>
   <div class="reset-row"><button id="reset">重新開始 ↺</button></div>
  </div>
 </section>
-<aside class="side"><section class="card observation"><h2>即時觀察 <span class="live">LIVE</span></h2><div id="observation"></div><svg id="graph" class="comparison-chart" viewBox="0 0 420 245" role="img" aria-label="三組氣體體積與時間比較"></svg><p class="micro-note" id="model-note"></p></section></aside>
+<aside class="side"><section class="card observation"><h2>即時觀察 <span class="live">LIVE</span></h2><div id="observation"></div><svg id="graph" class="comparison-chart" viewBox="0 0 420 245" role="img" aria-label="氣體體積與時間比較"></svg><p class="micro-note" id="model-note"></p></section></aside>
 </div>
-<footer>百宏文教機構 · 自由操作，不記名、不計分。縮球模型的模擬秒未以實驗校準；氣泡與粒數為示意，不代表實測。</footer>
+<footer>百宏文教機構 · 自由操作，不記名、不計分。模型時間及倍率未經實驗校準，氣泡、粒子為示意；僅供線上操作，不是實驗配方。</footer>
 </main>
-<script type="module" src="free-play.mjs?v=1"></script>
+<script type="module" src="free-play.mjs?v=2"></script>
 </body></html>
