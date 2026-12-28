@@ -6435,6 +6435,27 @@
       "approved_blob": "2b72fc92b8821facc032d0142778d02bda9d5fb2",
       "reason": "光的反射與折射自由操作：保留原模型、舊研究手冊與紀錄，更新正式入口和目錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/neutralization/index.html",
+      "baseline_blob": "2fb508bc96731f0198bae75c1243bb9f008305f3",
+      "approved_blob": "f9c88e46b1f2620093481da0b56b57e83d6acf9a",
+      "reason": "酸鹼中和自由操作雙滴定管同步比較，保留原模型、舊研究手冊和紀錄，更新入口與目錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "c3113db2fe1e049dec944deb2e734bdba8a316ac",
+      "approved_blob": "18fc9bcb89a41dda08d2fd7872de33a1f857f985",
+      "reason": "酸鹼中和自由操作雙滴定管同步比較，保留原模型、舊研究手冊和紀錄，更新入口與目錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "2b72fc92b8821facc032d0142778d02bda9d5fb2",
+      "approved_blob": "9258d8e56f5fe45c235c6c98817d9f51234dfec5",
+      "reason": "酸鹼中和自由操作雙滴定管同步比較，保留原模型、舊研究手冊和紀錄，更新入口與目錄。",
+      "pull_request": null
     }
   ]
 }
