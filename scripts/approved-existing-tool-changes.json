@@ -6393,6 +6393,27 @@
       "approved_blob": "86216be65c277e7d8aea63daac47848f53e6ec8a",
       "reason": "溶解度自由操作雙杯比較：原模型、舊研究手冊與紀錄保留，更新正式入口與目錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/heat/index.html",
+      "baseline_blob": "6bd328d057d85d4424aceec0728e1c7f81ff677f",
+      "approved_blob": "af35afb1e3dd1dc50622fb2b5a8edc0b43e27d56",
+      "reason": "比熱自由操作雙電熱板同步加熱與溫升對照，原模型、舊研究手冊和紀錄保留。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "1807496d25ab7913a4b080611fcc7351e4669ab8",
+      "approved_blob": "0463ddc5248e5e76cb43a912fb6239a130b6d82f",
+      "reason": "比熱自由操作雙電熱板同步加熱與溫升對照，原模型、舊研究手冊和紀錄保留。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "86216be65c277e7d8aea63daac47848f53e6ec8a",
+      "approved_blob": "7727b54cba8a13d980146db4c114836722b7cc06",
+      "reason": "比熱自由操作雙電熱板同步加熱與溫升對照，原模型、舊研究手冊和紀錄保留。",
+      "pull_request": null
     }
   ]
 }
