@@ -78,9 +78,9 @@ async function waitForRow(page, key, matches, label, timeoutMs = 2500) {
     }, stations);
     for (const [station, key] of Object.entries(stations)) {
       await page.goto(`${origin}/tools/lab/${station}/`);
-      if (['pressure','buoyancy','reaction-rate'].includes(station)) {
+      if (['pressure','buoyancy','reaction-rate','solubility'].includes(station)) {
         // The default free-play entry must not import or rewrite old notebook data.
-        await page.locator('#scene [data-handle]').waitFor({state:'attached'});
+        await page.locator(station==='solubility'?'#beakers [data-cup]':'#scene [data-handle]').first().waitFor({state:'attached'});
         assert.equal(await page.locator(ready).count(),0,'free play does not open a notebook');
         assert.equal(await row(page,key),undefined,'free play does not create a notebook row');
         assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key), {qa:key});

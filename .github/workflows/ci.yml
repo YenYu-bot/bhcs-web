@@ -273,6 +273,7 @@ jobs:
           node scripts/check_plant_exchange_free_play_browser.cjs
           node scripts/check_ecosystem_free_play_browser.cjs
           node scripts/check_reaction_rate_free_play_browser.cjs
+          node scripts/check_solubility_free_play_browser.cjs
           node scripts/check_lab_free_play_color_browser.cjs
 
 

@@ -6372,6 +6372,27 @@
       "approved_blob": "b8b3cb0a290b5745c32ba9df47b0a6c1cb2b8de0",
       "reason": "精緻化皮膚剖面與血糖器官細胞示意，補充同時計時但不同階段的觀察提示。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/solubility/index.html",
+      "baseline_blob": "5185aad4a3fb7ae7c3e29a98da52c1cdc2a6374a",
+      "approved_blob": "a48a36793e89a31edb179c53c9870465166723fd",
+      "reason": "溶解度自由操作雙杯比較：原模型、舊研究手冊與紀錄保留，更新正式入口與目錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "4762a93da8d290d9436e9de122f34ce6dd7d7cfc",
+      "approved_blob": "1807496d25ab7913a4b080611fcc7351e4669ab8",
+      "reason": "溶解度自由操作雙杯比較：原模型、舊研究手冊與紀錄保留，更新正式入口與目錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "ebd8f401a482dc4dd109887ba0b78b3f409d3678",
+      "approved_blob": "86216be65c277e7d8aea63daac47848f53e6ec8a",
+      "reason": "溶解度自由操作雙杯比較：原模型、舊研究手冊與紀錄保留，更新正式入口與目錄。",
+      "pull_request": null
     }
   ]
 }
