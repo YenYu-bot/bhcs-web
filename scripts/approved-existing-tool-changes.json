@@ -6729,6 +6729,27 @@
       "approved_blob": "e97755fe6f6a7412a28b4ed2219909c0196aeb42",
       "reason": "化學反應式平衡自由操作：拖放分子，逐元素一一對應，保留原模型與手冊及記錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/atom/index.html",
+      "baseline_blob": "45711ae7499813a0e905732c4c1399a047fd2f6c",
+      "approved_blob": "2aa41ae7236e42176c32abd796c9bb127719e85a",
+      "reason": "原子結構自由操作：保留參考原子並拖放粒子比較元素、同位素及電荷；原模型和舊紀錄保留。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "ba369f4ee75519f0768e0cbbdf2141fb19f7281a",
+      "approved_blob": "cb693adc6dff4e04c625153121b97c3bc6d2dfc9",
+      "reason": "原子結構自由操作：保留參考原子並拖放粒子比較元素、同位素及電荷；原模型和舊紀錄保留。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "e97755fe6f6a7412a28b4ed2219909c0196aeb42",
+      "approved_blob": "051fd7e04c2eee43f8a461aca7581f848e8d7498",
+      "reason": "原子結構自由操作：保留參考原子並拖放粒子比較元素、同位素及電荷；原模型和舊紀錄保留。",
+      "pull_request": null
     }
   ]
 }

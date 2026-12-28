@@ -62,7 +62,7 @@ export const primaryLabDesks=Object.freeze([
  {id:'ecosystem',file:'lab/ecosystem/',title:'生態系實驗桌',subject:'生物',unit:'生態',minutes:'5–15',kind:'自由操作實驗',description:'自由調整食物鏈能量傳遞比例，拖動時間與承載量，比較單一族群的成長曲線。',previousFile:'lab/ecosystem/legacy.html',previousLabel:'舊版生態系研究手冊與原紀錄'},
  {id:'reaction-rate',file:'lab/reaction-rate/',title:'反應速率實驗桌',unit:'反應速率與表面積',minutes:'5–15',kind:'自由操作實驗',description:'雙瓶同步比較接觸面積、濃度、溫度與催化劑，觀察氣泡、反應物及集氣活塞。',previousFile:'lab/reaction-rate/legacy.html',previousLabel:'舊版反應速率研究手冊與原紀錄'},
  {id:'reflection-refraction',file:'lab/reflection-refraction/',title:'光的反射與折射實驗桌',unit:'光學',minutes:'5–15',kind:'自由操作實驗',description:'直接拖動雷射筆比較平面鏡反射、水與玻璃的光路，再觀察射向空氣時的臨界角與全反射。',previousFile:'lab/reflection-refraction/legacy.html',previousLabel:'舊版光的反射與折射研究手冊與原紀錄'},
- {id:'atom-builder',file:'lab/atom/',title:'原子結構實驗桌',subject:'理化',unit:'原子結構',minutes:'10–15',description:'用質子、中子、電子組出原子：質子數決定元素，電子多少決定離子電荷，中子數不同是同位素。'},
+ {id:'atom-builder',file:'lab/atom/',title:'原子結構實驗桌',subject:'理化',unit:'原子結構',minutes:'5–15',kind:'自由操作實驗',description:'自由拖放三種粒子，固定參考原子同步比較元素、同位素、質量數、離子電荷及電子層。',previousFile:'lab/atom/legacy.html',previousLabel:'舊版原子結構研究手冊與原紀錄'},
  {id:'stoichiometry',file:'lab/stoichiometry/',title:'化學計量實驗桌',subject:'理化',unit:'化學計量',minutes:'15–20',description:'把反應物的質量換成莫耳數，看係數比、誰先用完，以及反應前後總質量不變。'},
  {id:'weather-systems',file:'lab/weather/',title:'天氣系統實驗桌',subject:'地科',unit:'天氣與氣候',minutes:'15–20',description:'比較高低氣壓的風向與上升下沉氣流，南北半球的差別，以及冷鋒、暖鋒、滯留鋒的雲雨。'},
  {id:'circulation',file:'lab/circulation/',title:'血液循環實驗桌',subject:'生物',unit:'運輸作用',minutes:'5–15',kind:'自由操作實驗',description:'直接點選四條主要血管追蹤肺循環與體循環，拖動運動強度觀察心跳、每搏輸出量和心輸出量。',previousFile:'lab/circulation/legacy.html',previousLabel:'舊版血液循環研究手冊與原紀錄'},
