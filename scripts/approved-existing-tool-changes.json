@@ -6267,6 +6267,27 @@
       "approved_blob": "e8ba6a6c568b38a8da6f3a735cc24e30d42720bc",
       "reason": "Plant exchange free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/ecosystem/index.html",
+      "baseline_blob": "48fa3903b05827db491e3eaf75a388d34486f9e1",
+      "approved_blob": "b7541cb9c256f260671d53a579f9849f5e2c1116",
+      "reason": "Ecosystem free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "47eb21019a713621aac1fa30066bce88b0af959d",
+      "approved_blob": "5b4c3f965d5af0545b9d8d43400102d96a48503f",
+      "reason": "Ecosystem free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "e8ba6a6c568b38a8da6f3a735cc24e30d42720bc",
+      "approved_blob": "5f0a69f6da9eecc296fc0fd94d2ea5ab83d5c800",
+      "reason": "Ecosystem free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
     }
   ]
 }

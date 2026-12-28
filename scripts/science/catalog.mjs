@@ -59,7 +59,7 @@ export const primaryLabDesks=Object.freeze([
  {id:'moon-eclipse',file:'lab/moon/',title:'月相與日月食實驗桌',subject:'地科',unit:'天文',minutes:'10–15',description:'讓月球繞地球走一圈，看月相怎麼變；再比較交點位置，找出日食與月食的條件。'},
  {id:'seasons',file:'lab/seasons/',title:'四季實驗桌',subject:'地科',unit:'天文',minutes:'15–20',description:'比較夏至、冬至與春分的正午太陽高度和白天長度，換緯度、把地軸扶正，找出四季的原因。'},
  {id:'plant-exchange',file:'lab/plant-exchange/',title:'植物氣體交換實驗桌',subject:'生物',unit:'植物生理',minutes:'5–15',kind:'自由操作實驗',description:'拖動光照與氣孔開度、調整空氣濕度，觀察光合作用、呼吸作用、淨氧氣交換及蒸散。',previousFile:'lab/plant-exchange/legacy.html',previousLabel:'舊版植物氣體交換研究手冊與原紀錄'},
- {id:'ecosystem',file:'lab/ecosystem/',title:'生態系實驗桌',subject:'生物',unit:'生態',minutes:'15–20',description:'看能量沿食物鏈每往上一層剩多少，再看兔子族群如何增加到環境承載量。'},
+ {id:'ecosystem',file:'lab/ecosystem/',title:'生態系實驗桌',subject:'生物',unit:'生態',minutes:'5–15',kind:'自由操作實驗',description:'自由調整食物鏈能量傳遞比例，拖動時間與承載量，比較單一族群的成長曲線。',previousFile:'lab/ecosystem/legacy.html',previousLabel:'舊版生態系研究手冊與原紀錄'},
  {id:'reaction-rate',file:'lab/reaction-rate/',title:'反應速率實驗桌',unit:'反應速率與表面積',minutes:'10–15',description:'只改變同質量大理石的顆粒大小，比較大塊、顆粒和粉末的模擬反應。模擬時間未經實驗校準。'},
  {id:'reflection-refraction',file:'lab/reflection-refraction/',title:'光的反射與折射實驗桌',unit:'光學',minutes:'15–20',description:'用法線量角，比較光在介面上反射與折射的方向，再觀察光從玻璃射入空氣時的臨界角與全反射。'},
  {id:'atom-builder',file:'lab/atom/',title:'原子結構實驗桌',subject:'理化',unit:'原子結構',minutes:'10–15',description:'用質子、中子、電子組出原子：質子數決定元素，電子多少決定離子電荷，中子數不同是同位素。'},

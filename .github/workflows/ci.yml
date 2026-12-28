@@ -271,6 +271,7 @@ jobs:
           node scripts/check_homeostasis_free_play_browser.cjs
           node scripts/check_enzyme_free_play_browser.cjs
           node scripts/check_plant_exchange_free_play_browser.cjs
+          node scripts/check_ecosystem_free_play_browser.cjs
           node scripts/check_lab_free_play_color_browser.cjs
 
 
