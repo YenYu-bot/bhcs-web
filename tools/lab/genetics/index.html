@@ -6,19 +6,58 @@
 <link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/genetics/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="遺傳實驗桌｜百宏文教">
-<meta property="og:description" content="用棋盤方格排出豌豆高莖與矮莖的子代基因型，做試交，再比較理論機率和實際抽樣。">
+<meta property="og:description" content="自由搭配豌豆親代、點選棋盤方格觀察配子組合，試交高莖豌豆並比較理論機率與抽樣結果。">
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/genetics/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"遺傳實驗桌","description":"用棋盤方格排出豌豆高莖與矮莖的子代基因型，做試交，再比較理論機率和實際抽樣。","url":"https://www.bhcs.com.tw/tools/lab/genetics/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"遺傳實驗桌","description":"自由搭配豌豆親代、點選棋盤方格觀察配子組合，試交高莖豌豆並比較理論機率與抽樣結果。","url":"https://www.bhcs.com.tw/tools/lab/genetics/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
+<meta name="theme-color" content="#EFF8F2">
+<meta name="color-scheme" content="only light">
 <title>遺傳實驗桌｜百宏文教</title>
-<meta name="description" content="用棋盤方格排出豌豆高莖與矮莖的子代基因型，做試交，再比較理論機率和實際抽樣。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
+<meta name="description" content="自由搭配豌豆親代、點選棋盤方格觀察配子組合，試交高莖豌豆並比較理論機率與抽樣結果。">
+<link rel="icon" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<body>
+<main class="lab">
+<header class="head">
+  <div class="brand"><div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8M14 4v10L6 26a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2l-8-12V4" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21h12l4 6H6z" fill="#d5ffe7"/><circle cx="15" cy="18" r="1.8" fill="white"/></svg></div><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div>
+  <button id="guide-toggle" type="button" class="badge" aria-pressed="true">余老師引導 ✓</button>
+</header>
+<nav class="utility-links" aria-label="實驗室導覽"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>孟德爾的豌豆實驗室</h1>
+<p class="sub">替豌豆選擇親代，看子代如何繼承基因；親手種一批，觀察機率和結果的差別。</p>
+<nav class="modes" aria-label="實驗模式"><button data-mode="cross" aria-pressed="true">🌱 親代配對</button><button data-mode="test" aria-pressed="false">🔎 試交</button><button data-mode="sample" aria-pressed="false">🌿 抽樣種植</button></nav>
+<div class="board">
+<section class="card stage">
+ <div class="stage-top"><h2><span class="dot"></span><span id="stage-title"></span></h2><span id="hint" class="hint"></span></div>
+ <div class="purpose"><div><b>實驗目的</b><span id="purpose"></span></div><div><b>觀察重點</b><span id="focus"></span></div></div>
+ <div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+ <div id="parents" class="parents" aria-label="選擇親代">
+  <div class="parent" data-parent="p1"><button class="parent-target" data-target="p1" aria-pressed="true"><span id="parent-label-1">親代一</span><span class="select-indicator" id="parent-indicator-1">正在選擇</span><svg class="plant" viewBox="0 0 168 112" aria-hidden="true"></svg><strong id="gt1">TT</strong><small id="look1">高莖</small></button></div>
+  <span class="times" aria-hidden="true">×</span>
+  <div class="parent" data-parent="p2"><button class="parent-target" data-target="p2" aria-pressed="false"><span id="parent-label-2">親代二</span><span class="select-indicator" id="parent-indicator-2">點選親代</span><svg class="plant" viewBox="0 0 168 112" aria-hidden="true"></svg><strong id="gt2">tt</strong><small id="look2">矮莖</small></button></div>
+ </div>
+ <div id="shelf" class="shelf"><div class="control-label"><span>豌豆架・拖曳或點選</span><span id="target-label">換親代一</span></div>
+  <div class="shelf-options" role="group" aria-label="豌豆基因型"><button data-gene="TT" aria-label="TT 高莖"><span class="allele">T T</span><small>高莖</small></button><button data-gene="Tt" aria-label="Tt 高莖"><span class="allele">T t</span><small>高莖</small></button><button data-gene="tt" aria-label="tt 矮莖"><span class="allele">t t</span><small>矮莖</small></button></div>
+ </div>
+ <div id="cross-grid" class="grid-area">
+  <div class="control-label"><span>棋盤方格</span><span>每格 25%</span></div>
+  <div id="punnett" class="punnett" aria-label="可點選的子代棋盤方格"></div>
+  <div id="combination" class="combination" aria-live="polite"></div>
+ </div>
+ <div id="sample" class="sample" hidden>
+  <div class="control-label"><span>抽樣株數</span><span id="sample-size">20 株</span></div>
+  <div class="choices" role="group" aria-label="抽樣株數"><button data-size="20">20 株</button><button data-size="100">100 株</button><button data-size="400">400 株</button></div>
+  <div class="field-head"><b>試驗 <span id="trial">1</span>・每一株都是一次獨立抽樣</b><button id="resample">🌱 再種一批</button></div>
+  <p id="sample-count" class="sample-count" aria-live="polite"></p><div class="field-wrap"><div id="field" class="field" aria-label="抽樣種植結果"></div></div>
+  <div class="field-legend"><span><i class="tall-dot"></i> 高莖</span><span><i class="short-dot"></i> 矮莖</span><span>每個符號代表一株</span></div>
+ </div>
+ <div class="instant"><div><span>高莖機率</span><b id="tall-rate"></b></div><div><span>矮莖機率</span><b id="short-rate"></b></div><div><span>TT：Tt：tt</span><b id="ratio"></b></div></div>
+ <div class="reset-row"><button id="reset">重設此實驗 ↺</button></div>
+</section>
+<aside class="side"><section class="card observation"><h2>即時觀察 <span class="live">LIVE</span></h2><div id="observation"></div><p id="model-note" class="micro-note"></p></section></aside>
+</div>
+<footer>百宏文教機構 · 自由操作，不記名、不計分。單基因完全顯性的簡化模型。</footer>
+</main>
+<script type="module" src="free-play.mjs?v=1"></script>
+</body></html>

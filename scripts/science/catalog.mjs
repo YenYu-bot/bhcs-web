@@ -88,7 +88,7 @@ export const primaryLabDesks=Object.freeze([
  {id:'eye-desk',file:'lab/eye/',title:'眼睛與視力矯正實驗桌',unit:'光學',minutes:'10–15',description:'看光線在眼球裡成像的位置，比較正常眼、近視與遠視，再選對鏡片把像移回視網膜。'},
  {id:'microscope-desk',file:'lab/microscope/',title:'顯微鏡實驗桌',subject:'生物',unit:'細胞與觀察',minutes:'5–15',kind:'自由操作實驗',description:'自由拖動玻片、操作粗細輪和光圈、切換物鏡與兩種細胞標本；比較成像方向、視野及複式與解剖顯微鏡。',previousFile:'lab/microscope/legacy.html',previousLabel:'舊版顯微鏡研究手冊與原紀錄'},
  {id:'photosynthesis-desk',file:'lab/photosynthesis/',title:'光合作用實驗桌',subject:'生物',unit:'養分與光合作用',minutes:'5–15',kind:'自由操作實驗',description:'自由移動檯燈、調整二氧化碳與水溫，即時比較水蘊草的氣泡速率，觀察光合作用的限制因素。',previousFile:'lab/photosynthesis/legacy.html',previousLabel:'舊版光合作用研究手冊與原紀錄'},
- {id:'genetics-desk',file:'lab/genetics/',title:'遺傳實驗桌',subject:'生物',unit:'遺傳',minutes:'15–20',description:'用棋盤方格排出豌豆高莖與矮莖的子代基因型，做試交，再比較理論機率和實際抽樣。'},
+ {id:'genetics-desk',file:'lab/genetics/',title:'遺傳實驗桌',subject:'生物',unit:'遺傳',minutes:'5–15',kind:'自由操作實驗',description:'自由搭配豌豆親代、點選棋盤方格觀察配子組合，試交高莖豌豆並比較理論機率與抽樣結果。',previousFile:'lab/genetics/legacy.html',previousLabel:'舊版遺傳研究手冊與原紀錄'},
  {id:'earthquake-desk',file:'lab/earthquake/',title:'板塊與地震實驗桌',subject:'地科',unit:'板塊與地震',minutes:'5–15',kind:'自由操作實驗',description:'拖動板塊觀察三種邊界、移動測站比較 P 與 S 波到達時間，自由切換 1～3 站找震央。',previousFile:'lab/earthquake/legacy.html',previousLabel:'舊版板塊與地震研究手冊與原紀錄'},
  {id:'wave-desk',file:'lab/wave/',title:'波的疊加與駐波實驗桌',unit:'波與聲',minutes:'15–20',description:'看繩波前進時質點怎麼動，比較固定端與自由端的反射，讓兩個脈波相遇疊加，再數駐波的節點、算波長。'},
  {id:'motor-desk',file:'lab/motor/',title:'直流馬達實驗桌',unit:'電與磁',minutes:'10–15',description:'看通電線圈在磁場中兩邊導線的受力，改變電流與磁場方向，比較有沒有換向器，找出馬達持續轉動的原因。'}
