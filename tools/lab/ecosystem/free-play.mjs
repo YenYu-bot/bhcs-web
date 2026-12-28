@@ -92,11 +92,11 @@ function renderMeaning(r,energy){
   $('#meaning-visual').innerHTML='<div class="meaning-visual"><div>每層 10%（參考）<div class="mini-energy" data-fox-reference>'+tiles(100)+'</div><b>狐狸 100 kJ</b></div><div>每層 '+S.efficiency+'%（目前）<div class="mini-energy" data-fox-current>'+tiles(fox)+'</div><b>狐狸 '+fmt(fox)+' kJ</b></div></div>';
   set('#meaning-text',S.efficiency===10?'先把每層能量傳遞比例改成 20%。想想狐狸要經過兩次傳遞，不只是一次。':('狐狸得到的能量是 10% 時的 '+ratio+' 倍，因為草到兔、兔到狐都要乘一次傳遞比例。這也解釋為何食物鏈上層通常較難支撐大量消費者，但能量格不等於動物隻數。'));
  }else{
-  set('#concept-question','為什麼兔子不會無止境增加？');set('#concept-context','兩片草原起始都是 50 隻，只讓可利用的食物、水和空間條件不同。承載量 K 是環境長期能維持的兔群數，不是現在的兔子數。');
+  set('#concept-question','為什麼兔子不會無止境增加？');set('#concept-context','兩片草原起始都是 50 隻，參考草原固定，可調整操作草原的食物、水和空間條件。承載量 K 是環境長期能維持的兔群數，不是現在的兔子數。');
   const early=model(5,S.capacity).population-model(0,S.capacity).population,t=S.time,recent=t>=5?r.population-model(t-5,S.capacity).population:0;
   if(t>=5){const row=(name,n)=>'<div><span>'+name+'</span><div class="mini-track"><i style="width:'+Math.min(100,n)+'%"></i></div><b>約 '+fmt(n)+' 隻</b></div>';$('#meaning-visual').innerHTML='<div class="meaning-growth" aria-label="操作草原每五個模型時間單位增加的兔子數，共同0到100隻刻度">'+row('最初 0–5',early)+row('最近 '+(t-5)+'–'+t,recent)+'</div>';}else $('#meaning-visual').innerHTML='';
   const other=model(t,400).population;
-  set('#meaning-text',t<5?'同步播放後，比較兩片草原在相同時間的兔子數；不要只看起點。再拖到最後，看看成長曲線何時變平。':S.capacity===400?'兩片草原的環境條件相同，成長結果也相同。這是公平比較中的對照；調低操作草原能維持的兔子數再比較。':r.population/S.capacity>.85?'操作草原兔群約 '+fmt(r.population)+' 隻，逐漸接近可長期維持的 '+S.capacity+' 隻；參考草原約 '+fmt(other)+' 隻。當食物與空間越來越有限，新增的兔子就變少，曲線逐漸變平。':'目前操作草原約 '+fmt(r.population)+' 隻、參考草原約 '+fmt(other)+' 隻。繼續播放到後期，觀察資源較少的草原何時開始放慢成長。');
+  set('#meaning-text',S.capacity===400?'兩片草原的環境條件相同，模型成長結果也相同。這是公平比較中的對照；調低操作草原能維持的兔子數再比較。':t<5?'同步播放後，比較兩片草原在相同時間的兔子數；不要只看起點。再拖到最後，看看成長曲線何時變平。':r.population/S.capacity>.85?'操作草原兔群約 '+fmt(r.population)+' 隻，逐漸接近可長期維持的 '+S.capacity+' 隻；參考草原約 '+fmt(other)+' 隻。當食物與空間越來越有限，新增的兔子就變少，曲線逐漸變平。':'目前操作草原約 '+fmt(r.population)+' 隻、參考草原約 '+fmt(other)+' 隻。繼續播放到後期，觀察資源較少的草原何時開始放慢成長。');
  }
 }
 function render(){
@@ -107,7 +107,7 @@ function render(){
  for(const id in specs){$('#'+id).value=S[id];set('#'+id+'-label',S[id]+(id==='efficiency'?'%':id==='capacity'?' 隻':''));$$('button[data-'+id+']').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset[id])===S[id])))}
  set('#stage-title',energy?'三層食物鏈':'兩個草原的兔子');set('#hint',energy?'拖動傳遞比例':'拖橘點／承載量');
  set('#purpose',energy?'理解能量沿食物鏈逐層傳遞、減少。':'了解食物、水和空間如何限制兔群成長。');set('#focus',energy?'草、兔、狐狸得到的能量，以及傳遞比例改變後的差異。':'同樣從 50 隻開始，資源不同的兩個草原最後有何差別？');
- set('#coach-message',energy?(S.efficiency===20?'看狐狸從 1 格變成 4 格，為什麼每層加倍，最後卻是 4 倍？':'把傳遞比例由 10% 拖到 20%，看狐狸的能量格如何變化。'):(S.time===30?(S.capacity===400?'兩邊資源條件相同，兔群數也相同。把操作草原調回 200 再比較。':'看看哪片草原兔子較多，再把操作草原調到 400，看看變化。'):S.time===0?'兩片草原各有 50 隻兔子，但資源不同。按同步播放看看最後誰能維持較多兔子。':'比較兔群增加速度；接近可長期維持的數量時，還會一直快速增加嗎？'));
+ set('#coach-message',energy?(S.efficiency===20?'看狐狸從 1 格變成 4 格，為什麼每層加倍，最後卻是 4 倍？':'把傳遞比例由 10% 拖到 20%，看狐狸的能量格如何變化。'):(S.capacity===400?'兩片草原的資源條件相同，先調低操作草原能維持的兔子數，再按同步播放比較。':S.time===30?'看看哪片草原兔子較多，再把操作草原調到 400，看看變化。':S.time===0?'兩片草原各有 50 隻兔子，但資源不同。按同步播放看看最後誰能維持較多兔子。':'比較兔群增加速度；接近可長期維持的數量時，還會一直快速增加嗎？'));
  set('#legend',energy?'每格是 100 kJ 能量，不是動物隻數；淡格表示相較草的初始能量，沒有傳到這一層的部分。':'每個兔圖約 10 隻；淡點僅供對齊。綠線：操作草原；灰虛線：固定參考草原（可維持 400 隻）。橘點改時間，右邊綠標調整環境承載量。');
  const metric=(k,l,n,u='')=>'<div><span>'+l+'</span><b data-metric="'+k+'" data-raw="'+n+'">'+(k==='population'?'≈ ':'')+fmt(n)+' <small>'+u+'</small></b></div>';
  $('#readouts').innerHTML=energy?metric('grass','草',r.energy[0],'kJ')+metric('rabbit','兔子',r.energy[1],'kJ')+metric('fox','狐狸',r.energy[2],'kJ'):metric('population','模型族群',r.population,'隻')+metric('capacity','可長期維持',S.capacity,'隻')+metric('time','時間',S.time);

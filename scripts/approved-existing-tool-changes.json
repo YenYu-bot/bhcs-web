@@ -6348,7 +6348,7 @@
     {
       "path": "tools/lab/ecosystem/index.html",
       "baseline_blob": "572bc810698b38a94d4684cae6eaad3bf21ff799",
-      "approved_blob": "32c62b1e71f9b473a4330d439b0a80f73934351e",
+      "approved_blob": "2a5bafbd025e86653f5b19168118c155a2c86078",
       "reason": "Ecosystem concrete observation questions, energy transfer meaning and fixed resource-limited population comparison.",
       "pull_request": null
     }
