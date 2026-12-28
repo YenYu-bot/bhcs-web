@@ -1,7 +1,7 @@
 'use strict';
 // 光的反射與折射實驗桌：角度取自 models.mjs；桌機滑鼠與手機觸控各跑完整流程。
 const {runDesk,assert}=require('./lab_desk_browser_harness.cjs');
-runDesk('/tools/lab/reflection-refraction/',async t=>{
+runDesk('/tools/lab/reflection-refraction/legacy.html',async t=>{
   assert.match(await t.kicker(),/任務 1/);
   assert.deepEqual(await t.readouts(),['—','—','—']);
   await t.tool();                       // 點雷射筆開燈

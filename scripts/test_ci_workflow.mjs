@@ -204,6 +204,10 @@ test('specific heat free-play gate is additional and legacy notebooks remain cov
 
 test('reflection and refraction free-play gate is additional and legacy notebooks remain covered', () => {
   const script='scripts/check_refraction_free_play_browser.cjs';
+  const legacy='scripts/check_reflection_refraction_desk_browser.cjs';
+  assert.equal(count(wf,legacy),1);
+  assert.ok(jobs['science-stations'].text.includes('node '+legacy));
+  assert.ok(fs.readFileSync(path.join(root,legacy),'utf8').includes("runDesk('/tools/lab/reflection-refraction/legacy.html'"));
   assert.equal(count(wf,script),1);
   assert.ok(jobs['science-stations'].text.includes('node '+script));
   assert.ok(fs.existsSync(path.join(root,script)));
