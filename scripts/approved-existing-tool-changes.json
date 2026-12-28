@@ -6624,6 +6624,27 @@
       "approved_blob": "8c10066fe8e0c5c06ccf934f0045d1b864694122",
       "reason": "彈簧與摩擦自由操作：拖砝碼、同步位移與正向力比較、超彈性限度不外推；保留舊模型及原手冊紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/lever/index.html",
+      "baseline_blob": "b84280cf29114685cd2b57511c7351d32bd31747",
+      "approved_blob": "02a93f213f8a63646504219f448b7b9234ca0d56",
+      "reason": "槓桿自由操作：實際拖掛或選位、零力臂與同尺度力矩、初始轉向可視化；保留舊模型與手冊紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "90b115e48109581b10b58cccc728f0b937f70e76",
+      "approved_blob": "c31746af12087b5db1dd10ae80ff613f20842a80",
+      "reason": "槓桿自由操作：實際拖掛或選位、零力臂與同尺度力矩、初始轉向可視化；保留舊模型與手冊紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "8c10066fe8e0c5c06ccf934f0045d1b864694122",
+      "approved_blob": "78085e1357d2e13b18d22b0bb0431b46b74ad2e1",
+      "reason": "槓桿自由操作：實際拖掛或選位、零力臂與同尺度力矩、初始轉向可視化；保留舊模型與手冊紀錄。",
+      "pull_request": null
     }
   ]
 }

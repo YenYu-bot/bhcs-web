@@ -19,9 +19,9 @@ export const standalonePublic = Object.freeze([Object.freeze({
  minutes:'5–15',kind:'自由操作實驗',previousFile:'lab/buoyancy/legacy.html',previousLabel:'舊版浮力研究手冊與原紀錄'
 }),Object.freeze({
  file:'lab/lever/',title:'槓桿實驗桌',subject:'理化',grade:'國中',unit:'力矩與槓桿平衡',
- description:'移動、加掛砝碼，看槓桿往哪邊倒，比較兩邊力矩，找出讓兩邊平衡的規律。',
+ description:'自由拖掛砝碼、調整力臂或掛在支點，觀察木板初始轉向和兩邊力矩，試出平衡。',
  prior:'力、距離與單位換算',goals:'力矩比較、槓桿平衡、依原始觀察比較與解釋',
- minutes:'20–30',kind:'引導實驗桌'
+ minutes:'5–15',kind:'自由操作實驗',previousFile:'lab/lever/legacy.html',previousLabel:'舊版槓桿研究手冊與原紀錄'
 }),Object.freeze({
  file:'lab/pulley/',title:'滑輪實驗桌',subject:'理化',grade:'國中',unit:'滑輪、拉力與功',
  description:'用定滑輪、動滑輪和滑輪組把同一個木箱升高 20 cm，比較拉力、拉繩距離、施力方向和功。',
