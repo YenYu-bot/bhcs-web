@@ -299,6 +299,16 @@ test('wave free-play gate retains both original shared desk and notebook paths',
   assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
 });
 
+test('spring-friction free-play gate preserves the independent legacy desk and notebook path', () => {
+  const script='scripts/check_spring_friction_free_play_browser.cjs';
+  assert.equal(count(wf,script),1);
+  assert.ok(jobs['science-stations'].text.includes('node '+script));
+  assert.ok(fs.existsSync(path.join(root,script)));
+  assert.ok(wf.includes('node scripts/check_science_notebook_browser.cjs'));
+  assert.ok(fs.readFileSync(path.join(root,'scripts/check_science_notebook_browser.cjs'),'utf8').includes("station==='spring-friction'?'#scenes [data-side=B]'"));
+  assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
+});
+
 test('motion graphs native gate retains all station checks and mandatory artifacts', () => {
  const station=jobs['science-motion'].text;
  assert.equal(count(station,'run: sudo apt-get install -y xvfb xauth'),1);
