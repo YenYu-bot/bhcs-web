@@ -77,7 +77,7 @@ export const primaryLabDesks=Object.freeze([
  {id:'specific-heat',file:'lab/heat/',title:'比熱實驗桌',unit:'熱量與比熱',minutes:'15–20',description:'用同一個電熱板加熱水和鐵，看溫度計和溫度–時間圖比較誰升溫快；再只改質量，分清熱量、溫升與比熱。'},
  {id:'neutralization',file:'lab/neutralization/',title:'酸鹼中和實驗桌',unit:'酸鹼中和',minutes:'15–20',description:'用虛擬滴定管比較中和點與酚酞變色，觀察濃度及酸鹼反應比例和滴定體積的關係。'},
  {id:'cell-division',file:'lab/cell-division/',title:'細胞分裂實驗桌',subject:'生物',unit:'細胞分裂與生殖',minutes:'5–15',kind:'自由操作實驗',description:'自由切換有絲分裂與減數分裂、拖動染色體觀察分離，並比較每個細胞的染色體數和 DNA 相對量。',previousFile:'lab/cell-division/legacy.html',previousLabel:'舊版細胞分裂研究手冊與原紀錄'},
- {id:'enzyme',file:'lab/enzyme/',title:'酵素實驗桌',subject:'生物',unit:'酵素',minutes:'15–20',description:'把唾液澱粉酶放進不同溫度與 pH，用碘液看澱粉有沒有被分解；高溫變性後冷卻也回不來。'},
+ {id:'enzyme',file:'lab/enzyme/',title:'酵素實驗桌',subject:'生物',unit:'酵素',minutes:'5–15',kind:'自由操作實驗',description:'自由移動試管至不同水浴、調整 pH，獨立比較兩份酵素樣本的活性與高溫變性。',previousFile:'lab/enzyme/legacy.html',previousLabel:'舊版酵素研究手冊與原紀錄'},
  {id:'tides',file:'lab/tides/',title:'潮汐實驗桌',subject:'地科',unit:'潮汐',minutes:'10–15',description:'看一天兩次的漲退潮，再比較新月、上弦與滿月時的大潮和小潮。'},
  {id:'circuit-desk',file:'lab/circuit/',title:'電路實驗桌',unit:'電與磁',minutes:'15–20',description:'接通開關，比較電池數、串聯與並聯時每顆燈泡的電流、電壓與亮度。'},
  {id:'phase-desk',file:'lab/phase/',title:'熱與物態實驗桌',unit:'熱學',minutes:'15–20',description:'持續加熱一塊冰，看溫度曲線在熔化與沸騰時為什麼變平，再比較質量加倍的結果。'},
