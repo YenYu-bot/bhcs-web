@@ -292,6 +292,7 @@ jobs:
           node scripts/check_balance_free_play_browser.cjs
           node scripts/check_atom_free_play_browser.cjs
           node scripts/check_newton_free_play_browser.cjs
+          node scripts/check_circuit_free_play_browser.cjs
           node scripts/check_lab_free_play_color_browser.cjs
 
 

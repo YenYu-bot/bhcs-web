@@ -6778,6 +6778,27 @@
       "approved_blob": "56391a010039baf2f44994e3713c640a7311da7c",
       "reason": "力與運動自由操作：雙軌同時間同尺度，四項自訂變數及動態比較，保留舊版、模型、紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/circuit/index.html",
+      "baseline_blob": "5cbaca060323bb521a4d8e99969a3efc71a09425",
+      "approved_blob": "c1c6c2ea511cbdf6b367f032207af034f367e513",
+      "reason": "電路自由操作：雙電路同時比較接法、燈泡亮度、開關和電池，保留原模型與紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "9d7436fca6bf1d78f9605dc0c94e4fd80a119f18",
+      "approved_blob": "d0c053d3537028adaa2b8e2c88225543d335f54d",
+      "reason": "電路自由操作：雙電路同時比較接法、燈泡亮度、開關和電池，保留原模型與紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "56391a010039baf2f44994e3713c640a7311da7c",
+      "approved_blob": "4bede6d2ede0b638309dc24a7d6ce306986232c5",
+      "reason": "電路自由操作：雙電路同時比較接法、燈泡亮度、開關和電池，保留原模型與紀錄。",
+      "pull_request": null
     }
   ]
 }
