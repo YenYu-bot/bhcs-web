@@ -20,7 +20,7 @@
 
 - `spring-friction/`：彈簧與摩擦實驗桌（2026-11-18 改為新版實驗桌設計）。七步：掛砝碼、掛太多、拉不動、開始滑、加重、翻面、說說看。`model.mjs` 的算式同 `scripts/science/models.mjs`，只把 g 改成 10（1 公斤重 ＝ 10 N）；`scripts/lab_spring_friction_model.test.mjs` 逐一比對。紀錄用 `shared/notebook.mjs` 的 `bhcs.lab.spring-friction.v1`，不匯入舊試用版紀錄。
 
-- `neutralization/`：酸鹼中和實驗桌（2026-11-18 改為新版實驗桌設計）。六步：量酸液、加鹼液、中和點、濃度減半、算一算（aM₁V₁＝bM₂V₂，鹽酸與硫酸）、說說看。pH、過量離子與酚酞顏色直接用 `scripts/science/models.mjs` 的 `calculate('neutralization')`。紀錄用 `shared/notebook.mjs` 的 `bhcs.lab.neutralization.v1`。
+- `neutralization/`：酸鹼中和自由操作版。雙滴定管同步加入鹼液，可拖曳體積或點活栓、比較酚酞色、兩杯 pH 曲線及等尺度 H⁺／OH⁻ 量。原 `calculate('neutralization')` 模型不改；舊研究手冊（含計算與挑戰題）及原筆記在 `legacy.html` 保留。
 
 - `mirror/`：面鏡成像實驗桌（2026-11-18 改為新版實驗桌設計）。五步：平面鏡（30→20 cm）、凸面鏡、凹面鏡用光屏接實像、凹面鏡物距（20／15／10／6 cm）、說說看。像距與倍率用 `scripts/science/models.mjs` 的 `calculate('optics')`（理想公式與透鏡相同；凹面鏡 f>0、凸面鏡 f<0）。紀錄用 `shared/notebook.mjs` 的 `bhcs.lab.mirror.v1`。
 
