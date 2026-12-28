@@ -6561,6 +6561,27 @@
       "approved_blob": "ff0536026031683b3913543c822261582ab2c4da",
       "reason": "眼睛自由觀察與焦點視網膜精確對應、實際清晰模糊對照，保留原模型、舊研究手冊和紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/wave-sound/index.html",
+      "baseline_blob": "d8246f993251b125a17fe658f038cd8f4926618a",
+      "approved_blob": "2372d05828d0b39743da232cc9a65e701bfde214",
+      "reason": "波動與聲音自由操作，實際疏密波、共振管與共同尺度同步對照；原模型及舊研究手冊紀錄保留。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "0b08ed32a3ad7921186640a24784309993141356",
+      "approved_blob": "30add970eb513268aae9567df56f48431b07b768",
+      "reason": "波動與聲音自由操作，實際疏密波、共振管與共同尺度同步對照；原模型及舊研究手冊紀錄保留。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "ff0536026031683b3913543c822261582ab2c4da",
+      "approved_blob": "29f1f7f7f4ed008caa824b4b7a228d54f53496dc",
+      "reason": "波動與聲音自由操作，實際疏密波、共振管與共同尺度同步對照；原模型及舊研究手冊紀錄保留。",
+      "pull_request": null
     }
   ]
 }
