@@ -6820,6 +6820,27 @@
       "approved_blob": "d52a2b12b9f095ec77b8b464d7fc5f7f746bf64c",
       "reason": "電流熱效應自由操作：雙燒杯同步升溫、電度表比較，保留原模型及紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/electrolysis/index.html",
+      "baseline_blob": "8f6e0ac7f7fe26e9b18e4fd46c6b7782878df6e6",
+      "approved_blob": "431a02efebcd7e193d133132569e40e140ce5d40",
+      "reason": "電池與電解自由操作：觀察氣體與電極變化，保留原模型及紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "5755cf78307aa9041956bb4c7c22fadc04f2d232",
+      "approved_blob": "2e913e7712d8b96f7d13180aa06d84ff2529bd31",
+      "reason": "電池與電解自由操作：觀察氣體與電極變化，保留原模型及紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "d52a2b12b9f095ec77b8b464d7fc5f7f746bf64c",
+      "approved_blob": "17bf5887157eef8751ba5a0e6b10f07ef4cae732",
+      "reason": "電池與電解自由操作：觀察氣體與電極變化，保留原模型及紀錄。",
+      "pull_request": null
     }
   ]
 }
