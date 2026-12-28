@@ -139,7 +139,7 @@ test('VocabMaster is on 國小島, 國中島 and 高中島',()=>{
   assert.deepEqual(reached.get('https://yenyu-bot.github.io/vocabmaster/'),['elem-eng','jh-eng','hs-eng']);
 });
 test('百宏英文 is on the same three islands, next to VocabMaster',()=>{
-  assert.deepEqual(reached.get('https://yenyu-bot.github.io/vocabmaster/trial.html'),['elem-eng','jh-eng','hs-eng']);
+  assert.deepEqual(reached.get('https://yenyu-bot.github.io/vocabmaster/english.html'),['elem-eng','jh-eng','hs-eng']);
 });
 test('the map explains that cross-level items make the island totals add up to more than the total',()=>{
   const total=document.querySelectorAll('.res-sec .tpills > a, .res-sec .science-category li > a').length;
