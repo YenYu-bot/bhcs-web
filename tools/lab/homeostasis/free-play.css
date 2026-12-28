@@ -61,3 +61,11 @@ body{background:radial-gradient(ellipse at 80% 0,#d8f4ed 0,transparent 45%),#f0f
 #glucose-control-slot .choices{margin:0}
 @media(max-width:760px){#glucose-control-slot #glucose-controls{grid-template-columns:minmax(80px,.52fr) minmax(0,1fr);gap:5px 7px}#glucose-control-slot .control-label{font-size:11px}#glucose-control-slot .choices button{font-size:12px;padding:3px;min-height:44px}}
 @media(max-width:360px){#glucose-control-slot .choices button{font-size:11px}}
+
+/* Fine anatomical illustrations: warm tissue gradients, crisp organ contours and a quiet reading surface. */
+.glucose-panel{box-shadow:0 4px 12px #295a5220;background:linear-gradient(165deg,#fff,#f3fbf9)}
+.glucose-panel[data-group=selected]{background:linear-gradient(165deg,#fffaf0,#fff)}
+.glucose-drawing{overflow:visible}
+.glucose-drawing text{font-size:11px;paint-order:stroke;stroke:#fff;stroke-width:1.1px;stroke-linejoin:round}
+.combined-cue{margin:7px 0;padding:7px 9px;border-left:3px solid #b68326;border-radius:6px;background:#fff5dd;color:#694a23;font-size:12px;line-height:1.5}
+@media(max-width:760px){.combined-cue{font-size:11px}.glucose-panel{padding:5px}.glucose-drawing{height:auto;aspect-ratio:158/170}}
