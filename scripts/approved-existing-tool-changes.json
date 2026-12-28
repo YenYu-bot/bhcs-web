@@ -6246,6 +6246,27 @@
       "approved_blob": "d5ac2b6fea66b36d7915422309943b51e80d5785",
       "reason": "Enzyme free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/plant-exchange/index.html",
+      "baseline_blob": "cdad06a4c42ecd1902009d0eea7daad307b24e88",
+      "approved_blob": "a98ee7e5c4bb750605a857c531cc6d293a05d459",
+      "reason": "Plant exchange free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "435f055465dd069acc899cc41755ae71b1f307a5",
+      "approved_blob": "47eb21019a713621aac1fa30066bce88b0af959d",
+      "reason": "Plant exchange free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "d5ac2b6fea66b36d7915422309943b51e80d5785",
+      "approved_blob": "e8ba6a6c568b38a8da6f3a735cc24e30d42720bc",
+      "reason": "Plant exchange free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
     }
   ]
 }

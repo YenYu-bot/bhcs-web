@@ -58,7 +58,7 @@ export const primaryLabDesks=Object.freeze([
  {id:'energy',file:'lab/energy/',title:'能量轉換實驗桌',unit:'力學與能量',minutes:'5–15',kind:'自由操作實驗',description:'直接拖動或播放小車下滑，自訂質量、起始高度和摩擦生熱比例，讓位能、動能、熱能、速率即時連動並比較同位置的不同設定。',previousFile:'lab/energy/legacy.html',previousLabel:'舊版能量轉換研究手冊與原紀錄'},
  {id:'moon-eclipse',file:'lab/moon/',title:'月相與日月食實驗桌',subject:'地科',unit:'天文',minutes:'10–15',description:'讓月球繞地球走一圈，看月相怎麼變；再比較交點位置，找出日食與月食的條件。'},
  {id:'seasons',file:'lab/seasons/',title:'四季實驗桌',subject:'地科',unit:'天文',minutes:'15–20',description:'比較夏至、冬至與春分的正午太陽高度和白天長度，換緯度、把地軸扶正，找出四季的原因。'},
- {id:'plant-exchange',file:'lab/plant-exchange/',title:'植物氣體交換實驗桌',subject:'生物',unit:'植物生理',minutes:'15–20',description:'改變光照、氣孔開度與濕度，比較葉子的光合作用、呼吸作用、淨氧氣交換與蒸散。'},
+ {id:'plant-exchange',file:'lab/plant-exchange/',title:'植物氣體交換實驗桌',subject:'生物',unit:'植物生理',minutes:'5–15',kind:'自由操作實驗',description:'拖動光照與氣孔開度、調整空氣濕度，觀察光合作用、呼吸作用、淨氧氣交換及蒸散。',previousFile:'lab/plant-exchange/legacy.html',previousLabel:'舊版植物氣體交換研究手冊與原紀錄'},
  {id:'ecosystem',file:'lab/ecosystem/',title:'生態系實驗桌',subject:'生物',unit:'生態',minutes:'15–20',description:'看能量沿食物鏈每往上一層剩多少，再看兔子族群如何增加到環境承載量。'},
  {id:'reaction-rate',file:'lab/reaction-rate/',title:'反應速率實驗桌',unit:'反應速率與表面積',minutes:'10–15',description:'只改變同質量大理石的顆粒大小，比較大塊、顆粒和粉末的模擬反應。模擬時間未經實驗校準。'},
  {id:'reflection-refraction',file:'lab/reflection-refraction/',title:'光的反射與折射實驗桌',unit:'光學',minutes:'15–20',description:'用法線量角，比較光在介面上反射與折射的方向，再觀察光從玻璃射入空氣時的臨界角與全反射。'},
