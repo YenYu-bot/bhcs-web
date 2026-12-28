@@ -70,8 +70,21 @@ async function exercise(browser,{mobile,round,pair,build}) {
     assert.equal(await page.locator('.cg-ghost').count(),1);
     if(mobile)await up(true);
     else {
-      await card(0).evaluate(e=>e.releasePointerCapture(window.__dragTestPointer));
-      await page.waitForFunction(()=>!document.querySelector('.cg-ghost'));
+      // releasePointerCapture updates the pending capture target. The browser
+      // processes it before the next pointer event, not necessarily during the
+      // release call (Pointer Events, Process pending pointer capture).
+      const releaseAt=await center(bin(round.cards[0].bin));
+      assert.equal(await card(0).evaluate(e=>e.hasPointerCapture(window.__dragTestPointer)),true);
+      await card(0).evaluate(e=>{
+        window.__dragTestLostCapture=false;
+        e.addEventListener('lostpointercapture',()=>{window.__dragTestLostCapture=true;},{once:true});
+        e.releasePointerCapture(window.__dragTestPointer);
+      });
+      // Move by one pixel while still holding the card over the same valid bin.
+      // The real lostpointercapture event must cancel it BEFORE mouse-up.
+      await move({x:releaseAt.x+1,y:releaseAt.y});
+      await page.waitForFunction(()=>window.__dragTestLostCapture===true&&!document.querySelector('.cg-ghost'));
+      assert.equal(await page.locator('.cg-bin-items .in').count(),1);
       await up();
     }
     await settled();
