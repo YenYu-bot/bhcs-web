@@ -331,6 +331,16 @@ test('pulley free-play gate preserves independent legacy relative drag and noteb
   assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
 });
 
+test('incline free-play gate preserves original model and notebook path', () => {
+  const script='scripts/check_incline_free_play_browser.cjs';
+  assert.equal(count(wf,script),1);
+  assert.ok(jobs['science-stations'].text.includes('node '+script));
+  assert.ok(fs.existsSync(path.join(root,script)));
+  assert.ok(wf.includes('node scripts/check_science_notebook_browser.cjs'));
+  assert.ok(fs.readFileSync(path.join(root,'scripts/check_science_notebook_browser.cjs'),'utf8').includes("station==='incline'?'#scenes [data-box-x]'"));
+  assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
+});
+
 test('motion graphs native gate retains all station checks and mandatory artifacts', () => {
  const station=jobs['science-motion'].text;
  assert.equal(count(station,'run: sudo apt-get install -y xvfb xauth'),1);

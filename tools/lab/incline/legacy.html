@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/incline/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="斜面實驗桌｜百宏文教">
+<meta property="og:description" content="沿著不同長度、高度的斜面把同一個木箱拉上去，比較怎樣最省力、功有沒有改變，以及摩擦的影響。">
+<meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/incline/">
+<meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"斜面實驗桌","description":"沿著不同長度、高度的斜面把同一個木箱拉上去，比較怎樣最省力、功有沒有改變，以及摩擦的影響。","url":"https://www.bhcs.com.tw/tools/lab/incline/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
+<meta name="theme-color" content="#FFF8EC">
+<title>斜面實驗桌｜百宏文教</title>
+<meta name="description" content="沿著不同長度、高度的斜面把同一個木箱拉上去，比較怎樣最省力、功有沒有改變，以及摩擦的影響。">
+<link rel="stylesheet" href="../shared/lab.css">
+<link rel="stylesheet" href="../shared/station.css">
+<link rel="stylesheet" href="./incline.css">
+</head>
+<body class="lab">
+<header class="lab-bar">
+  <a class="lab-brand" href="../../science/">百宏 · 小小研究員</a>
+  <h1 class="lab-title">斜面實驗桌</h1>
+  <ol class="lab-steps" id="steps" aria-label="任務進度"></ol>
+  <div class="lab-bar-actions">
+    <button type="button" class="btn-ghost" id="why">斜面的功能</button>
+    <button type="button" class="btn-dark" id="open-notes">研究手冊 <span class="badge" id="note-count">0</span></button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div class="scene-area">
+    <div class="readouts p-readouts" aria-label="讀值">
+      <div class="reading"><span class="reading-label">彈簧秤拉力</span><span class="reading-num num" id="r-force">10</span><span class="reading-unit">N</span><span class="reading-formula" id="r-force-note"></span></div>
+      <div class="reading"><span class="reading-label">沿斜面拉了</span><span class="reading-num num" id="r-rope">0</span><span class="reading-unit">cm</span><span class="reading-formula" id="r-rope-note"></span></div>
+      <div class="reading"><span class="reading-label">木箱升高</span><span class="reading-num num" id="r-height">0</span><span class="reading-unit">cm</span><span class="reading-formula" id="r-height-note">目標 20 cm</span></div>
+    </div>
+    <div class="scene-wrap">
+      <p class="unit-chip" aria-label="單位換算：1 公斤重等於 10 牛頓，木箱 1 公斤重等於 10 牛頓"><span>換算</span><b>1 公斤重 ＝ 10 N</b><span>木箱 1 公斤重 ＝ 10 N</span></p>
+      <svg id="scene" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="group" aria-label="斜面實驗桌：沿著斜面把 10 N 木箱拉到坡頂">
+        <image href="../../../assets/science/props/bg-physics-bench.webp" x="-877" y="-768" width="2755" height="1668" preserveAspectRatio="none" aria-hidden="true"/>
+        <g id="rig"></g>
+      </svg>
+    </div>
+    <section class="cmp-board" id="cmp-board" aria-labelledby="cmp-title" hidden>
+      <h2 id="cmp-title">比較表：拉力（N）<small>量過的組合會填進來</small></h2>
+      <div class="grid-wrap"><table class="cmp-grid" id="cmp-grid"></table></div>
+    </section>
+  </div>
+
+  <aside class="panel" aria-label="任務、余老師與操作">
+    <section class="task" id="task" aria-live="polite">
+      <span class="task-kicker" id="task-kicker"></span>
+      <h2 class="task-title" id="task-title"></h2>
+      <p class="task-goal" id="task-goal"></p>
+      <div class="task-row"><button type="button" id="task-reset">重來這一步</button><button type="button" class="go" id="task-go" hidden></button><button type="button" class="clear" id="clear-records">清空紀錄</button></div>
+    </section>
+
+    <div class="teacher" id="teacher">
+      <div class="teacher-pic" id="teacher-pic" data-pose="point" role="img" aria-label="余老師"></div>
+      <div class="bubble" id="bubble"></div>
+    </div>
+
+    <section class="dock" id="dock-pull" aria-label="拉木箱">
+      <div class="combo-pick" id="surface-pick" hidden>
+        <span class="dock-label">選一種坡面</span>
+        <div class="picker-btns two">
+          <button type="button" class="btn-soft" id="pick-ideal" aria-pressed="false">光滑坡面</button>
+          <button type="button" class="btn-soft" id="pick-rough" aria-pressed="false">粗糙坡面</button>
+        </div>
+      </div>
+      <div class="cmp-pick" id="cmp-pick" hidden>
+        <span class="dock-label">斜面長度（cm）</span>
+        <div class="seg" id="pick-L"></div>
+        <span class="dock-label">斜面高度（cm）</span>
+        <div class="seg" id="pick-H"></div>
+      </div>
+      <span class="dock-label">拉木箱 <small>沿著斜面拖曳黃色把手，或按下面的按鈕</small></span>
+      <div class="picker-btns two">
+        <button type="button" class="btn-soft" id="pull-1">往上拉 5 cm</button>
+        <button type="button" class="btn-soft" id="pull-5">往上拉 20 cm</button>
+      </div>
+      <button type="button" class="btn-main" id="save">收下這次觀察</button>
+    </section>
+
+    <section class="dock" id="dock-calc" aria-label="算一算" hidden>
+      <span class="dock-label" id="calc-head"></span>
+      <div id="calc-rows"></div>
+      <button type="button" class="btn-main" id="check">核對我的答案</button>
+    </section>
+
+    <section class="dock" id="dock-quiz" aria-label="說說看" hidden>
+      <span class="dock-label" id="quiz-q"></span>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <section class="evidence" id="evidence" aria-labelledby="evidence-title">
+      <div class="evidence-head"><h2 id="evidence-title">我的證據</h2><span><span id="ev-count">0</span> 張</span></div>
+      <p class="evidence-empty" id="ev-empty">把木箱拉到坡頂後按「收下這次觀察」，卡片會飛到這裡。</p>
+      <ol class="chips" id="chips"></ol>
+    </section>
+  </aside>
+</main>
+
+<p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+<dialog id="why-dialog" aria-labelledby="why-title">
+  <h2 id="why-title">斜面的功能</h2>
+  <div class="fn-scroll"><table class="fn-table">
+    <thead><tr><th></th><th>直接提起</th><th>短斜面</th><th>長斜面</th></tr></thead>
+    <tbody>
+      <tr><th>拉力</th><td>10 N（等於重量）</td><td>5 N</td><td>2.5 N</td></tr>
+      <tr><th>移動距離</th><td>往上 20 cm</td><td>沿坡 40 cm</td><td>沿坡 80 cm</td></tr>
+      <tr><th>做的功</th><td colspan="3"><b>都是 2 J</b>：斜面越長越省力，但要走更遠，功不變（省力不省功）。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fn-tip"><b>理想斜面的拉力 ＝ 重量 × 高 ÷ 斜面長。</b>同樣高度，斜面越長、坡度越緩，越省力。</p>
+  <p class="fn-tip"><b>斜面的長度和高度怎麼影響拉力？</b>高度一樣時，斜面越長越省力；長度一樣時，斜面越高越費力。拉力 ＝ 重量 × 高 ÷ 長。</p>
+  <p class="fn-tip"><b>真實的斜面有摩擦。</b>拉力要比理想斜面大一些，多出來的力用來克服摩擦。</p>
+  <p class="fn-tip">生活例子：無障礙坡道、搬家用的斜板、山路繞著山腰盤旋。</p>
+  <p class="fn-tip">模型說明：木箱重 10 N（g＝10 N/kg），沿斜面等速慢慢拉；短、長斜面不計摩擦。「比一比」的各種長度、高度也用同一個理想公式；摩擦實驗用另一個坡長 100 cm、高 60 cm 的斜面。</p>
+  <div class="dialog-actions"><button type="button" class="btn-main" data-close>知道了</button></div>
+</dialog>
+
+<dialog id="notes-dialog" aria-labelledby="notes-title">
+  <h2 id="notes-title">研究手冊</h2>
+  <p class="notes-tip">每種斜面各收一張，就能比較拉力、距離和功。</p>
+  <div class="notes-scroll"><table class="notes-table"><thead><tr><th>#</th><th>斜面</th><th>拉力</th><th>沿坡距離</th><th>木箱升高</th></tr></thead><tbody id="notes-body"></tbody></table></div>
+  <div class="dialog-actions">
+    <button type="button" class="btn-soft" id="reset-all">清除紀錄重新開始</button>
+    <button type="button" class="btn-main" data-close>關閉</button>
+  </div>
+</dialog>
+
+<dialog id="finish-dialog" aria-labelledby="finish-title">
+  <p class="finish-kicker">斜面實驗桌 · 全部完成</p>
+  <h2 id="finish-title">你把斜面弄懂了！</h2>
+  <div class="stars" id="stars" aria-label="完成 6 個任務"></div>
+  <div class="finish-rule">同樣高度，斜面越長越省力，但要走更遠，功不變。拉力 ＝ 重量 × 高 ÷ 長。</div>
+  <ul class="finish-list" id="finish-list"></ul>
+  <div class="dialog-actions">
+    <button type="button" class="btn-soft" data-close>再玩一次</button>
+    <a class="btn-main" href="../pulley/">去滑輪實驗桌</a>
+  </div>
+</dialog>
+
+<script type="module" src="./incline.js"></script>
+</body>
+</html>
