@@ -74,7 +74,7 @@ export const primaryLabDesks=Object.freeze([
  {id:'equilibrium',file:'lab/equilibrium/',title:'化學平衡實驗桌',subject:'理化',unit:'可逆反應',minutes:'10–15',description:'密閉燒瓶裡的可逆反應：從哪一邊開始都到同一個平衡，改變溫度或加入反應物，平衡會移動。'},
  {id:'metal-activity',file:'lab/metal/',title:'金屬活性實驗桌',unit:'氧化還原',minutes:'15–20',description:'把鋅片、鐵片、銅片放進硫酸銅、硫酸亞鐵與稀鹽酸，觀察析出物與氣泡，用證據排出金屬的活性大小。'},
  {id:'cell-electrolysis',file:'lab/electrolysis/',title:'電池與電解實驗桌',subject:'理化',unit:'電流的化學效應',minutes:'15–20',description:'鋅銅電池的電子怎麼流、電解水產生的氫和氧、電解硫酸銅析出銅與電鍍。'},
- {id:'specific-heat',file:'lab/heat/',title:'比熱實驗桌',unit:'熱量與比熱',minutes:'15–20',description:'用同一個電熱板加熱水和鐵，看溫度計和溫度–時間圖比較誰升溫快；再只改質量，分清熱量、溫升與比熱。'},
+ {id:'specific-heat',file:'lab/heat/',title:'比熱實驗桌',unit:'熱量與比熱',minutes:'5–15',kind:'自由操作實驗',description:'同步加熱水和鐵或不同質量的鐵，比較同熱量下的溫度計液柱、熱量格與溫升。',previousFile:'lab/heat/legacy.html',previousLabel:'舊版比熱研究手冊與原紀錄'},
  {id:'neutralization',file:'lab/neutralization/',title:'酸鹼中和實驗桌',unit:'酸鹼中和',minutes:'15–20',description:'用虛擬滴定管比較中和點與酚酞變色，觀察濃度及酸鹼反應比例和滴定體積的關係。'},
  {id:'cell-division',file:'lab/cell-division/',title:'細胞分裂實驗桌',subject:'生物',unit:'細胞分裂與生殖',minutes:'5–15',kind:'自由操作實驗',description:'自由切換有絲分裂與減數分裂、拖動染色體觀察分離，並比較每個細胞的染色體數和 DNA 相對量。',previousFile:'lab/cell-division/legacy.html',previousLabel:'舊版細胞分裂研究手冊與原紀錄'},
  {id:'enzyme',file:'lab/enzyme/',title:'酵素實驗桌',subject:'生物',unit:'酵素',minutes:'5–15',kind:'自由操作實驗',description:'自由移動試管至不同水浴、調整 pH，獨立比較兩份酵素樣本的活性與高溫變性。',previousFile:'lab/enzyme/legacy.html',previousLabel:'舊版酵素研究手冊與原紀錄'},
