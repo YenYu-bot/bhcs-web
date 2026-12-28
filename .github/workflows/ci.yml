@@ -277,6 +277,7 @@ jobs:
           node scripts/check_heat_free_play_browser.cjs
           node scripts/check_refraction_free_play_browser.cjs
           node scripts/check_neutralization_free_play_browser.cjs
+          node scripts/check_indicator_free_play_browser.cjs
           node scripts/check_lab_free_play_color_browser.cjs
 
 

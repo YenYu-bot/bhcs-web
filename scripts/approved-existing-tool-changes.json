@@ -6456,6 +6456,27 @@
       "approved_blob": "9258d8e56f5fe45c235c6c98817d9f51234dfec5",
       "reason": "酸鹼中和自由操作雙滴定管同步比較，保留原模型、舊研究手冊和紀錄，更新入口與目錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/indicator/index.html",
+      "baseline_blob": "d687225529451a96de138ebb3b97ee03463a03f4",
+      "approved_blob": "d6583f0275f21a17903c886d771c84383eff56b1",
+      "reason": "酸鹼指示劑自由拖曳、獨立試管與顏色比較，原模型、舊研究手冊／紀錄完整保留。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "18fc9bcb89a41dda08d2fd7872de33a1f857f985",
+      "approved_blob": "8014161e53ed3fdae47f9b80cadc21ece0fb465d",
+      "reason": "酸鹼指示劑自由拖曳、獨立試管與顏色比較，原模型、舊研究手冊／紀錄完整保留。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "9258d8e56f5fe45c235c6c98817d9f51234dfec5",
+      "approved_blob": "ba558ba5fab87633e57d53a60f6b1904cdf43526",
+      "reason": "酸鹼指示劑自由拖曳、獨立試管與顏色比較，原模型、舊研究手冊／紀錄完整保留。",
+      "pull_request": null
     }
   ]
 }
