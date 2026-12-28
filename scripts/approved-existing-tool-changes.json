@@ -6645,6 +6645,27 @@
       "approved_blob": "78085e1357d2e13b18d22b0bb0431b46b74ad2e1",
       "reason": "槓桿自由操作：實際拖掛或選位、零力臂與同尺度力矩、初始轉向可視化；保留舊模型與手冊紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/pulley/index.html",
+      "baseline_blob": "e4ea5eecebb098baa78be3038166681aefdf3678",
+      "approved_blob": "b92227e92df5309660df8988c713ae57eae18734",
+      "reason": "滑輪自由操作：四裝置同箱高或同拉繩距離、同尺度實際繩段與箱輪運動、拖拉把手；保留原模型及原手冊紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "c31746af12087b5db1dd10ae80ff613f20842a80",
+      "approved_blob": "07f9e42c1b08082a5da039abcf2eacfcd8ae92ef",
+      "reason": "滑輪自由操作：四裝置同箱高或同拉繩距離、同尺度實際繩段與箱輪運動、拖拉把手；保留原模型及原手冊紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "78085e1357d2e13b18d22b0bb0431b46b74ad2e1",
+      "approved_blob": "e78e79417a779967f51988b704170cd3941140f1",
+      "reason": "滑輪自由操作：四裝置同箱高或同拉繩距離、同尺度實際繩段與箱輪運動、拖拉把手；保留原模型及原手冊紀錄。",
+      "pull_request": null
     }
   ]
 }

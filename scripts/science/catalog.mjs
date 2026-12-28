@@ -24,9 +24,9 @@ export const standalonePublic = Object.freeze([Object.freeze({
  minutes:'5–15',kind:'自由操作實驗',previousFile:'lab/lever/legacy.html',previousLabel:'舊版槓桿研究手冊與原紀錄'
 }),Object.freeze({
  file:'lab/pulley/',title:'滑輪實驗桌',subject:'理化',grade:'國中',unit:'滑輪、拉力與功',
- description:'用定滑輪、動滑輪和滑輪組把同一個木箱升高 20 cm，比較拉力、拉繩距離、施力方向和功。',
+ description:'自由切換定滑輪、動滑輪與兩種滑輪組，拖繩同步比較相同高度或相同拉繩距離下的箱高、拉力與功。',
  prior:'力、距離與單位換算',goals:'理想滑輪的力與距離交換、功的計算、依原始觀察比較與解釋',
- minutes:'20–30',kind:'引導實驗桌'
+ minutes:'5–15',kind:'自由操作實驗',previousFile:'lab/pulley/legacy.html',previousLabel:'舊版滑輪研究手冊與原紀錄'
 }),Object.freeze({
  file:'lab/incline/',title:'斜面實驗桌',subject:'理化',grade:'國中',unit:'斜面、拉力與功',
  description:'沿不同長度、高度的斜面把同一個木箱拉上去，比較怎樣最省力、功有沒有改變，以及摩擦的影響。',
