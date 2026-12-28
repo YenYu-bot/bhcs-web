@@ -6162,6 +6162,27 @@
       "approved_blob": "9363d6e76b72f364a1ce210b3543337e8111be5c",
       "reason": "Cell division free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/circulation/index.html",
+      "baseline_blob": "031f6280e47ada598fa0029855bdba9ffbe057b5",
+      "approved_blob": "7d3790b53c15e91d847dbb7f885f6bbd80762bfd",
+      "reason": "Circulation free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "519056ffa3724b75b5fcd6c337af1378f83fe4ce",
+      "approved_blob": "b1635517a633c06b1e056affc9c56474214858c3",
+      "reason": "Circulation free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "9363d6e76b72f364a1ce210b3543337e8111be5c",
+      "approved_blob": "48e0cb9801b30a81f0de5092a9077d285b5d9f32",
+      "reason": "Circulation free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
     }
   ]
 }
