@@ -44,7 +44,7 @@ async function checkDrag(t,readout,axisFor,distance=12){
 
 (async()=>{
   await runDesk('/tools/lab/friction-efficiency/',t=>checkDrag(t,'#r-rope',()=>[.8,-.6]));
-  await runDesk('/tools/lab/pulley/',async t=>{
+  await runDesk('/tools/lab/pulley/legacy.html',async t=>{
     const pulley=(dy,distance)=>checkDrag(t,'#r-height',label=>{
       assert.ok(label.includes(dy<0?'往上':'往下'));
       return [0,dy];

@@ -319,6 +319,18 @@ test('lever free-play gate preserves independent legacy desk and notebook path',
   assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
 });
 
+test('pulley free-play gate preserves independent legacy relative drag and notebook path', () => {
+  const script='scripts/check_pulley_free_play_browser.cjs';
+  assert.equal(count(wf,script),1);
+  assert.ok(jobs['science-stations'].text.includes('node '+script));
+  assert.ok(fs.existsSync(path.join(root,script)));
+  assert.ok(wf.includes('node scripts/check_science_notebook_browser.cjs'));
+  assert.ok(wf.includes('node scripts/check_relative_lab_drag_browser.cjs'));
+  assert.ok(fs.readFileSync(path.join(root,'scripts/check_relative_lab_drag_browser.cjs'),'utf8').includes("runDesk('/tools/lab/pulley/legacy.html',"));
+  assert.ok(fs.readFileSync(path.join(root,'scripts/check_science_notebook_browser.cjs'),'utf8').includes("station==='pulley'?'#scenes [data-handle]'"));
+  assert.ok(!jobs['science-stations'].text.includes('continue-on-error: true'));
+});
+
 test('motion graphs native gate retains all station checks and mandatory artifacts', () => {
  const station=jobs['science-motion'].text;
  assert.equal(count(station,'run: sudo apt-get install -y xvfb xauth'),1);
