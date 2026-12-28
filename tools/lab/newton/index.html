@@ -6,19 +6,27 @@
 <link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/newton/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="力與運動實驗桌｜百宏文教">
-<meta property="og:description" content="改變拉力、質量與摩擦力，看小車每秒的位置，找出合力、質量與加速度的關係。">
+<meta property="og:description" content="同時觀察兩台小車的運動，自由調整質量、拉力、摩擦力及初速，比較加速度和位移。">
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/newton/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"力與運動實驗桌","description":"改變拉力、質量與摩擦力，看小車每秒的位置，找出合力、質量與加速度的關係。","url":"https://www.bhcs.com.tw/tools/lab/newton/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"力與運動實驗桌","description":"同時觀察兩台小車的運動，自由調整質量、拉力、摩擦力及初速，比較加速度和位移。","url":"https://www.bhcs.com.tw/tools/lab/newton/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
+<meta name="theme-color" content="#F2FBFF">
 <title>力與運動實驗桌｜百宏文教</title>
-<meta name="description" content="改變拉力、質量與摩擦力，看小車每秒的位置，找出合力、質量與加速度的關係。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
-</head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<meta name="description" content="同時觀察兩台小車的運動，自由調整質量、拉力、摩擦力及初速，比較加速度和位移。">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="free-play.css?v=1">
+</head><body><main class="lab">
+<header class="head"><div class="brand"><span class="mark">⚙</span><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="links"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>力與運動實驗室</h1><p class="sub">同時放行兩台小車，看拉力、重量與摩擦如何改變運動。</p>
+<div class="board"><section class="card workbench"><div class="stage-head"><h2><span></span>雙軌道比較</h2><button id="reset">重設</button></div>
+<div class="purpose"><div><b>實驗目的</b><span>找出合力、質量與加速度的關係。</span></div><div><b>觀察重點</b><span>同時出發，觀察每半秒的間距和最後的位置。</span></div></div>
+<div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+<div class="preset" role="group" aria-label="比較情境"><button data-preset="force">拉力不同</button><button data-preset="mass">質量不同</button><button data-preset="friction">摩擦不同</button><button data-preset="coast">滑行與煞停</button></div>
+<div class="clock-controls"><button id="play">▶ 同步出發</button><button id="rewind" aria-label="回到起點">↺</button><label for="time">時間</label><input id="time" type="range" min="0" max="2" step=".05" value="0"><output id="time-label">0.00 s</output></div>
+<div id="scenes"></div>
+<p class="caption">兩軌相同距離比例與時間；每 0.5 秒留一個位置點。可拖時間滑桿或播放、暫停。改設定會回到起點，重新比較。</p>
+<div class="settings" id="settings"></div>
+</section><aside class="card observation"><h2>即時觀察 <span>LIVE</span></h2><div id="compare"></div><div class="meaning" id="meaning"></div><h3>速度與時間</h3><div id="graph"></div><p class="caption">兩條線採用相同速率刻度；小車停住後速度維持 0，不反向。</p></aside></div>
+<footer>百宏文教機構・自由操作，不記名、不計分・水平軌道簡化模型</footer>
+</main><noscript>此實驗需要 JavaScript。</noscript><script type="module" src="free-play.mjs?v=1"></script></body></html>

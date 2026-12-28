@@ -83,7 +83,7 @@ export const primaryLabDesks=Object.freeze([
  {id:'phase-desk',file:'lab/phase/',title:'熱與物態實驗桌',unit:'熱學',minutes:'15–20',description:'持續加熱一塊冰，看溫度曲線在熔化與沸騰時為什麼變平，再比較質量加倍的結果。'},
  {id:'balance-desk',file:'lab/balance/',title:'化學反應式平衡實驗桌',unit:'物質與化學',minutes:'5–15',kind:'自由操作實驗',description:'自由拖放或點選分子，逐一配對氫、氧、氮、碳原子；比較三種反應的係數及最簡整數比。',previousFile:'lab/balance/legacy.html',previousLabel:'舊版化學反應式平衡研究手冊與原紀錄'},
  {id:'indicator-desk',file:'lab/indicator/',title:'酸鹼指示劑實驗桌',unit:'物質與化學',minutes:'5–15',kind:'自由操作實驗',description:'拖動滴管或點五支試管，比較石蕊、酚酞與廣用指示劑的顏色；各組新溶液分開觀察。',previousFile:'lab/indicator/legacy.html',previousLabel:'舊版酸鹼指示劑研究手冊與原紀錄'},
- {id:'newton-desk',file:'lab/newton/',title:'力與運動實驗桌',unit:'力學',minutes:'15–20',description:'改變拉力、質量與摩擦力，看小車每秒的位置，找出合力、質量與加速度的關係。'},
+ {id:'newton-desk',file:'lab/newton/',title:'力與運動實驗桌',unit:'力學',minutes:'5–15',kind:'自由操作實驗',description:'同步播放兩台小車，自由改變質量、拉力、摩擦與初速，比較每半秒位置、速度和加速度。',previousFile:'lab/newton/legacy.html',previousLabel:'舊版力與運動研究手冊與原紀錄'},
  {id:'color-desk',file:'lab/color/',title:'色光與顏料實驗桌',unit:'光學',minutes:'5–15',kind:'自由操作實驗',description:'自由開關紅綠藍燈、拖或點青洋紅黃顏料疊色，比較三原色相加與相減，並用四種光色同步照射三種物體。',previousFile:'lab/color/legacy.html',previousLabel:'舊版色光與顏料研究手冊與原紀錄'},
  {id:'eye-desk',file:'lab/eye/',title:'眼睛與視力矯正實驗桌',unit:'光學',minutes:'5–15',kind:'自由操作實驗',description:'自由切換正常眼、近視及遠視和遠近物體，拖或點凹凸鏡片，比較視網膜焦點、水晶體與矯正前後清晰度。',previousFile:'lab/eye/legacy.html',previousLabel:'舊版眼睛與視力矯正研究手冊與原紀錄'},
  {id:'microscope-desk',file:'lab/microscope/',title:'顯微鏡實驗桌',subject:'生物',unit:'細胞與觀察',minutes:'5–15',kind:'自由操作實驗',description:'自由拖動玻片、操作粗細輪和光圈、切換物鏡與兩種細胞標本；比較成像方向、視野及複式與解剖顯微鏡。',previousFile:'lab/microscope/legacy.html',previousLabel:'舊版顯微鏡研究手冊與原紀錄'},

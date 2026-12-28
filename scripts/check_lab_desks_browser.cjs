@@ -280,7 +280,7 @@ const HANDS={
  const only=process.argv[2];
  for(const [id,cfg] of Object.entries(DESKS)){
   if(only&&id!==only)continue;
-  await runDesk(`/tools/lab/${id}/${id==='atom'||id==='balance'||['microscope','energy','photosynthesis','earthquake','genetics','cell-division','circulation','nerve-reflex','homeostasis','enzyme','plant-exchange','ecosystem','reaction-rate','indicator','color','eye','wave-sound','wave'].includes(id)?'legacy.html':''}`,async t=>{
+  await runDesk(`/tools/lab/${id}/${id==='newton'||id==='atom'||id==='balance'||['microscope','energy','photosynthesis','earthquake','genetics','cell-division','circulation','nerve-reflex','homeostasis','enzyme','plant-exchange','ecosystem','reaction-rate','indicator','color','eye','wave-sound','wave'].includes(id)?'legacy.html':''}`,async t=>{
    const p=t.p,steps=await p.locator('#steps button').count();
    for(let i=0;i<steps;i++){
     assert.match(await t.kicker(),new RegExp(`任務 ${i+1} / ${steps}`));
@@ -315,6 +315,6 @@ const HANDS={
  }
  for(const [id,run] of Object.entries(HANDS)){
   if(only&&id!==only)continue;
-  await runDesk(`/tools/lab/${id}/${id==='atom'||id==='balance'||['microscope','energy','photosynthesis','earthquake','genetics','cell-division','circulation','nerve-reflex','homeostasis','enzyme','plant-exchange','ecosystem','reaction-rate','indicator','color','eye','wave-sound','wave'].includes(id)?'legacy.html':''}`,async t=>{await run(gestures(t));});
+  await runDesk(`/tools/lab/${id}/${id==='newton'||id==='atom'||id==='balance'||['microscope','energy','photosynthesis','earthquake','genetics','cell-division','circulation','nerve-reflex','homeostasis','enzyme','plant-exchange','ecosystem','reaction-rate','indicator','color','eye','wave-sound','wave'].includes(id)?'legacy.html':''}`,async t=>{await run(gestures(t));});
  }
 })().catch(e=>{console.error(e);process.exit(1);});
