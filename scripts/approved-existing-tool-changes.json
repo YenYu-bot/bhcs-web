@@ -6414,6 +6414,27 @@
       "approved_blob": "7727b54cba8a13d980146db4c114836722b7cc06",
       "reason": "比熱自由操作雙電熱板同步加熱與溫升對照，原模型、舊研究手冊和紀錄保留。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/reflection-refraction/index.html",
+      "baseline_blob": "136d2e590e954b2511d495bc316fd5adec19f33e",
+      "approved_blob": "437f8548da7b5b58eebd9d579e023e5fd9ddb2b7",
+      "reason": "光的反射與折射自由操作：保留原模型、舊研究手冊與紀錄，更新正式入口和目錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "0463ddc5248e5e76cb43a912fb6239a130b6d82f",
+      "approved_blob": "c3113db2fe1e049dec944deb2e734bdba8a316ac",
+      "reason": "光的反射與折射自由操作：保留原模型、舊研究手冊與紀錄，更新正式入口和目錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "7727b54cba8a13d980146db4c114836722b7cc06",
+      "approved_blob": "2b72fc92b8821facc032d0142778d02bda9d5fb2",
+      "reason": "光的反射與折射自由操作：保留原模型、舊研究手冊與紀錄，更新正式入口和目錄。",
+      "pull_request": null
     }
   ]
 }
