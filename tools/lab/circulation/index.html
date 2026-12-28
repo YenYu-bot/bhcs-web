@@ -15,7 +15,7 @@
 <title>血液循環實驗桌｜百宏文教</title>
 <meta name="description" content="直接點選四條主要血管追蹤肺循環與體循環，拖動運動強度觀察心跳、每搏輸出量和心輸出量。">
 <link rel="icon" href="../../../assets/favicon.png">
-<link rel="stylesheet" href="free-play.css?v=1">
+<link rel="stylesheet" href="free-play.css?v=2">
 </head>
 <body>
 <main class="lab">
@@ -33,7 +33,7 @@
  <div class="purpose"><div><b>實驗目的</b><span id="purpose"></span></div><div><b>觀察重點</b><span id="focus"></span></div></div>
  <div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
  <div class="visual-sticky" id="visual">
-  <svg id="scene" class="scene" viewBox="0 0 640 430" role="group" aria-label="血液循環示意圖，可點選肺動脈、肺靜脈、主動脈、大靜脈">
+  <div id="route-visual"><svg id="scene" class="scene" viewBox="0 0 640 430" role="group" aria-label="血液循環示意圖，可點選肺動脈、肺靜脈、主動脈、大靜脈">
    <defs>
     <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#72b5e8"/><stop offset="1" stop-color="#236bab"/></linearGradient>
     <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6a094"/><stop offset="1" stop-color="#c84548"/></linearGradient>
@@ -104,14 +104,24 @@
    <text x="320" y="295" class="heart-caption">心臟</text>
   </svg>
   <div class="visual-caption"><span><i class="blue-dot"></i> 含氧較少</span><span><i class="red-dot"></i> 含氧較多</span><button id="flow-toggle">Ⅱ 暫停血流</button></div>
+  </div>
+  <section id="exercise-visual" hidden aria-label="同時間心跳對照">
+   <div id="exercise-controls"></div>
+   <div class="compare-head"><b>兩顆心臟，同樣 10 秒</b><span id="compare-time">0.0 秒</span></div>
+   <div id="heart-comparison" class="heart-comparison"></div>
+   <div class="compare-legend"><span><i></i>每個圓點＝1 次心跳</span><span><i></i>已完成</span></div>
+   <p class="compare-note">同時間比較跳動次數；每搏量橫條共同刻度 120 mL。液柱是累計經心臟輸出的量，不是血液流失；心臟大小及動作為示意。</p>
+   <div class="time-row"><button id="compare-play" type="button" aria-pressed="false">▶ 同步播放</button><input id="compare-scrub" type="range" min="0" max="10" step="0.1" value="0" aria-label="比較經過時間（秒）"><button id="compare-reset" type="button" aria-label="重新比較">↺</button></div>
+  </section>
   <div class="instant"><div><span>心跳／分鐘</span><b id="hr"></b></div><div><span>每搏輸出量</span><b id="sv"></b></div><div><span>心輸出量</span><b id="co"></b></div></div>
  </div>
  <div class="controls">
-  <div class="control-label"><span>點選血管</span><span id="vessel-label"></span></div>
+  <div id="vessel-controls"><div class="control-label"><span>點選血管</span><span id="vessel-label"></span></div>
   <div class="choices vessel-choices" role="group" aria-label="四條主要血管"><button data-site="pa">肺動脈</button><button data-site="pv">肺靜脈</button><button data-site="aorta">主動脈</button><button data-site="vc">大靜脈</button></div>
-  <label class="control-label exercise-label" for="intensity"><span>運動強度（教學模型）</span><span id="intensity-label"></span></label>
+  </div><div id="intensity-home"><div id="intensity-controls"><label class="control-label exercise-label" for="intensity"><span>運動強度（教學模型）</span><span id="intensity-label"></span></label>
   <input id="intensity" type="range" min="0" max="100" step="1" value="0" aria-label="運動強度">
   <div class="choices" role="group" aria-label="運動強度預設值"><button data-int="0">靜止</button><button data-int="50">慢跑 50%</button><button data-int="100">激烈 100%</button></div>
+  </div></div>
   <div class="reset-row"><button id="reset">重設實驗 ↺</button></div>
  </div>
 </section>
@@ -119,5 +129,5 @@
 </div>
 <footer>百宏文教機構 · 自由操作，不記名、不計分。</footer>
 </main>
-<script type="module" src="free-play.mjs?v=1"></script>
+<script type="module" src="free-play.mjs?v=2"></script>
 </body></html>
