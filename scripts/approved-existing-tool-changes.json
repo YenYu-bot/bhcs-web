@@ -6225,6 +6225,27 @@
       "approved_blob": "2024009cd7b98560736453eaea1dec5c21398b94",
       "reason": "Homeostasis free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/enzyme/index.html",
+      "baseline_blob": "2fd54ecff5bad3a34cba8f439294527b359c3029",
+      "approved_blob": "3a37b24fe78e4bb8d23285d7f1bd4b647f8079ca",
+      "reason": "Enzyme free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "b5b73a72f223011b6959944acaeda5d6d699d357",
+      "approved_blob": "435f055465dd069acc899cc41755ae71b1f307a5",
+      "reason": "Enzyme free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "2024009cd7b98560736453eaea1dec5c21398b94",
+      "approved_blob": "d5ac2b6fea66b36d7915422309943b51e80d5785",
+      "reason": "Enzyme free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
     }
   ]
 }
