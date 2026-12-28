@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 // Chromium rasterizes SVG filters on separate surfaces. A few pixels may
 // differ by 1–6 channel levels even when CSS and the scene are identical.
 // Compare decoded pixels (not PNG encoding) with a tightly bounded tolerance.
-async function assertSamePalette(p,a,b,label){
+async function assertSamePalette(p,a,b,label,{allowTwoLevelDither=false}={}){
  if(a.equals(b))return;
  const diff=await p.evaluate(async ([first,second])=>{
   const unpack=async encoded=>{
@@ -26,7 +26,12 @@ async function assertSamePalette(p,a,b,label){
   }
   return {max,mean:sum/x.data.length,fraction:changed/(x.width*x.height)};
  },[a.toString('base64'),b.toString('base64')]);
- assert.ok(!diff.sizeMismatch&&diff.max<=8&&diff.mean<=.03&&diff.fraction<=.0025,label+' '+JSON.stringify(diff));
+ // Large areas of SVG gradients can dither by two levels after a compositor
+ // repaint. Opt in only for a known gradient sample, and never allow a
+ // single pixel outside that narrow bound under the dither exception.
+ const boundedDither=allowTwoLevelDither&&diff.max<=2&&diff.fraction===0;
+ const sparseRounding=diff.max<=8&&diff.mean<=.03&&diff.fraction<=.0025;
+ assert.ok(!diff.sizeMismatch&&(boundedDither||sparseRounding),label+' '+JSON.stringify(diff));
  console.log('PASS bounded raster rounding '+label+' '+JSON.stringify(diff));
 }
 module.exports={assertSamePalette};

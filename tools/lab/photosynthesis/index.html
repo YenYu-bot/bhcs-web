@@ -6,19 +6,100 @@
 <link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/photosynthesis/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="光合作用實驗桌｜百宏文教">
-<meta property="og:description" content="改變光照、二氧化碳和水溫，數水蘊草冒出的氧氣泡，找出是哪個條件限制了光合作用。">
+<meta property="og:description" content="自由移動檯燈、調整二氧化碳與水溫，即時比較水蘊草的氣泡速率，觀察光合作用的限制因素。">
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/photosynthesis/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"光合作用實驗桌","description":"改變光照、二氧化碳和水溫，數水蘊草冒出的氧氣泡，找出是哪個條件限制了光合作用。","url":"https://www.bhcs.com.tw/tools/lab/photosynthesis/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"光合作用實驗桌","description":"自由移動檯燈、調整二氧化碳與水溫，即時比較水蘊草的氣泡速率，觀察光合作用的限制因素。","url":"https://www.bhcs.com.tw/tools/lab/photosynthesis/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
+<meta name="theme-color" content="#EFF8F5">
+<meta name="color-scheme" content="only light">
 <title>光合作用實驗桌｜百宏文教</title>
-<meta name="description" content="改變光照、二氧化碳和水溫，數水蘊草冒出的氧氣泡，找出是哪個條件限制了光合作用。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
+<meta name="description" content="自由移動檯燈、調整二氧化碳與水溫，即時比較水蘊草的氣泡速率，觀察光合作用的限制因素。">
+<link rel="icon" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
+<body>
+<main class="lab">
+<header class="head">
+  <div class="brand"><div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8M14 4v10L6 26a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2l-8-12V4" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21h12l4 6H6z" fill="#d5ffe7"/><circle cx="15" cy="18" r="1.8" fill="white"/></svg></div><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div>
+  <button id="guide-toggle" type="button" class="badge" aria-pressed="true">余老師引導 ✓</button>
+</header>
+<nav class="utility-links" aria-label="實驗室導覽"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>光合作用實驗室</h1>
+<p class="sub">讓水蘊草冒泡！試試不同的光照、二氧化碳和水溫。</p>
+<div class="board">
+<section class="card stage">
+  <div class="stage-top"><h2><span class="dot"></span>水蘊草與檯燈</h2><span class="hint">拖動檯燈 ↔</span></div>
+  <div class="purpose"><div><b>實驗目的</b><span>比較三種條件如何影響光合作用速率。</span></div><div><b>觀察重點</b><span>氣泡產生快慢；改變一項條件，其他保持相同。</span></div></div>
+  <div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+  <div class="visual-sticky">
+    <svg id="scene" class="scene" viewBox="0 0 640 330" role="group" aria-label="拖曳檯燈調整光照，觀察水蘊草氣泡">
+      <defs>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c6f1f6" stop-opacity=".78"/><stop offset="1" stop-color="#67bdde" stop-opacity=".67"/></linearGradient>
+        <linearGradient id="glass"><stop stop-color="#fff" stop-opacity=".8"/><stop offset=".16" stop-color="#d7f6ff" stop-opacity=".12"/><stop offset=".8" stop-color="#d7f6ff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient>
+        <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a6"/><stop offset=".55" stop-color="#efc84b"/><stop offset="1" stop-color="#ce921f"/></linearGradient>
+        <linearGradient id="metal"><stop stop-color="#91aec0"/><stop offset=".5" stop-color="#e0edf0"/><stop offset="1" stop-color="#648293"/></linearGradient>
+        <linearGradient id="beam"><stop stop-color="#ffcc4a" stop-opacity=".9"/><stop offset="1" stop-color="#fff1a6" stop-opacity=".18"/></linearGradient>
+        <clipPath id="tank-clip"><rect x="322" y="57" width="275" height="226" rx="18"/></clipPath>
+      </defs>
+      <rect x="14" y="13" width="612" height="304" rx="20" fill="#f1faf9" stroke="#d8e9e7"/>
+      <path d="M25 286H615" stroke="#b7d3d3" stroke-width="2" stroke-dasharray="7 8"/>
+      <path id="beam-shape" fill="url(#beam)" opacity=".4"/>
+      <g clip-path="url(#tank-clip)">
+        <rect x="322" y="91" width="275" height="195" fill="url(#water)"/>
+        <path d="M322 91Q386 96 460 91T597 91" stroke="#7cb9cc" stroke-width="2" fill="none"/>
+        <path d="M324 268Q460 254 596 268V286H324Z" fill="#e1d0a4" opacity=".75"/>
+        <g id="plants"></g>
+        <g id="bubbles" aria-hidden="true"></g>
+        <rect x="322" y="57" width="275" height="226" rx="18" fill="url(#glass)"/>
+      </g>
+      <path d="M319 57h281M322 57v208q0 18 18 18h239q18 0 18-18V57" fill="none" stroke="#7aaebc" stroke-width="3" stroke-linecap="round"/>
+      <path d="M339 74v172" stroke="#fff" stroke-width="5" opacity=".8" stroke-linecap="round"/>
+      <g aria-hidden="true"><rect x="558" y="65" width="13" height="105" rx="6.5" fill="#f9ffff" stroke="#6d9caa" stroke-width="1.5"/><circle cx="564.5" cy="173" r="11" fill="#f9ffff" stroke="#6d9caa" stroke-width="1.5"/><circle id="temp-bulb" cx="564.5" cy="173" r="7" fill="#e76b43"/><rect id="temp-column" x="562" y="102" width="5" height="65" rx="2.5" fill="#e76b43"/><path d="M573 81h8m-8 20h5m-5 20h8m-8 20h5" stroke="#6d9caa" stroke-width="1.5"/></g>
+      <rect x="316" y="284" width="287" height="26" rx="8" fill="#34495a"/>
+      <rect x="324" y="290" width="70" height="14" rx="5" fill="#d6f0e5"/>
+      <text id="svg-temp" x="359" y="301" text-anchor="middle" font-size="12" font-weight="800" fill="#284958">25°C</text>
+      <text x="465" y="302" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">恆溫水槽</text>
+      <circle cx="585" cy="297" r="5" fill="#82d8a6"/>
+      <g id="lamp" data-handle="lamp" role="slider" tabindex="0" aria-label="檯燈光照強度" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="弱">
+        <ellipse cx="0" cy="272" rx="43" ry="7" fill="#31464e" opacity=".16"/>
+        <rect x="-43" y="250" width="86" height="19" rx="8" fill="url(#metal)" stroke="#516b79" stroke-width="2"/>
+        <path d="M-9 250L-30 175L12 104" fill="none" stroke="#516b79" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-9 250L-30 175L12 104" fill="none" stroke="#c4d5db" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="-30" cy="175" r="8" fill="url(#metal)" stroke="#516b79" stroke-width="2"/>
+        <ellipse cx="51" cy="104" rx="14" ry="24" fill="#fff2b0" stroke="#e5bc46" stroke-width="2"/>
+        <path d="M5 83Q21 68 47 70L68 128Q35 140 6 124Z" fill="url(#shade)" stroke="#a77724" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="56" cy="99" rx="9" ry="25" transform="rotate(-18 56 99)" fill="#fff6cf" stroke="#a77724" stroke-width="2"/>
+        <rect x="-48" y="60" width="125" height="215" fill="transparent"/>
+        <rect x="-36" y="22" width="72" height="31" rx="15.5" fill="#fff" stroke="#e5c77b"/>
+        <text x="0" y="43" text-anchor="middle" id="svg-light" font-size="18" font-weight="850" fill="#895c16">弱光</text>
+      </g>
+      <path d="M60 294H243m-183 0 8-6m-8 6 8 6m175-6-8-6m8 6-8 6" stroke="#648697" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <text x="151" y="311" text-anchor="middle" font-size="14" fill="#507685" font-weight="700">移動檯燈</text>
+    </svg>
+    <div class="instant"><div><span>模型速率（動畫 6×）</span><b><span id="rate">10</span> <small>個／分鐘</small></b></div><div><span>目前條件</span><b id="condition">弱光 · CO₂ 高 · 25°C</b></div></div>
+  </div>
+  <div class="controls">
+    <div class="control"><div class="control-label"><span>☀️ 光照強度</span><span id="light-value">弱</span></div><div class="choices" role="group" aria-label="光照強度"><button data-setting="light" data-value="1">弱</button><button data-setting="light" data-value="2">中</button><button data-setting="light" data-value="3">強</button></div></div>
+    <div class="control"><div class="control-label"><span>🫧 二氧化碳</span><span id="co2-value">高</span></div><div class="choices" role="group" aria-label="二氧化碳"><button data-setting="co2" data-value="low">低・清水</button><button data-setting="co2" data-value="high">高・補充 CO₂</button></div></div>
+    <div class="control"><div class="control-label"><span>🌡️ 水溫</span><span id="temp-value">25°C</span></div><div class="choices" role="group" aria-label="水溫"><button data-setting="temp" data-value="10">10°C</button><button data-setting="temp" data-value="25">25°C</button><button data-setting="temp" data-value="40">40°C</button></div></div>
+    <div class="reset-row"><button id="reset" type="button">重設實驗 ↺</button></div>
+  </div>
+</section>
+<aside class="side">
+  <section class="card observation">
+    <h2>即時觀察 <span class="live">LIVE</span></h2>
+    <div class="status"><span>目前的限制情形</span><strong id="limit"></strong><p id="limit-note"></p></div>
+    <h3>一次比較一個條件</h3>
+    <div class="choices compare-choices" role="group" aria-label="選擇比較條件"><button data-compare="light">光照</button><button data-compare="co2">CO₂</button><button data-compare="temp">水溫</button></div>
+    <p id="fixed" class="fixed"></p>
+    <div id="bars" aria-label="氣泡速率模型比較圖"></div>
+    <p class="axis">共用刻度 0–30 個／分鐘</p>
+    <p class="micro-note">模型示意；氣泡動畫加快 6 倍。實際氣泡大小及速率會因材料與實驗條件而不同。</p>
+  </section>
+</aside>
+</div>
+<footer>百宏文教機構 · 自由操作，不記名、不計分。</footer>
+</main>
+<script type="module" src="free-play.mjs?v=1"></script>
 </body>
 </html>

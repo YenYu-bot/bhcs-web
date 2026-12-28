@@ -6078,6 +6078,27 @@
       "approved_blob": "debb6b546c5f6bacdf2ae7d5a9af2b4083bccb9b",
       "reason": "Free buoyancy manipulation and same-source legacy notebook navigation, catalogue and documentation only.",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/photosynthesis/index.html",
+      "baseline_blob": "394b48d1ac4640f95a85b84ad5bab5fbdb6dcfa3",
+      "approved_blob": "0d9fd5abffcc321f7386990427419cf52ef485f5",
+      "reason": "Photosynthesis free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "bee1de250e104f46af4923db3e3729cf7554a06a",
+      "approved_blob": "831fcb882958b12bfd29f168f87f8aa63a79415c",
+      "reason": "Photosynthesis free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "debb6b546c5f6bacdf2ae7d5a9af2b4083bccb9b",
+      "approved_blob": "08cd99931625ed11f89067116c5b2f8ae30552ba",
+      "reason": "Photosynthesis free manipulation, same-source legacy notebook routing, catalogue and documentation only.",
+      "pull_request": null
     }
   ]
 }

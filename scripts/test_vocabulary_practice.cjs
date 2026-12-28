@@ -37,7 +37,10 @@ const legacy={"res-math":"07a9d53914885f568348e851dc5a3974a105e1ef75d6ed80807b28
  const freeBuoy="<li><a href=\"tools/lab/buoyancy/\" data-search-terms=\"浮力與排液量測 拖動鋁塊比較浸入程度、深度、液體密度與排液重；增減砝碼，即時比較同一密封盒在清水和濃鹽水的浮沉。 自然互動 自然實驗 互動實驗\" aria-describedby=\"previous-buoyancy\">浮力實驗桌</a> <span class=\"science-new\">自由操作實驗</span><details class=\"subtle\" id=\"previous-buoyancy\"><summary>舊版（僅供查舊紀錄）</summary><a href=\"tools/lab/buoyancy/legacy.html\">舊版浮力研究手冊與原紀錄</a>；各版紀錄分開保存，新練習請用上方新版。</details></li>";
  const previousBuoy="<li><a href=\"tools/lab/buoyancy/\" data-search-terms=\"浮力與排液量測 把鋁塊慢慢放進清水和濃鹽水，用彈簧秤量出浮力和排開液體的重量；再調整密封盒的質量，找出浮與沉的規律。 自然互動 自然實驗 互動實驗\">浮力實驗桌</a> <span class=\"science-new\">引導實驗桌</span></li>";
  assert.equal(match[0].split(freeBuoy).length-1,1,"exact buoyancy free-play and old notebook row appears once");
- const beforeFreePlay=match[0].replace(freeLead,newLead).replace(freePressure,previousPressure).replace(freeMicro,previousMicro).replace(freeEnergy,previousEnergy).replace(freeBuoy,previousBuoy);
+ const freePhoto="<li><a href=\"tools/lab/photosynthesis/\" data-search-terms=\"養分與光合作用 自由移動檯燈、調整二氧化碳與水溫，即時比較水蘊草的氣泡速率，觀察光合作用的限制因素。 自然互動 自然實驗 互動實驗\" aria-describedby=\"previous-photosynthesis\">光合作用實驗桌</a> <span class=\"science-new\">自由操作實驗</span><details class=\"subtle\" id=\"previous-photosynthesis\"><summary>舊版（僅供查舊紀錄）</summary><a href=\"tools/lab/photosynthesis/legacy.html\">舊版光合作用研究手冊與原紀錄</a>；各版紀錄分開保存，新練習請用上方新版。</details></li>";
+ const previousPhoto="<li><a href=\"tools/lab/photosynthesis/\" data-search-terms=\"養分與光合作用 改變光照、二氧化碳和水溫，數水蘊草冒出的氧氣泡，找出是哪個條件限制了光合作用。 自然互動 自然實驗 互動實驗\">光合作用實驗桌</a> <span class=\"science-new\">引導實驗桌</span></li>";
+ assert.equal(match[0].split(freePhoto).length-1,1,"exact photosynthesis free-play and old notebook row appears once");
+ const beforeFreePlay=match[0].replace(freeLead,newLead).replace(freePressure,previousPressure).replace(freeMicro,previousMicro).replace(freeEnergy,previousEnergy).replace(freeBuoy,previousBuoy).replace(freePhoto,previousPhoto);
  assert.equal(beforeFreePlay.split(newLead).length-1,1,'P0-R1 res-science lead appears once');
  const withoutSearch=beforeFreePlay.replace(newLead,oldLead).replace(/ data-search-terms="[^"]*"/g,'');
  // 2026-12-22: one 國二理化 entry (the 小小科學實驗室 進階教室) joins 理化 on the resource page only; reverse exactly it and its two counts.
