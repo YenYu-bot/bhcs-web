@@ -6,19 +6,53 @@
 <link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/ecosystem/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="生態系實驗桌｜百宏文教">
-<meta property="og:description" content="看能量沿食物鏈每往上一層剩多少，再看兔子族群如何增加到環境承載量。">
+<meta property="og:description" content="自由調整食物鏈能量傳遞比例，拖動時間與承載量，比較單一族群的成長曲線。">
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/ecosystem/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"生態系實驗桌","description":"看能量沿食物鏈每往上一層剩多少，再看兔子族群如何增加到環境承載量。","url":"https://www.bhcs.com.tw/tools/lab/ecosystem/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"生態系實驗桌","description":"自由調整食物鏈能量傳遞比例，拖動時間與承載量，比較單一族群的成長曲線。","url":"https://www.bhcs.com.tw/tools/lab/ecosystem/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
+<meta name="theme-color" content="#EFF5FC">
+<meta name="color-scheme" content="only light">
 <title>生態系實驗桌｜百宏文教</title>
-<meta name="description" content="看能量沿食物鏈每往上一層剩多少，再看兔子族群如何增加到環境承載量。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
+<meta name="description" content="自由調整食物鏈能量傳遞比例，拖動時間與承載量，比較單一族群的成長曲線。">
+<link rel="icon" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="free-play.css?v=1">
 </head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<body>
+<main class="lab">
+<header class="head">
+  <div class="brand"><div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8M14 4v10L6 26a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2l-8-12V4" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21h12l4 6H6z" fill="#d5ffe7"/><circle cx="15" cy="18" r="1.8" fill="white"/></svg></div><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div>
+  <button id="guide-toggle" type="button" class="badge" aria-pressed="true">余老師引導 ✓</button>
+</header>
+<nav class="utility-links" aria-label="實驗室導覽"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>生態系實驗室</h1>
+<p class="sub">草、兔子和狐狸的能量流動；以及兔子族群如何接近環境承載量。</p>
+<nav class="modes" aria-label="實驗模式"><button data-mode="energy" aria-pressed="true">🌿 食物鏈能量</button><button data-mode="population" aria-pressed="false">🐇 族群成長</button></nav>
+<div class="board">
+<section class="card stage">
+ <div class="stage-top"><h2><span class="dot"></span><span id="stage-title"></span></h2><span id="hint" class="hint"></span></div>
+ <div class="purpose"><div><b>實驗目的</b><span id="purpose"></span></div><div><b>觀察重點</b><span id="focus"></span></div></div>
+ <div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+ <div class="visual-sticky" id="visual">
+  <div id="scene-wrap"><svg id="scene" class="scene" viewBox="0 0 640 380" role="group" aria-label="食物鏈能量或族群成長示意"></svg><div id="efficiency-touch" class="drag-touch" aria-hidden="true"></div><div id="time-touch" class="drag-touch" aria-hidden="true"></div><div id="capacity-touch" class="drag-touch vertical" aria-hidden="true"></div></div>
+  <div class="visual-caption" id="legend"></div>
+  <div id="readouts" class="instant" aria-live="polite"></div>
+ </div>
+ <div class="controls">
+  <div id="energy-controls"><label class="control-label" for="efficiency"><span>每層能量傳遞比例</span><span id="efficiency-label"></span></label>
+  <input id="efficiency" type="range" min="10" max="20" step="1" value="10">
+  <div class="choices"><button data-efficiency="10">10%</button><button data-efficiency="15">15%</button><button data-efficiency="20">20%</button></div></div>
+  <div id="population-controls" hidden><label class="control-label" for="time"><span>經過時間（模型時間單位）</span><span id="time-label"></span></label>
+  <input id="time" type="range" min="0" max="30" step="1" value="0">
+  <div class="choices"><button data-time="0">0</button><button data-time="10">10</button><button data-time="20">20</button><button data-time="30">30</button></div>
+  <label class="control-label range-label" for="capacity"><span>環境承載量 K</span><span id="capacity-label"></span></label>
+  <input id="capacity" type="range" min="200" max="400" step="10" value="200">
+  <div class="choices"><button data-capacity="200">200 隻</button><button data-capacity="300">300 隻</button><button data-capacity="400">400 隻</button></div></div>
+  <div class="reset-row"><button id="reset">重設此實驗 ↺</button></div>
+ </div>
+</section>
+<aside class="side"><section class="card observation"><h2>即時觀察 <span class="live">LIVE</span></h2><div id="observation"></div><p class="micro-note" id="model-note"></p></section></aside>
+</div>
+<footer>百宏文教機構 · 自由操作，不記名、不計分。兩種獨立教學模型，非真實食物網或實測族群。</footer>
+</main>
+<script type="module" src="free-play.mjs?v=1"></script>
+</body></html>
