@@ -66,7 +66,7 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   await click(p.locator('#reset'));assert.equal(await p.locator('#phase').inputValue(),'0');assert.equal(await p.locator('#play').getAttribute('aria-pressed'),'false');
   assert.match(await p.locator('html').evaluate(el=>getComputedStyle(el).colorScheme),/only light|light only/);
   const key='bhcs.lab.wave-sound.v1';assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),null);
-  await click(p.locator('a[href="legacy.html"]'));await p.waitForSelector('html[data-notebook-ready]');
+  assert.equal(await p.locator('a[href="legacy.html"]').count(),0);await p.goto(new URL('legacy.html',p.url()).href);await p.waitForSelector('html[data-notebook-ready]');
   await click(p.locator('[data-key="f"] button[data-v="680"]'));await click(p.locator('#save'));await p.waitForTimeout(750);assert.equal(await p.locator('#note-count').textContent(),'1');
   const notebook=()=>p.evaluate(k=>new Promise((resolve,reject)=>{const req=indexedDB.open('bhcs.lab.notebooks.v1',1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,q=db.transaction('notebooks').objectStore('notebooks').get(k);q.onerror=()=>reject(q.error);q.onsuccess=()=>{resolve(q.result);db.close()}}}),key);
   const old=await notebook();assert.equal(old?.value?.records?.length,1);

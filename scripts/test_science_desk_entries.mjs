@@ -83,16 +83,18 @@ for(const id of newPaths){
  assert.equal(read('sitemap.xml').split(`<loc>https://www.bhcs.com.tw/tools/${local}</loc>`).length,2,id+' listed once in sitemap');
  const fallback=oldByLab[id];
  if(fallback){
-  const note=resources.getElementById(row.querySelector('a').getAttribute('aria-describedby'));
-  assert(note?.querySelector(`a[href="tools/${fallback}"]`)&&row.contains(note),id+' retained list version link is accessible');
-  assert(card.querySelector(`.subtle a[href="../${fallback}"]`),id+' retained directory version link');
+  assert(!row.querySelector('details,[aria-describedby^="previous-"]'),id+' no legacy disclosure or stale accessibility reference');
+  assert(!card.querySelector('details'),id+' no directory legacy disclosure');
+  assert.equal(doc(source).querySelectorAll('a[href="legacy.html"]').length,0,id+' no legacy link on new desk');
+  assert(fs.existsSync(path.join(root,'tools',fallback+(fallback.endsWith('/')?'index.html':''))),id+' legacy URL retained');
+  assert(fs.existsSync(path.join(root,'tools',local,'legacy.html')),id+' legacy desk retained');
   assert(!directory.querySelector(`.resource > a.open[href="../${fallback}"]`),id+' no duplicate default in directory');
   assert(!resources.querySelector(`#res-science li > a[href="tools/${fallback}"]`),id+' no duplicate default in resources');
   assert(!manifest.some(item=>item.url===`https://www.bhcs.com.tw/tools/${fallback}`),id+' old link is not a second schema entry');
  }
 }
-for(const [dir,href] of [[directory,'../motion-graphs-desk/v2/'],[resources,'tools/motion-graphs-desk/v2/'],[directory,'../lab/motion/legacy.html'],[resources,'tools/lab/motion/legacy.html']])assert(dir.querySelector(`.subtle a[href="${href}"]`));
-console.log('PASS eight accepted primary cutovers plus separate mirror; legacy alternatives, indexing, and untouched topics');
+for(const [dir,href] of [[directory,'../motion-graphs-desk/v2/'],[resources,'tools/motion-graphs-desk/v2/'],[directory,'../lab/motion/legacy.html'],[resources,'tools/lab/motion/legacy.html']])assert(!dir.querySelector(`a[href="${href}"]`));
+console.log('PASS eight accepted primary cutovers plus separate mirror; legacy URLs preserved, public links removed, indexing, and untouched topics');
 
 // 2026-11-20: the 新探究 pages these desks replaced were removed; no old-version link or catalogue entry remains.
 for(const t of [...directory.querySelectorAll('.resource a'),...resources.querySelectorAll('#res-science a')])assert.doesNotMatch(t.getAttribute('href'),/(^|\/)science\/(?!.*-guided\.html)[a-z-]+\.html$/,'no link to a removed 新探究 page: '+t.getAttribute('href'));

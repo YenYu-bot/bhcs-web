@@ -47,7 +47,7 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   await click('[data-mode=wave]');assert.match(await txt('#distance-label'),/120 km/);await click('[data-mode=locate]');assert.equal(await p.locator('[data-circle]').count(),3);
   await click('#guide-toggle');assert.equal(await p.locator('#coach').isVisible(),false);assert.equal(await p.locator('.purpose').isVisible(),true);await click('#guide-toggle');await click('#reset');assert.equal(await p.locator('[data-circle]').count(),1);
   const key='bhcs.lab.earthquake.v1';assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),null);
-  await p.locator('a[href="legacy.html"]').click();await p.waitForSelector('html[data-notebook-ready]');await click('#save');await p.waitForTimeout(800);assert.equal(await txt('#note-count'),'1');const old=await p.evaluate(k=>localStorage.getItem(k),key);
+  assert.equal(await p.locator('a[href="legacy.html"]').count(),0);await p.goto(new URL('legacy.html',p.url()).href);await p.waitForSelector('html[data-notebook-ready]');await click('#save');await p.waitForTimeout(800);assert.equal(await txt('#note-count'),'1');const old=await p.evaluate(k=>localStorage.getItem(k),key);
   await p.locator('a.lab-brand').click();await p.waitForSelector('[data-handle=plate]');await click('[data-boundary=convergent]');assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),old);
   assert.deepEqual(errors,[]);assert.deepEqual(fail,[]);await ctx.close();console.log('PASS earthquake '+w+'px all three modes, drag, wave timing, candidates, palette and legacy');
  }

@@ -102,10 +102,10 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   // Old journal is still written by the same legacy engine and key, not by the new route.
   const key='bhcs.lab.photosynthesis.v1';
   assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),null);
-  await p.locator('a[href="legacy.html"]').click();await p.waitForSelector('html[data-notebook-ready]');await click('#save');await p.waitForTimeout(800);assert.equal(await text('#note-count'),'1');
+  assert.equal(await p.locator('a[href="legacy.html"]').count(),0);await p.goto(new URL('legacy.html',p.url()).href);await p.waitForSelector('html[data-notebook-ready]');await click('#save');await p.waitForTimeout(800);assert.equal(await text('#note-count'),'1');
   const before=await p.evaluate(k=>localStorage.getItem(k),key);
   await p.locator('a.lab-brand').click();await p.waitForSelector('#plants path');await select('co2','low');assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),before);
-  await p.locator('a[href="legacy.html"]').click();await p.waitForSelector('html[data-notebook-ready]');assert.equal(await text('#note-count'),'1');
+  assert.equal(await p.locator('a[href="legacy.html"]').count(),0);await p.goto(new URL('legacy.html',p.url()).href);await p.waitForSelector('html[data-notebook-ready]');assert.equal(await text('#note-count'),'1');
   assert.deepEqual(errors,[]);assert.deepEqual(fail,[]);await ctx.close();console.log('PASS photosynthesis '+w+'px drag, all 18 settings, paired bubble observations and plateau, comparison axes, legacy and palette');
  }
  // At DPR 1 Chromium changes nine antialiased boundary pixels in the

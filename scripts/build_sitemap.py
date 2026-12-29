@@ -96,6 +96,9 @@ records: dict[str, str] = {}
 for html_path in ROOT.rglob("*.html"):
     if any(part in {".git", "node_modules", "scripts"} for part in html_path.relative_to(ROOT).parts):
         continue
+    # Retired motion experiments remain directly addressable for saved records.
+    if html_path.relative_to(ROOT).as_posix() in {"tools/motion-graphs-desk/index.html", "tools/motion-graphs-desk/v2/index.html"}:
+        continue
     record = page_record(html_path)
     if record:
         url, modified = record
