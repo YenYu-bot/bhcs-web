@@ -6841,6 +6841,27 @@
       "approved_blob": "17bf5887157eef8751ba5a0e6b10f07ef4cae732",
       "reason": "電池與電解自由操作：觀察氣體與電極變化，保留原模型及紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/electromagnetism/index.html",
+      "baseline_blob": "e0cd6616e164a14856ae52fbf7a2ae704a10ac0f",
+      "approved_blob": "7fc404a5b6b7da086aa9aaefa20d841c94a869ea",
+      "reason": "電磁自由操作：雙線圈比較電磁鐵與感應電流，保留原模型及紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "2e913e7712d8b96f7d13180aa06d84ff2529bd31",
+      "approved_blob": "4e5f3c80f82339ee5ff941caa49c985c549a9ddd",
+      "reason": "電磁自由操作：雙線圈比較電磁鐵與感應電流，保留原模型及紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "17bf5887157eef8751ba5a0e6b10f07ef4cae732",
+      "approved_blob": "2ab21604c872b6f01b8f253a8bb1e84e72428bdc",
+      "reason": "電磁自由操作：雙線圈比較電磁鐵與感應電流，保留原模型及紀錄。",
+      "pull_request": null
     }
   ]
 }
