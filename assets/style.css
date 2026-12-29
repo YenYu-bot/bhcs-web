@@ -134,12 +134,14 @@ section{padding-block:clamp(3.2rem,7vw,5.4rem)}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink)}
 .burger span::before{top:-6px}.burger span::after{top:6px}
 
-@media(max-width:940px){
+/* 選單有 10 項加電話鈕，要 1140px 才排得下一列；再窄就收進 ☰ */
+@media(max-width:1160px){
   .burger{display:flex}
   .nav{
     display:none;position:absolute;top:66px;left:0;right:0;background:var(--paper);
     border-bottom:1px solid var(--grid);flex-direction:column;align-items:stretch;
     padding:.6rem 1.2rem 1.1rem;gap:.1rem;box-shadow:var(--shadow);
+    max-height:calc(100vh - 66px);max-height:calc(100dvh - 66px);overflow-y:auto;overscroll-behavior:contain;
   }
   .nav.open{display:flex}
   .nav a{padding:.7rem .4rem;font-size:1rem;border-bottom:1px solid var(--grid)}

@@ -7053,6 +7053,13 @@
       "pull_request": null
     },
     {
+      "path": "assets/style.css",
+      "baseline_blob": "ffafa23162237f2ff2c7c69cedfd2b0678583a68",
+      "approved_blob": "03669136339d81eb468b1e6627e740b9c2b33fb8",
+      "reason": "Shared page header: with 百宏英文 added, the menu needs about 1140 px on one row, so it folds into the menu button at 1160 px instead of 940 px and the phone button is no longer cut off; on short screens the open menu scrolls. No tools change.",
+      "pull_request": 461
+    },
+    {
       "path": "tools/lab/seasons/index.html",
       "baseline_blob": "d2fbe43c237cb61365c7827a9a05744b162b52c1",
       "approved_blob": "6349d4e194697e3c03b8efa80c1b211fc60d705e",
