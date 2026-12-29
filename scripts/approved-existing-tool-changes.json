@@ -6925,6 +6925,27 @@
       "approved_blob": "0ccbe290be611b62a593dda064efc4b10fe0a324",
       "reason": "金屬活性自由操作：雙杯金屬消耗、析出物、顏色與氣泡，保留原模型和紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/moon/index.html",
+      "baseline_blob": "174c1ba21f75398a93aeacbde08059b1f3322e89",
+      "approved_blob": "e2f9ea420abd206a080ff3f78c6530c4ad726c13",
+      "reason": "月相與日月食自由操作：公轉、月相與側視交點比較，保留原模型和紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "b6e03195d28f6a6445fd5d4e2d2dc3fe6628c013",
+      "approved_blob": "d98050f0bf54281176e569da835712bb9c81e238",
+      "reason": "月相與日月食自由操作：公轉、月相與側視交點比較，保留原模型和紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "0ccbe290be611b62a593dda064efc4b10fe0a324",
+      "approved_blob": "3603b89e20abe07d3391e04fa9217bc4475b84c8",
+      "reason": "月相與日月食自由操作：公轉、月相與側視交點比較，保留原模型和紀錄。",
+      "pull_request": null
     }
   ]
 }

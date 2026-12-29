@@ -299,6 +299,7 @@ jobs:
           node scripts/check_electrostatics_free_play_browser.cjs
           node scripts/check_equilibrium_free_play_browser.cjs
           node scripts/check_metal_free_play_browser.cjs
+          node scripts/check_moon_free_play_browser.cjs
           node scripts/check_lab_free_play_color_browser.cjs
 
 
