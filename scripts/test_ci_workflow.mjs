@@ -513,3 +513,10 @@ test('phase free play retains original shared desk and notebook',()=>{
  assert.ok(fs.readFileSync(path.join(root,'scripts/check_lab_desks_browser.cjs'),'utf8').includes("id==='phase'||id==='motor'"));
  assert.ok(fs.readFileSync(path.join(root,'scripts/check_science_notebook_browser.cjs'),'utf8').includes("station==='phase'?'#scenes [data-side=B] svg'"));
 });
+
+test('stoichiometry free play retains original shared desk and notebook',()=>{
+ assert.equal(count(jobs['science-stations'].text,'node scripts/check_stoichiometry_free_play_browser.cjs'),1);
+ assert.ok(fs.existsSync(path.join(root,'scripts/check_stoichiometry_free_play_browser.cjs')));
+ assert.ok(fs.readFileSync(path.join(root,'scripts/check_lab_desks_browser.cjs'),'utf8').includes("id==='stoichiometry'||id==='phase'"));
+ assert.ok(fs.readFileSync(path.join(root,'scripts/check_science_notebook_browser.cjs'),'utf8').includes("station==='stoichiometry'?'#scenes [data-side=B] svg'"));
+});
