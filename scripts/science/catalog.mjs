@@ -91,7 +91,7 @@ export const primaryLabDesks=Object.freeze([
  {id:'genetics-desk',file:'lab/genetics/',title:'遺傳實驗桌',subject:'生物',unit:'遺傳',minutes:'5–15',kind:'自由操作實驗',description:'自由搭配豌豆親代、點選棋盤方格觀察配子組合，試交高莖豌豆並比較理論機率與抽樣結果。',previousFile:'lab/genetics/legacy.html',previousLabel:'舊版遺傳研究手冊與原紀錄'},
  {id:'earthquake-desk',file:'lab/earthquake/',title:'板塊與地震實驗桌',subject:'地科',unit:'板塊與地震',minutes:'5–15',kind:'自由操作實驗',description:'拖動板塊觀察三種邊界、移動測站比較 P 與 S 波到達時間，自由切換 1～3 站找震央。',previousFile:'lab/earthquake/legacy.html',previousLabel:'舊版板塊與地震研究手冊與原紀錄'},
  {id:'wave-desk',file:'lab/wave/',title:'波的疊加與駐波實驗桌',unit:'波與聲',minutes:'5–15',kind:'自由操作實驗',description:'拖時間觀察繩上的質點與波峰、固定端與自由端反射、同向與反向脈波疊加、三種駐波。',previousFile:'lab/wave/legacy.html',previousLabel:'舊版波的疊加與駐波研究手冊與原紀錄'},
- {id:'motor-desk',file:'lab/motor/',title:'直流馬達實驗桌',unit:'電與磁',minutes:'10–15',description:'看通電線圈在磁場中兩邊導線的受力，改變電流與磁場方向，比較有沒有換向器，找出馬達持續轉動的原因。'}
+ {id:'motor-desk',file:'lab/motor/',title:'直流馬達實驗桌',unit:'電與磁',minutes:'5–15',kind:'自由操作實驗',description:'同步手轉兩組線圈，改變電流、磁場、換向器與電池數，觀察導線受力、力矩與轉動差異。',previousFile:'lab/motor/legacy.html',previousLabel:'舊版直流馬達研究手冊與原紀錄'}
 ].map(t=>Object.freeze({subject:'理化',grade:'國中',kind:'引導實驗桌',...t})));
 
 export const mirrorLabDesk=Object.freeze({

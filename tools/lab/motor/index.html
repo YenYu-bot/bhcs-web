@@ -5,20 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/motor/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="直流馬達原理｜直流馬達實驗桌｜百宏文教">
-<meta property="og:description" content="直流馬達的原理：看通電線圈在磁場中兩邊導線的受力，改變電流與磁場方向，比較有沒有換向器，找出馬達持續轉動的原因。">
+<meta property="og:title" content="直流馬達實驗桌｜百宏文教">
+<meta property="og:description" content="雙線圈自由比較電流、磁場、換向器及受力方向。">
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/motor/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"直流馬達實驗桌","description":"直流馬達的原理：看通電線圈在磁場中兩邊導線的受力，改變電流與磁場方向，比較有沒有換向器，找出馬達持續轉動的原因。","url":"https://www.bhcs.com.tw/tools/lab/motor/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
-<title>直流馬達原理｜直流馬達實驗桌｜百宏文教</title>
-<meta name="description" content="直流馬達的原理：看通電線圈在磁場中兩邊導線的受力，改變電流與磁場方向，比較有沒有換向器，找出馬達持續轉動的原因。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
-</head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"直流馬達實驗桌","description":"雙線圈自由比較電流、磁場、換向器及受力方向。","url":"https://www.bhcs.com.tw/tools/lab/motor/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
+<meta name="theme-color" content="#F2FBFF">
+<title>直流馬達實驗桌｜百宏文教</title>
+<meta name="description" content="雙線圈自由比較電流、磁場、換向器及受力方向。">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="free-play.css?v=1">
+</head><body><main class="lab">
+<header class="head"><div class="brand"><span class="mark">↻</span><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="links"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>直流馬達實驗室</h1><p class="sub">親手轉線圈，反轉電池或磁鐵，觀察電流、受力及換向器如何讓馬達保持轉向。</p>
+<div class="board"><section class="card workbench"><div class="stage-head"><h2><span></span><span>兩組馬達・同時比較</span></h2><button id="reset">重設</button></div>
+<div class="purpose"><div><b>實驗目的</b><span>找出通電線圈轉動及持續轉動的原因。</span></div><div><b>觀察重點</b><span>磁場箭頭、甲乙導線電流符號、受力箭頭與轉動方向。</span></div></div>
+<div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+<div class="presets" id="presets"><button data-preset="comm">換向器有／無</button><button data-preset="battery">電流反向</button><button data-preset="magnet">磁場反向</button><button data-preset="cells">1／2 顆電池</button></div>
+<div class="rotation"><div class="rot-buttons"><button id="play">▶ 播放</button><button data-angle="0">起始位置</button><button data-angle="180">手轉半圈</button></div><label for="angle">同步手轉 <output id="angle-out">0°</output></label><input id="angle" type="range" min="0" max="360" value="0" step="1"><p id="play-status">拖動任一線圈也可同步手轉，或按播放觀察兩組各自的轉動。</p></div>
+<div class="scene-focus" role="group" aria-label="手機放大觀察"><button data-focus="both" aria-pressed="true">並排比較</button><button data-focus="A" aria-pressed="false">放大 A</button><button data-focus="B" aria-pressed="false">放大 B</button></div><div id="scenes" class="scene-grid"></div>
+<div class="legend"><span><b>⊙</b> 電流流出紙面</span><span><b>⊗</b> 電流流入紙面</span><span><i></i> 受力箭頭</span><span>磁場 N → S</span></div>
+<p class="caption">採理想線圈受力示意：手轉時角度正方向為順時針。垂直位置力矩為零；換向器使甲乙導線每半圈交換電流方向。播放速度與無換向的回擺為教學動畫，不是實測轉速或精確動力學；僅供線上模擬。</p></section>
+<aside class="card observation"><h2>觀察結果 <span>LIVE</span></h2><div id="compare"></div><div id="meaning" class="meaning"></div></aside></div>
+<footer>百宏文教機構・自由操作，不記名、不計分，非實作指引。</footer></main><noscript>此實驗需要 JavaScript。</noscript><script type="module" src="free-play.mjs?v=1"></script></body></html>
