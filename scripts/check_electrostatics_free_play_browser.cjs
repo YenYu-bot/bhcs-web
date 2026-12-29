@@ -39,6 +39,16 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
  await drag(x,y,box.width*35/300);await check('A',0,1,-1,false,1);await check('B',0,0,0,false,0);
  const rb2=await rod.boundingBox();await drag(rb2.x+rb2.width/2,rb2.y+rb2.height/2,-box.width*35/300);await check('A',0,0,0,false,0);
  await card('A').locator('[data-pos="1"]').focus();await p.keyboard.press('Enter');await check('A',0,1,-1,false,1);
+ // Grounded rod cannot touch the sphere; reconnecting an unchanged ground is not a new electron transfer.
+ for(const [id,sg] of [['A',-1],['B',1]]){
+  await act(id,'[data-pos="1"]');await act(id,'[data-ground]');await check(id,-sg*3,-sg,0,true,1);
+  await act(id,'[data-ground]');await act(id,'[data-ground]');await check(id,-sg*3,-sg,0,true,1);
+  assert.match(await card(id).locator('.flow-note').textContent(),/電子總數不變/);assert.equal(await card(id).locator('.flow-arrow').count(),0);
+  const groundedRod=card(id).locator('.rod');await groundedRod.scrollIntoViewIfNeeded();const bb=await groundedRod.boundingBox(),vb=await card(id).locator('svg').boundingBox();
+  await drag(bb.x+bb.width/2,bb.y+bb.height/2,vb.width*32/300);await check(id,-sg*3,-sg,0,true,1);
+  assert.match(await card(id).locator('.flow-note').textContent(),/先拔掉接地線/);assert.equal(await card(id).locator('.flow-arrow').count(),0);
+ }
+ await click(p.locator('#reset'));await act('A','[data-pos="1"]');
  assert.equal(await p.locator('.board').evaluate(e=>getComputedStyle(e).display),width>760?'grid':'flex');assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  if(width===390){await p.evaluate(async()=>{document.activeElement?.blur();await document.fonts.ready});await p.waitForTimeout(120);const head=p.locator('.head'),scene=card('A').locator('svg');const dh=await head.screenshot(),ds=await scene.screenshot();await cdp.send('Emulation.setAutoDarkModeOverride',{enabled:false});await p.emulateMedia({colorScheme:'light'});await assertSamePalette(p,dh,await head.screenshot(),'electrostatics header');await assertSamePalette(p,ds,await scene.screenshot(),'electrostatics scene',{allowTwoLevelDither:true})}
  await click(p.locator('#guide-toggle'));assert.equal(await p.locator('#coach').isVisible(),false);assert.deepEqual(errors,[]);await ctx.close();console.log('electrostatics free play',width,'passed');

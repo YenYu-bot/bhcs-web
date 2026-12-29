@@ -32,7 +32,7 @@ function explain(s,netBefore,arrowType){
 function move(id,p){
  const s=state[id],prev=s.pos,old=s.net;
  if(p===prev)return;
- if(p===2&&s.ground){p=1;s.flow='先拔掉接地線，才能單獨比較接觸起電。';s.arrow=null}
+ if(p===2&&s.ground){if(s.pos!==1)move(id,1);s.flow='先拔掉接地線，才能單獨比較接觸起電。';s.arrow=null;render();return}
  s.pos=p;
  if(s.ground){
   s.net=p===0?model(s,'g2').net:model(s,'ground').net;
@@ -50,7 +50,7 @@ function move(id,p){
 function ground(id){
  const s=state[id],old=s.net;if(s.pos===2){s.flow='先移開接觸中的棒，再操作接地。';render();return}
  s.ground=!s.ground;
- if(s.ground){s.net=s.pos===0?model(s,'g2').net:model(s,'ground').net;explain(s,old,s.net>old?'out':'in');s.flow=s.pos===0?(old===s.net?'接地後仍電中性。':'接地放電，電子與大地交換後回到中性。'):model(s,'ground').flow+'；達平衡後停止流動。'}
+ if(s.ground){s.net=s.pos===0?model(s,'g2').net:model(s,'ground').net;explain(s,old,s.net>old?'out':'in');s.flow=old===s.net?'接地線已接上；電子總數不變。':s.pos===0?'接地放電，電子與大地交換後回到中性。':model(s,'ground').flow+'；達平衡後停止流動。'}
  else{s.arrow=null;s.flow='接地線已斷開，金屬球的電子總數保留。'}
  render()
 }
