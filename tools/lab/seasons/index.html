@@ -6,19 +6,25 @@
 <link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/seasons/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="四季實驗桌｜百宏文教">
-<meta property="og:description" content="比較夏至、冬至與春分的正午太陽高度和白天長度，換緯度、把地軸扶正，找出四季的原因。">
+<meta property="og:description" content="比較不同緯度、節氣及地軸傾角的正午太陽高度、影子與晝夜長度。">
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/seasons/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"四季實驗桌","description":"比較夏至、冬至與春分的正午太陽高度和白天長度，換緯度、把地軸扶正，找出四季的原因。","url":"https://www.bhcs.com.tw/tools/lab/seasons/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"四季實驗桌","description":"比較不同緯度、節氣及地軸傾角的正午太陽高度、影子與晝夜長度。","url":"https://www.bhcs.com.tw/tools/lab/seasons/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
+<meta name="theme-color" content="#F2FBFF">
 <title>四季實驗桌｜百宏文教</title>
-<meta name="description" content="比較夏至、冬至與春分的正午太陽高度和白天長度，換緯度、把地軸扶正，找出四季的原因。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
-</head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<meta name="description" content="比較不同緯度、節氣及地軸傾角的正午太陽高度、影子與晝夜長度。">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="free-play.css?v=1">
+</head><body><main class="lab">
+<header class="head"><div class="brand"><span class="mark">☀️</span><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="links"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>四季實驗室</h1><p class="sub">讓地球繞太陽公轉、改變觀察地點，看陽光與影子如何變化。</p>
+<div class="board"><section class="card workbench"><div class="stage-head"><h2>兩個地球・同時比較</h2><button id="reset">重設</button></div>
+<div class="purpose"><div><b>實驗目的</b><span>找出地軸傾斜、季節與緯度如何影響陽光和白晝。</span></div><div><b>觀察重點</b><span>正午太陽的位置、旗桿影子，以及一日太陽高度曲線。</span></div></div>
+<div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+<div class="presets" role="group" aria-label="比較組合"><button data-preset="seasons">臺中夏／冬至</button><button data-preset="latitude">臺中／北極圈內</button><button data-preset="tilt">傾斜／不傾斜</button></div>
+<div class="zoom-controls" role="group" aria-label="手機畫面"><button data-zoom="both" aria-pressed="true">雙地比較</button><button data-zoom="A" aria-pressed="false">放大 A</button><button data-zoom="B" aria-pressed="false">放大 B</button></div><div id="scenes" class="scene-grid" data-zoom="both"></div>
+<div class="graphbox"><h3>一天的太陽高度 <small>拖動時間游標</small></h3><svg id="chart" viewBox="0 0 340 218" role="img" aria-label="兩地一天太陽高度曲線，共同高度刻度"></svg><label for="time">共同地方太陽時 <output id="time-out">12:00</output></label><input id="time" type="range" min="0" max="24" step=".25" value="12"><p>實線 A、虛線 B；橫線為地平線。曲線在地平線上方的時段是白晝。</p></div>
+<p class="caption">理想天球模型，不計大氣折射及太陽半徑；地球、太陽及軌道大小誇張示意。地軸方向固定，公轉距離不代表季節溫度。</p></section>
+<aside class="card observation"><h2>即時觀察 <span>LIVE</span></h2><div id="compare"></div><div id="meaning" class="meaning"></div></aside></div>
+<footer>百宏文教機構・自由操作，不記名、不計分，理想天球模型。</footer></main><noscript>此實驗需要 JavaScript。</noscript><script type="module" src="free-play.mjs?v=1"></script></body></html>
