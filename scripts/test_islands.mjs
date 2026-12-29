@@ -140,7 +140,13 @@ test('百宏英文 is on 國小島, 國中島 and 高中島; the old entries are
   assert.deepEqual(reached.get('https://www.bhcs.com.tw/english/'),['elem-eng','jh-eng','hs-eng']);
   for(const f of ['index.html','guoxiao.html','ziyuan.html'])assert.doesNotMatch(read(f),/github\.io\/(?:vocabmaster|bhcs-phonics)|VocabMaster/,f);
   assert.doesNotMatch(read('jiaoshi.html'),/bhcs-phonics/);assert.match(read('jiaoshi.html'),/github\.io\/vocabmaster\/"/,'teachers still add students in the old VocabMaster');
-  assert.equal((read('index.html').match(/href="english\/"/g)||[]).length,1,'one 百宏英文 entry on the home page');
+  assert.equal((read('index.html').match(/<a href="english\/"><span class="stage">/g)||[]).length,1,'one 百宏英文 entry on the home page');
+});
+test('百宏英文 is the first menu item on every page with the shared header',()=>{
+  const pages=[...fs.readdirSync(root).filter(f=>f.endsWith('.html')),...fs.readdirSync(path.join(root,'wenzhang')).filter(f=>f.endsWith('.html')).map(f=>'wenzhang/'+f)].filter(f=>read(f).includes('<header class="masthead">'));
+  assert.ok(pages.length>=20,String(pages.length));
+  for(const f of pages){const first=read(f).match(/<nav class="nav"[^>]*>\s*<a href="([^"]+)"[^>]*>([^<]+)</);
+    assert.equal(first[2],'百宏英文',f);assert.equal(path.join(path.dirname(f),first[1],'index.html'),'english/index.html',f);}
 });
 test('the map explains that cross-level items make the island totals add up to more than the total',()=>{
   const total=document.querySelectorAll('.res-sec .tpills > a, .res-sec .science-category li > a').length;
