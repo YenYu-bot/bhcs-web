@@ -7058,6 +7058,27 @@
       "approved_blob": "03669136339d81eb468b1e6627e740b9c2b33fb8",
       "reason": "Shared page header: with 百宏英文 added, the menu needs about 1140 px on one row, so it folds into the menu button at 1160 px instead of 940 px and the phone button is no longer cut off; on short screens the open menu scrolls. No tools change.",
       "pull_request": 461
+    },
+    {
+      "path": "tools/lab/seasons/index.html",
+      "baseline_blob": "d2fbe43c237cb61365c7827a9a05744b162b52c1",
+      "approved_blob": "6349d4e194697e3c03b8efa80c1b211fc60d705e",
+      "reason": "四季自由操作：雙地獨立節氣、緯度與地軸傾斜，正午太陽與影子、晝夜長度及太陽高度曲線。保留原模型與紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "f4ab8a66113bcce5332abb10cdf4eaedca8ae80f",
+      "approved_blob": "6c4779fff949cf3825d4c42d25340cb58c54cf6e",
+      "reason": "四季自由操作：雙地獨立節氣、緯度與地軸傾斜，正午太陽與影子、晝夜長度及太陽高度曲線。保留原模型與紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "06668a37cd6e9faabdf57f877e2105a403980d19",
+      "approved_blob": "4fff6383c7a64ee8e1e528166c8590e1bd5101bc",
+      "reason": "四季自由操作：雙地獨立節氣、緯度與地軸傾斜，正午太陽與影子、晝夜長度及太陽高度曲線。保留原模型與紀錄。",
+      "pull_request": null
     }
   ]
 }

@@ -305,6 +305,7 @@ jobs:
           node scripts/check_phase_free_play_browser.cjs
           node scripts/check_stoichiometry_free_play_browser.cjs
           node scripts/check_tides_free_play_browser.cjs
+          node scripts/check_seasons_free_play_browser.cjs
           node scripts/check_lab_free_play_color_browser.cjs
 
 
