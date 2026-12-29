@@ -6904,6 +6904,27 @@
       "approved_blob": "f6d36175d6a49358a2e0ba3e9700d6318c2a24b5",
       "reason": "化學平衡自由操作：雙瓶粒子、速率、溫度與加入 A 的比較，保留原模型和紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/metal/index.html",
+      "baseline_blob": "7f3466694ae3eec8552abfcfc51d9c58825b0491",
+      "approved_blob": "2dc53ce627f8b6cef6d9694bf3104cc751182778",
+      "reason": "金屬活性自由操作：雙杯金屬消耗、析出物、顏色與氣泡，保留原模型和紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "3cb35a7ff40a6dbd2256750b877b80ae5a29a51e",
+      "approved_blob": "b6e03195d28f6a6445fd5d4e2d2dc3fe6628c013",
+      "reason": "金屬活性自由操作：雙杯金屬消耗、析出物、顏色與氣泡，保留原模型和紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "f6d36175d6a49358a2e0ba3e9700d6318c2a24b5",
+      "approved_blob": "0ccbe290be611b62a593dda064efc4b10fe0a324",
+      "reason": "金屬活性自由操作：雙杯金屬消耗、析出物、顏色與氣泡，保留原模型和紀錄。",
+      "pull_request": null
     }
   ]
 }
