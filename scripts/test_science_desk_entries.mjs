@@ -91,7 +91,7 @@ for(const id of newPaths){
   assert(!manifest.some(item=>item.url===`https://www.bhcs.com.tw/tools/${fallback}`),id+' old link is not a second schema entry');
  }
 }
-for(const [dir,href] of [[directory,'../motion-graphs-desk/v2/'],[resources,'tools/motion-graphs-desk/v2/']])assert(dir.querySelector(`.subtle a[href="${href}"]`));
+for(const [dir,href] of [[directory,'../motion-graphs-desk/v2/'],[resources,'tools/motion-graphs-desk/v2/'],[directory,'../lab/motion/legacy.html'],[resources,'tools/lab/motion/legacy.html']])assert(dir.querySelector(`.subtle a[href="${href}"]`));
 console.log('PASS eight accepted primary cutovers plus separate mirror; legacy alternatives, indexing, and untouched topics');
 
 // 2026-11-20: the 新探究 pages these desks replaced were removed; no old-version link or catalogue entry remains.

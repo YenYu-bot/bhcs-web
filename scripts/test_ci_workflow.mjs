@@ -493,3 +493,9 @@ test('moon free play retains original shared desk and notebook',()=>{
  assert.ok(fs.readFileSync(path.join(root,'scripts/check_lab_desks_browser.cjs'),'utf8').includes("id==='moon'||id==='equilibrium'"));
  assert.ok(fs.readFileSync(path.join(root,'scripts/check_science_notebook_browser.cjs'),'utf8').includes("station==='moon'?'#orbit .moon-handle'"));
 });
+
+test('motion free play retains three legacy entries and notebook',()=>{
+ assert.equal(count(jobs['science-stations'].text,'node scripts/check_motion_free_play_browser.cjs'),1);
+ assert.ok(fs.existsSync(path.join(root,'scripts/check_motion_free_play_browser.cjs')));
+ assert.ok(fs.readFileSync(path.join(root,'scripts/check_science_notebook_browser.cjs'),'utf8').includes("station==='motion'?'#road .car'"));
+});
