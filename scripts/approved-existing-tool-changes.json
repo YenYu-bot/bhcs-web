@@ -7009,6 +7009,27 @@
       "approved_blob": "33b3d959b29184de22271e3cf0ad20ddb3a7028f",
       "reason": "熱與物態自由操作：雙杯同步加熱、冰水氣比例及曲線，保留原模型和紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/stoichiometry/index.html",
+      "baseline_blob": "2a8ce0a06cbeef67c3b68e4f33af493664e9046f",
+      "approved_blob": "7999c64544642a5e8ecc72b12b28631583ffd285",
+      "reason": "化學計量自由操作：兩組反應粒子、限量試劑及質量守恆，保留原模型與紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "9a1b446e43f44f041c2ee549870aef2446627a02",
+      "approved_blob": "1b9edb2921b5044a462d8ef4a3810adadd255598",
+      "reason": "化學計量自由操作：兩組反應粒子、限量試劑及質量守恆，保留原模型與紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "33b3d959b29184de22271e3cf0ad20ddb3a7028f",
+      "approved_blob": "c2965e69c3661c81faab40948af231128811004e",
+      "reason": "化學計量自由操作：兩組反應粒子、限量試劑及質量守恆，保留原模型與紀錄。",
+      "pull_request": null
     }
   ]
 }
