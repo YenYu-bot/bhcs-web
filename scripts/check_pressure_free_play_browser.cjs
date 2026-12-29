@@ -48,10 +48,10 @@ const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=
    await click('[data-mode="water"]');await vals('20.6','121.9','1030');
    if(mobile){await p.evaluate(()=>scrollTo(0,0));const client=await ctx.newCDPSession(p);let x=width-5;await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y:620}]});for(let i=1;i<=8;i++)await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:620-i*32}]});await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await client.detach();await p.waitForTimeout(250);assert.ok(await p.evaluate(()=>scrollY>0),'page outside the SVG remains touch scrollable');}
    // Old data stay in same origin and storage key. Save exactly one record via legacy UI, then visit new page.
-   await click('a[href="legacy.html"]');await p.waitForSelector('html[data-notebook-ready]');
+   assert.equal(await p.locator('a[href="legacy.html"]').count(),0);await p.goto(new URL('legacy.html',p.url()).href);await p.waitForSelector('html[data-notebook-ready]');
    await p.locator('#save').click();await p.waitForTimeout(1200);assert.equal(await text('#note-count'),'1');
    await p.locator('a.lab-brand').click();await p.waitForSelector('#scene [data-handle]');await vals('8.0','109.3','1000');
-   await click('a[href="legacy.html"]');await p.waitForSelector('html[data-notebook-ready]');assert.equal(await text('#note-count'),'1');
+   assert.equal(await p.locator('a[href="legacy.html"]').count(),0);await p.goto(new URL('legacy.html',p.url()).href);await p.waitForSelector('html[data-notebook-ready]');assert.equal(await text('#note-count'),'1');
    await p.locator('#open-notes').click();assert.equal(await p.locator('#notes-body tr').count(),1);
    assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);await ctx.close();console.log('PASS default pressure free play and preserved old notebook '+width+'px');
   }

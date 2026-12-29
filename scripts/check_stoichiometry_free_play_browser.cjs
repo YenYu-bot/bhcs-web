@@ -8,7 +8,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.
 try{for(const width of [1280,390,320]){
  const ctx=await b.newContext({viewport:{width,height:900},hasTouch:width<500,isMobile:width<500,colorScheme:'dark',reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));const cdp=await ctx.newCDPSession(p);await cdp.send('Emulation.setAutoDarkModeOverride',{enabled:true});
 
- const click=async l=>width<500?l.tap():l.click();await p.goto(origin+'/tools/science/');const entry=p.locator('.resource').filter({has:p.locator('a.open[href="../lab/stoichiometry/"]')});assert.equal(await entry.count(),1);assert.match(await entry.textContent(),/自由操作實驗/);assert.equal(await entry.locator('.subtle a').count(),1);await entry.locator('a.open').click();
+ const click=async l=>width<500?l.tap():l.click();await p.goto(origin+'/tools/science/');const entry=p.locator('.resource').filter({has:p.locator('a.open[href="../lab/stoichiometry/"]')});assert.equal(await entry.count(),1);assert.match(await entry.textContent(),/自由操作實驗/);assert.equal(await entry.locator('.subtle a').count(),0);await entry.locator('a.open').click();
  const box=id=>p.locator('#scenes .trial[data-side='+id+']'),slider=(id,i)=>box(id).locator('input[data-mass="'+i+'"]');
  await box('B').locator('svg').waitFor();
  const mass={h2o:[[0,2,4,8],[0,16,32,64]],mgo:[[0,2.4,4.8,9.6],[0,1.6,3.2,6.4]]};
@@ -30,7 +30,7 @@ try{for(const width of [1280,390,320]){
  await slider('B',1).focus();await p.keyboard.press('End');await verify('B','h2o',2,3);
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.equal(await p.locator('.board').evaluate(e=>getComputedStyle(e).display),width>760?'grid':'flex');
  if(width===390){await p.evaluate(async()=>{document.activeElement?.blur();await document.fonts.ready});const h=p.locator('.head'),dh=await h.screenshot(),s=box('A').locator('svg'),ds=await s.screenshot();await cdp.send('Emulation.setAutoDarkModeOverride',{enabled:false});await p.emulateMedia({colorScheme:'light'});await assertSamePalette(p,dh,await h.screenshot(),'stoichiometry header');await assertSamePalette(p,ds,await s.screenshot(),'stoichiometry particles',{allowTwoLevelDither:true})}
- await click(p.locator('#guide-toggle'));assert.equal(await p.locator('#coach').isVisible(),false);await p.locator('a[href="legacy.html"]').click();await p.locator('html[data-notebook-ready=ready]').waitFor();
+ await click(p.locator('#guide-toggle'));assert.equal(await p.locator('#coach').isVisible(),false);assert.equal(await p.locator('a[href="legacy.html"]').count(),0);await p.goto(new URL('legacy.html',p.url()).href);await p.locator('html[data-notebook-ready=ready]').waitFor();
  assert.deepEqual(errors,[]);await ctx.close();console.log('stoichiometry free play',width,'passed');
 }}finally{await b.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

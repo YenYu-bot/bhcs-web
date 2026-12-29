@@ -54,7 +54,7 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   }
   const key='bhcs.lab.lens.v1';
   assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),null);
-  await click('a[href="legacy.html"]');await p.waitForSelector('html[data-notebook-ready]');
+  assert.equal(await p.locator('a[href="legacy.html"]').count(),0);await p.goto(new URL('legacy.html',p.url()).href);await p.waitForSelector('html[data-notebook-ready]');
   for(let i=0;i<9;i++)await click('#scr-near');await click('#save');await p.waitForTimeout(750);assert.equal(await txt('#note-count'),'1');
   const notebook=()=>p.evaluate(k=>new Promise((resolve,reject)=>{const req=indexedDB.open('bhcs.lab.notebooks.v1',1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,q=db.transaction('notebooks').objectStore('notebooks').get(k);q.onerror=()=>reject(q.error);q.onsuccess=()=>{resolve(q.result);db.close()}}}),key);
   const old=await notebook();assert.equal(old?.value?.records?.length,1);near(old.value.records[0].v,15);

@@ -90,7 +90,7 @@ async function waitForRow(page, key, matches, label, timeoutMs = 2500) {
         assert.equal(await page.locator(ready).count(),0,'free play does not open a notebook');
         assert.equal(await row(page,key),undefined,'free play does not create a notebook row');
         assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key), {qa:key});
-        await page.locator('a[href="legacy.html"]').click();
+        assert.equal(await page.locator('a[href="legacy.html"]').count(),0);await page.goto(new URL('legacy.html',page.url()).href);
         assert.ok(page.url().endsWith('/tools/lab/'+station+'/legacy.html'));
       }
       await page.locator(ready).waitFor({state:'attached'});

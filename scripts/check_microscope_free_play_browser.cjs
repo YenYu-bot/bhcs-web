@@ -39,9 +39,9 @@ const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=
    await click('[data-mode=kind]');assert.equal(await text('#primary'),'倒立');await click('[data-kind=stereo]');assert.equal(await text('#primary'),'正立');assert.equal(await text('#second'),'立體');
    await click('[data-mode=optics]');assert.equal(await text('#primary'),'400');assert.equal(await text('#third'),'100');await noOverflow();
    // The legacy notebook remains the previous app under the same origin and keys.
-   await p.locator('a[href="legacy.html"]').click();await p.waitForSelector('html[data-notebook-ready]');await p.locator('#save').click();await p.waitForTimeout(1000);assert.equal(await text('#note-count'),'1');
+   assert.equal(await p.locator('a[href="legacy.html"]').count(),0);await p.goto(new URL('legacy.html',p.url()).href);await p.waitForSelector('html[data-notebook-ready]');await p.locator('#save').click();await p.waitForTimeout(1000);assert.equal(await text('#note-count'),'1');
    await p.locator('a.lab-brand').click();await p.waitForSelector('[data-handle=slide]');assert.equal(await text('#primary'),'正中央');
-   await p.locator('a[href="legacy.html"]').click();await p.waitForSelector('html[data-notebook-ready]');assert.equal(await text('#note-count'),'1');await p.locator('#open-notes').click();assert.equal(await p.locator('#notes-body tr').count(),1);
+   assert.equal(await p.locator('a[href="legacy.html"]').count(),0);await p.goto(new URL('legacy.html',p.url()).href);await p.waitForSelector('html[data-notebook-ready]');assert.equal(await text('#note-count'),'1');await p.locator('#open-notes').click();assert.equal(await p.locator('#notes-body tr').count(),1);
    assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);await ctx.close();console.log('PASS microscope free play and preserved old notebook '+w+'px');
   }
  }finally{await b.close();await new Promise(r=>server.close(r));}

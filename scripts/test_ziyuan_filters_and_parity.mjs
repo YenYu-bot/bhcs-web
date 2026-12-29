@@ -83,18 +83,15 @@ for (const [kw, expectHref] of [
 }
 clearAll();
 
-// 4) Island panel for 自然森林 must isolate legacy motion links inside <details class="isl-legacy">
+// 4) The natural forest panel no longer promotes old versions.
 const flush = () => new Promise(r => setTimeout(r, 80));
 document.querySelector('#islands .isl-pin[data-i="jh"]').click();
 await flush();
 document.querySelector('#islands .isl-pin[data-d="sci"]').click();
 await flush();
-const legacyDetails = document.querySelector('.isl-panel .isl-more details.isl-legacy');
-assert.ok(legacyDetails, 'legacy links in 自然森林 must be wrapped in details.isl-legacy');
-assert.equal(legacyDetails.open, false, 'legacy details must start collapsed');
-assert.match(legacyDetails.textContent, /僅供查舊紀錄/);
-const bareMoreHrefs = [...document.querySelectorAll('.isl-panel .isl-more > a')].map(a => a.getAttribute('href'));
-assert.ok(!bareMoreHrefs.some(h => h.includes('motion-graphs-desk')), 'legacy motion links must not appear bare in 其他入口');
+assert.ok(!document.querySelector('.isl-panel details.isl-legacy'), 'no legacy disclosure in natural forest');
+const moreHrefs = [...document.querySelectorAll('.isl-panel a')].map(a => a.getAttribute('href'));
+assert.ok(!moreHrefs.some(h => h.includes('motion-graphs-desk') || h.includes('legacy.html')), 'legacy links absent from island');
 assert.deepEqual(errors, []);
 dom.window.close();
 
@@ -112,4 +109,4 @@ q.dispatchEvent(new mathDom.window.Event('input', { bubbles: true }));
 assert.equal(md.getElementById('n').textContent, '符合 1 個');
 mathDom.window.close();
 
-console.log('PASS ziyuan filters (g9b/g10/g11), math/science search aliases, island legacy isolation, and math index 159 parity');
+console.log('PASS ziyuan filters (g9b/g10/g11), math/science search aliases, island legacy links removed, and math index 159 parity');

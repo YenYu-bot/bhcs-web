@@ -49,12 +49,12 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   await click(p.locator('#guide-toggle'));assert.equal(await p.locator('#coach').isVisible(),false);await lay();assert.match(await p.locator('html').evaluate(el=>getComputedStyle(el).colorScheme),/only light|light only/);
   if(width===390){await p.evaluate(async()=>{document.activeElement?.blur();await document.fonts.ready});await p.waitForTimeout(120);const head=p.locator('.head'),scene=p.locator('#scene');const dh=await head.screenshot(),ds=await scene.screenshot();await cdp.send('Emulation.setAutoDarkModeOverride',{enabled:false});await p.emulateMedia({colorScheme:'light'});await assertSamePalette(p,dh,await head.screenshot(),'lever header');await assertSamePalette(p,ds,await scene.screenshot(),'lever scene',{allowTwoLevelDither:true})}
   const key='bhcs.lab.lever.v1';assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),null);
-  await click(p.locator('a[href="legacy.html"]'));await p.waitForSelector('html[data-notebook-ready]');
+  assert.equal(await p.locator('a[href="legacy.html"]').count(),0);await p.goto(new URL('legacy.html',p.url()).href);await p.waitForSelector('html[data-notebook-ready]');
   await click(p.locator('#save'));await p.waitForTimeout(750);assert.equal(await p.locator('#note-count').textContent(),'1');
   const notebook=()=>p.evaluate(k=>new Promise((resolve,reject)=>{const req=indexedDB.open('bhcs.lab.notebooks.v1',1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,q=db.transaction('notebooks').objectStore('notebooks').get(k);q.onerror=()=>reject(q.error);q.onsuccess=()=>{resolve(q.result);db.close()}}}),key);
   const old=await notebook();assert.equal(old?.value?.records?.length,1);await p.goto(origin+'/tools/lab/lever/');await sel('w2');await pos(-50);assert.deepEqual(await notebook(),old);
   // Resume original research handout and complete all five navigation steps.
-  await click(p.locator('a[href="legacy.html"]'));await p.waitForSelector('html[data-notebook-ready]');assert.equal(await p.locator('#note-count').textContent(),'1');
+  assert.equal(await p.locator('a[href="legacy.html"]').count(),0);await p.goto(new URL('legacy.html',p.url()).href);await p.waitForSelector('html[data-notebook-ready]');assert.equal(await p.locator('#note-count').textContent(),'1');
   const next=()=>click(p.locator('#task-go')),save=()=>click(p.locator('#save'));
   await next();await click(p.locator('.w-hit[data-id=w3]'));for(let i=0;i<4;i++)await click(p.locator('#move-left'));await save();await next();
   await click(p.locator('#tray .tray-weight').first());for(let i=0;i<3;i++)await click(p.locator('#move-right'));await save();await next();

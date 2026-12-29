@@ -7100,6 +7100,349 @@
       "approved_blob": "b38f936ce3a7f9a0561c6abf05566021354a67b5",
       "reason": "天氣系統自由操作：兩組高低氣壓、南北半球、流線與升降氣流；鋒面拖動與過境對照，保留原模型與紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/atom/index.html",
+      "baseline_blob": "2aa41ae7236e42176c32abd796c9bb127719e85a",
+      "approved_blob": "01553ddd2883b82fbddeb7c0397e83b569ee972f",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/balance/index.html",
+      "baseline_blob": "f178c007eb7015c4ecaaf40d4071688a55a5e74b",
+      "approved_blob": "ae2e49cb22f6637ea2f0076424b1a09794363942",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/buoyancy/index.html",
+      "baseline_blob": "68c123fc6ac36065e660307e770d43f8a519986c",
+      "approved_blob": "0fb307597902c1dbc54f0ea546134651eb51bc59",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/cell-division/index.html",
+      "baseline_blob": "cfbd853b2494b05cecf0281fa26737424213c297",
+      "approved_blob": "297854c1a574eb9d3aa80a780073345edab438bd",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/circuit/index.html",
+      "baseline_blob": "c1c6c2ea511cbdf6b367f032207af034f367e513",
+      "approved_blob": "94a3012df4074637ea0e62d2c215a6ab262643a4",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/circulation/index.html",
+      "baseline_blob": "e31e42581ad101dc44e73ed3bdee0009827972f8",
+      "approved_blob": "eafd05bb5b9e20ffe9938b9fd7ad55eef8c0959b",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/color/index.html",
+      "baseline_blob": "c6d1091edf7e88e581f39b3c33b7c09ca0f2906b",
+      "approved_blob": "59d090447e824fcd3b08a798b1d1b07cd0bc4899",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/earthquake/index.html",
+      "baseline_blob": "61e04b70764290a7f374e83565a40a237886edb7",
+      "approved_blob": "ce86be4eca23bfb26d35099b99fa9c3b9819734d",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/ecosystem/index.html",
+      "baseline_blob": "2a5bafbd025e86653f5b19168118c155a2c86078",
+      "approved_blob": "c60390b847aa1e98f6569178c0d2d9cb6ad0f92c",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/electric-power/index.html",
+      "baseline_blob": "34f4a96b88f57175444c158d14b99dbd741f704d",
+      "approved_blob": "201ed04621b87d538f3c2359707bc78a7ef2d9d4",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/electrolysis/index.html",
+      "baseline_blob": "431a02efebcd7e193d133132569e40e140ce5d40",
+      "approved_blob": "5736e53522cd7d0fb01ab24ec08d79eb9ed1f105",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/electromagnetism/index.html",
+      "baseline_blob": "7fc404a5b6b7da086aa9aaefa20d841c94a869ea",
+      "approved_blob": "9e4f13fcfb11d1a9ac3e177582912466688c93a1",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/electrostatics/index.html",
+      "baseline_blob": "fc83ba5b0ac294bfe41e475c67581904929b2fe0",
+      "approved_blob": "b7a3ce59b58cd0d5c35f3a4be9ff102b64145dea",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/energy/index.html",
+      "baseline_blob": "55de5b8fd0e2c35d7d5cb0d90c59c371d07cb157",
+      "approved_blob": "c24fbf628bb1a7da12beabeb96de9274447e50ec",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/enzyme/index.html",
+      "baseline_blob": "3a37b24fe78e4bb8d23285d7f1bd4b647f8079ca",
+      "approved_blob": "c3813997415fbf16f7f291388260ff0a256b0cb1",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/equilibrium/index.html",
+      "baseline_blob": "b9c09b454ed37da389cf5a91fa2c839368110825",
+      "approved_blob": "910d8a59ee9c160c863dbc79c952b9c19de94f67",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/eye/index.html",
+      "baseline_blob": "6386bfcf6b760a9e72c2b0cb644267df295a923e",
+      "approved_blob": "a7f23fd44588f3def5570b6f5e136768e232be86",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/friction-efficiency/index.html",
+      "baseline_blob": "45138d6cdefd3906725ab22ba0c0f2740ed6ec38",
+      "approved_blob": "ca88ce04ada7b7f0f0fd2f92f6cb341d997595e5",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/genetics/index.html",
+      "baseline_blob": "2bcf03ef492174cc0e78cf6fa83d0c2594934043",
+      "approved_blob": "791cf08af34e230b5ac608e0422e66bbed274611",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/heat/index.html",
+      "baseline_blob": "af35afb1e3dd1dc50622fb2b5a8edc0b43e27d56",
+      "approved_blob": "86f7b3e76d9d529a5b5de92c8741c1ce3b67559c",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/homeostasis/index.html",
+      "baseline_blob": "b8b3cb0a290b5745c32ba9df47b0a6c1cb2b8de0",
+      "approved_blob": "b45c2e359231ef56c59cd9b7fab90d373c617c2a",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/incline/index.html",
+      "baseline_blob": "428032ef54eed19c1e6f53a2331688ae628e2a7f",
+      "approved_blob": "851556a51351ee87e2b197aa092524fa2eed6509",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/indicator/index.html",
+      "baseline_blob": "d6583f0275f21a17903c886d771c84383eff56b1",
+      "approved_blob": "d4748967d476583a7cce3c6c9781c070be041819",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/lens/index.html",
+      "baseline_blob": "3a0d1b9e5a20df1eef45ae1c12442e28b787b5d0",
+      "approved_blob": "ef74cc9df2c7ab326bcf2485da7142cf20000367",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/lever/index.html",
+      "baseline_blob": "3a8bbeacaab41689a40c989c0df23865eb4f557a",
+      "approved_blob": "b2fc30b64ca120f4333b54f026102e5fada09dfb",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/metal/index.html",
+      "baseline_blob": "2dc53ce627f8b6cef6d9694bf3104cc751182778",
+      "approved_blob": "66da56f6937416a5be1cd9d0e3df1c223d3cc3b3",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/microscope/index.html",
+      "baseline_blob": "68d6567ea605669872b56277ebcb7dece36f9d30",
+      "approved_blob": "fa04c79d2d27fddbbda1bdb20244e77b372bc2c7",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/mirror/index.html",
+      "baseline_blob": "c57b130e4f3607ca2375052f16f533f80c6a7e5d",
+      "approved_blob": "1c63bb1bc7c62db415cec2a4e320cc8c704e7acc",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/moon/index.html",
+      "baseline_blob": "e2f9ea420abd206a080ff3f78c6530c4ad726c13",
+      "approved_blob": "47803f350cfb24bb6189862882e0be632a9b7c40",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/motion/index.html",
+      "baseline_blob": "906882fa2384cbb6f2e5c0c19a92322a7b3b7877",
+      "approved_blob": "3f2c7a6336c8ed04327ecbcb46f66f2563859895",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/motor/index.html",
+      "baseline_blob": "3bc3938ab66a183612ce82dbf4981f33a2a7400f",
+      "approved_blob": "bdfa2877a80a9a90c474b634bf7bef06d41efeb2",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/nerve-reflex/index.html",
+      "baseline_blob": "a02dd4da429825f2aba1002022cd3e2da101d729",
+      "approved_blob": "98ef60b074f944020baded456d4ad792f7d75858",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/neutralization/index.html",
+      "baseline_blob": "f9c88e46b1f2620093481da0b56b57e83d6acf9a",
+      "approved_blob": "c384dc19f289215768e7f5ae71aa75fc253deb28",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/newton/index.html",
+      "baseline_blob": "051d4827ff55ef8521ad8fdd5def69654acc32cf",
+      "approved_blob": "e025cff1e41b83fe60f186d921500f2f380210ba",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/phase/index.html",
+      "baseline_blob": "3aec26cabc2afdbb0a1031b3b0379c3eb3c1b542",
+      "approved_blob": "0ca9a331f27b285b3843e4996f523aebe5c7adaf",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/photosynthesis/index.html",
+      "baseline_blob": "a2d03484a6c1543084b3b33bb49861a5260f98de",
+      "approved_blob": "29a6077df87f342b9eeb064a7432b032dd7fa962",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/plant-exchange/index.html",
+      "baseline_blob": "a98ee7e5c4bb750605a857c531cc6d293a05d459",
+      "approved_blob": "eca223cda8448bb56785ea556ffcd7117231d942",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/pressure/index.html",
+      "baseline_blob": "7b0aa3605fcd3c1586288d84357d2e07176951b6",
+      "approved_blob": "7bad5aced6cb32b9e94c55b97699eeb471db3468",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/pulley/index.html",
+      "baseline_blob": "b92227e92df5309660df8988c713ae57eae18734",
+      "approved_blob": "ff25c0298652ce4bd85946557ae984a962567140",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/reaction-rate/index.html",
+      "baseline_blob": "ff004f61f4c24c76f93bbf3c3a5b5c26777a5ef9",
+      "approved_blob": "3aed3266738ab7cafb8e10583d532218b473c2c4",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/reflection-refraction/index.html",
+      "baseline_blob": "a459e440f8cfc26d820798ed651a5138a5503044",
+      "approved_blob": "78242c91394a93cc270f99c0f33598f0a755700d",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/seasons/index.html",
+      "baseline_blob": "6349d4e194697e3c03b8efa80c1b211fc60d705e",
+      "approved_blob": "f25ab8967ea990392f4535b26e87b77b1678377d",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/solubility/index.html",
+      "baseline_blob": "a48a36793e89a31edb179c53c9870465166723fd",
+      "approved_blob": "00eba5d504f7dead9a927eada44139cc44aac635",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/spring-friction/index.html",
+      "baseline_blob": "3102736bd12f91d44c01c6ddd365c96d2fce77cd",
+      "approved_blob": "e0d0bcb727505d9c4c83982fe92ed27c1b745200",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/stoichiometry/index.html",
+      "baseline_blob": "7999c64544642a5e8ecc72b12b28631583ffd285",
+      "approved_blob": "4d31d98ba40d92865f9508e59a9b453d5d70e7df",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/tides/index.html",
+      "baseline_blob": "7b66949b7040bf5fba65ccb831cd0ffc223b9abf",
+      "approved_blob": "c0e1efeccc094b7af38a67b69536cb86182bb14d",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/wave/index.html",
+      "baseline_blob": "c78937d9980effd31e0934e58fb048605dad6b91",
+      "approved_blob": "fe04470c1cceaf04c72a8ed026b21e7726afc963",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/wave-sound/index.html",
+      "baseline_blob": "2372d05828d0b39743da232cc9a65e701bfde214",
+      "approved_blob": "e6f05367b7304219be487ab34721bdb6a3945973",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/weather/index.html",
+      "baseline_blob": "fa775a3d4d4b048896ab451fed68aaf8cbd4741b",
+      "approved_blob": "22e2e452c0414c2346eb7aa580e45d73bad54acb",
+      "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
+      "pull_request": null
     }
   ]
 }

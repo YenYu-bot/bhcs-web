@@ -4,11 +4,14 @@ const root=path.resolve(__dirname,'..'),files=cp.execFileSync('git',['ls-files',
 const pages=[...new Set(files.filter(p=>p.endsWith('.html')&&!p.startsWith('scripts/')))];
 const sitemap=new JSDOM(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8'),{contentType:'application/xml'}).window.document;
 const urls=[...sitemap.querySelectorAll('loc')].map(n=>n.textContent);assert.equal(new Set(urls).size,urls.length);
+// The two superseded motion pages remain available through bookmarks but are no longer public entries.
+const archivedMotion=new Set(['tools/motion-graphs-desk/index.html','tools/motion-graphs-desk/v2/index.html']);
 const errors=[];let checks=0;
 for(const file of pages){
  const dom=new JSDOM(fs.readFileSync(path.join(root,file),'utf8')),{document:d}=dom.window;
  const canonical=d.querySelector('link[rel=canonical]')?.href,noindex=(d.querySelector('meta[name=robots]')?.content||'').includes('noindex');
- if(canonical&&canonical.startsWith('https://www.bhcs.com.tw/')&&!noindex&&!urls.includes(canonical))errors.push(file+' missing sitemap');
+ if(archivedMotion.has(file))assert.ok(canonical&&!urls.includes(canonical),file+' archived URL omitted from sitemap');
+ if(!archivedMotion.has(file)&&canonical&&canonical.startsWith('https://www.bhcs.com.tw/')&&!noindex&&!urls.includes(canonical))errors.push(file+' missing sitemap');
  if(noindex&&canonical===('https://www.bhcs.com.tw/'+file)&&urls.includes(canonical))errors.push(file+' noindex in sitemap');
  for(const a of d.querySelectorAll('a[href],script[src],link[rel=stylesheet],img[src]')){
   const raw=a.getAttribute('href')||a.getAttribute('src');if(!raw||/^(https?:|data:|mailto:|tel:|javascript:|blob:)/.test(raw)||raw.includes('${'))continue;

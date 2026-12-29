@@ -53,9 +53,9 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
    await p.locator('#position').press('End');assert.equal(await pos(),100);await click('#reset');assert.equal(await pos(),0);await noOverflow();
    if(mobile){await p.evaluate(()=>scrollTo(0,0));const c=await ctx.newCDPSession(p);let x=w-5;await c.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y:680}]});for(let j=1;j<=8;j++)await c.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:680-j*30}]});await c.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await c.detach();await p.waitForTimeout(250);assert.ok(await p.evaluate(()=>scrollY>0),'page margin remains scrollable');}
    if(process.env.ENERGY_SCREENSHOT_DIR){await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:path.join(process.env.ENERGY_SCREENSHOT_DIR,'energy-'+w+'.png')});}
-   await p.locator('a[href="legacy.html"]').click();await p.waitForSelector('html[data-notebook-ready]');await p.locator('#save').click();await p.waitForTimeout(1100);assert.equal(await text('#note-count'),'1');
+   assert.equal(await p.locator('a[href="legacy.html"]').count(),0);await p.goto(new URL('legacy.html',p.url()).href);await p.waitForSelector('html[data-notebook-ready]');await p.locator('#save').click();await p.waitForTimeout(1100);assert.equal(await text('#note-count'),'1');
    await p.locator('a.lab-brand').click();await p.waitForSelector('[data-handle=cart]');assert.equal(await pos(),0);
-   await p.locator('a[href="legacy.html"]').click();await p.waitForSelector('html[data-notebook-ready]');assert.equal(await text('#note-count'),'1');await p.locator('#open-notes').click();assert.equal(await p.locator('#notes-body tr').count(),1);
+   assert.equal(await p.locator('a[href="legacy.html"]').count(),0);await p.goto(new URL('legacy.html',p.url()).href);await p.waitForSelector('html[data-notebook-ready]');assert.equal(await text('#note-count'),'1');await p.locator('#open-notes').click();assert.equal(await p.locator('#notes-body tr').count(),1);
    assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);await ctx.close();console.log('PASS energy animation, drag, comparison, legacy notebook '+w+'px');
   }
  }finally{await b.close();await new Promise(r=>server.close(r));}
