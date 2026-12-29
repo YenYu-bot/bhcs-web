@@ -62,7 +62,7 @@ await flush();
 test('the map shows four islands and the dock without errors',()=>{
   assert.deepEqual(errors,[]);
   assert.equal(pins().length,5);
-  assert.match(pins()[1].textContent,/國中島172 項/);
+  assert.match(pins()[1].textContent,/國中島171 項/);
 });
 pins()[1].click();await flush();
 test('entering 國中島 shows its five subject areas',()=>{
@@ -113,7 +113,7 @@ const field=document.getElementById('resource-search');field.value='透鏡';fiel
 test('search results show on the map: only 國中島 keeps matches',()=>{
   const dims=pins().slice(0,4).map(p=>p.classList.contains('dim'));
   assert.deepEqual(dims,[true,false,true,true]);
-  assert.match(pins()[1].textContent,/ \/ 172 項/);
+  assert.match(pins()[1].textContent,/ \/ 171 項/);
 });
 test('while searching, the 第一次來？ dock and the featured picks are both hidden',()=>{
   assert.equal(pins().length,4,'dock pin hidden');
@@ -135,11 +135,12 @@ test('every link in the resource list can be reached from the islands',()=>{
   const missing=[...document.querySelectorAll('.res-sec a[href]')].map(a=>a.getAttribute('href')).filter(h=>!reached.has(h));
   assert.deepEqual(missing,[]);
 });
-test('VocabMaster is on 國小島, 國中島 and 高中島',()=>{
-  assert.deepEqual(reached.get('https://yenyu-bot.github.io/vocabmaster/'),['elem-eng','jh-eng','hs-eng']);
-});
-test('百宏英文 is on the same three islands, next to VocabMaster',()=>{
-  assert.deepEqual(reached.get('https://yenyu-bot.github.io/vocabmaster/english.html'),['elem-eng','jh-eng','hs-eng']);
+// 2026-12-29: 舊的 VocabMaster 和自然拼讀入口從公開頁面拿掉，只留百宏英文。
+test('百宏英文 is on 國小島, 國中島 and 高中島; the old entries are gone',()=>{
+  assert.deepEqual(reached.get('https://www.bhcs.com.tw/english/'),['elem-eng','jh-eng','hs-eng']);
+  for(const f of ['index.html','guoxiao.html','ziyuan.html'])assert.doesNotMatch(read(f),/github\.io\/(?:vocabmaster|bhcs-phonics)|VocabMaster/,f);
+  assert.doesNotMatch(read('jiaoshi.html'),/bhcs-phonics/);assert.match(read('jiaoshi.html'),/github\.io\/vocabmaster\/"/,'teachers still add students in the old VocabMaster');
+  assert.equal((read('index.html').match(/href="english\/"/g)||[]).length,1,'one 百宏英文 entry on the home page');
 });
 test('the map explains that cross-level items make the island totals add up to more than the total',()=>{
   const total=document.querySelectorAll('.res-sec .tpills > a, .res-sec .science-category li > a').length;

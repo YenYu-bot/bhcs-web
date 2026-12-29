@@ -1,7 +1,7 @@
 // 學習資源頁的島嶼地圖。島上的教材清單一律從頁面下方現有的資源連結讀取（.res-sec），
 // 這裡只寫「哪個分區放在哪座島、哪個科目區」與名牌位置，所以新增教材不必改這個檔。
 // 新增一個 .res-sec 分區時，把它的 id 加進某座島的 ds[].secs（scripts/test_islands.mjs 會檢查漏掉的分區）。
-// 跨學段的教材（例如 VocabMaster）在連結上標 data-stages，再用 ds[].also:[[分區 id, 學段, 分頁名稱]] 帶到其他島。
+// 跨學段的教材（例如 百宏英文）在連結上標 data-stages，再用 ds[].also:[[分區 id, 學段, 分頁名稱]] 帶到其他島。
 // 分區裡不在清單列中的連結（總覽頁、依單元查看、舊版入口）會放在清單最下方的「其他入口」，不計入項數。
 // 座標是百分比：pin.d / hot.d 對應電腦版全景圖（3:2），pin.p / hot.p 對應手機版（2:3），ds[].at 對應島嶼近景（1:1）。
 (function(){
@@ -11,7 +11,7 @@ var ISLANDS=[
   pin:{d:[19.5,43.4],p:[26,92.5]},up:{p:1},hot:{d:[21.2,62.3,16.3,36.5],p:[25,83,45,17]},
   ds:[{id:'math',name:'數學樂園',secs:['res-math'],at:[31,22]},
       {id:'sci',name:'自然小營地',secs:['res-elem-science'],at:[71,20]},
-      {id:'eng',name:'英文小屋',secs:['res-elem-english'],also:[['res-english','國小','單字']],at:[24,51]},
+      {id:'eng',name:'英文小屋',secs:[],also:[['res-english','國小','單字']],at:[24,51]},
       {id:'game',name:'遊戲廣場',secs:['res-pk','res-chinese'],stage:'國小',at:[72,51]}]},
  {id:'jh',no:'02',name:'國中島',c:'#3F7FB3',sub:'數學・自然・英文・國文・遊戲',img:'island-jh',
   pin:{d:[42.3,26],p:[60,41]},hot:{d:[47.5,51.9,28.6,50],p:[52,55,75,28]},
@@ -193,7 +193,7 @@ function refresh(){if(cur)islandPins(cur);else mapPins()}
 
 // 搜尋列在地圖上方（頁面順序）；篩選程式把「第一次來？」精選區插在搜尋列下方，移到地圖下方，讓首屏先看到搜尋框和地圖。
 var picksSec=document.querySelector('.res-picks');if(picksSec&&picksSec.compareDocumentPosition(root)&Node.DOCUMENT_POSITION_FOLLOWING)root.after(picksSec);
-// 總數說明：跨學段教材（例如 VocabMaster、雙人 PK）會出現在多座島，所以各島項數加總會多於總數。
+// 總數說明：跨學段教材（例如 百宏英文、雙人 PK）會出現在多座島，所以各島項數加總會多於總數。
 var countNote=$('#isl-count',root);if(countNote)countNote.textContent='共 '+document.querySelectorAll('.res-sec .tpills > a, .res-sec .science-category li > a').length+' 項；跨學段教材會出現在多座島，各島項數加總會多於總數。';
 root.classList.add('isl-on');setNight(night);
 stage.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;lastKey=t.getAttribute('data-d')||t.getAttribute('data-i')||'';

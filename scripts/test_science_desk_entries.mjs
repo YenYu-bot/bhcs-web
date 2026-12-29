@@ -26,10 +26,6 @@ assert.equal(inlineSources.reduce((n,s)=>n+s.split(picksNow).length-1,0),1,'exac
 const chineseFilter=[[",'res-chinese':['國中','print']",''],[",'res-chinese':'國文'",''],["||sec==='res-chinese'",''],[",['國文','國文']",'']];
 for(const[now]of chineseFilter)assert.equal(inlineSources.reduce((n,s)=>n+s.split(now).length-1,0),1,'exactly one approved 國文 filter change: '+now);
 const withoutChinese=s=>chineseFilter.reduce((t,[now,before])=>t.replace(now,before),s);
-// 2026-12-18: 國小英文自然拼讀 joins the finder as stage 國小, type lab, subject 英文 (approved additions only).
-const elemEnglishFilter=[",'res-elem-english':['國小','lab']",",'res-elem-english':'英文'"];
-for(const now of elemEnglishFilter)assert.equal(inlineSources.reduce((n,s)=>n+s.split(now).length-1,0),1,'exactly one approved 國小英文 filter change: '+now);
-const withoutElemEnglish=s=>elemEnglishFilter.reduce((t,now)=>t.replace(now,''),s);
 // 2026-12-22: landing on #res-… jumps straight to the section instead of a long smooth scroll that kept moving the page after load.
 const hashJumpNow="sec.scrollIntoView({behavior:'instant'})",hashJumpBefore='sec.scrollIntoView()';
 assert.equal(inlineSources.reduce((n,s)=>n+s.split(hashJumpNow).length-1,0),1,'exactly one approved hash-landing change');
@@ -46,7 +42,7 @@ const p0r1Finder=[
 ];
 for(const[now]of p0r1Finder)assert.equal(inlineSources.reduce((n,s)=>n+s.split(now).length-1,0),1,'exactly one approved P0-R1 finder change: '+now);
 const withoutP0R1=s=>p0r1Finder.reduce((t,[now,before])=>t.replace(now,before),s);
-const inline=inlineSources.map(s=>crypto.createHash('sha256').update(withoutP0R1(withoutChinese(withoutElemEnglish(s.replace(hashJumpNow,hashJumpBefore))).replace(searchAliasNow,searchAliasBefore).replace(vocabularyMeta,'').replace(picksNow,picksBefore))).digest('hex'));
+const inline=inlineSources.map(s=>crypto.createHash('sha256').update(withoutP0R1(withoutChinese(s.replace(hashJumpNow,hashJumpBefore)).replace(searchAliasNow,searchAliasBefore).replace(vocabularyMeta,'').replace(picksNow,picksBefore))).digest('hex'));
 // Approve only the exact normalized finder for per-link tags, the compact
 // filter panel and the return-state fix; other inline scripts keep their historical hashes.
 const gameFinderRevision=new Map([['ae2dee34353c359abd981da47a32005dbe5752fc4f8c744f3d1302447a5a9cdc','d65ec41c143823eb6983a88d3f4822d385233adbaf8b6560afd22bc5956245f7']]);
