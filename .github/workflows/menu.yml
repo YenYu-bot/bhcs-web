@@ -1,0 +1,18 @@
+name: menu-shots
+on: { push: { branches: [scratch-menu-shots] } }
+permissions: { contents: read }
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --prefix /tmp/pw playwright@1.58.2
+      - run: /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+      - run: sudo apt-get install -y -qq fonts-noto-cjk imagemagick > /dev/null
+      - run: node scripts/menu_shots.cjs
+        env: { NODE_PATH: /tmp/pw/node_modules }
+      - if: always()
+        run: for f in /tmp/menu/*.png; do convert "$f" -resize 60% -quality 60 /tmp/x.jpg; echo "IMG $(basename $f .png) $(base64 -w0 /tmp/x.jpg)"; done
