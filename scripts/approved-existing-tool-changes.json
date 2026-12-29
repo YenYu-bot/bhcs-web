@@ -6946,6 +6946,27 @@
       "approved_blob": "3603b89e20abe07d3391e04fa9217bc4475b84c8",
       "reason": "月相與日月食自由操作：公轉、月相與側視交點比較，保留原模型和紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/motion/index.html",
+      "baseline_blob": "817082d7c644ee93e4271525765937a292b9e550",
+      "approved_blob": "906882fa2384cbb6f2e5c0c19a92322a7b3b7877",
+      "reason": "小車運動圖自由操作：原往返案例與雙車同步圖形、位移與路徑長，保留三版紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "d98050f0bf54281176e569da835712bb9c81e238",
+      "approved_blob": "6dbcaf408873dbf0e6bbd1e78f6d4edf3d028922",
+      "reason": "小車運動圖自由操作：原往返案例與雙車同步圖形、位移與路徑長，保留三版紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "3603b89e20abe07d3391e04fa9217bc4475b84c8",
+      "approved_blob": "ae0a700d8fa5681c9ba9fa25e6706479e7c348ba",
+      "reason": "小車運動圖自由操作：原往返案例與雙車同步圖形、位移與路徑長，保留三版紀錄。",
+      "pull_request": null
     }
   ]
 }

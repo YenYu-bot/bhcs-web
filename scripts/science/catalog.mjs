@@ -103,7 +103,8 @@ export const mirrorLabDesk=Object.freeze({
 
 export const motionLabDesk=Object.freeze({
  file:'lab/motion/',title:'小車運動圖實驗桌',subject:'理化',grade:'國中',unit:'位置、速度與運動圖',
- description:'操作小車並比對位置與速度圖，練習讀圖與累積觀察證據。',
- minutes:'20–30',kind:'引導實驗桌',previousFile:'motion-graphs-desk/',previousLabel:'舊版小車運動圖實驗桌（入門與原紀錄）',
- additionalPreviousFile:'motion-graphs-desk/v2/',additionalPreviousLabel:'舊版進階五案例與原紀錄'
+ description:'自由播放原往返小車或設定兩車初速度與加速度，同步觀察位置、速度圖、正負面積與位移。',
+ minutes:'5–15',kind:'自由操作實驗',previousFile:'motion-graphs-desk/',previousLabel:'舊版小車運動圖實驗桌（入門與原紀錄）',
+ additionalPreviousFile:'motion-graphs-desk/v2/',additionalPreviousLabel:'舊版進階五案例與原紀錄',
+ thirdPreviousFile:'lab/motion/legacy.html',thirdPreviousLabel:'舊版引導實驗桌與研究手冊'
 });
