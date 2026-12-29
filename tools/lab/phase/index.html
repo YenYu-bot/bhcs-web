@@ -6,19 +6,26 @@
 <link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/phase/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="熱與物態實驗桌｜百宏文教">
-<meta property="og:description" content="持續加熱一塊冰，看溫度曲線在熔化與沸騰時為什麼變平，再比較質量加倍的結果。">
+<meta property="og:description" content="同步加熱兩杯冰，拖動時間比較熔化、沸騰、溫度曲線與質量。">
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/phase/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"熱與物態實驗桌","description":"持續加熱一塊冰，看溫度曲線在熔化與沸騰時為什麼變平，再比較質量加倍的結果。","url":"https://www.bhcs.com.tw/tools/lab/phase/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"熱與物態實驗桌","description":"同步加熱兩杯冰，拖動時間比較熔化、沸騰、溫度曲線與質量。","url":"https://www.bhcs.com.tw/tools/lab/phase/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
+<meta name="theme-color" content="#F2FBFF">
 <title>熱與物態實驗桌｜百宏文教</title>
-<meta name="description" content="持續加熱一塊冰，看溫度曲線在熔化與沸騰時為什麼變平，再比較質量加倍的結果。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
-</head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<meta name="description" content="同步加熱兩杯冰，拖動時間比較熔化、沸騰、溫度曲線與質量。">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="free-play.css?v=1">
+</head><body><main class="lab">
+<header class="head"><div class="brand"><span class="mark">♨</span><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="links"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>熱與物態實驗室</h1><p class="sub">加熱冰塊，看見冰水比例、液面、沸騰氣泡和溫度曲線同步改變。</p>
+<div class="board"><section class="card workbench"><div class="stage-head"><h2><span></span><span>兩杯冰・同步加熱</span></h2><button id="reset">重設</button></div>
+<div class="purpose"><div><b>實驗目的</b><span>找出持續吸熱時，溫度為何有時不變。</span></div><div><b>觀察重點</b><span>冰塊大小、水面高度、氣泡及曲線的水平段。</span></div></div>
+<div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+<div class="presets" role="group" aria-label="比較範圍"><button data-window="melt" aria-pressed="true">熔化比較</button><button data-window="boil" aria-pressed="false">沸騰比較</button><button data-window="all" aria-pressed="false">完整加熱</button></div>
+<div class="controlbox"><div class="mass-controls"><label>A 杯冰量 <select id="mass-A"><option value="100">100 g</option><option value="200">200 g</option></select></label><label>B 杯冰量 <select id="mass-B"><option value="100">100 g</option><option value="200" selected>200 g</option></select></label></div><div class="playrow"><button id="play">▶ 播放加熱</button><button id="start">時間歸零</button></div><label for="time">加熱計時 <output id="time-out">0 分</output></label><input id="time" type="range" min="0" max="20" step="0.1" value="0"><div id="shortcuts" class="shortcuts"></div></div>
+<div id="scenes" class="scene-grid"></div><div class="legend"><span><i class="ice"></i> 冰</span><span><i class="water"></i> 水</span><span><i class="gas"></i> 已汽化</span></div>
+<div class="graphbox"><h3>溫度－加熱時間圖 <small>拖動游標</small></h3><svg id="chart" viewBox="0 0 340 216" role="img" aria-label="同步比較兩杯的加熱曲線"></svg><p>藍線 A 杯，橙線 B 杯；粗線為已完成的加熱，細線為預計曲線。</p></div>
+<p class="caption">理想模型：初始 −20°C、1 大氣壓，每杯加熱器每分鐘 1000 卡，熱量全部吸收；忽略散熱及未達沸點的蒸發；液面按液態水量示意，不計冰塊排水。水蒸氣本身看不見，圖中白色薄霧只是示意冷凝水滴。全汽化後停止加熱，不再模擬氣體升溫。</p></section>
+<aside class="card observation"><h2>即時觀察 <span>LIVE</span></h2><div id="compare"></div><div id="meaning" class="meaning"></div></aside></div>
+<footer>百宏文教機構・自由操作，不記名、不計分，非實際加熱操作指引。</footer></main><noscript>此實驗需要 JavaScript。</noscript><script type="module" src="free-play.mjs?v=1"></script></body></html>

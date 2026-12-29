@@ -6988,6 +6988,27 @@
       "approved_blob": "47bef7f620ea9cfca3ff757666731c7a94041979",
       "reason": "直流馬達自由操作：雙線圈電流、磁場、換向器與力矩比較，保留原模型和紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/phase/index.html",
+      "baseline_blob": "e35ad2b16429f0653d379068ad2662c9223973c9",
+      "approved_blob": "3aec26cabc2afdbb0a1031b3b0379c3eb3c1b542",
+      "reason": "熱與物態自由操作：雙杯同步加熱、冰水氣比例及曲線，保留原模型和紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "0d25bcd959b6459e4701df1871c216720e8646f4",
+      "approved_blob": "9a1b446e43f44f041c2ee549870aef2446627a02",
+      "reason": "熱與物態自由操作：雙杯同步加熱、冰水氣比例及曲線，保留原模型和紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "47bef7f620ea9cfca3ff757666731c7a94041979",
+      "approved_blob": "33b3d959b29184de22271e3cf0ad20ddb3a7028f",
+      "reason": "熱與物態自由操作：雙杯同步加熱、冰水氣比例及曲線，保留原模型和紀錄。",
+      "pull_request": null
     }
   ]
 }
