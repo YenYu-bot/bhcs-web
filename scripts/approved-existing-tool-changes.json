@@ -7030,6 +7030,27 @@
       "approved_blob": "c2965e69c3661c81faab40948af231128811004e",
       "reason": "化學計量自由操作：兩組反應粒子、限量試劑及質量守恆，保留原模型與紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/tides/index.html",
+      "baseline_blob": "d04b840aeb325c7d5e87d0eaec27aa680dae5a70",
+      "approved_blob": "7b66949b7040bf5fba65ccb831cd0ffc223b9abf",
+      "reason": "潮汐自由操作：雙海岸與日地月排列、大小潮和潮高曲線，保留原模型與紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "1b9edb2921b5044a462d8ef4a3810adadd255598",
+      "approved_blob": "f4ab8a66113bcce5332abb10cdf4eaedca8ae80f",
+      "reason": "潮汐自由操作：雙海岸與日地月排列、大小潮和潮高曲線，保留原模型與紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "c2965e69c3661c81faab40948af231128811004e",
+      "approved_blob": "06668a37cd6e9faabdf57f877e2105a403980d19",
+      "reason": "潮汐自由操作：雙海岸與日地月排列、大小潮和潮高曲線，保留原模型與紀錄。",
+      "pull_request": null
     }
   ]
 }
