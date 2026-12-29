@@ -7072,6 +7072,27 @@
       "approved_blob": "4fff6383c7a64ee8e1e528166c8590e1bd5101bc",
       "reason": "四季自由操作：雙地獨立節氣、緯度與地軸傾斜，正午太陽與影子、晝夜長度及太陽高度曲線。保留原模型與紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/weather/index.html",
+      "baseline_blob": "24aebf4d1c46a18a6ede4fb06978daa4067d5f48",
+      "approved_blob": "fa775a3d4d4b048896ab451fed68aaf8cbd4741b",
+      "reason": "天氣系統自由操作：兩組高低氣壓、南北半球、流線與升降氣流；鋒面拖動與過境對照，保留原模型與紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "6c4779fff949cf3825d4c42d25340cb58c54cf6e",
+      "approved_blob": "69467e9a3d3e054d27da8a3f4a46a3524faaad05",
+      "reason": "天氣系統自由操作：兩組高低氣壓、南北半球、流線與升降氣流；鋒面拖動與過境對照，保留原模型與紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "4fff6383c7a64ee8e1e528166c8590e1bd5101bc",
+      "approved_blob": "b38f936ce3a7f9a0561c6abf05566021354a67b5",
+      "reason": "天氣系統自由操作：兩組高低氣壓、南北半球、流線與升降氣流；鋒面拖動與過境對照，保留原模型與紀錄。",
+      "pull_request": null
     }
   ]
 }
