@@ -466,3 +466,10 @@ test('electromagnetism free play retains original shared desk and notebook',()=>
  assert.ok(fs.readFileSync(path.join(root,'scripts/check_lab_desks_browser.cjs'),'utf8').includes("id==='electromagnetism'||id==='electrolysis'"));
  assert.ok(fs.readFileSync(path.join(root,'scripts/check_science_notebook_browser.cjs'),'utf8').includes("station==='electromagnetism'?'#scenes [data-side=B] svg'"));
 });
+
+test('electrostatics free play retains original shared desk and notebook',()=>{
+ assert.equal(count(jobs['science-stations'].text,'node scripts/check_electrostatics_free_play_browser.cjs'),1);
+ assert.ok(fs.existsSync(path.join(root,'scripts/check_electrostatics_free_play_browser.cjs')));
+ assert.ok(fs.readFileSync(path.join(root,'scripts/check_lab_desks_browser.cjs'),'utf8').includes("id==='electrostatics'||id==='electromagnetism'"));
+ assert.ok(fs.readFileSync(path.join(root,'scripts/check_science_notebook_browser.cjs'),'utf8').includes("station==='electrostatics'?'#scenes [data-side=B] svg'"));
+});

@@ -6862,6 +6862,27 @@
       "approved_blob": "2ab21604c872b6f01b8f253a8bb1e84e72428bdc",
       "reason": "電磁自由操作：雙線圈比較電磁鐵與感應電流，保留原模型及紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/electrostatics/index.html",
+      "baseline_blob": "f2db6871beef32c2e92ab27332905c4306a25c34",
+      "approved_blob": "fc83ba5b0ac294bfe41e475c67581904929b2fe0",
+      "reason": "靜電感應自由操作：雙球拖帶電棒與接地順序比較，保留原模型和紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "4e5f3c80f82339ee5ff941caa49c985c549a9ddd",
+      "approved_blob": "b7c3af343273d32ebb40fad976002529193e7cd9",
+      "reason": "靜電感應自由操作：雙球拖帶電棒與接地順序比較，保留原模型和紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "2ab21604c872b6f01b8f253a8bb1e84e72428bdc",
+      "approved_blob": "339849972442299a93939e8e6228f6304db05650",
+      "reason": "靜電感應自由操作：雙球拖帶電棒與接地順序比較，保留原模型和紀錄。",
+      "pull_request": null
     }
   ]
 }
