@@ -141,6 +141,7 @@ section{padding-block:clamp(3.2rem,7vw,5.4rem)}
     display:none;position:absolute;top:66px;left:0;right:0;background:var(--paper);
     border-bottom:1px solid var(--grid);flex-direction:column;align-items:stretch;
     padding:.6rem 1.2rem 1.1rem;gap:.1rem;box-shadow:var(--shadow);
+    max-height:calc(100vh - 66px);max-height:calc(100dvh - 66px);overflow-y:auto;overscroll-behavior:contain;
   }
   .nav.open{display:flex}
   .nav a{padding:.7rem .4rem;font-size:1rem;border-bottom:1px solid var(--grid)}
