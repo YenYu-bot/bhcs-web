@@ -7055,8 +7055,8 @@
     {
       "path": "assets/style.css",
       "baseline_blob": "ffafa23162237f2ff2c7c69cedfd2b0678583a68",
-      "approved_blob": "37623b211675c93110f8d75ad531baf4f86e4ffd",
-      "reason": "Shared page header: with 百宏英文 added, the menu needs about 1140 px on one row, so it folds into the menu button at 1160 px instead of 940 px and the phone button is no longer cut off; no tools change.",
+      "approved_blob": "03669136339d81eb468b1e6627e740b9c2b33fb8",
+      "reason": "Shared page header: with 百宏英文 added, the menu needs about 1140 px on one row, so it folds into the menu button at 1160 px instead of 940 px and the phone button is no longer cut off; on short screens the open menu scrolls. No tools change.",
       "pull_request": 461
     }
   ]
