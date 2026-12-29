@@ -6,19 +6,26 @@
 <link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/tides/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="潮汐實驗桌｜百宏文教">
-<meta property="og:description" content="看一天兩次的漲退潮，再比較新月、上弦與滿月時的大潮和小潮。">
+<meta property="og:description" content="拖動月球與時間，觀察海岸漲退潮、大小潮及滿潮時間差。">
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/tides/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"潮汐實驗桌","description":"看一天兩次的漲退潮，再比較新月、上弦與滿月時的大潮和小潮。","url":"https://www.bhcs.com.tw/tools/lab/tides/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"潮汐實驗桌","description":"拖動月球與時間，觀察海岸漲退潮、大小潮及滿潮時間差。","url":"https://www.bhcs.com.tw/tools/lab/tides/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
+<meta name="theme-color" content="#F2FBFF">
 <title>潮汐實驗桌｜百宏文教</title>
-<meta name="description" content="看一天兩次的漲退潮，再比較新月、上弦與滿月時的大潮和小潮。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
-</head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<meta name="description" content="拖動月球與時間，觀察海岸漲退潮、大小潮及滿潮時間差。">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="free-play.css?v=1">
+</head><body><main class="lab">
+<header class="head"><div class="brand"><span class="mark">🌊</span><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="links"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>潮汐實驗室</h1><p class="sub">讓月球繞地球走，拖動一天的時間，看海水如何升降。</p>
+<div class="board"><section class="card workbench"><div class="stage-head"><h2>兩個月齡・同時比較</h2><button id="reset">重設</button></div>
+<div class="purpose"><div><b>實驗目的</b><span>分辨大潮、小潮的潮差及每天滿潮時間為何延後。</span></div><div><b>觀察重點</b><span>日地月排列、海水覆蓋沙灘、兩條潮高曲線。</span></div></div>
+<div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message"></p></div></div>
+<div class="presets" role="group" aria-label="比較組合"><button data-preset="spring">新月／上弦</button><button data-preset="full">滿月／下弦</button><button data-preset="day">今天／隔天</button></div>
+<div class="controlbox"><div class="playrow"><button id="play">▶ 播放潮汐</button><button id="start">時間歸零</button></div><label for="time">共同時間 <output id="time-out">00:00</output></label><input id="time" type="range" min="0" max="24" step="0.05" value="0"><div class="shortcuts"><button data-time="0">0 時</button><button data-time="6">6 時</button><button data-time="12">12 時</button><button data-time="18">18 時</button><button data-time="24">24 時</button></div></div>
+<div class="zoom-controls" role="group" aria-label="手機畫面"><button data-zoom="both" aria-pressed="true">雙岸比較</button><button data-zoom="A" aria-pressed="false">放大 A</button><button data-zoom="B" aria-pressed="false">放大 B</button></div><div id="scenes" class="scene-grid" data-zoom="both"></div>
+<div class="graphbox"><h3>一天潮高曲線 <small>拖動游標</small></h3><svg id="chart" viewBox="0 0 340 218" role="img" aria-label="兩個月齡使用同一時間與潮高尺度"></svg><p>藍色 A、橙色 B；圓點對應上方兩個海岸，同一高度刻度。</p></div>
+<p class="caption">半日潮教學模型，相對平均潮位；海岸、天體大小／距離與潮汐隆起均誇張示意，非真實比例。實際港口受地形等因素影響，請以中央氣象署潮汐預報為準。</p></section>
+<aside class="card observation"><h2>即時觀察 <span>LIVE</span></h2><div id="compare"></div><div id="meaning" class="meaning"></div></aside></div>
+<footer>百宏文教機構・自由操作，不記名、不計分，非實際潮汐預報。</footer></main><noscript>此實驗需要 JavaScript。</noscript><script type="module" src="free-play.mjs?v=1"></script></body></html>
