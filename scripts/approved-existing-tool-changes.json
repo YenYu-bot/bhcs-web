@@ -6967,6 +6967,27 @@
       "approved_blob": "ae0a700d8fa5681c9ba9fa25e6706479e7c348ba",
       "reason": "小車運動圖自由操作：原往返案例與雙車同步圖形、位移與路徑長，保留三版紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/motor/index.html",
+      "baseline_blob": "264dee8366c77059b81b30e66ff17517e0fa4142",
+      "approved_blob": "3bc3938ab66a183612ce82dbf4981f33a2a7400f",
+      "reason": "直流馬達自由操作：雙線圈電流、磁場、換向器與力矩比較，保留原模型和紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "6dbcaf408873dbf0e6bbd1e78f6d4edf3d028922",
+      "approved_blob": "0d25bcd959b6459e4701df1871c216720e8646f4",
+      "reason": "直流馬達自由操作：雙線圈電流、磁場、換向器與力矩比較，保留原模型和紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "ae0a700d8fa5681c9ba9fa25e6706479e7c348ba",
+      "approved_blob": "47bef7f620ea9cfca3ff757666731c7a94041979",
+      "reason": "直流馬達自由操作：雙線圈電流、磁場、換向器與力矩比較，保留原模型和紀錄。",
+      "pull_request": null
     }
   ]
 }
