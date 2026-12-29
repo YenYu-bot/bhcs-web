@@ -53,7 +53,7 @@ function row(label,a,b){return '<div class="result-row"><span>'+label+'</span><b
 function render(){
  sides.forEach(id=>$('.mag-card[data-side='+id+'] .drawing').innerHTML=mode==='magnet'?magnet(id):induction(id));
  let s=row('比較','線圈 A','線圈 B'),m;
- if(mode==='magnet'){s+=row('磁場 mT',...sides.map(id=>val(Math.abs(field(cfg[id])))))+row('迴紋針',...sides.map(id=>clips(cfg[id])+' 根'))+row('N 極位置',...sides.map(id=>cfg[id].current===0?'無':cfg[id].current>0?'右':'左'));m='磁力大小由匝數 × 電流大小決定；反轉電流只改變方向。'}
+ if(mode==='magnet'){s+=row('磁場 mT',...sides.map(id=>val(Math.abs(field(cfg[id])))))+row('迴紋針',...sides.map(id=>clips(cfg[id])+' 根'))+row('N 極位置',...sides.map(id=>cfg[id].current===0?'無':cfg[id].current>0?'右':'左'));m='線圈長度相同時，匝數 × 電流大小越大，線圈內的磁場越強。電流反向，磁極對調；迴紋針數是示意。'}
  else{$('#position').value=velocity>0?Math.floor(pos):velocity<0?Math.ceil(pos):Math.round(pos);$('#position-out').value=pos===0?'外側':pos===100?'內側':Math.round(pos)+'%';s+=row('匝數',ind.A,ind.B)+row('偏轉（格）',val(def('A'),1),val(def('B'),1));m=velocity===0?'磁鐵目前不動，磁通量沒有改變，兩個指針回到 0。':'磁鐵'+(velocity>0?'移入':'移出')+'時產生感應電流；在相同速度下，匝數越多，偏轉越大。'}
  $('#compare').innerHTML=s;$('#meaning').textContent=m;
 }

@@ -18,16 +18,16 @@ const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8'
   }
   for(const [preset,nb,ib] of [['turns',200,1],['current',100,2],['polarity',100,-1]]){await click(p.locator('[data-preset='+preset+']'));await check('A',100,1);await check('B',nb,ib)}
   for(const n of [50,100,200]){await card('B').locator('[data-turns]').selectOption(String(n));for(const i of [-2,-1,0,1,2]){await card('B').locator('[data-current]').selectOption(String(i));await check('B',n,i)}}
-  await click(p.locator('[data-preset=turns]'));if(process.env.MAGNET_SHOTS)await p.screenshot({path:'/tmp/electromagnet-'+width+'.png',fullPage:true});
+  await click(p.locator('[data-preset=turns]'));assert.match(await p.locator('#meaning').textContent(),/線圈長度相同.*磁場越強.*迴紋針數是示意/);if(process.env.MAGNET_SHOTS)await p.screenshot({path:'/tmp/electromagnet-'+width+'.png',fullPage:true});
   assert.equal(await p.locator('.board').evaluate(e=>getComputedStyle(e).display),width>760?'grid':'flex');
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   if(width===390){await p.evaluate(async()=>{document.activeElement?.blur();await document.fonts.ready});await p.waitForTimeout(120);const head=p.locator('.head'),scene=card('A').locator('svg');const dh=await head.screenshot(),ds=await scene.screenshot();await cdp.send('Emulation.setAutoDarkModeOverride',{enabled:false});await p.emulateMedia({colorScheme:'light'});await assertSamePalette(p,dh,await head.screenshot(),'electromagnetism header');await assertSamePalette(p,ds,await scene.screenshot(),'electromagnetism scene',{allowTwoLevelDither:true})}
   await click(p.locator('[data-mode=induce]'));
   const def=async id=>Number(await card(id).locator('.galvanometer').getAttribute('data-deflection'));
   const waitPose=async (dir,scale)=>{await p.waitForFunction(([d,s])=> Number(document.querySelector('[data-side=A] .galvanometer').dataset.deflection)===d*2*s,[dir,scale]);assert.equal(await def('B'),dir*4*scale)};
-  assert.equal(await def('A'),0);await click(p.locator('#insert'));await waitPose(1,1);await click(p.locator('#pause'));assert.equal(await def('A'),0);assert.equal(await def('B'),0);
+  assert.equal(await def('A'),0);await p.locator('#insert').focus();await p.keyboard.press('Enter');await waitPose(1,1);await click(p.locator('#pause'));assert.equal(await def('A'),0);assert.equal(await def('B'),0);
   await click(p.locator('#insert'));await waitPose(1,1);await p.waitForFunction(()=>document.querySelector('#position').value==='100');assert.equal(await def('A'),0);
-  await click(p.locator('[data-speed=fast]'));await click(p.locator('#withdraw'));await waitPose(-1,2);await p.waitForFunction(()=>document.querySelector('#position').value==='0');assert.equal(await def('B'),0);
+  await click(p.locator('[data-speed=fast]'));await p.locator('#withdraw').focus();await p.keyboard.press('Enter');await waitPose(-1,2);await p.waitForFunction(()=>document.querySelector('#position').value==='0');assert.equal(await def('B'),0);
   await card('B').locator('[data-turns]').selectOption('100');await click(p.locator('#insert'));await p.waitForFunction(()=>Number(document.querySelector('[data-side=B] .galvanometer').dataset.deflection)===4);assert.equal(await def('A'),4);await p.waitForFunction(()=>document.querySelector('#position').value==='100');assert.equal(await def('A'),0);
   await card('B').locator('[data-turns]').selectOption('200');await click(p.locator('#reset'));
   const mag=card('A').locator('.bar-magnet');await mag.scrollIntoViewIfNeeded();const mb=await mag.boundingBox(),mx=mb.x+mb.width*.3,my=mb.y+mb.height/2,target=mx+mb.width*.8;
