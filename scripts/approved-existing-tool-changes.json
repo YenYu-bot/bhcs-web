@@ -6883,6 +6883,27 @@
       "approved_blob": "339849972442299a93939e8e6228f6304db05650",
       "reason": "靜電感應自由操作：雙球拖帶電棒與接地順序比較，保留原模型和紀錄。",
       "pull_request": null
+    },
+    {
+      "path": "tools/lab/equilibrium/index.html",
+      "baseline_blob": "36aaefb2076991eb1e75d67275dcf58d8789cae9",
+      "approved_blob": "b9c09b454ed37da389cf5a91fa2c839368110825",
+      "reason": "化學平衡自由操作：雙瓶粒子、速率、溫度與加入 A 的比較，保留原模型和紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/science/index.html",
+      "baseline_blob": "b7c3af343273d32ebb40fad976002529193e7cd9",
+      "approved_blob": "3cb35a7ff40a6dbd2256750b877b80ae5a29a51e",
+      "reason": "化學平衡自由操作：雙瓶粒子、速率、溫度與加入 A 的比較，保留原模型和紀錄。",
+      "pull_request": null
+    },
+    {
+      "path": "tools/lab/README.md",
+      "baseline_blob": "339849972442299a93939e8e6228f6304db05650",
+      "approved_blob": "f6d36175d6a49358a2e0ba3e9700d6318c2a24b5",
+      "reason": "化學平衡自由操作：雙瓶粒子、速率、溫度與加入 A 的比較，保留原模型和紀錄。",
+      "pull_request": null
     }
   ]
 }

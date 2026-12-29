@@ -6,19 +6,23 @@
 <link rel="canonical" href="https://www.bhcs.com.tw/tools/lab/equilibrium/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="化學平衡實驗桌｜百宏文教">
-<meta property="og:description" content="密閉燒瓶裡的可逆反應：從哪一邊開始都到同一個平衡，改變溫度或加入反應物，平衡會移動。">
+<meta property="og:description" content="雙燒瓶同步比較反應方向、溫度、加入反應物與動態平衡。">
 <meta property="og:url" content="https://www.bhcs.com.tw/tools/lab/equilibrium/">
 <meta property="og:image" content="https://www.bhcs.com.tw/assets/og-science.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"化學平衡實驗桌","description":"密閉燒瓶裡的可逆反應：從哪一邊開始都到同一個平衡，改變溫度或加入反應物，平衡會移動。","url":"https://www.bhcs.com.tw/tools/lab/equilibrium/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
-<meta name="theme-color" content="#FFF8EC">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"化學平衡實驗桌","description":"雙燒瓶同步比較反應方向、溫度、加入反應物與動態平衡。","url":"https://www.bhcs.com.tw/tools/lab/equilibrium/","inLanguage":"zh-Hant","learningResourceType":"互動實驗","educationalLevel":"國中","isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"百宏文教機構","url":"https://www.bhcs.com.tw/"}}</script>
+<meta name="theme-color" content="#F2FBFF">
 <title>化學平衡實驗桌｜百宏文教</title>
-<meta name="description" content="密閉燒瓶裡的可逆反應：從哪一邊開始都到同一個平衡，改變溫度或加入反應物，平衡會移動。">
-<link rel="stylesheet" href="../shared/lab.css">
-<link rel="stylesheet" href="../shared/station.css">
-<link rel="stylesheet" href="../shared/desk.css">
-</head>
-<body class="lab">
-<noscript><p>這個實驗桌需要 JavaScript 才能操作。</p></noscript>
-<script type="module" src="./desk.js"></script>
-</body>
-</html>
+<meta name="description" content="雙燒瓶同步比較反應方向、溫度、加入反應物與動態平衡。">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="free-play.css?v=1">
+</head><body><main class="lab">
+<header class="head"><div class="brand"><span class="mark">⚗</span><div>百宏・自然實驗室<small>BHCS SCIENCE LAB</small></div></div><button id="guide-toggle" class="badge" aria-pressed="true">余老師引導 ✓</button></header>
+<nav class="links"><a href="../../science/">← 自然實驗總覽</a><a href="legacy.html">舊版研究手冊與原紀錄</a></nav>
+<h1>化學平衡實驗室</h1><p class="sub">自由調整兩瓶起始組成、溫度，加反應物後觀察粒子和正逆反應速度。</p>
+<div class="board"><section class="card workbench"><div class="stage-head"><h2><span></span><span id="stage-title">雙燒瓶：可逆反應 A ⇌ B</span></h2><button id="reset">重設</button></div>
+<div class="purpose"><div><b>實驗目的</b><span id="purpose">觀察不同初始條件如何達平衡，改變溫度或加入 A 時會怎樣。</span></div><div><b>觀察重點</b><span id="observe">粒子的顏色與數量、正逆反應箭頭，以及兩瓶最終組成。</span></div></div>
+<div id="coach" class="coach"><img src="../../mini-lab/img/doc-point.png" alt="余老師"><div><strong>余老師・操作提示</strong><p id="coach-message">一瓶從 A 開始、一瓶從 B 開始。按播放，觀察最後是否相同。</p></div></div>
+<div id="presets" class="presets" role="group" aria-label="準備比較"><button data-preset="start">不同起點</button><button data-preset="temp">低溫／高溫</button><button data-preset="add">平衡後加 A</button></div><div class="clock-controls"><button id="play">▶ 播放</button><label for="time">反應時間</label><input id="time" type="range" min="0" max="12" step=".1" value="0"><output id="time-out" for="time">0 s</output><button id="rewind" aria-label="時間歸零">↺</button></div><div class="scene-grid" id="scenes"></div>
+<p class="caption" id="caption">黃色 A、紅棕色 B；兩瓶相同粒子尺度。瓶內顏色深淺代表 B 的相對量。播放到平衡時，粒子仍會互換顏色；粒子與速度都是教學示意。</p></section><aside class="card observation"><h2>觀察結果 <span>LIVE</span></h2><div id="compare"></div><div id="meaning" class="meaning"></div><p class="caption" id="model-note">抽象 1:1 可逆反應 A ⇌ B，K 沿用原教學模型；示意時間與正逆速率為相對值，不代表實際化學物質或實測動力學。</p></aside></div>
+<footer>百宏文教機構・自由操作，不記名、不計分；僅供線上模擬，不是實作指引。</footer>
+</main><noscript>此實驗需要 JavaScript。</noscript><script type="module" src="free-play.mjs?v=1"></script></body></html>
