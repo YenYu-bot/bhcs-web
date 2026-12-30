@@ -66,6 +66,12 @@ const treeDiagramFix=[
 ];
 // Compare worksheet source byte-for-byte after reversing only the reviewed SEO wrappers.
 function stripAnswerSnippetMarkup(file, s) {
+  // Pilot only adds this versioned dependency outside the P2 engine body.
+  // The original worksheet markup remains checked exactly.
+  if (file === 'tools/math/g2-drills.html' || file === 'tools/math/g8-drills.html') {
+    s = s.replace('<script src="teacher-paper.js?v=20261230-v1"></script>\n', '');
+  }
+
   if (file === 'tools/estimation.html') {
     s = s.replaceAll('<td class="ans"><span data-nosnippet>${v}</span></td>', '<td class="ans">${v}</td>');
   }

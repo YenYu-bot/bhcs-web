@@ -167,6 +167,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 <div id="measure"></div>
 <div id="book"></div>
 
+<script src="math/teacher-paper.js?v=20261230-v1"></script>
 <script>
 const $  = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -247,8 +248,9 @@ function makeItems(rng,total){
 }
 
 /* ---------- 建立區塊（含高度） ---------- */
+let teacherPlan=null;
 function buildBlocks(countOverride){
-  const cols=Math.min(4,Math.max(1,+$('#cols').value||2));
+  const cols=Math.min(4,Math.max(1,teacherPlan?Math.floor(+$('#cols').value||2):+$('#cols').value||2));
   document.documentElement.style.setProperty('--cols',cols);
   M.style.setProperty('--cols',cols);
 
@@ -259,7 +261,7 @@ function buildBlocks(countOverride){
   const keypage=$('#keypage').checked;
 
   const total=Math.max(1,countOverride||+$('#count').value||24);
-  const made=makeItems(rng,total);
+  const made=teacherPlan||makeItems(rng,total);
   if(!made) return null;
   const {usable,bucket}=made;
 
@@ -279,7 +281,7 @@ function buildBlocks(countOverride){
   }
 
   let sections;
-  if(grouped){
+  if(teacherPlan){sections=teacherPlan.sections;}else if(grouped){
     sections=usable.filter(t=>bucket[t].length)
       .map((t,i)=>({title:`${CN[i]}、${TYPES[t].sect}`,items:bucket[t]}));
   }else{
@@ -340,12 +342,12 @@ function render(){
 
   const footH=mm(8);
   const budget=mm(297-24)-footH-2;   // 版心高度 − 頁尾 − 保險 2px
-  const cols=Math.min(4,Math.max(1,+$('#cols').value||2));
+  const cols=Math.min(4,Math.max(1,teacherPlan?Math.floor(+$('#cols').value||2):+$('#cols').value||2));
 
   let res=paginate(data.blocks,budget);
 
   // 自動調整題數：把最後一頁補滿，或砍掉零星的尾頁
-  if($('#fitone').checked){
+  if(!teacherPlan&&$('#fitone').checked){
     let target=res.pages.length;
     if(target>1 && res.lastUsed<budget*0.55) target--;
     let c=+$('#count').value||24, guard=0, bestC=null;
@@ -379,12 +381,62 @@ function render(){
   $('#status').innerHTML=`共 <b>${pages.length}</b> 頁　·　<b>${data.count}</b> 題`;
 }
 
-$('#gen').addEventListener('click',render);
-$('#print').addEventListener('click',()=>window.print());
-$('#reroll').addEventListener('click',()=>{$('#seed').value=(+$('#seed').value||1)+1;render();});
-$$('.panel input').forEach(e=>e.addEventListener('change',render));
-window.addEventListener('load',render);
-render();
+const tp=globalThis.BHCSTeacherPaper;
+if(tp?.activateLink($('.panel'))){
+  // Keep actual question count fixed. Auto-fit is a legacy mode which can alter count.
+  $('#fitone').checked=false;$('#fitone').disabled=true;
+  $('#fitone').closest('label').title='教師固定卷不自動變更題數，請先確定題數與欄數。';
+  const notice=document.createElement('span');notice.textContent='（固定卷不自動調題數）';$('#fitone').closest('label').append(notice);
+  const typeNames=t=>TYPES[t].sect;
+  const readSettings=()=>({types:$$('.ty:checked').map(x=>x.value),bd:$$('.bd:checked').map(x=>+x.value),
+    ad:$$('.ad:checked').map(x=>+x.value),count:Math.max(4,Math.min(200,Math.floor(+$('#count').value||32))),
+    cols:Math.max(1,Math.min(4,Math.floor(+$('#cols').value||2))),grouped:$('#grouped').checked,
+    school:$('#school').value,title:$('#title').value,autoFit:false});
+  const controller=tp.mount({
+    engine:'fraction-decimal',source:'20261230-v1',panel:$('.panel'),output:$('#book'),seed:$('#seed'),
+    generate:$('#gen'),print:$('#print'),allowRepeat:true,settings:readSettings,
+    draw:config=>{
+      $('#count').value=String(config.count);$('#cols').value=String(config.cols);
+      const pools={};
+      for(const t of config.types){
+        const dens=ADV_T.has(t)?config.ad:config.bd;
+        let pool=properFractions(dens).map(f=>({...f,w:0}));
+        if(MIXED_T.has(t))pool=pool.flatMap(f=>Array.from({length:9},(_,i)=>({...f,w:i+1})));
+        pools[t]=pool;
+      }
+      const random=tp.rng(config.seed),plan=tp.distinctPlan(pools,config.count,random,config.repeat);
+      const skipped=config.types.filter(t=>!plan.usable.includes(t));
+      if(!plan.count){
+        teacherPlan=null;$('#book').innerHTML='<div class="page"><div class="legend">請選擇含可用分母的題型，再重新出題。</div></div>';$('#status').textContent='未出題';return null;
+      }
+      teacherPlan={...plan,sections:config.grouped?plan.usable.filter(t=>plan.bucket[t].length)
+        .map((t,i)=>({title:`${CN[i]}、${TYPES[t].sect}`,items:plan.bucket[t]})):
+        [{title:'',items:shuffle(plan.usable.flatMap(t=>plan.bucket[t]),random)}]};
+      const detail=`不同題目容量 ${plan.capacity} 題；要求 ${config.count} 題、實出 ${plan.count} 題`+
+       (plan.missing?`；題庫不足 ${plan.missing} 題（未補重複題）`:'')+
+       (plan.repeated?`；刻意重複 ${plan.repeated} 題`:'')+
+       (skipped.length?`；分母不適用：${skipped.map(typeNames).join('、')}`:'');
+      render();
+      return {questions:teacherPlan.sections.flatMap(s=>s.items.map(it=>({type:it.type,n:it.n,d:it.d,w:it.w,
+        question:TYPES[it.type].q(it),answer:TYPES[it.type].a(it)}))),detail};
+    },
+    render:()=>render(),viewControls:[...$$('input[name=ver]'),$('#keypage')],
+    decorate:snapshot=>{
+      for(const span of $$('.pfoot span:first-child'))span.textContent=`固定卷號 ${snapshot.id} ｜ 種子 ${snapshot.settings.seed} ｜ ${snapshot.count} 題`;
+    }
+  });
+  $('#reroll').addEventListener('click',()=>{const seed=tp.seedValue($('#seed').value);$('#seed').value=String(seed===4294967295?1:(seed||0)+1);controller.run();});
+  window.addEventListener('load',()=>controller.render());
+}else if(new URLSearchParams(location.search).get('teacherPaper')==='1'){
+  $('#print').disabled=true;$('#gen').disabled=true;$('#reroll').disabled=true;$('#status').textContent='固定卷元件尚未載入，請重新整理。';
+}else{
+  $('#gen').addEventListener('click',render);
+  $('#print').addEventListener('click',()=>window.print());
+  $('#reroll').addEventListener('click',()=>{$('#seed').value=(+$('#seed').value||1)+1;render();});
+  $$('.panel input').forEach(e=>e.addEventListener('change',render));
+  window.addEventListener('load',render);
+  render();
+}
 </script>
 <a href="../index.html" id="bhcs-home">← 百宏文教機構</a>
 <style>

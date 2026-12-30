@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const env=vm.createContext({URLSearchParams,console});
+new vm.Script(fs.readFileSync(new URL('../../tools/math/teacher-paper.js',import.meta.url),'utf8')).runInContext(env);
+const t=env.BHCSTeacherPaper, plain=o=>JSON.parse(JSON.stringify(o));
+const a={n:1,d:2,w:0};
+const pools={A:[a,{...a}],B:[a],C:Array.from({length:9},(_,i)=>({...a,w:i+1})),E:[]};
+assert.equal(t.seedValue('1'),1);
+for(const x of ['',0,-1,1.5,Infinity,4294967296])assert.equal(t.seedValue(x),null);
+assert.equal(t.seedValue(4294967295),4294967295);
+let r=plain(t.distinctPlan({A:[a]},8,t.rng(1)));
+assert.equal(r.capacity,1);assert.equal(r.count,1);assert.equal(r.missing,7);assert.equal(r.repeated,0);
+r=plain(t.distinctPlan({A:[a]},8,t.rng(1),true));
+assert.equal(r.count,8);assert.equal(r.capacity,1);assert.equal(r.repeated,7);
+for(let seed=1;seed<=128;seed++){
+ const one=plain(t.distinctPlan(pools,8,t.rng(seed)));
+ const two=plain(t.distinctPlan(pools,8,t.rng(seed)));
+ assert.deepEqual(one,two);
+ assert.equal(one.capacity,11);assert.equal(one.count,8);
+ const q=one.usable.flatMap(x=>one.bucket[x]);
+ assert.equal(new Set(q.map(x=>JSON.stringify(x))).size,8);
+ assert.equal(one.bucket.A.length,1);assert.equal(one.bucket.B.length,1);
+ const full=plain(t.distinctPlan(pools,20,t.rng(seed),true));
+ assert.equal(full.count,20);assert.equal(full.capacity,11);assert.equal(full.repeated,9);
+ assert.equal(new Set(full.usable.flatMap(x=>full.bucket[x]).map(x=>JSON.stringify(x))).size,11);
+}
+const s={seed:1,mode:['A'],count:8,source:'v1'}, q=[a];
+assert.equal(t.fingerprint({settings:s,questions:q}),t.fingerprint({questions:q,settings:{count:8,source:'v1',mode:['A'],seed:1}}));
+for(const [key,value] of [['seed',2],['mode',['B']],['count',9],['source','v2']])assert.notEqual(t.fingerprint({settings:s,questions:q}),t.fingerprint({settings:{...s,[key]:value},questions:q}));
+assert.notEqual(t.fingerprint({settings:s,questions:q}),t.fingerprint({settings:s,questions:[{...a,n:3}]}));
+const before=vm.runInContext('Math.random',env);
+assert.throws(()=>t.seeded(1,()=>{throw Error('test failure');}));
+assert.equal(vm.runInContext('Math.random',env),before,'restore RNG after throwing');
+console.log('PASS teacher paper fingerprints, seeded restoration and 128 finite-bank allocations');
