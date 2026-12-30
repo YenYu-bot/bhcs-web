@@ -1,6 +1,6 @@
 // P1 equivalence checks in a real browser. No external requests or real print dialog.
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),cp=require('node:child_process'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const {root,baseline,links,p2EngineFiles,approvedCrosslinks}=require('./check_math_brand.cjs');
+const {root,baseline,links,p2EngineFiles,approvedCrosslinks,approvedQuestionChanges}=require('./check_math_brand.cjs');
 const out=path.resolve(process.env.MATH_BRAND_OUTPUT||'math-brand-artifacts');
 const selected=process.env.MATH_BRAND_LINKS?process.env.MATH_BRAND_LINKS.split(','):[...links,'tools/math/g9b-3-1-solids.html','tools/math/g9b-2-2-probability.html','tools/math/g7-linear-equation.html','tools/math/g7-simultaneous-equations.html','tools/math/g7-inequality.html','tools/math/g7-ratio.html','tools/math/g7-function.html','tools/math/g8-multiplication-formulas.html','tools/math/g8-polynomial-operations.html','tools/math/g8-factorization.html','tools/math/g8-square-roots.html','tools/math/g8-pythagorean.html','tools/math/g8-quadratic-arithmetic-sequence.html','tools/math/g9b-1-1-quadratic-function.html','tools/math/g9b-2-1-quartiles.html'];
 // These legacy pages gained header links; compare the generated questions, not the header.
@@ -100,6 +100,40 @@ function colors(){
     if(worksheetSelector)assert.equal(await p.locator(worksheetSelector).count(),1,link+' worksheet scope missing/duplicated');
     const data={dom:hashDOM(await p.locator(worksheetSelector||'body').evaluate(comparableDOM)),screen:await p.evaluate(geometry),errors};records[version]=data;
     if(version==='after'){
+     // These explicitly reviewed correctness changes alter worksheet diagrams.
+     // Check the real rendered replacement instead of matching the known-wrong snapshot.
+     if(approvedQuestionChanges.has(file)){
+      for(const width of [390,1280]){
+       await p.setViewportSize({width,height:844});
+       const verified=await p.evaluate(file=>{
+        const rand=Math.random;
+        try{
+         if(file.endsWith('trig-ratio.html')){
+          Math.random=()=>.1;
+          const q=genTopic1Question('basic','fraction');
+          const box=document.createElement('div');box.innerHTML=q.svg;
+          const pts=box.querySelector('polygon').getAttribute('points').split(' ').map(x=>x.split(',').map(Number));
+          const [o,a,b]=pts, dot=(a[0]-o[0])*(b[0]-o[0])+(a[1]-o[1])*(b[1]-o[1]);
+          return {ok:dot===0 && q.qText.includes('∠A ＝ 90°')};
+         }
+         Math.random=()=>.76;
+         document.getElementById('topic-cnt-0').value='1';
+         document.getElementById('topic-cnt-1').value='1';
+         document.getElementById('topic-cnt-2').value='0';
+         document.getElementById('topic-cnt-3').value='0';
+         showAnswers=false;generateExam();
+         const student=document.querySelectorAll('.print-card svg').length===0&&document.querySelectorAll('.print-card').length===2;
+         showAnswers=true;renderQuestions();
+         const teacher=[...document.querySelectorAll('.print-card svg')].map(e=>e.querySelectorAll('line').length);
+         const wins=[...document.querySelectorAll('.print-card:nth-child(2) svg text[x="205"]')].filter(e=>e.textContent.includes('乙贏')).length;
+         showAnswers=false;renderQuestions();
+         return {ok:student&&teacher.length===2&&teacher.every(n=>n===9)&&wins===5};
+        }finally{Math.random=rand}
+       },file);
+       assert.ok(verified.ok,file+' correctness diagram/solution visibility at '+width+'px');
+      }
+      await p.setViewportSize({width:1280,height:800});
+     }
      assert.deepEqual(await p.evaluate(colors),[],'old screen colors remain');
      assert.equal(await gen.first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(232, 98, 12)','orange generate button');
      for(const vp of [{width:390,height:844},{width:1280,height:800},{width:1366,height:650}]){await p.setViewportSize(vp);await settle(p);await p.screenshot({path:path.join(out,id+'-'+vp.width+'x'+vp.height+'.png')})}
@@ -127,12 +161,12 @@ function colors(){
      }
     }
    }
-   if(!isNew&&!p2EngineFiles.has(file)){
+   if(!isNew&&!p2EngineFiles.has(file)&&!approvedQuestionChanges.has(file)){
     assert.equal(records.after.dom,records.before.dom,'generated worksheet DOM differs');
     if(!approvedCrosslinks.has(file))assert.deepEqual(records.after.screen,records.before.screen,'screen geometry changed');
    }
    assert.deepEqual(records.after.errors,[]);if(!isNew)assert.deepEqual(records.before.errors,[]);
-   if(!printed.has(file)){if(!isNew&&!p2EngineFiles.has(file))assert.deepEqual(records.after.print,records.before.print,'student/teacher print DOM or geometry changed');printed.add(file)}
+   if(!printed.has(file)){if(!isNew&&!p2EngineFiles.has(file)&&!approvedQuestionChanges.has(file))assert.deepEqual(records.after.print,records.before.print,'student/teacher print DOM or geometry changed');printed.add(file)}
    row.pass=true;row.identicalDOM=records.after.dom;row.printChecked=!!records.after.print;
   }catch(e){row.pass=false;row.error=e.message.slice(0,3500)}finally{for(const ctx of contexts)await ctx.close()}
   results.push(row);if(!row.pass)console.log(JSON.stringify(row));

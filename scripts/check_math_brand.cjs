@@ -77,7 +77,15 @@ function stripAnswerSnippetMarkup(file, s) {
   }
   return s;
 }
-const comparable=(file,s)=>{if(file==='tools/math/g7-linear-equation.html')s=s.replace(g7ScreenStyle,'');if(file===trigRatioFile)for(const [fixed,original] of trigRatioFix)s=s.replace(fixed,original);if(file===treeDiagramFile)for(const [fixed,original] of treeDiagramFix)s=s.replace(fixed,original);s=strip(stripAnswerSnippetMarkup(file,s));return p2EngineFiles.has(file)?s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,block=>block.includes('globalThis.__BHCS_TEST__')?'<script data-p2-engine></script>':block):s};
+// P1 correctness fixes on these two legacy worksheets: reverse only exact
+// reviewed line ranges, then compare to the original frozen source as before.
+const questionPatches=require('./math-regressions/p1-dec30-source-patches.json');
+const approvedQuestionChanges=new Set(Object.keys(questionPatches));
+for(const [file,pairs] of Object.entries(questionPatches)){
+ const s=fs.readFileSync(path.join(root,file),'utf8');
+ for(const [fixed] of pairs)assert.equal(s.split(fixed).length,2,file+' approved P1 fix missing or duplicated');
+}
+const comparable=(file,s)=>{for(const [fixed,original] of questionPatches[file]||[])s=s.replace(fixed,original);if(file==='tools/math/g7-linear-equation.html')s=s.replace(g7ScreenStyle,'');if(file===trigRatioFile)for(const [fixed,original] of trigRatioFix)s=s.replace(fixed,original);if(file===treeDiagramFile)for(const [fixed,original] of treeDiagramFix)s=s.replace(fixed,original);s=strip(stripAnswerSnippetMarkup(file,s));return p2EngineFiles.has(file)?s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,block=>block.includes('globalThis.__BHCS_TEST__')?'<script data-p2-engine></script>':block):s};
 for(const [name,[topic,label,prefix='本頁內容已併入']] of Object.entries(g9bLegacyLinks)){
  const file='tools/math/'+name,s=fs.readFileSync(path.join(root,file),'utf8');
  if(file===treeDiagramFile)for(const [fixed] of treeDiagramFix)assert.equal(s.split(fixed).length,2,file+' approved 3x3 tree diagram fix missing or duplicated');
@@ -147,4 +155,4 @@ for(const file of files){
  assert.ok(brandBlock.includes('color:#C8352B!important'),file+' missing teacher-answer red rule');
 }
 console.log(`PASS P1: ${links.length} links, ${files.length} files, worksheet markup/print rules preserved; P2 engine scripts delegated to math regressions`);
-module.exports={root,baseline,files,p2EngineFiles,approvedCrosslinks,legacyLinkFiles:[...Object.keys(legacyLinks),...Object.keys(g7LegacyLinks),...Object.keys(g8LegacyLinks),...Object.keys(g9bLegacyLinks),'g8-quadratic-arithmetic-sequence.html'].map(name=>'tools/math/'+name),declaredCount,links:links.map(u=>u.pathname.slice(1)+u.search)};
+module.exports={root,baseline,files,p2EngineFiles,approvedCrosslinks,approvedQuestionChanges,legacyLinkFiles:[...Object.keys(legacyLinks),...Object.keys(g7LegacyLinks),...Object.keys(g8LegacyLinks),...Object.keys(g9bLegacyLinks),'g8-quadratic-arithmetic-sequence.html'].map(name=>'tools/math/'+name),declaredCount,links:links.map(u=>u.pathname.slice(1)+u.search)};
