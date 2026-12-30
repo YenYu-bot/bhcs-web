@@ -116,6 +116,19 @@ async function overflowingElements(p){
      Object.assign(row,layout);assert.ok(layout.overflow<=2,'horizontal overflow');assert.deepEqual(layout.badImages,[],'broken images');
      if(file==='tools/science/index.html')assert.equal(layout.h1,1,'one directory h1');
      if(file==='tools/english-grammar-mix.html')await require('./check_english_grammar_mix_browser.cjs')(p,out,width);
+     if(file==='donglingying.html'){
+      // PR #469: classify the actual winter-camp hero CTA while retaining mid and dock; no request leaves this test.
+      await stopNavigation(p);
+      await p.locator('.winter-hero a[href*="line.me"]').click();
+      assert.deepEqual(await eventsOf(p),[['cta_line',{page_group:'winter_camp',cta_location:'hero'}]]);
+      await p.locator('.winter-hero a[href="#camp-details"]').click();
+      assert.equal((await eventsOf(p)).length,1,'details anchor is not a conversion');
+      await p.locator('.winter-contact a[href*="line.me"]').click();
+      await p.locator('.winter-contact a[href^="tel:"]').click();
+      const expected=[['cta_line',{page_group:'winter_camp',cta_location:'hero'}],['cta_line',{page_group:'winter_camp',cta_location:'mid'}],['cta_phone',{page_group:'winter_camp',cta_location:'mid'}]];
+      if(width===390){await p.locator('.dock a[href^="tel:"]').click();expected.push(['cta_phone',{page_group:'winter_camp',cta_location:'dock'}])}
+      assert.deepEqual(await eventsOf(p),expected,'CTA locations and anonymous event payloads');
+     }
      if(file==='index.html'){
       assert.equal(await p.locator('.hero').first().locator('.hero-actions a:visible').count(),2);
       assert.equal(await p.locator('.card-more').count(),3);
