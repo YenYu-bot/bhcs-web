@@ -59,7 +59,7 @@
     if(on)url.searchParams.delete('teacherPaper');else url.searchParams.set('teacherPaper','1');
     const link=document.createElement('a');link.className='tp-mode';link.href=url.pathname+url.search+url.hash;
     link.textContent=on?'返回原版出題器':'教師固定卷（試行）';
-    link.style.cssText='display:inline-block;color:#16233A;background:#fff;padding:8px 12px;border:1px solid #aab5c6;border-radius:7px;font-weight:700;font-size:13px;text-decoration:none;max-width:100%';
+    link.style.cssText='display:inline-block;color:#16233A;background:#fff;padding:8px 12px;border:1px solid var(--bhcs-line,#C9D2DE);border-radius:7px;font-weight:700;font-size:13px;text-decoration:none;max-width:100%';
     panel.querySelector('.actions').appendChild(link);
     return on;
   }
@@ -86,7 +86,7 @@
       const label=document.createElement('label');label.htmlFor=repeat.id;label.append(repeat,' 題庫用完才刻意重複練習');box.insertBefore(label,meta);
     }
     const css=document.createElement('style');
-    css.textContent='.tp-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px;margin:8px 0;border:1px solid #aab5c6;border-radius:8px;background:#f2f5fa;color:#16233a;font:14px/1.5 "Noto Sans TC","Microsoft JhengHei",sans-serif}.tp-controls strong{font-size:15px}.tp-controls span{flex:1 1 250px}.tp-controls input[type=number]{max-width:118px;color:#16233a;background:#fff}.tp-controls button{background:#fff;border:1px solid #aab5c6;color:#16233a;padding:6px 9px;border-radius:5px;cursor:pointer}.tp-meta{flex:1 1 100%;font-weight:700;overflow-wrap:anywhere}.tp-meta[data-stale="1"]{color:#9d241c}.tp-stamp{font:700 9pt/1.25 "Noto Sans TC",sans-serif;text-align:right;color:#43516b;padding:2px 0}.tp-print-warning{display:none}#print:disabled{opacity:.6;cursor:not-allowed}@media print{.tp-mode,.tp-controls{display:none!important}body[data-tp-ready="0"] .tp-print-warning{display:block!important;color:#111;padding:12mm;font-size:14pt}body[data-tp-ready="0"] #book,body[data-tp-ready="0"] .preview{display:none!important}}';
+    css.textContent='.tp-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px;margin:8px 0;border:1px solid var(--bhcs-line,#C9D2DE);border-radius:8px;background:var(--bhcs-soft,#F2F4F7);color:#16233a;font:14px/1.5 "Noto Sans TC","Microsoft JhengHei",sans-serif}.tp-controls strong{font-size:15px}.tp-controls span{flex:1 1 250px}.tp-controls input[type=number]{max-width:118px;color:#16233a;background:#fff}.tp-controls button{background:#fff;border:1px solid var(--bhcs-line,#C9D2DE);color:#16233a;padding:6px 9px;border-radius:5px;cursor:pointer}.tp-meta{flex:1 1 100%;font-weight:700;overflow-wrap:anywhere}.tp-meta[data-stale="1"]{color:var(--bhcs-red,#C8352B)}.tp-stamp{font:700 9pt/1.25 "Noto Sans TC",sans-serif;text-align:right;color:#43516b;padding:2px 0}.tp-print-warning{display:none}#print:disabled{opacity:.6;cursor:not-allowed}@media print{.tp-mode,.tp-controls{display:none!important}body[data-tp-ready="0"] .tp-print-warning{display:block!important;color:#111;padding:12mm;font-size:14pt}body[data-tp-ready="0"] #book,body[data-tp-ready="0"] .preview{display:none!important}}';
     document.head.appendChild(css);
     const warning=document.createElement('p');warning.className='tp-print-warning';warning.textContent='這份練習卷尚未固定或設定已變更，請返回頁面重新出題後再列印。';document.body.appendChild(warning);
     let snapshot=null,renderedView=null;

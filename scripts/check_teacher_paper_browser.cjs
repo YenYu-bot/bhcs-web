@@ -89,7 +89,11 @@ async function fracFixture(p,type='A',repeat=false){
     const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
     await p.goto(base+entry.url);assert.equal(await p.locator('.tp-controls').count(),0,entry.id+' ordinary view');
     assert.equal(await p.locator('a.tp-mode').count(),1,entry.id+' visible opt-in link');
+    assert.equal(await p.locator('a.tp-mode').evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(201, 210, 222)','legacy opt-in border uses brand palette');
     await p.locator('a.tp-mode').click();await p.waitForLoadState('load');await p.evaluate(()=>document.fonts.ready);
+    assert.equal(await p.locator('.tp-controls').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(242, 244, 247)','pilot panel uses brand palette');
+    assert.equal(await p.locator('.tp-controls').evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(201, 210, 222)','pilot panel border uses brand palette');
+    assert.equal(await p.locator('a.tp-mode').evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(201, 210, 222)','pilot exit uses brand palette');
     const originalID=await identity(p);const originalRows=await rows(p,entry);
     await p.reload();await p.waitForLoadState('load');await assertFresh(p);
     assert.equal(await identity(p),originalID,'deterministic fixed default after reload');
