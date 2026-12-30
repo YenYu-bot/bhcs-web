@@ -543,3 +543,8 @@ test('weather free play retains original shared desk and notebook',()=>{
  assert.ok(fs.readFileSync(path.join(root,'scripts/check_lab_desks_browser.cjs'),'utf8').includes("id==='weather'||id==='seasons'"));
  assert.ok(fs.readFileSync(path.join(root,'scripts/check_science_notebook_browser.cjs'),'utf8').includes("station==='weather'?'#scenes [data-side=B] .weather-map'"));
 });
+
+test('GEPT microphone and recording regression runs in the existing site browser job',()=>{
+ assert.equal(count(jobs.site.text,'node scripts/check_gept_recording_browser.cjs'),1);
+ assert.ok(fs.existsSync(path.join(root,'scripts/check_gept_recording_browser.cjs')));
+});
