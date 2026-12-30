@@ -7443,6 +7443,18 @@
       "approved_blob": "22e2e452c0414c2346eb7aa580e45d73bad54acb",
       "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
       "pull_request": null
+    },
+    {
+      "path": "tools/math/g2-drills.html",
+      "baseline_blob": "7a9a621fd107abb0e944a37175a76eda86af90bb",
+      "approved_blob": "42b7c085061157e718faa826b47addc5477f4013",
+      "reason": "Calendar date arithmetic: February-to-March questions state a 28-day common year so leap years cannot change the answer."
+    },
+    {
+      "path": "tools/math/g8-drills.html",
+      "baseline_blob": "07c17390c2f17e1eca9e6ecc5792b75c6848ff56",
+      "approved_blob": "28a8c1e52f6a435b9ebd3a0ba1891ffc3f2a14db",
+      "reason": "Square congruence overlap: restrict E/F to the actual segments; compass construction diagrams now draw true arcs around the stated centres and mark exact intersections."
     }
   ]
 }
