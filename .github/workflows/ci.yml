@@ -138,6 +138,10 @@ jobs:
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules
         run: node scripts/check_chinese_drag_browser.cjs
+      - name: Check GEPT microphone and recording retry flow
+        env:
+          NODE_PATH: /tmp/bhcs-composition/node_modules
+        run: node scripts/check_gept_recording_browser.cjs
       - name: Check public site pages and contact flows
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules
@@ -396,12 +400,16 @@ jobs:
           path: ${{ runner.temp }}/bhcs-browser-fonts
       - name: Install verified browser fonts and tools
         timeout-minutes: 10
-        run: bash scripts/install_ci_browser_fonts.sh install "${{ runner.temp }}/bhcs-browser-fonts"
+        run: bash scripts/install_ci_browser_fonts.sh install "${{ runner.temp }}/bhcs-browser-fonts" poppler-utils
       - name: Compare P1 math worksheets and print layouts
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules
           MATH_BRAND_PDF: '1'
         run: node scripts/check_math_brand_browser.cjs
+      - name: Verify opt-in teacher paper snapshots and printed A4
+        env:
+          NODE_PATH: /tmp/bhcs-composition/node_modules
+        run: node scripts/check_teacher_paper_browser.cjs
       - name: Capture P4 vectorcauchy worksheet versions
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules

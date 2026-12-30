@@ -33,8 +33,18 @@ for(let i=0;i<2000;i++){
  assert.deepEqual([sin,cos,tan],[[opp,hyp],[adj,hyp],[opp,adj]],`answer key contradicts text: ${text} / ${q.ansRaw}`);
  // Leg labels sit at fixed SVG positions next to fixed vertices.
  const label=(x,y)=>Number(q.svg.match(new RegExp(`<text x="${x}" y="${y}"[^>]*>(\\d+)</text>`))[1]);
- const figure=right==='C'?{AC:label(22,70),BC:label(115,130)}:{AB:label(56,112),AC:label(122,48)};
+ const figure=right==='C'?{AC:label(22,70),BC:label(115,130)}:{AB:label(48,114),AC:label(69,46)};
  for(const [name,value] of Object.entries(figure))assert.equal(value,{AB,BC,AC}[name],`figure ${name} differs from text: ${text}`);
+ const coords=q.svg.match(/<polygon points="([^"]+)"/)[1].split(" ").map(pair=>pair.split(",").map(Number));
+ const [o,a,b]=coords, u=a.map((v,j)=>v-o[j]),v=b.map((n,j)=>n-o[j]);
+ assert.equal(u[0]*v[0]+u[1]*v[1],0,"SVG right angle must actually have perpendicular legs");
+ if(right==="A"){
+  const m=q.svg.match(/<path d="M (\d+),(\d+) L (\d+),(\d+) L (\d+),(\d+)"/);
+  const [p,c,r]=[m.slice(1,3),m.slice(3,5),m.slice(5,7)].map(x=>x.map(Number));
+  const d1=p.map((n,j)=>n-o[j]),d2=r.map((n,j)=>n-o[j]);
+  assert.equal(d1[0]*u[1]-d1[1]*u[0],0);assert.equal(d2[0]*v[1]-d2[1]*v[0],0);
+  assert.deepEqual(c,o.map((n,j)=>n+d1[j]+d2[j]));
+ }
  const key=`right${right}-target${target}`;cases.set(key,(cases.get(key)||0)+1);
 }
 assert.equal(cases.size,4,'all four vertex/target arrangements are exercised');
