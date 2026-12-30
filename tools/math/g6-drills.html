@@ -1506,7 +1506,7 @@ function scaleConfig(){
   if(kind==="model"){const n=pick([200,500,1000]),d=rand(2,20),m=div(R(d*n),R(100));if(m.n<12*m.d)return null;/* 大樓實際至少 12 公尺 */return{expr:`一棟大樓實際高 ${show(m)} 公尺，用比例尺 ${ratio(n)} 做成模型，模型高多少公分？`,answer:`${d} 公分`,sig:`mo:${n}:${d}`,verify:()=>eq(div(mul(m,R(100)),R(n)),R(d))}}
   // round 2：挑戰的花圃改用 1：250、1：400 這類比例尺（實際長是小數公尺），並多求圖上面積（兩步），不再出「4 公尺、1：100」這種一眼題
   if(kind==="model2"){const n=pick([250,400,500,800]),w=rand(3,12),h=rand(2,w-1),mw=div(R(w*n),R(100)),mh=div(R(h*n),R(100));if(w===h)return null;return{expr:`一個長方形花圃實際長 ${show(mw)} 公尺、寬 ${show(mh)} 公尺，用比例尺 ${ratio(n)} 畫在紙上，圖上的長和寬各是多少公分？圖上面積是多少平方公分？`,answer:`長 ${w} 公分，寬 ${h} 公分；圖上面積 ${w*h} 平方公分`,sig:`mo2:${n}:${w}:${h}`,verify:()=>eq(div(mul(mw,R(100)),R(n)),R(w))&&eq(div(mul(mh,R(100)),R(n)),R(h))}}
-  const n=pick(NK),paper=rand(15,28),t=rand(paper*10-40,paper*10+40),d=R(t,10),km=div(mul(d,R(n)),R(100000)),fits=t<=paper*10;if(places(km)>1)return null;return{expr:`兩地實際相距 ${show(km)} 公里，用比例尺 ${ratio(n)} 畫在長 ${paper} 公分的紙上，畫得下嗎？圖上距離是多少公分？`,answer:`${fits?"畫得下":"畫不下"}，圖上 ${show(d)} 公分`,sig:`fit:${n}:${paper}:${t}`,verify:()=>{const back=div(mul(km,R(100000)),R(n));return eq(back,d)&&fits===(back.n*1<=paper*back.d)}}});
+  const n=pick(NK),paper=rand(15,28),t=rand(paper*10-40,paper*10+40),d=R(t,10),km=div(mul(d,R(n)),R(100000)),fits=t<=paper*10;if(places(km)>1)return null;return{expr:`兩地實際相距 ${show(km)} 公里，用比例尺 ${ratio(n)} 沿長 ${paper} 公分的紙張長邊平行畫這條線段（不留邊界），畫得下嗎？圖上距離是多少公分？`,answer:`${fits?"畫得下":"畫不下"}，圖上 ${show(d)} 公分`,sig:`fit:${n}:${paper}:${t}`,verify:()=>{const back=div(mul(km,R(100000)),R(n));return eq(back,d)&&fits===(back.n*1<=paper*back.d)}}});
  // ⑤ 求比例尺
  const findScale=unit("findscale","求比例尺","比例尺＝圖上距離：實際距離；先把實際距離化成公分，再化成 1：N。",ctx=>{
   const L=lv(ctx),kind=L===0?pick(["km","m","model"]):L===1?pick(["km","mDec","model","m"]):pick(["kmDec","mDec","area"]);
@@ -1729,7 +1729,7 @@ function chartsConfig(){
  };
   const lineChart=unit("linechart","折線圖報讀","先找到橫軸的項目，再往上對到折線上的點讀值；變化量＝後面的值−前面的值，線段越陡變化越大。",ctx=>{
   const L=lv(ctx),kind=L===0?pick(["read","change","max"]):L===1?pick(["change","max","bigRise","total"]):pick(["bigRise","bigFall","avg","total"]);
-  const ctxs=[{title:"一週的氣溫",unit:"°C",labels:["一","二","三","四","五","六"].map(d=>"週"+d),lo:15,hi:35},{title:"每月存款",unit:"百元",labels:["1月","2月","3月","4月","5月","6月"],lo:10,hi:60},{title:"各年級借書數",unit:"本",labels:["一年級","二年級","三年級","四年級","五年級","六年級"],lo:20,hi:90}];
+  const ctxs=[{title:"本週部分日期的氣溫",unit:"°C",labels:["一","二","三","四","五","六"].map(d=>"週"+d),lo:15,hi:35},{title:"每月存款",unit:"百元",labels:["1月","2月","3月","4月","5月","6月"],lo:10,hi:60},{title:"各年級借書數",unit:"本",labels:["一年級","二年級","三年級","四年級","五年級","六年級"],lo:20,hi:90}];
   const cx=pick(kind==="total"?ctxs.filter(c=>c.unit!=="°C"):ctxs),n=L===0?5:6,labels=cx.labels.slice(0,n),vals=Array.from({length:n},()=>rand(cx.lo,cx.hi));
   if(new Set(vals).size<n)return null;
   const fig=chart(labels,vals,cx.unit,cx.title),u=cx.unit==="°C"?"°C":cx.unit;

@@ -1,0 +1,62 @@
+{
+  "tools/math/g9-1-4-trig-ratio.html": [
+    [
+      "        return `\n          <svg viewBox=\"0 0 240 140\" class=\"w-full max-h-36 mx-auto select-none overflow-visible\">\n            <!-- 傾斜的兩股 AB=(40,40)、AC=(70,-70)，內積為 0。 -->\n            <polygon points=\"45,88 85,128 115,18\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\" />\n            <!-- 直角符號沿兩股方向各前進 (8,±8)，平行於兩股。 -->\n            <path d=\"M 53,96 L 61,88 L 53,80\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.5\" />\n            \n            <!-- 頂點標籤 -->\n            <text x=\"28\" y=\"92\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">${vRight}</text>\n            <text x=\"81\" y=\"139\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">${vAdj}</text>\n            <text x=\"120\" y=\"20\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">${vOpp}</text>\n\n            <!-- 邊長數字標註 (真實位置垂直對齊) -->\n            <text x=\"48\" y=\"114\" font-size=\"10\" font-weight=\"bold\" fill=\"#475569\">${lenOpp}</text>\n            <text x=\"69\" y=\"46\" font-size=\"10\" font-weight=\"bold\" fill=\"#475569\">${lenAdj}</text>\n            <text x=\"112\" y=\"75\" font-size=\"10\" font-weight=\"bold\" fill=\"#0284c7\">${lenHyp}</text>\n          </svg>\n        `;\n",
+      "        return `\n          <svg viewBox=\"0 0 240 140\" class=\"w-full max-h-36 mx-auto select-none overflow-visible\">\n            <!-- A在左側直角:(45, 80), B在下方:(90, 125), C在右上:(210, 20) -->\n            <polygon points=\"45,80 90,125 210,20\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\" />\n            <!-- 直角方塊在 A:(45,80) 沿 AB 向量(45,45) 與 AC 向量(165,-60) 正交方向 -->\n            <path d=\"M 52,73 L 61,82 L 54,89\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.5\" />\n            \n            <!-- 頂點標籤 -->\n            <text x=\"28\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">${vRight}</text>\n            <text x=\"90\" y=\"138\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">${vAdj}</text>\n            <text x=\"218\" y=\"24\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">${vOpp}</text>\n\n            <!-- 邊長數字標註 (真實位置垂直對齊) -->\n            <text x=\"56\" y=\"112\" font-size=\"10\" font-weight=\"bold\" fill=\"#475569\">${lenOpp}</text>\n            <text x=\"122\" y=\"48\" font-size=\"10\" font-weight=\"bold\" fill=\"#475569\">${lenAdj}</text>\n            <text x=\"160\" y=\"92\" font-size=\"10\" font-weight=\"bold\" fill=\"#0284c7\">${lenHyp}</text>\n          </svg>\n        `;\n"
+    ]
+  ],
+  "tools/math/g9b-2-2-tree-diagram.html": [
+    [
+      "    }\n\n    // 卡片比較：甲、乙各三張牌，獨立抽取的完整 3×3 樹狀圖。\n    function renderSvgTreeCards() {\n      const first = [2, 5, 7], second = [3, 5, 9];\n      const rows = first.map((a, i) => {\n        const y = 42 + i * 40;\n        return `<text x=\"45\" y=\"${y}\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">${a}</text>` +\n          second.map((b, j) => {\n            const yb = y - 10 + j * 10;\n            const result = a === b ? \"平手\" : a < b ? \"乙贏\" : \"甲贏\";\n            return `<line x1=\"62\" y1=\"${y-4}\" x2=\"108\" y2=\"${yb-4}\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"125\" y=\"${yb}\" font-size=\"9\" fill=\"#0f172a\" text-anchor=\"middle\">${b}</text><text x=\"205\" y=\"${yb}\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">(${a},${b}) ${result}</text>`;\n          }).join(\"\");\n      }).join(\"\");\n      return `<svg viewBox=\"0 0 250 145\" class=\"w-full max-h-36 mx-auto select-none overflow-visible font-sans\" role=\"img\" aria-label=\"甲乙卡片比較九種可能結果\"><text x=\"45\" y=\"14\" font-size=\"10\" font-weight=\"bold\" fill=\"#475569\" text-anchor=\"middle\">甲</text><text x=\"125\" y=\"14\" font-size=\"10\" font-weight=\"bold\" fill=\"#475569\" text-anchor=\"middle\">乙</text><text x=\"205\" y=\"14\" font-size=\"10\" font-weight=\"bold\" fill=\"#475569\" text-anchor=\"middle\">數對與勝負</text>${rows}</svg>`;\n    }\n\n    // 3. 猜拳或 3x3 樹狀圖 (教材 P.1 Q4 & Q6)\n    function renderSvgTreeRps() {\n",
+      "    }\n\n    // 3. 猜拳或 3x3 樹狀圖 (教材 P.1 Q4 & Q6)\n    function renderSvgTreeRps() {\n"
+    ],
+    [
+      "        {\n          type: \"gender\",\n          qText: `假設生男生女的機會皆相同且每胎互相獨立，若一個家庭計劃生育兩個小孩，試回答下列問題：<br>\n          (1) 將兩個小孩性別的所有結果，畫出對應的樹狀圖。<br>\n          (2) 所有可能出現的結果共有幾種？<br>\n",
+      "        {\n          type: \"gender\",\n          qText: `生男生女的機會皆相同，若一個家庭計劃生育兩個小孩，試回答下列問題：<br>\n          (1) 將兩個小孩性別的所有結果，畫出對應的樹狀圖。<br>\n          (2) 所有可能出現的結果共有幾種？<br>\n"
+    ],
+    [
+      "        {\n          type: \"bags_color\",\n          qText: `有甲、乙兩袋，甲袋中有黑色和黃色兩顆球；乙袋中也有黑色和黃色兩顆球。今從甲、乙兩袋中各獨立隨機抽取一球，若每顆球被取出的機會都相等，試回答下列問題：<br>\n          (1) 可能出現的結果共有幾種？<br>\n          (2) 兩袋所取出的球「顏色相同」的機率是多少？`,\n",
+      "        {\n          type: \"bags_color\",\n          qText: `有甲、乙兩袋，甲袋中有黑色和黃色兩顆球；乙袋中也有黑色和黃色兩顆球。今從甲、乙兩袋中各取一球，若每顆球被取出的機會都相等，試回答下列問題：<br>\n          (1) 可能出現的結果共有幾種？<br>\n          (2) 兩袋所取出的球「顏色相同」的機率是多少？`,\n"
+    ],
+    [
+      "        {\n          type: \"bags_numbered\",\n          qText: `有甲、乙兩袋，甲袋中有三顆紅球（編號 1、2、3 號）；乙袋中有三顆藍球（編號 1、2、3 號）。從甲、乙兩袋中各獨立隨機抽取一球，每球被取出的機會均等，試回答下列問題：<br>\n          (1) 將所有出現的情形，畫出對應的樹狀圖。<br>\n          (2) 所有可能出現的結果共有幾種？<br>\n",
+      "        {\n          type: \"bags_numbered\",\n          qText: `有甲、乙兩袋，甲袋中有三顆紅球（編號 1、2、3 號）；乙袋中有三顆藍球（編號 1、2、3 號）。從甲、乙兩袋中各取一球，每球被取出的機會均等，試回答下列問題：<br>\n          (1) 將所有出現的情形，畫出對應的樹狀圖。<br>\n          (2) 所有可能出現的結果共有幾種？<br>\n"
+    ],
+    [
+      "          <div><strong>步驟二（計算機率並約為最簡分數）：</strong></div>\n          <div class=\"pl-3 border-l-2 border-emerald-600\">\n            在所有結果等可能時，所求機率 ＝ (符合條件之結果數) ÷ (所有可能結果數) ＝ <b>${t.ansFrac}</b>。\n          </div>\n          <div class=\"text-emerald-700 font-bold\">答：${t.ansDetail}</div>\n",
+      "          <div><strong>步驟二（計算機率並約為最簡分數）：</strong></div>\n          <div class=\"pl-3 border-l-2 border-emerald-600\">\n            所求機率 ＝ (符合條件之結果數) ÷ (所有可能結果數) ＝ <b>${t.ansFrac}</b>。\n          </div>\n          <div class=\"text-emerald-700 font-bold\">答：${t.ansDetail}</div>\n"
+    ],
+    [
+      "        qText: t.qText,\n        svg: t.svg,\n        solutionGraph: t.qText.includes(\"畫出對應的樹狀圖\"),\n        ansRaw: `${t.ansCount}, ${t.ansFrac}`,\n        ansDisplay: t.ansDetail,\n",
+      "        qText: t.qText,\n        svg: t.svg,\n        ansRaw: `${t.ansCount}, ${t.ansFrac}`,\n        ansDisplay: t.ansDetail,\n"
+    ],
+    [
+      "          d: [1, 5, 9],\n          cond: \"此數為 3 的倍數\",\n          qText: `有 3 張數字牌分別標記為 1、5、9，先後隨機抽取兩張牌（不放回，每次剩餘牌被抽到的機會均等），依序排出一個二位數，試回答下列問題：<br>\n          (1) 將所有可能出現的情形，畫出對應的樹狀圖。<br>\n          (2) 所有可能排出的二位數共有幾種？<br>\n",
+      "          d: [1, 5, 9],\n          cond: \"此數為 3 的倍數\",\n          qText: `有 3 張數字牌分別標記為 1、5、9，從中任取兩張牌排出一個二位數，試回答下列問題：<br>\n          (1) 將所有可能出現的情形，畫出對應的樹狀圖。<br>\n          (2) 所有可能排出的二位數共有幾種？<br>\n"
+    ],
+    [
+      "          d: [3, 5, 6],\n          cond: \"此數為 5 的倍數\",\n          qText: `有 3 張數字牌分別標記為 3、5、6，先後隨機抽取兩張牌（不放回，每次剩餘牌被抽到的機會均等），依序排出一個二位數，試回答下列問題：<br>\n          (1) 將所有可能出現的情形，畫出對應的樹狀圖。<br>\n          (2) 所有可能排出的二位數共有幾種？<br>\n",
+      "          d: [3, 5, 6],\n          cond: \"此數為 5 的倍數\",\n          qText: `有 3 張數字牌分別標記為 3、5、6，從中任取兩張牌排出一個二位數，試回答下列問題：<br>\n          (1) 將所有可能出現的情形，畫出對應的樹狀圖。<br>\n          (2) 所有可能排出的二位數共有幾種？<br>\n"
+    ],
+    [
+      "        {\n          type: \"rps\",\n          qText: `甲、乙兩人玩「剪刀、石頭、布」猜拳遊戲，兩人各自等機率且獨立地選擇一種出法，猜一次決定輸贏，試回答下列問題：<br>\n          (1) 將甲與乙猜拳遊戲出現的所有情形，畫出對應的樹狀圖。<br>\n          (2) 所有可能出現的結果共有幾種？<br>\n",
+      "        {\n          type: \"rps\",\n          qText: `甲、乙兩人玩「剪刀、石頭、布」猜拳遊戲，猜一次決定輸贏，試回答下列問題：<br>\n          (1) 將甲與乙猜拳遊戲出現的所有情形，畫出對應的樹狀圖。<br>\n          (2) 所有可能出現的結果共有幾種？<br>\n"
+    ],
+    [
+      "        {\n          type: \"cards_compare\",\n          qText: `甲手上有三張數字卡：2、5、7；乙手上有三張數字卡：3、5、9。兩人各自隨機且互不影響地從自己的三張卡中抽一張（每張機會相同）比大小，數字較大者獲勝，若數字相同則平手，試回答下列問題：<br>\n          (1) 所有可能出現的出牌結果共有幾種？<br>\n          (2) 乙獲勝的機率是多少？`,\n          svgFn: () => renderSvgTreeCards(),\n          ansCount: 9,\n          ansFrac: \"5/9\",\n",
+      "        {\n          type: \"cards_compare\",\n          qText: `甲手上有三張數字卡：2、5、7；乙手上有三張數字卡：3、5、9。兩人各出一張卡片比大小，數字較大者獲勝，若數字相同則平手，試回答下列問題：<br>\n          (1) 所有可能出現的出牌結果共有幾種？<br>\n          (2) 乙獲勝的機率是多少？`,\n          svgFn: () => renderSvgTreeDigits(2, 5, 7),\n          ansCount: 9,\n          ansFrac: \"5/9\",\n"
+    ],
+    [
+      "          <div><strong>步驟二（計算機率）：</strong></div>\n          <div class=\"pl-3 border-l-2 border-emerald-600\">\n            在所有結果等可能時，機率 ＝ 符合結果數 ÷ 總結果數 ＝ <b>${t.ansFrac}</b>。\n          </div>\n          <div class=\"text-emerald-700 font-bold\">答：${t.ansDetail}</div>\n",
+      "          <div><strong>步驟二（計算機率）：</strong></div>\n          <div class=\"pl-3 border-l-2 border-emerald-600\">\n            機率 ＝ 符合結果數 ÷ 總結果數 ＝ <b>${t.ansFrac}</b>。\n          </div>\n          <div class=\"text-emerald-700 font-bold\">答：${t.ansDetail}</div>\n"
+    ],
+    [
+      "        qText: t.qText,\n        svg: t.svgFn(),\n        solutionGraph: t.qText.includes(\"畫出對應的樹狀圖\") || t.type === \"cards_compare\",\n        ansRaw: `${t.ansCount}, ${t.ansFrac}`,\n        ansDisplay: t.ansDetail,\n",
+      "        qText: t.qText,\n        svg: t.svgFn(),\n        ansRaw: `${t.ansCount}, ${t.ansFrac}`,\n        ansDisplay: t.ansDetail,\n"
+    ],
+    [
+      "\n            <!-- 精確比例樹狀圖/方陣圖 -->\n            <div class=\"bg-slate-50 border border-slate-100 rounded-lg p-2 mb-3\" ${q.solutionGraph && showAnswers ? 'data-nosnippet' : ''}>\n              ${q.solutionGraph && !showAnswers ? '<div style=\"min-height:8rem\" class=\"flex items-center justify-center text-xs text-slate-400\">請在此整理各種可能結果</div>' : q.svg}\n            </div>\n\n",
+      "\n            <!-- 精確比例樹狀圖/方陣圖 -->\n            <div class=\"bg-slate-50 border border-slate-100 rounded-lg p-2 mb-3\">\n              ${q.svg}\n            </div>\n\n"
+    ]
+  ]
+}
