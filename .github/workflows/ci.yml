@@ -138,6 +138,10 @@ jobs:
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules
         run: node scripts/check_chinese_drag_browser.cjs
+      - name: Check GEPT microphone and recording retry flow
+        env:
+          NODE_PATH: /tmp/bhcs-composition/node_modules
+        run: node scripts/check_gept_recording_browser.cjs
       - name: Check public site pages and contact flows
         env:
           NODE_PATH: /tmp/bhcs-composition/node_modules

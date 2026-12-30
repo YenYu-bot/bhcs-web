@@ -1,6 +1,7 @@
 // Checks the English grammar worksheet engine by generating many sheets and re-deriving every answer
 // with rules written independently of the engine (subject → Be form, time word → tense, subject → reply pronoun).
 import assert from 'node:assert/strict';
+import './test_english_grammar_mix_coverage.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -46,7 +46,7 @@
     if (el.closest('.foot')) return 'footer';
     if (el.closest('#trial-form')) return 'form';
     if (el.closest('.direct-contact')) return 'direct';
-    if (el.closest('.hero')) return 'hero';
+    if (el.closest('.hero, .winter-hero')) return 'hero';
     return 'mid';
   }
   function track(name, params) {

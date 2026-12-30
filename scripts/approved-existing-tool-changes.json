@@ -7445,6 +7445,27 @@
       "pull_request": null
     },
     {
+      "path": "tools/gept-speaking.html",
+      "baseline_blob": "d2a17b7d252496742f8413a40b0e4c52fe415105",
+      "approved_blob": "3b05888523f304d35c57815667e78b94d47c53df",
+      "reason": "GEPT microphone preflight before prompt/preparation and empty or failed recording guard; preserve valid prior take, transcript and scoped submission security. Synthetic browser regression covers student preview and receiving playback.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/english-grammar-mix.html",
+      "baseline_blob": "799ba6dc6202a063feb9a774bb681d469ff74e4e",
+      "approved_blob": "9b84e475d5c7409cb47c7775431e94ffea1192b0",
+      "reason": "2026-12-30 user-approved English grammar mix QA: actual grammar/translation coverage, optional count raise, Chinese section numbering, print header fallback; no generation, question order, scoring, or restore code changes.",
+      "pull_request": null
+    },
+    {
+      "path": "assets/site.js",
+      "baseline_blob": "c410577999bde0b1868eebc7778ee0f631f18264",
+      "approved_blob": "b4f1e039e2d2a66ce8a82c2245d827c15514d340",
+      "reason": "Already merged PR #469: recognize .winter-hero alongside .hero for CTA location classification, preserving existing events, page group, payload allowlist, other locations and analytics opt-out. Exact one-line change independently reviewed and browser regression added.",
+      "pull_request": 469
+    },
+    {
       "path": "tools/math/g10-drills.html",
       "baseline_blob": "6363cd396a7b1952052c353ab95f25ad9698181b",
       "approved_blob": "3a727a808b8bdaa6e02a827d6d1a8fd82a773f17",
