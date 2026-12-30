@@ -7506,6 +7506,27 @@
       "approved_blob": "421d87b03832d467953e0df57fdf838e57199c06",
       "reason": "Replace card comparison digits tree with nine ordered pairs and explicit independent/equal choices; drawing questions hide completed tree in student view, preserve teacher graph and supplied examples.",
       "pull_request": null
+    },
+    {
+      "path": "tools/math/g2-drills.html",
+      "baseline_blob": "7a9a621fd107abb0e944a37175a76eda86af90bb",
+      "approved_blob": "a270a36a6d3f63b3f8e0b8eca8095c2a07e61b1a",
+      "reason": "Opt-in teacher fixed-paper pilot preserves legacy worksheet flow; snapshots bind complete settings, seed and ordered questions, stale print blocked.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g8-drills.html",
+      "baseline_blob": "07c17390c2f17e1eca9e6ecc5792b75c6848ff56",
+      "approved_blob": "f8b81a7a1f065ed083117703bbfb3e4d87297a04",
+      "reason": "Opt-in teacher fixed-paper pilot preserves legacy worksheet flow; snapshots bind complete settings, seed and ordered questions, stale print blocked.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/fraction-decimal.html",
+      "baseline_blob": "7109c86a8d9e950b9ae27b8680883105281fc27e",
+      "approved_blob": "a6e27ddc6efbf6c32acea2c2d390b54e6c05c8cd",
+      "reason": "Opt-in teacher fixed-paper pilot preserves legacy worksheet flow; snapshots bind complete settings, seed and ordered questions, stale print blocked.",
+      "pull_request": null
     }
   ]
 }
