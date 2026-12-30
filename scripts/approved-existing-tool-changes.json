@@ -7443,6 +7443,13 @@
       "approved_blob": "22e2e452c0414c2346eb7aa580e45d73bad54acb",
       "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
       "pull_request": null
+    },
+    {
+      "path": "tools/gept-speaking.html",
+      "baseline_blob": "d2a17b7d252496742f8413a40b0e4c52fe415105",
+      "approved_blob": "3b05888523f304d35c57815667e78b94d47c53df",
+      "reason": "GEPT microphone preflight before prompt/preparation and empty or failed recording guard; preserve valid prior take, transcript and scoped submission security. Synthetic browser regression covers student preview and receiving playback.",
+      "pull_request": null
     }
   ]
 }
