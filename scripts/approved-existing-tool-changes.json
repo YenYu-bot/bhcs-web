@@ -7443,6 +7443,13 @@
       "approved_blob": "22e2e452c0414c2346eb7aa580e45d73bad54acb",
       "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
       "pull_request": null
+    },
+    {
+      "path": "tools/english-grammar-mix.html",
+      "baseline_blob": "799ba6dc6202a063feb9a774bb681d469ff74e4e",
+      "approved_blob": "9b84e475d5c7409cb47c7775431e94ffea1192b0",
+      "reason": "2026-12-30 user-approved English grammar mix QA: actual grammar/translation coverage, optional count raise, Chinese section numbering, print header fallback; no generation, question order, scoring, or restore code changes.",
+      "pull_request": null
     }
   ]
 }

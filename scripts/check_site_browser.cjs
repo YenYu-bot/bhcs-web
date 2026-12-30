@@ -115,6 +115,7 @@ async function overflowingElements(p){
      const layout=await measureLayout(p,width);
      Object.assign(row,layout);assert.ok(layout.overflow<=2,'horizontal overflow');assert.deepEqual(layout.badImages,[],'broken images');
      if(file==='tools/science/index.html')assert.equal(layout.h1,1,'one directory h1');
+     if(file==='tools/english-grammar-mix.html')await require('./check_english_grammar_mix_browser.cjs')(p,out,width);
      if(file==='index.html'){
       assert.equal(await p.locator('.hero').first().locator('.hero-actions a:visible').count(),2);
       assert.equal(await p.locator('.card-more').count(),3);
