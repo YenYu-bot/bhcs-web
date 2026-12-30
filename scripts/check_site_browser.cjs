@@ -60,7 +60,7 @@ async function overflowingElements(p){
 }
 
 (async()=>{
- fs.mkdirSync(out,{recursive:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,browser=await chromium.launch(),results=[];
+ fs.mkdirSync(out,{recursive:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),results=[];
  // 頁首選單：排成一列時電話鈕不能被切掉；收進 ☰ 時打開就看得到百宏英文，而且最後一項還在畫面裡。
  for(const file of ['index.html','wenzhang/adhd-odd.html'])for(const [width,height] of [[390,844],[844,390],[820,1180],[1024,768],[1160,600],[1161,844],[1280,844],[1440,844]]){
   const ctx=await browser.newContext({viewport:{width,height}});await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());const p=await ctx.newPage(),at=file+' '+width+'x'+height;
@@ -478,24 +478,96 @@ async function overflowingElements(p){
    }catch(e){row.pass=false;row.error=e.message;row.errors=errors}
    results.push(row);await ctx.close();
   }
-  for(const storageDenied of [false,true]){
-   const ctx=await browser.newContext({viewport:{width:390,height:844}});await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
-   await ctx.addInitScript(gtagStub);await ctx.addInitScript(denied=>{window.__opened=[];window.open=(url,target,features)=>{window.__opened.push({url,target,features});return null};Object.defineProperty(navigator,'clipboard',{value:{writeText:async v=>{window.__copied=v}},configurable:true});if(denied)Object.defineProperty(window,'sessionStorage',{get(){throw Error('Storage blocked')}})},storageDenied);
-   const p=await ctx.newPage(),errors=[],row={flow:'trial form',storageDenied};p.on('pageerror',e=>errors.push(e.message));
+  // The real entry point for visits remains the local contact section; preserve trial CTA tracking.
+  for(const width of [390,1280]){
+   const ctx=await browser.newContext({viewport:{width,height:844}}),row={flow:'school visit CTA',width};
+   await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());await ctx.addInitScript(gtagStub);
+   const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
    try{
-    await p.goto(base+'/lianluo.html');await p.locator('button[type=submit]').click();assert.equal(await p.evaluate(()=>__opened.length),0,'invalid form stays local');assert.deepEqual(await eventsOf(p),[],'invalid submit sends no event');
+    await p.goto(base+'/index.html');const visit=p.getByRole('link',{name:'預約參觀教室',exact:true});
+    assert.equal(await visit.getAttribute('href'),'lianluo.html#direct');
+    // Observe the exact event before leaving the homepage; then follow the same link normally.
+    await p.evaluate(()=>{window.__events.length=0;window.__stopVisit=e=>{if(e.target.closest('a[href="lianluo.html#direct"]'))e.preventDefault()};document.addEventListener('click',window.__stopVisit,true)});
+    await visit.click();assert.deepEqual(await eventsOf(p),[['cta_trial',{page_group:'home',cta_location:'mid'}]]);
+    await p.evaluate(()=>document.removeEventListener('click',window.__stopVisit,true));await visit.click();
+    await p.waitForURL('**/lianluo.html#direct');assert.match(await p.locator('#direct').innerText(),/歡迎來電約時間/);
+    assert.equal(await p.locator('#direct a[href^="tel:"]').getAttribute('href'),'tel:+886422320448');
+    assert.equal(await p.locator('#direct a[href*="line.me"]').getAttribute('href'),'https://line.me/R/ti/p/%40bhcs');
+    assert.deepEqual(errors,[]);row.pass=true;
+   }catch(e){row.pass=false;row.error=e.message;row.errors=errors}
+   results.push(row);await ctx.close();
+  }
+  // Native fail-closed: no JS, blocked loader, and a failure partway through handler setup.
+  for(const width of [390,1280])for(const mode of ['no-js','blocked-script','interrupted']){
+   const ctx=await browser.newContext({viewport:{width,height:844},javaScriptEnabled:mode!=='no-js'}),row={flow:'trial fail-closed',width,mode};
+   const navigations=[];let ready=false;
+   await ctx.route('**/*',r=>{
+    const u=r.request().url();
+    if(ready&&r.request().isNavigationRequest()&&!r.request().frame().parentFrame()){navigations.push(u);return r.abort()} // Ignore only the independent lazy-loaded map iframe.
+    if(u.startsWith(base)){
+     if(new URL(u).pathname==='/assets/site.js'&&mode==='blocked-script')return r.abort();
+     return r.continue();
+    }
+    return r.abort();
+   });
+   if(mode==='interrupted')await ctx.addInitScript(()=>{const original=EventTarget.prototype.addEventListener;EventTarget.prototype.addEventListener=function(t,...args){if(this.id==='copy-trial'&&t==='click')throw Error('intentional partial initialization');return original.call(this,t,...args)}});
+   const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+   try{
+    await p.goto(base+'/lianluo.html?noga=1');ready=true;
+    for(const sel of ['#pname','#phone','#grade','#school','#subject','#note','#clear-trial','#copy-trial','#open-trial-line','button[type=submit]'])assert.ok(await p.locator(sel).isDisabled(),mode+' disabled '+sel);
+    assert.match(await p.locator('#trial-unavailable').innerText(),/無法填寫/);assert.ok(await p.locator('#trial-unavailable').isVisible());
+    assert.ok(await p.locator('#direct a[href^="tel:"]').isEnabled());assert.ok(await p.locator('#direct a[href*="line.me"]').isEnabled());
+    assert.equal(await p.locator('#trial-form').getAttribute('action'),null);assert.equal(await p.locator('#trial-form').getAttribute('method'),'dialog');
+    assert.equal(await p.locator('#trial-form [name]').count(),0,'native FormData cannot contain any personal field');
+    await p.locator('#pname').click({force:true});await p.keyboard.type('synthetic only');await p.keyboard.press('Enter');
+    assert.equal(await p.locator('#pname').inputValue(),'');assert.deepEqual(navigations,[]);
+    // Defense in depth: even if controls were enabled without handlers, native submission cannot transmit fields.
+    await p.evaluate(()=>{const f=document.getElementById('trial-form');document.getElementById('trial-fields').disabled=false;document.getElementById('pname').value='synthetic';document.getElementById('phone').value='0000000000';document.getElementById('grade').selectedIndex=1;if(new FormData(f).entries().next().done!==true)throw Error('unexpected native form data');f.submit()});
+    await p.waitForTimeout(100);assert.deepEqual(navigations,[]);assert.equal(p.url(),base+'/lianluo.html?noga=1');
+    if(mode==='interrupted')assert.deepEqual(errors,['intentional partial initialization']);
+    row.pass=true;
+   }catch(e){row.pass=false;row.error=e.message;row.errors=errors}
+   results.push(row);await ctx.close();
+  }
+  for(const width of [390,1280])for(const storageDenied of [false,true]){
+   const mobile=width===390;
+   const ctx=await browser.newContext({viewport:{width,height:844},...(mobile?{userAgent:'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Mobile Safari/537.36',isMobile:true,hasTouch:true}:{})});await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+   await ctx.addInitScript(gtagStub);await ctx.addInitScript(denied=>{window.__opened=[];window.open=(url,target,features)=>{window.__opened.push({url,target,features});return null};Object.defineProperty(navigator,'clipboard',{value:{writeText:async v=>{window.__copied=v}},configurable:true});if(denied)Object.defineProperty(window,'sessionStorage',{get(){throw Error('Storage blocked')}})},storageDenied);
+   const p=await ctx.newPage(),errors=[],row={flow:'trial form',width,storageDenied};p.on('pageerror',e=>errors.push(e.message));
+   try{
+    await p.goto(base+'/lianluo.html');await p.locator('button[type=submit]').click();assert.equal(await p.evaluate(()=>__opened.length),0,'invalid form stays local');assert.deepEqual(await eventsOf(p),[],'invalid submit sends no event');assert.ok(await p.locator('#trial-unavailable').isHidden());
     assert.equal(await p.locator('.booking-steps li').count(),3,'three booking steps');assert.match(await p.locator('button[type=submit]').textContent(),/LINE/,'submit names LINE');assert.equal(await p.locator('#trial-draft-note').count(),1,'draft note present');
-    await p.locator('#pname').fill('驗收家長');await p.locator('#phone').fill('0900000000');await p.locator('#grade').selectOption({label:'國中八年級'});await p.locator('#note').fill('理化 & 數學\n想了解費用 <測試>');
+    await p.locator('#pname').fill('   ');await p.locator('#phone').fill('0900-000-000');await p.locator('#grade').selectOption({label:'國中八年級'});
+    await p.locator('#pname').press('Enter');assert.equal(await p.evaluate(()=>__opened.length),0);assert.ok(await p.locator('#trial-preview').isHidden(), 'whitespace name rejected on Enter');
+    assert.match(await p.locator('#pname').evaluate(e=>e.validationMessage),/不能只有空白/);
+    await p.locator('#pname').fill('驗收家長');await p.locator('#phone').fill('　　');
+    await p.locator('button[type=submit]').click();assert.equal(await p.evaluate(()=>__opened.length),0);assert.ok(await p.locator('#trial-preview').isHidden(),'whitespace phone rejected on click');
+    await p.locator('#phone').fill('0900-000-000');await p.locator('#note').fill('理化 & 數學\n想了解費用 <測試>');
     assert.deepEqual(await eventsOf(p),[['trial_form_start',{page_group:'contact'}]],'form start once per load');
-    assert.equal(await p.locator('.dock').isVisible(),false,'dock hides while typing');await p.locator('#note').blur();await p.locator('.dock').waitFor({state:'visible',timeout:3000});
-    if(!storageDenied){await p.reload();assert.equal(await p.locator('#pname').inputValue(),'驗收家長');assert.match(await p.locator('#note').inputValue(),/& 數學/)}else assert.match(await p.locator('#trial-draft-note').textContent(),/無法暫存/);
-    await p.locator('button[type=submit]').click();assert.match(p.url(),/lianluo.html/);assert.ok(await p.locator('#trial-preview').isVisible());assert.match(await p.locator('#form-status').textContent(),/尚未送出/);
-    assert.deepEqual((await eventsOf(p)).filter(e=>e[0]==='trial_line_open'),[['trial_line_open',{page_group:'contact'}]],'line open event once');
-    const opened=await p.evaluate(()=>__opened);assert.equal(opened.length,1);assert.equal(opened[0].target,'_blank');assert.match(opened[0].features,/noopener/);assert.ok(opened[0].url.startsWith('https://line.me/R/oaMessage/%40bhcs/?'));assert.match(decodeURIComponent(new URL(opened[0].url).search.slice(1)),/理化 & 數學\n想了解費用 <測試>/);
-    await p.locator('#note').fill('更新後的內容');await p.locator('#copy-trial').click();await p.waitForFunction(()=>window.__copied?.includes('更新後的內容'));assert.match(await p.evaluate(()=>__copied),/更新後的內容/);
+    if(mobile){assert.equal(await p.locator('.dock').isVisible(),false,'dock hides while typing');await p.locator('#note').blur();await p.locator('.dock').waitFor({state:'visible',timeout:3000});}
+    if(!storageDenied){assert.match(await p.locator('#trial-draft-note').textContent(),/重新載入此分頁時.*最近 2 小時/);await p.reload();assert.equal(await p.locator('#pname').inputValue(),'驗收家長');assert.match(await p.locator('#note').inputValue(),/& 數學/)}else assert.match(await p.locator('#trial-draft-note').textContent(),/無法暫存/);
+    await p.locator('#pname').press('Enter');assert.match(p.url(),/lianluo.html/);assert.ok(await p.locator('#trial-preview').isVisible());assert.match(await p.locator('#form-status').textContent(),/尚未送出/);
+    assert.equal(await p.evaluate(()=>__opened.length),0,'preparing on either device does not open LINE');
+    assert.deepEqual((await eventsOf(p)).filter(e=>e[0]==='trial_line_open'),[],'preview not counted as a LINE open');
+    assert.match(await p.locator('#trial-message').inputValue(),/聯絡電話：0900-000-000/);
+    assert.doesNotMatch(await p.locator('#trial-message').inputValue(),/方便聯絡時段：＿＿＿＿/);
+    const open=p.locator('#open-trial-line');assert.equal(await open.isVisible(),mobile);
+    if(!mobile)assert.match(await p.locator('#form-status').textContent(),/複製預約內容.*@bhcs/);
+    await p.locator('#phone').fill('   ');await p.locator('#copy-trial').click();assert.equal(await p.evaluate(()=>window.__copied),undefined);assert.equal((await eventsOf(p)).filter(e=>e[0]==='trial_copy').length,0,'invalid copy not tracked');
+    await p.locator('#phone').fill('0900-000-000');await p.locator('#note').fill('更新後的內容');await p.locator('#copy-trial').click();await p.waitForFunction(()=>window.__copied?.includes('更新後的內容'));assert.match(await p.evaluate(()=>__copied),/更新後的內容/);
+    assert.equal(await p.evaluate(()=>__opened.length),0,'copying on either device does not open LINE');
     await p.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw Error('Clipboard blocked')}});await p.locator('#copy-trial').click();assert.match(await p.locator('#form-status').textContent(),/已選取/);
-    assert.equal((await eventsOf(p)).filter(e=>e[0]==='trial_copy').length,2,'copy event per click');assert.doesNotMatch(JSON.stringify(await p.evaluate(()=>window.__events)),/驗收家長|0900000000|理化 & 數學|更新後的內容|<測試>/,'no form data in analytics events');
-    await p.screenshot({path:path.join(out,'trial-preview-'+storageDenied+'.png')});
+    assert.ok(await p.locator('#trial-message').evaluate(e=>e.selectionEnd>e.selectionStart),'blocked clipboard leaves text selected');
+    assert.equal(await p.evaluate(()=>__opened.length),0,'blocked clipboard never opens LINE');
+    if(mobile){
+     // Explicit open must also re-validate edited fields, then use the current text and fallback guidance.
+     await p.locator('#phone').fill('　　');await open.click();assert.equal(await p.evaluate(()=>__opened.length),0);
+     await p.locator('#phone').fill('0900-000-000');await p.locator('#note').fill('理化 & 數學\n想了解費用 <測試>');await open.click();
+     const opened=await p.evaluate(()=>__opened);assert.equal(opened.length,1);assert.equal(opened[0].target,'_blank');assert.match(opened[0].features,/noopener,noreferrer/);assert.ok(opened[0].url.startsWith('https://line.me/R/oaMessage/%40bhcs/?'));assert.match(decodeURIComponent(new URL(opened[0].url).search.slice(1)),/理化 & 數學\n想了解費用 <測試>/);assert.match(await p.locator('#form-status').textContent(),/確認並按「傳送」/);
+    }
+    assert.deepEqual((await eventsOf(p)).filter(e=>e[0]==='trial_line_open'),mobile?[['trial_line_open',{page_group:'contact'}]]:[],'only valid explicit mobile LINE open tracked');
+    assert.equal((await eventsOf(p)).filter(e=>e[0]==='trial_copy').length,2,'copy event per valid click');assert.doesNotMatch(JSON.stringify(await p.evaluate(()=>window.__events)),/驗收家長|0900-000-000|理化 & 數學|更新後的內容|<測試>/,'no form data in analytics events');
+    await p.screenshot({path:path.join(out,'trial-preview-'+width+'-'+storageDenied+'.png')});
     await p.locator('#clear-trial').click();await p.reload();assert.equal(await p.locator('#pname').inputValue(),'');assert.equal(await p.locator('#trial-preview').isVisible(),false);
     if(!storageDenied){for(const value of [JSON.stringify({savedAt:Date.now()-3*60*60*1000,values:{家長姓名:'過期'}}),'{broken']){await p.evaluate(v=>sessionStorage.setItem('bhcs_trial_draft_v1',v),value);await p.reload();assert.equal(await p.locator('#pname').inputValue(),'')}}
     assert.deepEqual(errors,[]);row.pass=true;
