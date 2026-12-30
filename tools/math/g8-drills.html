@@ -667,7 +667,7 @@ function congruenceConfig(){
   if(kind==="rot2"){const a=rand(40,100),b=rand(10,a-10),g=2*(a-b)+b;if(g>=180)return null;return{expr:"△ABC≅△ADE（A→A、B→D、C→E），射線依序為 AB、AD、AC、AE。若 ∠BAE＝"+deg(g)+"、∠DAC＝"+deg(b)+"，求 ∠BAC。",answer:deg(a)+"（∠BAD＝∠CAE＝"+deg(a-b)+"）",sig:"r2:"+a+":"+b,verify:()=>2*(a-b)+b===g}}
   if(kind==="rotSide"){const s=rand(4,20),t=rand(4,20),u=rand(Math.abs(s-t)+1,s+t-1);return{expr:"△ABC≅△ADE（A→A、B→D、C→E），AB＝"+s+"、AC＝"+t+"、BC＝"+u+"，求 AD、AE 與 DE。",answer:"AD＝"+s+"、AE＝"+t+"、DE＝"+u,sig:"rs:"+s+":"+t+":"+u,verify:()=>s+t>u&&s+u>t&&t+u>s}}
   if(kind==="cross"){const x=rand(30,80),y=rand(30,140-x);return{expr:"AB 與 CD 交於 O，且 AO＝BO、CO＝DO，所以 △AOC≅△BOD（SAS）。若 ∠A＝"+deg(x)+"、∠C＝"+deg(y)+"，求 ∠B、∠D 與 ∠AOC。",answer:"∠B＝"+deg(x)+"、∠D＝"+deg(y)+"、∠AOC＝"+deg(180-x-y),sig:"c:"+x+":"+y,verify:()=>x+y+(180-x-y)===180}}
-  if(kind==="square"){const x=rand(15,75);return{expr:"正方形 ABCD 中，E 在 BC 上、F 在 CD 上，且 BE＝CF，AE 與 BF 交於 P，所以 △ABE≅△BCF。若 ∠BAE＝"+deg(x)+"，求 ∠ABF 與 ∠APB。",answer:"∠ABF＝"+deg(90-x)+"；∠APB＝90°",sig:"sq:"+x,verify:()=>x+(90-x)+90===180}}
+  if(kind==="square"){const x=rand(15,44);return{expr:"正方形 ABCD 中，E 在 BC 上、F 在 CD 上，且 BE＝CF，AE 與 BF 交於 P，所以 △ABE≅△BCF。若 ∠BAE＝"+deg(x)+"，求 ∠ABF 與 ∠APB。",answer:"∠ABF＝"+deg(90-x)+"；∠APB＝90°",sig:"sq:"+x,verify:()=>x+(90-x)+90===180}}
   const a=rand(30,80),r=rand(20,80);if(a+r>=170)return null;return{expr:"把 △ABC 繞 A 點旋轉 "+deg(r)+" 得到 △ADE（B→D、C→E）。若 ∠BAC＝"+deg(a)+"，求 ∠BAD、∠CAE 與 ∠BAE（D、E 在旋轉方向的同一側）。",answer:"∠BAD＝∠CAE＝"+deg(r)+"；∠BAE＝"+deg(a+r),sig:"re:"+a+":"+r,verify:()=>a+r<180}});
  // ⑥ 全等與周長、面積（2026-11-01 新增）
  const measure=unit("congmeasure","全等與周長、面積","全等三角形的對應邊相等，所以周長相等、面積相等，對應邊上的高也相等。",ctx=>{
@@ -2284,11 +2284,33 @@ function constructionConfig(){
   {k:"offL",name:"過直線 L 外一點 P 作 L 的垂線",steps:["在直線 L 外取一點 P，以 P 為圓心、適當長為半徑畫弧，交 L 於 A、B 兩點","分別以 A、B 為圓心、相同半徑在 L 的另一側畫弧，兩弧交於 Q","連接 PQ"],basis:"PA＝PB、QA＝QB，P、Q 都在 AB 的中垂線上"},
   {k:"par",name:"過直線 L 外一點 P 作 L 的平行線",steps:["過 P 畫一條直線交 L 於 A","以 A、P 為頂點，作 ∠P 等於 L 與 PA 的夾角（同位角或內錯角）","延長所作的角的一邊"],basis:"同位角（或內錯角）相等，兩直線平行"}];
  const opt=(arr,right)=>{const o=shuffle(arr),i=o.indexOf(right);return{text:o.map((x,j)=>"("+"ABCD"[j]+") "+x).join("　"),ans:"("+"ABCD"[i]+")",ord:o.join("|")}};
- const fig=k=>{const s='stroke="#16233A" stroke-width="1.3" fill="none"',r='stroke="#C8352B" stroke-width="1" fill="none"',t=(x,y,l)=>'<text x="'+x+'" y="'+y+'" font-size="10" fill="#16233A">'+l+'</text>';let b="";
-  if(k==="perp")b='<line x1="30" y1="80" x2="130" y2="80" '+s+'/>'+t(22,94,"A")+t(130,94,"B")+'<path d="M95 20 A62 62 0 0 0 95 140" '+r+'/><path d="M65 20 A62 62 0 0 1 65 140" '+r+'/><line x1="80" y1="22" x2="80" y2="138" stroke="#7C879B" stroke-dasharray="3 3"/>'+t(84,24,"P")+t(84,142,"Q");
-  else if(k==="bis")b='<line x1="20" y1="130" x2="140" y2="130" '+s+'/><line x1="20" y1="130" x2="110" y2="30" '+s+'/>'+t(10,138,"O")+t(140,124,"B")+t(112,28,"A")+'<path d="M80 130 A60 60 0 0 0 60 86" '+r+'/><path d="M112 96 A40 40 0 0 0 98 70" '+r+'/><path d="M84 108 A40 40 0 0 1 112 86" '+r+'/><line x1="20" y1="130" x2="130" y2="76" stroke="#7C879B" stroke-dasharray="3 3"/>'+t(132,74,"P");
-  else if(k==="onL")b='<line x1="15" y1="110" x2="145" y2="110" '+s+'/>'+t(140,124,"L")+t(77,124,"P")+'<path d="M45 110 A35 35 0 0 1 115 110" '+r+'/><path d="M70 35 A55 55 0 0 1 105 45" '+r+'/><path d="M55 45 A55 55 0 0 1 90 35" '+r+'/><line x1="80" y1="110" x2="80" y2="30" stroke="#7C879B" stroke-dasharray="3 3"/>'+t(84,30,"Q");
-  else b='<line x1="15" y1="80" x2="145" y2="80" '+s+'/>'+t(140,94,"L")+'<circle cx="80" cy="25" r="2" fill="#16233A"/>'+t(84,24,"P")+'<path d="M35 92 A60 60 0 0 1 125 92" '+r+'/><path d="M60 140 A50 50 0 0 0 100 140" '+r+'/><line x1="80" y1="25" x2="80" y2="140" stroke="#7C879B" stroke-dasharray="3 3"/>'+t(84,146,"Q");
+ const fig=k=>{
+  const s='stroke="#16233A" stroke-width="1.3" fill="none"',r='stroke="#C8352B" stroke-width="1" fill="none"',t=(x,y,l)=>'<text x="'+x+'" y="'+y+'" font-size="10" fill="#16233A">'+l+'</text>';
+  const line=(x1,y1,x2,y2,constructed=false)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+(constructed?'stroke="#7C879B" stroke-dasharray="3 3"':s)+'/>';
+  const dot=(x,y,l,dx=4,dy=-4)=>'<circle cx="'+x+'" cy="'+y+'" r="1.8" fill="#16233A"/>'+t(x+dx,y+dy,l);
+  // Each trace is a true circular arc at its named compass centre; round only SVG output coordinates.
+  const fmt=n=>Number(n.toFixed(7));
+  const arc=(cx,cy,radius,a,b)=>{
+   const at=theta=>[fmt(cx+radius*Math.cos(theta)),fmt(cy+radius*Math.sin(theta))].join(' ');
+   return '<path d="M'+at(a)+' A'+fmt(radius)+' '+fmt(radius)+' 0 '+(Math.abs(b-a)>Math.PI?1:0)+' '+(b>a?1:0)+' '+at(b)+'" '+r+'/>';
+  };
+  const trace=(cx,cy,x,y,span=.42)=>{const a=Math.atan2(y-cy,x-cx);return arc(cx,cy,Math.hypot(x-cx,y-cy),a-span,a+span)};
+  let b="";
+  if(k==="perp"){
+   // A/B=(30,80),(130,80), equal radius √6100, intersections P/Q=(80,20),(80,140).
+   const R=Math.hypot(50,60),a=Math.atan2(60,50);
+   b=line(30,80,130,80)+arc(30,80,R,-a,a)+arc(130,80,R,Math.PI+a,Math.PI-a)+line(80,20,80,140,true)+dot(30,80,"A",-8,14)+dot(130,80,"B",0,14)+dot(80,20,"P",4,-4)+dot(80,140,"Q",4,8);
+  }else if(k==="bis"){
+   // OA has direction (3,-4), OB is horizontal, OC=OD=60 and CP=DP=√2000.
+   b=line(20,130,110,10)+line(20,130,140,130)+arc(20,130,60,0,Math.atan2(-4,3))+trace(56,82,100,90)+trace(80,130,100,90)+line(20,130,100,90,true)+dot(20,130,"O",-10,8)+t(112,10,"A")+t(142,126,"B")+dot(56,82,"C",-10,-3)+dot(80,130,"D",0,13)+dot(100,90,"P");
+  }else if(k==="onL"){
+   // PA=PB=35; QA=QB=√4250, intersection Q=(80,55).
+   b=line(15,110,145,110)+arc(80,110,35,Math.PI,2*Math.PI)+trace(45,110,80,55)+trace(115,110,80,55)+line(80,110,80,55,true)+t(142,125,"L")+dot(80,110,"P",-2,14)+dot(45,110,"A",-5,14)+dot(115,110,"B",-3,14)+dot(80,55,"Q");
+  }else{
+   // P=(80,25) and A/B=(40,80),(120,80); QA=QB=PA=PB=√4625, Q=(80,135).
+   const R=Math.hypot(40,55),a=Math.atan2(55,40);
+   b=line(15,80,145,80)+arc(80,25,R,Math.PI-a,a)+trace(40,80,80,135)+trace(120,80,80,135)+line(80,25,80,135,true)+t(142,94,"L")+dot(80,25,"P")+dot(40,80,"A",-4,-4)+dot(120,80,"B",-3,-4)+dot(80,135,"Q",4,10);
+  }
   return'<svg class="fig" viewBox="0 0 160 150" width="160" height="150" role="img" aria-label="作圖示意圖">'+b+'</svg>'};
  const identify=unit("identify","判讀作圖步驟","先看第一步用哪一點當圓心，再看最後連哪兩點；中垂線與兩種垂線都會出現「兩弧交於一點」，差別在圓心是線段兩端還是直線上（外）的點。",ctx=>{
   const L=lv(ctx),pool=L===0?C.filter(c=>["seg","bis","perp"].includes(c.k)):L===1?C.slice(0,6):C,c=pick(pool),f=pick(L===0?["name","pick","fig"]:L===1?["name","pick","fig","order"]:["name","order","pick"]);

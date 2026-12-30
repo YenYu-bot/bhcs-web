@@ -7527,6 +7527,18 @@
       "approved_blob": "a6e27ddc6efbf6c32acea2c2d390b54e6c05c8cd",
       "reason": "Opt-in teacher fixed-paper pilot preserves legacy worksheet flow; snapshots bind complete settings, seed and ordered questions, stale print blocked.",
       "pull_request": null
+    },
+    {
+      "path": "tools/math/g2-drills.html",
+      "baseline_blob": "a270a36a6d3f63b3f8e0b8eca8095c2a07e61b1a",
+      "approved_blob": "516d7f016555f7e35802099aa1f6f117913975e6",
+      "reason": "Calendar date arithmetic: February-to-March questions state a 28-day common year so leap years cannot change the answer."
+    },
+    {
+      "path": "tools/math/g8-drills.html",
+      "baseline_blob": "f8b81a7a1f065ed083117703bbfb3e4d87297a04",
+      "approved_blob": "9b5ff49b5fb965fb7ce86c3d5758271b4b63eeb8",
+      "reason": "Square congruence overlap: restrict E/F to the actual segments; compass construction diagrams now draw true arcs around the stated centres and mark exact intersections."
     }
   ]
 }

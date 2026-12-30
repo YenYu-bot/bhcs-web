@@ -485,7 +485,7 @@ function timeConfig(){
   if(f==="monthDays"){const mo=rand(1,12);if(mo===2)return null;return{expr:mo+" 月有幾天？是大月還是小月？",answer:ML[mo-1]+" 天；"+(ML[mo-1]===31?"大月":"小月"),sig:"md:"+mo,verify:()=>[1,3,5,7,8,10,12].includes(mo)===(ML[mo-1]===31)}}
   // 進階：7 天後、同一個月；挑戰：一定要跨到下個月（要用到大月小月）
   const mo=rand(1,12),d=L===1?rand(1,ML[mo-1]):rand(ML[mo-1]-12,ML[mo-1]),k=L===1?7:pick([8,9,10,12,14,15,20]);let M=mo,D=d+k;if(D>ML[mo-1]){D-=ML[mo-1];M=mo%12+1}if(L===1&&M!==mo)return null;if(L===2&&M===mo)return null;
-  return{expr:mo+" 月 "+d+" 日的 "+k+" 天後是幾月幾日？",answer:M+" 月 "+D+" 日",sig:"dt:"+mo+":"+d+":"+k,verify:()=>(M===mo?D-d:ML[mo-1]-d+D)===k}},"答：");
+  return{expr:(mo===2&&M!==mo?"平年（2 月有 28 天），":"")+mo+" 月 "+d+" 日的 "+k+" 天後是幾月幾日？",answer:M+" 月 "+D+" 日",sig:"dt:"+mo+":"+d+":"+k,verify:()=>(M===mo?D-d:ML[mo-1]-d+D)===k}},"答：");
  const units=unit("units","時間的單位","1 小時＝60 分。2 小時就是 60＋60＝120 分；90 分＝60 分＋30 分＝1 小時 30 分。（挑戰：1 天＝24 小時）",ctx=>{
   // 基礎（低年級）：只有「時、分」與 1 小時＝60 分：幾小時是幾分（3 小時以內）、半小時、整十分的幾小時幾分。
   // 進階：幾分是幾小時幾分（180 分以內，要一個 60 一個 60 數）；挑戰：300 分以內、時間相加要進位、1 天＝24 小時（日與時是三年級的內容，只放在挑戰）。
