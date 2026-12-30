@@ -7539,6 +7539,13 @@
       "baseline_blob": "f8b81a7a1f065ed083117703bbfb3e4d87297a04",
       "approved_blob": "9b5ff49b5fb965fb7ce86c3d5758271b4b63eeb8",
       "reason": "Square congruence overlap: restrict E/F to the actual segments; compass construction diagrams now draw true arcs around the stated centres and mark exact intersections."
+    },
+    {
+      "path": "assets/site.js",
+      "baseline_blob": "b4f1e039e2d2a66ce8a82c2245d827c15514d340",
+      "approved_blob": "8085b8f72ad21a34987c4f0efd5e1fc6c8a1595e",
+      "reason": "2026-12-30 P2 contact form: fail closed before initialization, validate trimmed required values, restore same-tab draft truthfully and prepare and copy locally on both devices; explicit mobile LINE prefill only. Existing analytics classifications and anonymous payload unchanged.",
+      "pull_request": null
     }
   ]
 }

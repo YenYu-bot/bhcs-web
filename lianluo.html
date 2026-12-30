@@ -91,60 +91,64 @@
           <div class="formcard">
             <ol class="booking-steps" aria-label="預約三步驟">
               <li><span class="k">01</span><h3>填基本資料</h3><p>姓名、電話與孩子年級。</p></li>
-              <li><span class="k">02</span><h3>開啟 LINE</h3><p>按下按鈕後，系統會整理成一則預約訊息並開啟百宏官方 LINE。</p></li>
+              <li><span class="k">02</span><h3>整理預約內容</h3><p>先確認整理好的文字。手機可選擇開啟 LINE，電腦可直接複製內容。</p></li>
               <li><span class="k">03</span><h3>確認後傳送</h3><p>請在 LINE 再按一次「傳送」，我們才會真正收到資料。</p></li>
             </ol>
-            <form id="trial-form" action="https://line.me/R/oaMessage/%40bhcs/" method="GET" data-submit-mode="line">
-              <div class="field-row">
-                <div class="field">
-                  <label for="pname">家長姓名<span class="required-mark">必填</span></label>
-                  <input id="pname" name="家長姓名" type="text" required autocomplete="name">
+            <form id="trial-form" method="dialog" data-line-url="https://line.me/R/oaMessage/%40bhcs/">
+              <p id="trial-unavailable" class="formnote" role="status">表單準備中。若無法填寫，請直接使用官方 LINE 或電話 04-2232-0448 聯絡我們。</p>
+              <fieldset id="trial-fields" disabled style="border:0;padding:0;margin:0;min-inline-size:0">
+                <div class="field-row">
+                  <div class="field">
+                    <label for="pname">家長姓名<span class="required-mark">必填</span></label>
+                    <input id="pname" type="text" required autocomplete="name">
+                  </div>
+                  <div class="field">
+                    <label for="phone">聯絡電話<span class="required-mark">必填</span></label>
+                    <input id="phone" type="tel" required autocomplete="tel" inputmode="tel">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="grade">孩子年級<span class="required-mark">必填</span></label>
+                    <select id="grade" required>
+                      <option value="">請選擇</option>
+                      <option>國小低年級</option>
+                      <option>國小中年級</option>
+                      <option>國小高年級</option>
+                      <option>國中七年級</option>
+                      <option>國中八年級</option>
+                      <option>國中九年級</option>
+                      <option>高中一年級</option>
+                      <option>高中二年級</option>
+                      <option>高中三年級</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="school">就讀學校<span class="optional-mark">選填</span></label>
+                    <input id="school" type="text" placeholder="例：四維國小">
+                  </div>
                 </div>
                 <div class="field">
-                  <label for="phone">聯絡電話<span class="required-mark">必填</span></label>
-                  <input id="phone" name="聯絡電話" type="tel" required autocomplete="tel" inputmode="tel">
-                </div>
-              </div>
-              <div class="field-row">
-                <div class="field">
-                  <label for="grade">孩子年級<span class="required-mark">必填</span></label>
-                  <select id="grade" name="孩子年級" required>
-                    <option value="">請選擇</option>
-                    <option>國小低年級</option>
-                    <option>國小中年級</option>
-                    <option>國小高年級</option>
-                    <option>國中七年級</option>
-                    <option>國中八年級</option>
-                    <option>國中九年級</option>
-                    <option>高中一年級</option>
-                    <option>高中二年級</option>
-                    <option>高中三年級</option>
-                  </select>
+                  <label for="subject">想了解的科目<span class="optional-mark">選填</span></label>
+                  <input id="subject" type="text" placeholder="例：國中數學、理化">
                 </div>
                 <div class="field">
-                  <label for="school">就讀學校<span class="optional-mark">選填</span></label>
-                  <input id="school" name="就讀學校" type="text" placeholder="例：四維國小">
+                  <label for="note">目前遇到的狀況<span class="optional-mark">選填</span></label>
+                  <textarea id="note" rows="4" placeholder="例：八年級理化跟不上，或想先了解適合的班別"></textarea>
                 </div>
-              </div>
-              <div class="field">
-                <label for="subject">想了解的科目<span class="optional-mark">選填</span></label>
-                <input id="subject" name="想了解的科目" type="text" placeholder="例：國中數學、理化">
-              </div>
-              <div class="field">
-                <label for="note">目前遇到的狀況<span class="optional-mark">選填</span></label>
-                <textarea id="note" name="目前遇到的狀況" rows="4" placeholder="例：八年級理化跟不上，或想先了解適合的班別"></textarea>
-              </div>
-              <button class="btn btn-line" type="submit">整理預約內容並開啟 LINE</button>
-              <p class="booking-send-note">按下後會開啟百宏官方 LINE；只有在 LINE 再按「傳送」，我們才會收到資料。</p>
-              <div class="form-actions"><button class="btn btn-ghost" id="clear-trial" type="button">清除填寫內容</button></div>
-              <div class="trial-preview" id="trial-preview" hidden>
-                <label for="trial-message">預約內容（尚未送出）</label>
-                <textarea id="trial-message" rows="8" readonly></textarea>
-                <button class="btn btn-ghost" id="copy-trial" type="button">複製預約內容</button>
-              </div>
+                <button class="btn btn-line" type="submit">整理 LINE 預約內容</button>
+                <p class="booking-send-note">整理後先預覽確認。手機可再選擇開啟 LINE 並帶入文字；使用電腦或無法跳轉時，可複製內容，在 LINE 搜尋 @bhcs 後貼上。只有在 LINE 確認並按「傳送」，我們才會收到資料。</p>
+                <div class="form-actions"><button class="btn btn-ghost" id="clear-trial" type="button">清除填寫內容</button></div>
+                <div class="trial-preview" id="trial-preview" hidden>
+                  <label for="trial-message">預約內容（尚未送出）</label>
+                  <textarea id="trial-message" rows="8" readonly></textarea>
+                  <button class="btn btn-line" id="open-trial-line" type="button" hidden>開啟 LINE 並帶入文字</button>
+                  <button class="btn btn-ghost" id="copy-trial" type="button">複製預約內容</button>
+                </div>
+              </fieldset>
               <p id="form-status" class="formnote" role="status" aria-live="polite"></p>
-              <p class="formnote booking-draft-note" id="trial-draft-note">填寫內容會在此分頁暫存最多 2 小時，可按「清除填寫內容」移除。</p>
-              <p class="formnote booking-draft-note">若 LINE 沒有開啟，可複製頁面中的預約內容，或來電 04-2232-0448。</p>
+              <p class="formnote booking-draft-note" id="trial-draft-note">重新載入此分頁時，只會帶回最近 2 小時內儲存的內容。使用共用裝置時，離開前請按「清除填寫內容」。</p>
+              <p class="formnote booking-draft-note">若 LINE 沒有開啟，請複製整理好的預約內容，或來電 04-2232-0448。</p>
             </form>
           </div>
         </div>
@@ -152,7 +156,7 @@
         <div class="direct-contact" id="direct">
           <span class="eyebrow">不想填表？</span>
           <h2>直接問我們也可以</h2>
-          <p>如果只是想先問班別、時段或費用，直接打電話或 LINE 就可以。</p>
+          <p>想先參觀教室？歡迎來電約時間，我們會安排老師說明。如果只是想先問班別、時段或費用，直接打電話或 LINE 就可以。</p>
           <div class="direct-actions">
             <a class="btn btn-primary" href="tel:+886422320448">撥打 04-2232-0448</a>
             <a class="btn btn-line" href="https://line.me/R/ti/p/%40bhcs" rel="noopener">LINE 詢問班表與費用</a>
@@ -266,6 +270,6 @@
   <a class="btn-line" href="https://line.me/R/ti/p/%40bhcs" style="background:var(--line-green);color:#fff">加 LINE 詢問</a>
 </div>
 <!-- site-dock:end -->
-<script src="assets/site.js?v=20261005-site-analytics-1" defer></script>
+<script src="assets/site.js?v=20261230-contact-form" defer></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const version='20261005-site-analytics-1';
 for(const name of fs.readdirSync(root).filter(n=>n.endsWith('.html'))){
  const file=path.join(root,name);let s=fs.readFileSync(file,'utf8');
- s=s.replace(/assets\/(style\.css|site\.js)(?:\?v=[^"']*)?/g,(_,f)=>`assets/${f}?v=${version}`);
+ s=s.replace(/assets\/(style\.css|site\.js)(?:\?v=[^"']*)?/g,(_,f)=>`assets/${f}?v=${name==='lianluo.html'&&f==='site.js'?'20261230-contact-form':version}`);
  fs.writeFileSync(file,s);
 }
 // Legacy tool pages that already load site.js for privacy-aware GA page views keep the same cache version.

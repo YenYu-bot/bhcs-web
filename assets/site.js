@@ -98,93 +98,112 @@
 
   var form = document.getElementById('trial-form');
   if (!form) return;
+  var fieldset = document.getElementById('trial-fields');
+  var unavailable = document.getElementById('trial-unavailable');
   var status = document.getElementById('form-status');
   var preview = document.getElementById('trial-preview');
   var message = document.getElementById('trial-message');
-  var fields = ['家長姓名', '聯絡電話', '孩子年級', '就讀學校', '想了解的科目', '目前遇到的狀況'];
+  var clear = document.getElementById('clear-trial');
+  var copy = document.getElementById('copy-trial');
+  var openLine = document.getElementById('open-trial-line');
+  var submit = form.querySelector('button[type=submit]');
+  var lineUrl = form.getAttribute('data-line-url');
+  // No native form data names or action, and every control starts disabled.
+  // Enable the fieldset only after all event handlers are successfully installed.
+  if (!fieldset || !unavailable || !status || !preview || !message || !clear || !copy || !openLine || !submit ||
+      lineUrl !== 'https://line.me/R/oaMessage/%40bhcs/') return;
+  var fields = {
+    '家長姓名': 'pname', '聯絡電話': 'phone', '孩子年級': 'grade',
+    '就讀學校': 'school', '想了解的科目': 'subject', '目前遇到的狀況': 'note'
+  };
+  var keys = Object.keys(fields);
+  function field(key) { return document.getElementById(fields[key]); }
+  if (keys.some(function (key) { return !field(key) || !fieldset.contains(field(key)); })) return;
+  var requiredText = ['家長姓名', '聯絡電話'];
+  var onMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var draftKey = 'bhcs_trial_draft_v1';
   var ttl = 2 * 60 * 60 * 1000;
   function draftUnavailable() { var note = document.getElementById('trial-draft-note'); if (note) note.textContent = '此瀏覽器無法暫存資料，請保留本頁，或複製預約內容。'; }
   function clearDraft() { try { sessionStorage.removeItem(draftKey); } catch (_) {} }
+  function updateValidity() {
+    requiredText.forEach(function (key) {
+      var input = field(key);
+      input.setCustomValidity(input.value && !input.value.trim() ? '請填寫' + key + '，不能只有空白。' : '');
+    });
+  }
+  function valid() { updateValidity(); return form.reportValidity(); }
   function text() {
     var lines = ['您好，我想預約免費試聽／程度確認：'];
-    fields.forEach(function (key) {
-      var value = form.elements.namedItem(key).value.trim();
+    keys.forEach(function (key) {
+      var value = field(key).value.trim();
       if (value) lines.push(key + '：' + value);
     });
-    lines.push('方便聯絡時段：＿＿＿＿');
     return lines.join('\n');
   }
   function saveDraft() {
     var values = {};
-    fields.forEach(function (key) { values[key] = form.elements.namedItem(key).value; });
+    keys.forEach(function (key) { values[key] = field(key).value; });
     try { sessionStorage.setItem(draftKey, JSON.stringify({ savedAt: Date.now(), values: values })); } catch (_) { draftUnavailable(); }
-    if (preview && !preview.hidden) message.value = text();
+    if (!preview.hidden) message.value = text();
   }
   var rawDraft = null;
   try { rawDraft = sessionStorage.getItem(draftKey); } catch (_) { draftUnavailable(); }
   try {
     var draft = JSON.parse(rawDraft);
     if (draft && Number.isFinite(draft.savedAt) && Date.now() >= draft.savedAt && Date.now() - draft.savedAt < ttl && draft.values) {
-      fields.forEach(function (key) {
-        if (typeof draft.values[key] === 'string' && draft.values[key].length <= 10000) form.elements.namedItem(key).value = draft.values[key];
+      keys.forEach(function (key) {
+        if (typeof draft.values[key] === 'string' && draft.values[key].length <= 10000) field(key).value = draft.values[key];
       });
     } else clearDraft();
   } catch (_) { clearDraft(); }
+  updateValidity();
   var formStarted = false;
   function formStart() { if (formStarted) return; formStarted = true; track('trial_form_start', { page_group: pageGroup() }); }
-  form.addEventListener('input', saveDraft);
-  form.addEventListener('change', saveDraft);
-  form.addEventListener('input', formStart);
-  form.addEventListener('change', formStart);
-  var clear = document.getElementById('clear-trial');
-  if (clear) clear.addEventListener('click', function () {
-    form.reset(); clearDraft();
-    if (preview) preview.hidden = true;
-    if (message) message.value = '';
+  function onEdit() { updateValidity(); saveDraft(); formStart(); }
+  form.addEventListener('input', onEdit);
+  form.addEventListener('change', onEdit);
+  clear.addEventListener('click', function () {
+    form.reset(); clearDraft(); updateValidity();
+    preview.hidden = true;
+    message.value = '';
     status.textContent = '已清除填寫內容。';
   });
-  var copy = document.getElementById('copy-trial');
-  if (copy) copy.addEventListener('click', async function () {
+  copy.addEventListener('click', async function () {
+    if (!valid()) return;
     track('trial_copy', { page_group: pageGroup() });
     message.value = text();
     try {
       await navigator.clipboard.writeText(message.value);
-      status.textContent = '已複製。請貼到百宏官方 LINE，確認後按「傳送」。';
+      status.textContent = '已複製。請在 LINE 搜尋 @bhcs，貼上內容，確認後按「傳送」。';
     } catch (_) {
       message.focus(); message.select();
-      status.textContent = '請複製已選取的預約內容，再貼到百宏官方 LINE。';
+      status.textContent = '請複製已選取的預約內容，再到 LINE 搜尋 @bhcs 並貼上。';
     }
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!form.reportValidity()) return;
-    var action = form.getAttribute('action') || '';
-    if (form.getAttribute('data-submit-mode') === 'line') {
-      saveDraft();
-      var content = text();
-      if (preview) { preview.hidden = false; message.value = content; }
-      status.textContent = '資料尚未送出。請在 LINE 確認並按「傳送」；若沒有開啟，請複製頁面中的預約內容。';
-      status.style.color = '#16233A';
-      track('trial_line_open', { page_group: pageGroup() });
-      // Keep this page and draft available. A button action avoids putting personal data in tracked outbound links.
-      window.open(action.replace(/\/$/, '') + '/?' + encodeURIComponent(content), '_blank', 'noopener,noreferrer');
-      return;
-    }
-    var btn = form.querySelector('button[type=submit]');
-    var label = btn.textContent;
-    btn.disabled = true; btn.textContent = '傳送中…';
-    fetch(action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then(function (r) {
-        if (!r.ok) throw new Error();
-        form.reset(); clearDraft();
-        status.textContent = '已收到您的預約。我們會在一個工作天內回電確認時段。';
-        status.style.color = '#16233A';
-      })
-      .catch(function () {
-        status.textContent = '傳送沒有成功。請改用 LINE 或電話與我們聯絡。';
-        status.style.color = '#C8352B';
-      })
-      .finally(function () { btn.disabled = false; btn.textContent = label; });
+    if (!valid()) return;
+    saveDraft();
+    message.value = text();
+    preview.hidden = false;
+    status.style.color = '#16233A';
+    status.textContent = onMobile
+      ? '資料尚未送出。請確認預覽，再選擇開啟 LINE 或複製內容。'
+      : '資料尚未送出。請複製預約內容，在 LINE 搜尋 @bhcs 後貼上，確認並按「傳送」。';
   });
+  openLine.addEventListener('click', function () {
+    if (!onMobile || preview.hidden || !valid()) return;
+    saveDraft();
+    var content = text();
+    message.value = content;
+    status.textContent = '資料尚未送出。請在 LINE 確認並按「傳送」；若沒有開啟，請複製頁面中的預約內容。';
+    track('trial_line_open', { page_group: pageGroup() });
+    // Only this explicit choice opens LINE; preparing and copying the text remain local.
+    try { window.open(lineUrl + '?' + encodeURIComponent(content), '_blank', 'noopener,noreferrer'); } catch (_) { /* Copy or direct contact remains available. */ }
+  });
+  openLine.hidden = !onMobile;
+  status.textContent = '';
+  fieldset.disabled = false;
+  unavailable.hidden = true;
 })();
