@@ -7445,6 +7445,13 @@
       "pull_request": null
     },
     {
+      "path": "tools/gept-speaking.html",
+      "baseline_blob": "d2a17b7d252496742f8413a40b0e4c52fe415105",
+      "approved_blob": "3b05888523f304d35c57815667e78b94d47c53df",
+      "reason": "GEPT microphone preflight before prompt/preparation and empty or failed recording guard; preserve valid prior take, transcript and scoped submission security. Synthetic browser regression covers student preview and receiving playback.",
+      "pull_request": null
+    },
+    {
       "path": "tools/english-grammar-mix.html",
       "baseline_blob": "799ba6dc6202a063feb9a774bb681d469ff74e4e",
       "approved_blob": "9b84e475d5c7409cb47c7775431e94ffea1192b0",
