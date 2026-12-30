@@ -7443,6 +7443,48 @@
       "approved_blob": "22e2e452c0414c2346eb7aa580e45d73bad54acb",
       "reason": "User-requested removal of public legacy navigation only; old HTML, models, record keys and direct URLs remain intact.",
       "pull_request": null
+    },
+    {
+      "path": "tools/math/g10-drills.html",
+      "baseline_blob": "6363cd396a7b1952052c353ab95f25ad9698181b",
+      "approved_blob": "3a727a808b8bdaa6e02a827d6d1a8fd82a773f17",
+      "reason": "Explicit finite cube/chain banks sample without replacement using their exact indices, preserving verification and shortfall messages.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g6-drills.html",
+      "baseline_blob": "b2143b45f8de10a2a5ad044e384dcb54902c2c15",
+      "approved_blob": "8a86731205120802d8c519c60cbc6c28ca2b06e9",
+      "reason": "Clarify scale drawing parallel to the long paper edge and labels for partial-week temperature observations.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g7-drills.html",
+      "baseline_blob": "9f301cfb71ed3593fdbd63ef1af5a5b541ba8a2d",
+      "approved_blob": "b612fd27e7dcf4ce20c367c5a074cc34a0ad48de",
+      "reason": "Function-topic quick count changes only selected units, preserving curriculum-aligned level presets and explicit supplementary choices.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-1-4-trig-ratio.html",
+      "baseline_blob": "b04e681d2a1c2225729d302521e16a515cc3b14f",
+      "approved_blob": "04efcb6cc5333297e0e625c4b46516a561256ebe",
+      "reason": "Ensure tilted triangle legs are perpendicular and the right-angle marker follows their directions; text and answer remain unchanged.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9-drills.html",
+      "baseline_blob": "2b55f6239b314c1014bc0d67e0efa902eec4126b",
+      "approved_blob": "08a6cc7ba1082b842f28724b7b18bcfa4d4c8902",
+      "reason": "Make the division construction prompt self-contained with noncollinear ray and explicit reference parallel, including mixed and mock worksheets.",
+      "pull_request": null
+    },
+    {
+      "path": "tools/math/g9b-2-2-tree-diagram.html",
+      "baseline_blob": "d09f82474357545262cf9697a3aa704a54a1e78e",
+      "approved_blob": "421d87b03832d467953e0df57fdf838e57199c06",
+      "reason": "Replace card comparison digits tree with nine ordered pairs and explicit independent/equal choices; drawing questions hide completed tree in student view, preserve teacher graph and supplied examples.",
+      "pull_request": null
     }
   ]
 }

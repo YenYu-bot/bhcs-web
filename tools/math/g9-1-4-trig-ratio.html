@@ -1346,20 +1346,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#C83
         // 教材 P.1 第 3, 4 題傾斜放置之直角三角形
         return `
           <svg viewBox="0 0 240 140" class="w-full max-h-36 mx-auto select-none overflow-visible">
-            <!-- A在左側直角:(45, 80), B在下方:(90, 125), C在右上:(210, 20) -->
-            <polygon points="45,80 90,125 210,20" fill="#f8fafc" stroke="#334155" stroke-width="2" />
-            <!-- 直角方塊在 A:(45,80) 沿 AB 向量(45,45) 與 AC 向量(165,-60) 正交方向 -->
-            <path d="M 52,73 L 61,82 L 54,89" fill="none" stroke="#dc2626" stroke-width="1.5" />
+            <!-- 傾斜的兩股 AB=(40,40)、AC=(70,-70)，內積為 0。 -->
+            <polygon points="45,88 85,128 115,18" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+            <!-- 直角符號沿兩股方向各前進 (8,±8)，平行於兩股。 -->
+            <path d="M 53,96 L 61,88 L 53,80" fill="none" stroke="#dc2626" stroke-width="1.5" />
             
             <!-- 頂點標籤 -->
-            <text x="28" y="84" font-size="12" font-weight="bold" fill="#0f172a">${vRight}</text>
-            <text x="90" y="138" font-size="12" font-weight="bold" fill="#0f172a">${vAdj}</text>
-            <text x="218" y="24" font-size="12" font-weight="bold" fill="#0f172a">${vOpp}</text>
+            <text x="28" y="92" font-size="12" font-weight="bold" fill="#0f172a">${vRight}</text>
+            <text x="81" y="139" font-size="12" font-weight="bold" fill="#0f172a">${vAdj}</text>
+            <text x="120" y="20" font-size="12" font-weight="bold" fill="#0f172a">${vOpp}</text>
 
             <!-- 邊長數字標註 (真實位置垂直對齊) -->
-            <text x="56" y="112" font-size="10" font-weight="bold" fill="#475569">${lenOpp}</text>
-            <text x="122" y="48" font-size="10" font-weight="bold" fill="#475569">${lenAdj}</text>
-            <text x="160" y="92" font-size="10" font-weight="bold" fill="#0284c7">${lenHyp}</text>
+            <text x="48" y="114" font-size="10" font-weight="bold" fill="#475569">${lenOpp}</text>
+            <text x="69" y="46" font-size="10" font-weight="bold" fill="#475569">${lenAdj}</text>
+            <text x="112" y="75" font-size="10" font-weight="bold" fill="#0284c7">${lenHyp}</text>
           </svg>
         `;
       }
