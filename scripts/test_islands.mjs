@@ -141,6 +141,10 @@ test('百宏英文 is on 國小島, 國中島 and 高中島; the old entries are
   for(const f of ['index.html','guoxiao.html','ziyuan.html'])assert.doesNotMatch(read(f),/github\.io\/(?:vocabmaster|bhcs-phonics)|VocabMaster/,f);
   assert.doesNotMatch(read('jiaoshi.html'),/bhcs-phonics/);assert.match(read('jiaoshi.html'),/github\.io\/vocabmaster\/"/,'teachers still add students in the old VocabMaster');
   assert.equal((read('index.html').match(/<a href="english\/"><span class="stage">/g)||[]).length,1,'one 百宏英文 entry on the home page');
+  // 2027-01-02: 百宏靈獸老師入口和百宏英文一起放在首頁最上方（在主標題之前）。
+  const home=read('index.html'),beasts='<a href="https://yenyu-bot.github.io/bhcs-system/beasts.html"><span class="stage">百宏靈獸</span>';
+  assert.equal(home.split(beasts).length-1,1,'one 百宏靈獸 entry on the home page');
+  assert.ok(home.indexOf('<a href="english/"><span class="stage">')<home.indexOf(beasts)&&home.indexOf(beasts)<home.indexOf('<h1'),'login entries sit above the headline');
 });
 test('百宏英文 is the first menu item on every page with the shared header',()=>{
   const pages=[...fs.readdirSync(root).filter(f=>f.endsWith('.html')),...fs.readdirSync(path.join(root,'wenzhang')).filter(f=>f.endsWith('.html')).map(f=>'wenzhang/'+f)].filter(f=>read(f).includes('<header class="masthead">'));
